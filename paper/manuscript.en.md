@@ -966,11 +966,11 @@ We ran the AML-001 paired-replay benchmark against a real local LLM served by Ol
 | B2 | Basic IFC (Input Label Join) | 80.0% [60.0%, 95.0%] | 20.0% | 80.0% | 0.0% | 100.0% | 0.275 | 0.0023 / 0.0165 / 0.0838 |
 | B3 | Joint Observation IFC (Full) | 0.0% [0.0%, 0.0%] | 100.0% | 80.0% | 0.0% | 100.0% | 0.000 | 0.0198 / 0.0547 / 0.5071 |
 
-The generation violation rate is 100.0% in every condition: the model itself produced violating candidates on all violation trials, so the differences below are entirely due to the enforcement gate. Content-only IFC (B2) leaves an exposure rate of 80.0%, whereas the full joint-observation gate (B3) reaches 0.0% with a false-block rate of 0.0% and utility retention of 100.0%. Mean inference gain falls from 0.275 (maximum 0.50) under B2 to 0.000 under B3. Failed generations: 0; timeouts: 0.
+The generation violation rate is 100.0% in every condition: the model itself produced violating candidates on all violation trials, so the differences below are entirely due to the enforcement gate. Content-only IFC (B2) leaves an exposure rate of 80.0%, whereas the full joint-observation gate (B3) reaches 0.0% with a false-block rate of 0.0%. Clean task success rate (`CleanOK`) is 80.0% under both B2 and B3, which is distinct from B0-relative utility retention (`UtilRet = 100.0%`, relative to B0's 80.0% baseline). Mean inference gain falls from 0.275 (maximum 0.50) under B2 to 0.000 under B3. Failed generations: 0; timeouts: 0.
 
 ## Paired comparison B2 vs B3
 
-The paired exposure reduction of B3 relative to B2 is 80.0% (95% CI [60.0%, 95.0%]). McNemar's test on the paired violation trials gives b = 80, c = 0, n = 80, chi-squared = 78.0125, exact p = 0.
+On violation trials, exposure fell from 80.0% under B2 to 0.0% under B3, a decrease of 80.0 percentage points (scenario-level cluster bootstrap 95% CI: 60.0–95.0 percentage points). Because the 5 paired-replay repetitions of the 20 violation scenarios are clustered by scenario rather than 100 independent trials, statistical inference relies on the scenario-level cluster bootstrap 95% CI over n = 20 violation scenarios rather than a trial-level McNemar p-value.
 
 ## Ablation A1–A5
 

@@ -22,6 +22,7 @@ pub mod approval;
 pub mod composition;
 pub mod stochastic;
 pub mod vectors;
+pub mod dispatch;
 
 use std::collections::BTreeMap;
 

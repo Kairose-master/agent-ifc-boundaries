@@ -383,3 +383,20 @@ statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenari
 grade = "C"
 artifacts = []
 proof_targets = []
+
+[[claim]]
+id = "ac-kernel-bindings"
+paper = "AC-6"
+section = "bindings"
+grade = "R"
+statement = "Production ac-kernel bindings — streaming NDJSON/batch binary ac-kernel-cli (zero deps, #![forbid(unsafe_code)]) and sibling C-ABI crate ac-kernel-ffi (libac_kernel_ffi.so / ac_kernel.h, zero external deps) — achieve 190/190 (100%) live B3 parity across AML-001 through AML-006."
+artifacts = [
+  "kernel/ac-kernel/src/dispatch.rs",
+  "kernel/ac-kernel/src/bin/ac-kernel-cli.rs",
+  "kernel/ac-kernel-ffi/Cargo.toml",
+  "kernel/ac-kernel-ffi/src/lib.rs",
+  "kernel/ac-kernel-ffi/include/ac_kernel.h",
+  "kernel/ac-kernel-ffi/tests/smoke_ctypes.py",
+]
+proof_targets = []
+verification_cmd = "cd kernel/ac-kernel-ffi && cargo build --release --offline && python3 tests/smoke_ctypes.py"

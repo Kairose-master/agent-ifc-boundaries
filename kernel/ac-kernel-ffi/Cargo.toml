@@ -1,0 +1,12 @@
+[package]
+name = "ac-kernel-ffi"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Thin C-ABI cdylib/staticlib wrapper around the memory-safe, zero-dependency ac-kernel reference monitor"
+
+[lib]
+crate-type = ["cdylib", "staticlib"]
+
+[dependencies]
+ac-kernel = { path = "../ac-kernel" }
