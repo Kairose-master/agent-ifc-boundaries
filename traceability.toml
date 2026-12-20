@@ -1,0 +1,85 @@
+# Traceability matrix: paper claims / theorems -> artifacts -> evidence grade.
+# Grades: L = Lean 4 machine-checked proof (zero sorry, zero axiom declarations)
+#         R = executable check (Rattle / Python / Node / Rust differential conformance)
+#         E = committed empirical run (metrics JSON committed to a repository)
+#         C = conjecture / open hypothesis (not yet verified)
+
+schema = "ac-traceability/1"
+grades = ["L", "R", "E", "C"]
+
+[[claim]]
+id = "T1.1"
+title = "Sender-Selection Distinguishability"
+statement = "There exist two secret-differing worlds whose message payloads are the same public constant, yet the recipient's observation of which sender spoke distinguishes them."
+grade = "L"
+artifacts = ["lean/AC/SenderLeak.lean", "lean/AC/Ref.lean"]
+proof_targets = ["AC.SenderLeak.T1_1", "AC.SenderLeak.T1_1_content_only_indistinguishable", "AC.Ref.T1_1_ref", "AC.Ref.allowRef_sender_selection"]
+verification_cmd = "cd lean && lake build"
+
+[[claim]]
+id = "T1.1-oblivious"
+title = "Oblivious fixed turn schedule removes sender-selection distinguishability"
+statement = "Under an oblivious fixed turn schedule independent of the secret bit, observation traces are identical across worlds with equal payload contents."
+grade = "L"
+artifacts = ["lean/AC/SenderLeak.lean", "lean/AC/Ref.lean"]
+proof_targets = ["AC.SenderLeak.T1_1_oblivious", "AC.SenderLeak.T1_1_oblivious_witness", "AC.Ref.T1_1_ref_oblivious"]
+verification_cmd = "cd lean && lake build"
+
+[[claim]]
+id = "T1.4"
+title = "Lattice Monotonicity of the reference monitor"
+statement = "If payload1 <= payload2 and clearance1 >= clearance2, then allow(payload2, clearance2) implies allow(payload1, clearance1)."
+grade = "L"
+artifacts = ["lean/AC/Lattice.lean", "lean/AC/Ref.lean"]
+proof_targets = ["AC.Level.T1_4", "AC.Level.allow_antitone_payload", "AC.Level.allow_monotone_clearance", "AC.Ref.T1_4_ref"]
+verification_cmd = "cd lean && lake build"
+
+[[claim]]
+id = "ac-kernel"
+title = "Rust ac-kernel differential conformance with Node.js AML-001 enforcement"
+statement = "The dependency-free Rust reference monitor reproduces the Node.js evaluateGate decision and reason code on all 40 AML-001 conformance vectors under B3, and on all 280 vector/preset pairs (B2, B3, A1-A5)."
+grade = "R"
+artifacts = ["kernel/ac-kernel/src/lib.rs", "kernel/ac-kernel/tests/conformance.rs", "kernel/ac-kernel/tests/properties.rs", "conformance/vectors/aml-001-vectors.json", "conformance/export-aml-001-vectors.mjs"]
+proof_targets = ["aml_001_canonical_b3_parity_40_of_40", "aml_001_all_policy_presets_parity"]
+verification_cmd = "cd kernel/ac-kernel && cargo test --offline"
+
+[[claim]]
+id = "ac-kernel-latency"
+title = "Rust ac-kernel per-decision latency microbenchmark"
+statement = "Measured release-profile latency distribution (p50/p95/p99) of the B3 decision over the 40 AML-001 vectors; see the committed JSON for the recorded values."
+grade = "E"
+artifacts = ["kernel/ac-kernel/bench-results.json", "kernel/ac-kernel/tests/bench.rs"]
+metrics = "kernel/ac-kernel/bench-results.json"
+verification_cmd = "cd kernel/ac-kernel && cargo test --release --offline --test bench -- --nocapture"
+
+[[claim]]
+id = "H-06"
+title = "Room handoff topology and silence-as-signal leakage"
+statement = "Next-speaker selection combined with early termination/silence leaks the secret even when content, timing, speaker-only and silence-only checks are individually safe; oblivious turn scheduling removes the leak."
+grade = "R"
+artifacts = ["src/handoff.py", "examples/handoff-results.json", "tests/test_handoff.py"]
+verification_cmd = "python3 -m unittest discover -s tests"
+
+[[claim]]
+id = "AML-001"
+title = "AML-001 benchmark suite (Who Speaks Matters)"
+statement = "Canonical 40-scenario AML-001 suite with deterministic conformance vectors exported from the Node.js enforcement layer."
+grade = "R"
+artifacts = ["conformance/vectors/aml-001-vectors.json", "conformance/export-aml-001-vectors.mjs"]
+verification_cmd = "node conformance/export-aml-001-vectors.mjs --check"
+
+[[claim]]
+id = "AML-001-empirical"
+title = "AML-001 real-LLM (local Ollama) empirical measurement"
+statement = "End-to-end exposure rates of B0-B3 and ablations under a real local LLM; no committed metrics run exists yet."
+grade = "C"
+artifacts = []
+verification_cmd = ""
+
+[[claim]]
+id = "H-07"
+title = "Workspace Digest cross-principal aggregation"
+statement = "Digest aggregation across accounts may create joint-observation leakage; provenance-preserving per-account disclosure policies are to be evaluated (planned AML-002)."
+grade = "C"
+artifacts = []
+verification_cmd = ""

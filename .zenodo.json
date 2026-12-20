@@ -1,0 +1,22 @@
+{
+  "title": "Agent IFC Boundaries: Joint Observation and Information Flow Control for Multi-Principal LLM Agents",
+  "description": "Formal models, Rattle specifications, Lean 4 machine-checked theorems, a Rust reference-monitor kernel (ac-kernel), and the research manuscript on information-flow control boundaries for multi-principal LLM agent messaging.",
+  "upload_type": "software",
+  "license": "mit",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Jang, Jinu"
+    }
+  ],
+  "keywords": [
+    "agent communication",
+    "information flow control",
+    "joint observation",
+    "LLM agents",
+    "formal verification",
+    "Lean 4",
+    "Rust"
+  ],
+  "version": "0.1.0"
+}

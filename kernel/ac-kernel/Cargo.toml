@@ -1,0 +1,12 @@
+[package]
+name = "ac-kernel"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Agent Communication reference-monitor kernel: canonical Allow(payload, sender, recipient, H, G) semantics of the AML-001 Node.js enforcement layer, with differential conformance vectors."
+authors = ["Jang Jinu (Kairose_master)"]
+
+[dependencies]
+
+[profile.release]
+opt-level = 3

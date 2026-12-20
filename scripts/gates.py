@@ -1,0 +1,263 @@
+#!/usr/bin/env python3
+"""Verification gates G0-G6 for agent-ifc-boundaries.
+
+Usage: python3 scripts/gates.py [--only G0,G3] [--json]
+
+Exit code 0 iff every selected gate passes. Uses only the Python stdlib plus
+the local toolchains (cargo, lean/lake via ~/.elan/bin, node).
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+LAB = ROOT.parent / "agent-message-lab"
+ENV = dict(os.environ)
+ENV["PATH"] = str(Path.home() / ".elan" / "bin") + os.pathsep + ENV.get("PATH", "")
+
+REQUIRED_META = ["LICENSE", "CITATION.cff", ".zenodo.json", "traceability.toml", "claims.jsonl"]
+GRADES = {"L", "R", "E", "C"}
+
+
+def run(cmd, cwd=ROOT, timeout=1800):
+    p = subprocess.run(cmd, cwd=str(cwd), env=ENV, shell=isinstance(cmd, str),
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=timeout)
+    return p.returncode, p.stdout
+
+
+def tail(s, n=12):
+    return "\n".join(s.strip().splitlines()[-n:])
+
+
+def g0():
+    msgs = []
+    missing = [f for f in REQUIRED_META if not (ROOT / f).is_file()]
+    if missing:
+        return False, "missing metadata: " + ", ".join(missing)
+    if "MIT" not in (ROOT / "LICENSE").read_text():
+        return False, "LICENSE is not MIT"
+    try:
+        z = json.loads((ROOT / ".zenodo.json").read_text())
+        assert z.get("license") == "mit" and z.get("creators"), "zenodo license/creators"
+    except Exception as e:  # noqa
+        return False, f".zenodo.json invalid: {e}"
+    cff = (ROOT / "CITATION.cff").read_text()
+    for key in ["cff-version: 1.2.0", "family-names:", "title:", "license: MIT"]:
+        if key not in cff:
+            return False, f"CITATION.cff missing {key!r}"
+    code, out = run(["git", "diff", "--check"])
+    if code != 0:
+        return False, "whitespace/conflict markers:\n" + tail(out)
+    code, out = run(["git", "status", "--porcelain"])
+    msgs.append("metadata present: " + ", ".join(REQUIRED_META))
+    dirty = [l for l in out.splitlines() if l.strip()]
+    msgs.append(f"working tree entries: {len(dirty)} (informational)")
+    return True, "; ".join(msgs)
+
+
+def g1():
+    code, out = run([sys.executable, "-m", "unittest", "discover", "-s", "tests"])
+    m = re.search(r"Ran (\d+) tests?", out)
+    return code == 0, (f"Ran {m.group(1)} tests; " if m else "") + tail(out, 3)
+
+
+def g2():
+    kdir = ROOT / "kernel" / "ac-kernel"
+    lib = (kdir / "src" / "lib.rs").read_text()
+    if "#![forbid(unsafe_code)]" not in lib:
+        return False, "#![forbid(unsafe_code)] missing in src/lib.rs"
+    cargo = tomllib.loads((kdir / "Cargo.toml").read_text())
+    if cargo.get("dependencies"):
+        return False, "ac-kernel declares external dependencies"
+    unsafe = []
+    for p in kdir.rglob("*.rs"):
+        if "target" in p.parts:
+            continue
+        if re.search(r"\bunsafe\b", p.read_text()):
+            unsafe.append(str(p.relative_to(ROOT)))
+    if unsafe:
+        return False, "unsafe keyword found in " + ", ".join(unsafe)
+    code, out = run(["cargo", "test", "--offline", "--", "--nocapture"], cwd=kdir)
+    if code != 0:
+        return False, "cargo test failed:\n" + tail(out, 25)
+    if "AML-001 B3 differential parity: 40/40" not in out:
+        return False, "40/40 parity line not reported:\n" + tail(out, 25)
+    for t in ["lattice_partial_order_laws_100k", "join_meet_absorption_and_bounds_100k", "allow_monotonicity_100k"]:
+        if not re.search(rf"test {t} \.\.\. ok", out):
+            return False, f"property test {t} did not pass"
+    code2, out2 = run(["cargo", "test", "--release", "--offline", "--test", "bench", "--", "--nocapture"], cwd=kdir)
+    if code2 != 0:
+        return False, "release bench failed:\n" + tail(out2, 20)
+    bench = json.loads((kdir / "bench-results.json").read_text())
+    lat = bench["latencyNs"]
+    lines = [l for l in out.splitlines() if "parity" in l or "100000 cases" in l]
+    return True, ("forbid(unsafe_code), 0 deps; " + " | ".join(s.strip() for s in lines) +
+                  f" | release bench p50={lat['p50']}ns p95={lat['p95']}ns p99={lat['p99']}ns")
+
+
+def g3():
+    ldir = ROOT / "lean"
+    if not (ldir / "lean-toolchain").is_file():
+        return False, "lean/lean-toolchain missing"
+    code, out = run(["lake", "build"], cwd=ldir)
+    if code != 0:
+        return False, "lake build failed:\n" + tail(out, 25)
+    bad = []
+    for p in sorted((ldir / "AC").glob("*.lean")):
+        for i, line in enumerate(p.read_text().splitlines(), 1):
+            if re.search(r"\bsorry\b", line) or re.search(r"^\s*(private\s+)?axiom\b", line) or re.search(r"\bsorryAx\b", line):
+                bad.append(f"{p.name}:{i}")
+    if bad:
+        return False, "sorry/axiom found: " + ", ".join(bad)
+    if re.search(r"declaration uses .sorry.|sorry", out):
+        return False, "build output mentions sorry:\n" + tail(out)
+    thms = sum(len(re.findall(r"^\s*theorem\s", p.read_text(), re.M)) for p in (ldir / "AC").glob("*.lean"))
+    code, ver = run(["lean", "--version"])
+    return True, f"{ver.strip()}; lake build ok; {thms} theorems; 0 sorry, 0 axiom declarations in lean/AC/"
+
+
+def load_claims():
+    claims = []
+    for i, line in enumerate((ROOT / "claims.jsonl").read_text().splitlines(), 1):
+        if line.strip():
+            try:
+                claims.append(json.loads(line))
+            except json.JSONDecodeError as e:
+                raise ValueError(f"claims.jsonl line {i}: {e}")
+    return claims
+
+
+def g4():
+    try:
+        t = tomllib.loads((ROOT / "traceability.toml").read_text())
+        claims = load_claims()
+    except Exception as e:  # noqa
+        return False, f"parse error: {e}"
+    errs = []
+    ids = set()
+    for c in t.get("claim", []):
+        for k in ["id", "statement", "grade", "artifacts"]:
+            if k not in c:
+                errs.append(f"traceability claim missing {k}: {c.get('id')}")
+        if c.get("grade") not in GRADES:
+            errs.append(f"{c.get('id')}: bad grade {c.get('grade')}")
+        if c.get("id") in ids:
+            errs.append(f"duplicate id {c.get('id')}")
+        ids.add(c.get("id"))
+        for a in c.get("artifacts", []):
+            if not (ROOT / a).exists():
+                errs.append(f"{c.get('id')}: missing artifact {a}")
+    cids = set()
+    for c in claims:
+        for k in ["id", "grade", "statement", "artifact", "verification_cmd"]:
+            if k not in c:
+                errs.append(f"claims.jsonl {c.get('id')}: missing {k}")
+        if c.get("grade") not in GRADES:
+            errs.append(f"claims.jsonl {c.get('id')}: bad grade")
+        cids.add(c.get("id"))
+        for a in c.get("artifacts", []) + ([c["artifact"]] if c.get("artifact") else []):
+            if not (ROOT / a).exists():
+                errs.append(f"claims.jsonl {c.get('id')}: missing artifact {a}")
+    if ids != cids:
+        errs.append(f"id mismatch traceability vs claims: {sorted(ids ^ cids)}")
+    tgrade = {c["id"]: c["grade"] for c in t.get("claim", [])}
+    for c in claims:
+        if tgrade.get(c["id"]) not in (None, c["grade"]):
+            errs.append(f"{c['id']}: grade differs between traceability and claims")
+    if errs:
+        return False, "; ".join(errs)
+    return True, f"{len(ids)} traceability claims, {len(claims)} claims.jsonl entries, all referenced files exist"
+
+
+def lean_theorem_present(target):
+    name = target.split(".")[-1]
+    for p in (ROOT / "lean" / "AC").glob("*.lean"):
+        txt = p.read_text()
+        if re.search(rf"^\s*theorem\s+{re.escape(name)}\b", txt, re.M):
+            if re.search(r"\bsorry\b", txt):
+                return False
+            return True
+    return False
+
+
+def g5():
+    claims = load_claims()
+    errs = []
+    counts = {g: 0 for g in GRADES}
+    code, tracked = run(["git", "ls-files"])
+    tracked = set(tracked.splitlines())
+    for c in claims:
+        counts[c["grade"]] = counts.get(c["grade"], 0) + 1
+        if c["grade"] == "L":
+            targets = c.get("proof_targets") or []
+            if not targets:
+                errs.append(f"{c['id']}: L-grade without proof targets")
+            for t in targets:
+                if not lean_theorem_present(t):
+                    errs.append(f"{c['id']}: L target {t} not found as sorry-free Lean theorem")
+            if not str(c.get("artifact", "")).endswith(".lean"):
+                errs.append(f"{c['id']}: L artifact is not a .lean file")
+        elif c["grade"] == "E":
+            a = c.get("artifact") or ""
+            if not a.endswith(".json") or not (ROOT / a).is_file():
+                errs.append(f"{c['id']}: E artifact {a!r} is not an existing JSON metrics file")
+            elif a not in tracked:
+                errs.append(f"{c['id']}: E metrics {a} is not committed (git ls-files)")
+            else:
+                try:
+                    json.loads((ROOT / a).read_text())
+                except Exception:  # noqa
+                    errs.append(f"{c['id']}: E metrics {a} is not valid JSON")
+    if errs:
+        return False, "; ".join(errs)
+    return True, "grade counts " + ", ".join(f"{k}={v}" for k, v in sorted(counts.items())) + "; L targets verified, E metrics committed"
+
+
+def g6():
+    if not LAB.is_dir():
+        return True, "agent-message-lab not present; skipped"
+    if not shutil.which("node", path=ENV["PATH"]):
+        return False, "node not found"
+    code, out = run(["node", "conformance/export-aml-001-vectors.mjs", "--check", "--lab", str(LAB)])
+    if code != 0:
+        return False, tail(out)
+    vec = json.loads((ROOT / "conformance" / "vectors" / "aml-001-vectors.json").read_text())
+    if vec.get("count") != 40 or len(vec.get("vectors", [])) != 40:
+        return False, "expected 40 vectors"
+    return True, out.strip()
+
+
+GATES = [("G0", "metadata & repo hygiene", g0), ("G1", "Python unit tests", g1),
+         ("G2", "Rust ac-kernel build/conformance/properties", g2), ("G3", "Lean 4 lake build, 0 sorry/axiom", g3),
+         ("G4", "traceability & claims schema", g4), ("G5", "evidence-grade hygiene", g5),
+         ("G6", "cross-repo Node parity", g6)]
+
+
+def main():
+    only = None
+    if "--only" in sys.argv:
+        only = set(sys.argv[sys.argv.index("--only") + 1].split(","))
+    results = []
+    for gid, desc, fn in GATES:
+        if only and gid not in only:
+            continue
+        try:
+            ok, msg = fn()
+        except Exception as e:  # noqa
+            ok, msg = False, f"exception: {e}"
+        results.append({"gate": gid, "description": desc, "pass": ok, "detail": msg})
+        print(f"[{'PASS' if ok else 'FAIL'}] {gid} {desc}: {msg}")
+    allok = all(r["pass"] for r in results)
+    if "--json" in sys.argv:
+        print(json.dumps(results, indent=2, ensure_ascii=False))
+    print(f"SUMMARY: {sum(r['pass'] for r in results)}/{len(results)} gates passed")
+    return 0 if allok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

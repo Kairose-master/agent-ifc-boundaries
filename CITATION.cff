@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software or research artifact, please cite it as below."
+title: "Agent IFC Boundaries: Joint Observation and Information Flow Control for Multi-Principal LLM Agents"
+type: software
+authors:
+  - family-names: "Jang"
+    given-names: "Jinu"
+    alias: "Kairose_master"
+version: "0.1.0"
+date-released: "2026-12-21"
+license: MIT
+repository-code: "https://github.com/Kairose-master/agent-ifc-boundaries"
+url: "https://github.com/Kairose-master/agent-ifc-boundaries"
+abstract: "Formal models, Rattle specifications, Lean 4 machine-checked theorems, a Rust reference-monitor kernel (ac-kernel), and the research manuscript on information-flow control boundaries for multi-principal LLM agent messaging."
+keywords:
+  - "agent communication"
+  - "information flow control"
+  - "joint observation"
+  - "LLM agents"
+  - "formal verification"
+  - "Lean 4"
+  - "Rust"

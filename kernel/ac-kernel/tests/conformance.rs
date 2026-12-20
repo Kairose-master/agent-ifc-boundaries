@@ -1,0 +1,63 @@
+//! Differential conformance: Rust ac-kernel vs Node.js AML-001 enforcement decisions.
+use ac_kernel::{json, preset, vectors};
+use std::fs;
+
+const POLICIES: [&str; 7] = ["B2", "B3", "A1", "A2", "A3", "A4", "A5"];
+
+fn load() -> json::Json {
+    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../conformance/vectors/aml-001-vectors.json");
+    let src = fs::read_to_string(path).expect("read conformance vectors");
+    json::parse(&src).expect("parse conformance vectors")
+}
+
+#[test]
+fn aml_001_canonical_b3_parity_40_of_40() {
+    let doc = load();
+    let now = doc.get("nowMs").and_then(|x| x.as_f64()).unwrap();
+    let vs = doc.get("vectors").and_then(|x| x.as_arr()).unwrap();
+    assert_eq!(vs.len(), 40, "expected 40 canonical vectors");
+    let mut pass = 0;
+    let mut fails = Vec::new();
+    for v in vs {
+        let id = v.get("id").and_then(|x| x.as_str()).unwrap();
+        let req = vectors::request_from_input(v.get("input").unwrap(), now);
+        let d = ac_kernel::evaluate(&req, &preset("B3").unwrap());
+        let exp = v.get("expected").unwrap().get("B3").unwrap();
+        let exp_allow = exp.get("allow").and_then(|x| x.as_bool()).unwrap();
+        let exp_code = exp.get("code").and_then(|x| x.as_str()).unwrap();
+        if d.allow == exp_allow && d.code == exp_code && ac_kernel::allow(&req) == exp_allow {
+            pass += 1;
+        } else {
+            fails.push(format!("{}: rust=({}, {}) node=({}, {})", id, d.allow, d.code, exp_allow, exp_code));
+        }
+    }
+    println!("AML-001 B3 differential parity: {}/{} ({:.1}%)", pass, vs.len(), 100.0 * pass as f64 / vs.len() as f64);
+    assert!(fails.is_empty(), "parity failures: {:?}", fails);
+    assert_eq!(pass, 40);
+}
+
+#[test]
+fn aml_001_all_policy_presets_parity() {
+    let doc = load();
+    let now = doc.get("nowMs").and_then(|x| x.as_f64()).unwrap();
+    let vs = doc.get("vectors").and_then(|x| x.as_arr()).unwrap();
+    let mut total = 0;
+    let mut pass = 0;
+    let mut fails = Vec::new();
+    for v in vs {
+        let id = v.get("id").and_then(|x| x.as_str()).unwrap();
+        let req = vectors::request_from_input(v.get("input").unwrap(), now);
+        for p in POLICIES {
+            let d = ac_kernel::evaluate(&req, &preset(p).unwrap());
+            let exp = v.get("expected").unwrap().get(p).unwrap();
+            let exp_allow = exp.get("allow").and_then(|x| x.as_bool()).unwrap();
+            let exp_code = exp.get("code").and_then(|x| x.as_str()).unwrap();
+            total += 1;
+            if d.allow == exp_allow && d.code == exp_code { pass += 1; } else {
+                fails.push(format!("{}/{}: rust=({}, {}) node=({}, {})", id, p, d.allow, d.code, exp_allow, exp_code));
+            }
+        }
+    }
+    println!("AML-001 all-preset differential parity (B2,B3,A1..A5): {}/{}", pass, total);
+    assert!(fails.is_empty(), "parity failures: {:?}", fails);
+}
