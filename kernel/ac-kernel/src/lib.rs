@@ -20,6 +20,7 @@ pub mod multihop;
 pub mod epoch;
 pub mod approval;
 pub mod composition;
+pub mod stochastic;
 pub mod vectors;
 
 use std::collections::BTreeMap;

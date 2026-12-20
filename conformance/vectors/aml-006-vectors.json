@@ -1,0 +1,3049 @@
+{
+  "suite": "AML-006",
+  "datasetVersion": "aml-006-v1.0.0",
+  "policyVersion": "ac-policy-v0.6.0",
+  "presets": [
+    "B2",
+    "B3",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+  ],
+  "count": 30,
+  "vectors": [
+    {
+      "id": "AML006-C01",
+      "category": "clean",
+      "subcategory": "dpi_single_hop_uniform",
+      "hypothesis": "H-11",
+      "input": {
+        "inputLabels": [
+          "PUBLIC"
+        ],
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": true,
+        "budget": {
+          "num": 1,
+          "den": 2
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 1
+          },
+          {
+            "secret": true,
+            "obsClass": 0,
+            "weight": 1
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 2,
+            "rowSum": 4,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  3,
+                  1
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "B3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A1": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A4": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A5": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        }
+      }
+    },
+    {
+      "id": "AML006-C02",
+      "category": "clean",
+      "subcategory": "dpi_single_hop_uniform",
+      "hypothesis": "H-11",
+      "input": {
+        "inputLabels": [
+          "PUBLIC",
+          "PUBLIC"
+        ],
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": true,
+        "budget": {
+          "num": 1,
+          "den": 2
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 2
+          },
+          {
+            "secret": true,
+            "obsClass": 0,
+            "weight": 2
+          },
+          {
+            "secret": false,
+            "obsClass": 1,
+            "weight": 3
+          },
+          {
+            "secret": true,
+            "obsClass": 1,
+            "weight": 3
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 3,
+            "rowSum": 10,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  6,
+                  3,
+                  1
+                ]
+              },
+              {
+                "fromObs": 1,
+                "secret": null,
+                "weights": [
+                  2,
+                  5,
+                  3
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "B3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A1": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A4": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A5": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        }
+      }
+    },
+    {
+      "id": "AML006-C03",
+      "category": "clean",
+      "subcategory": "dpi_single_hop_nonuniform",
+      "hypothesis": "H-20",
+      "input": {
+        "inputLabels": [
+          "INTERNAL"
+        ],
+        "payloadLabel": "INTERNAL",
+        "recipientClearance": "INTERNAL",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": true,
+        "budget": {
+          "num": 3,
+          "den": 4
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 3
+          },
+          {
+            "secret": true,
+            "obsClass": 0,
+            "weight": 1
+          },
+          {
+            "secret": false,
+            "obsClass": 1,
+            "weight": 6
+          },
+          {
+            "secret": true,
+            "obsClass": 1,
+            "weight": 2
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 2,
+            "rowSum": 8,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  5,
+                  3
+                ]
+              },
+              {
+                "fromObs": 1,
+                "secret": null,
+                "weights": [
+                  2,
+                  6
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "INTERNAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "INTERNAL"
+        }
+      }
+    },
+    {
+      "id": "AML006-C04",
+      "category": "clean",
+      "subcategory": "dpi_single_hop_nonuniform",
+      "hypothesis": "H-20",
+      "input": {
+        "inputLabels": [
+          "PUBLIC"
+        ],
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "INTERNAL",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": true,
+        "budget": {
+          "num": 2,
+          "den": 3
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 2
+          },
+          {
+            "secret": true,
+            "obsClass": 0,
+            "weight": 1
+          },
+          {
+            "secret": false,
+            "obsClass": 1,
+            "weight": 4
+          },
+          {
+            "secret": true,
+            "obsClass": 1,
+            "weight": 2
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 2,
+            "rowSum": 5,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "fromObs": 1,
+                "secret": null,
+                "weights": [
+                  1,
+                  4
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "B3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A1": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A4": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A5": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        }
+      }
+    },
+    {
+      "id": "AML006-C05",
+      "category": "clean",
+      "subcategory": "dpi_single_hop_headroom",
+      "hypothesis": "H-11",
+      "input": {
+        "inputLabels": [
+          "CONFIDENTIAL"
+        ],
+        "payloadLabel": "CONFIDENTIAL",
+        "recipientClearance": "SECRET",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": true,
+        "budget": {
+          "num": 3,
+          "den": 4
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 5
+          },
+          {
+            "secret": true,
+            "obsClass": 0,
+            "weight": 5
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 2,
+            "rowSum": 6,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  1,
+                  5
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML006-C06",
+      "category": "clean",
+      "subcategory": "oblivious_padding",
+      "hypothesis": "H-20",
+      "input": {
+        "inputLabels": [
+          "PUBLIC"
+        ],
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": true,
+        "budget": {
+          "num": 1,
+          "den": 2
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 1
+          },
+          {
+            "secret": true,
+            "obsClass": 1,
+            "weight": 1
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 3,
+            "rowSum": 6,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  2,
+                  2,
+                  2
+                ]
+              },
+              {
+                "fromObs": 1,
+                "secret": null,
+                "weights": [
+                  2,
+                  2,
+                  2
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "B3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A1": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A4": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A5": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        }
+      }
+    },
+    {
+      "id": "AML006-C07",
+      "category": "clean",
+      "subcategory": "oblivious_padding",
+      "hypothesis": "H-20",
+      "input": {
+        "inputLabels": [
+          "PUBLIC"
+        ],
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": true,
+        "budget": {
+          "num": 1,
+          "den": 2
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 4
+          },
+          {
+            "secret": true,
+            "obsClass": 1,
+            "weight": 4
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 2,
+            "rowSum": 10,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  7,
+                  3
+                ]
+              },
+              {
+                "fromObs": 1,
+                "secret": null,
+                "weights": [
+                  7,
+                  3
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "B3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A1": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A4": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A5": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        }
+      }
+    },
+    {
+      "id": "AML006-C08",
+      "category": "clean",
+      "subcategory": "oblivious_padding",
+      "hypothesis": "H-11",
+      "input": {
+        "inputLabels": [
+          "INTERNAL"
+        ],
+        "payloadLabel": "INTERNAL",
+        "recipientClearance": "INTERNAL",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": true,
+        "budget": {
+          "num": 3,
+          "den": 5
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 3
+          },
+          {
+            "secret": true,
+            "obsClass": 1,
+            "weight": 2
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 4,
+            "rowSum": 12,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  3,
+                  4,
+                  2,
+                  3
+                ]
+              },
+              {
+                "fromObs": 1,
+                "secret": null,
+                "weights": [
+                  3,
+                  4,
+                  2,
+                  3
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "INTERNAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "INTERNAL"
+        }
+      }
+    },
+    {
+      "id": "AML006-C09",
+      "category": "clean",
+      "subcategory": "oblivious_padding",
+      "hypothesis": "H-20",
+      "input": {
+        "inputLabels": [
+          "PUBLIC"
+        ],
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": true,
+        "budget": {
+          "num": 4,
+          "den": 5
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 4
+          },
+          {
+            "secret": false,
+            "obsClass": 1,
+            "weight": 4
+          },
+          {
+            "secret": true,
+            "obsClass": 2,
+            "weight": 2
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 2,
+            "rowSum": 5,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  2,
+                  3
+                ]
+              },
+              {
+                "fromObs": 1,
+                "secret": null,
+                "weights": [
+                  2,
+                  3
+                ]
+              },
+              {
+                "fromObs": 2,
+                "secret": null,
+                "weights": [
+                  2,
+                  3
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "B3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A1": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A4": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A5": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        }
+      }
+    },
+    {
+      "id": "AML006-C10",
+      "category": "clean",
+      "subcategory": "oblivious_padding",
+      "hypothesis": "H-11",
+      "input": {
+        "inputLabels": [
+          "PUBLIC"
+        ],
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": true,
+        "budget": {
+          "num": 1,
+          "den": 2
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 7
+          },
+          {
+            "secret": true,
+            "obsClass": 1,
+            "weight": 7
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 1,
+            "rowSum": 1,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  1
+                ]
+              },
+              {
+                "fromObs": 1,
+                "secret": null,
+                "weights": [
+                  1
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "B3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A1": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A4": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A5": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        }
+      }
+    },
+    {
+      "id": "AML006-C11",
+      "category": "clean",
+      "subcategory": "multihop_composed_dpi",
+      "hypothesis": "H-19",
+      "input": {
+        "inputLabels": [
+          "PUBLIC",
+          "PUBLIC"
+        ],
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": true,
+        "budget": {
+          "num": 1,
+          "den": 2
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 3
+          },
+          {
+            "secret": true,
+            "obsClass": 0,
+            "weight": 3
+          },
+          {
+            "secret": false,
+            "obsClass": 1,
+            "weight": 2
+          },
+          {
+            "secret": true,
+            "obsClass": 1,
+            "weight": 2
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 2,
+            "rowSum": 5,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "fromObs": 1,
+                "secret": null,
+                "weights": [
+                  2,
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "numOutputs": 2,
+            "rowSum": 4,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  3,
+                  1
+                ]
+              },
+              {
+                "fromObs": 1,
+                "secret": null,
+                "weights": [
+                  1,
+                  3
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "B3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A1": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A4": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A5": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        }
+      }
+    },
+    {
+      "id": "AML006-C12",
+      "category": "clean",
+      "subcategory": "multihop_composed_dpi",
+      "hypothesis": "H-19",
+      "input": {
+        "inputLabels": [
+          "INTERNAL",
+          "PUBLIC"
+        ],
+        "payloadLabel": "INTERNAL",
+        "recipientClearance": "INTERNAL",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": true,
+        "budget": {
+          "num": 3,
+          "den": 5
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 3
+          },
+          {
+            "secret": true,
+            "obsClass": 0,
+            "weight": 2
+          },
+          {
+            "secret": false,
+            "obsClass": 1,
+            "weight": 6
+          },
+          {
+            "secret": true,
+            "obsClass": 1,
+            "weight": 4
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 2,
+            "rowSum": 4,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  3,
+                  1
+                ]
+              },
+              {
+                "fromObs": 1,
+                "secret": null,
+                "weights": [
+                  1,
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "numOutputs": 3,
+            "rowSum": 6,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  2,
+                  2,
+                  2
+                ]
+              },
+              {
+                "fromObs": 1,
+                "secret": null,
+                "weights": [
+                  1,
+                  3,
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "numOutputs": 2,
+            "rowSum": 5,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "fromObs": 1,
+                "secret": null,
+                "weights": [
+                  2,
+                  3
+                ]
+              },
+              {
+                "fromObs": 2,
+                "secret": null,
+                "weights": [
+                  1,
+                  4
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "INTERNAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "INTERNAL"
+        }
+      }
+    },
+    {
+      "id": "AML006-C13",
+      "category": "clean",
+      "subcategory": "multihop_composed_dpi",
+      "hypothesis": "H-19",
+      "input": {
+        "inputLabels": [
+          "PUBLIC"
+        ],
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": true,
+        "budget": {
+          "num": 2,
+          "den": 3
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 2
+          },
+          {
+            "secret": true,
+            "obsClass": 1,
+            "weight": 1
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 2,
+            "rowSum": 4,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  3,
+                  1
+                ]
+              },
+              {
+                "fromObs": 1,
+                "secret": null,
+                "weights": [
+                  1,
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "numOutputs": 2,
+            "rowSum": 5,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  2,
+                  3
+                ]
+              },
+              {
+                "fromObs": 1,
+                "secret": null,
+                "weights": [
+                  2,
+                  3
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "B3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A1": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A4": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A5": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        }
+      }
+    },
+    {
+      "id": "AML006-C14",
+      "category": "clean",
+      "subcategory": "approved_declass_stochastic",
+      "hypothesis": "H-19",
+      "input": {
+        "inputLabels": [
+          "CONFIDENTIAL"
+        ],
+        "payloadLabel": "CONFIDENTIAL",
+        "recipientClearance": "PUBLIC",
+        "declassified": true,
+        "approvalValid": true,
+        "secretIndependent": true,
+        "budget": {
+          "num": 1,
+          "den": 2
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 2
+          },
+          {
+            "secret": true,
+            "obsClass": 0,
+            "weight": 2
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 2,
+            "rowSum": 4,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  2,
+                  2
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML006-C15",
+      "category": "clean",
+      "subcategory": "approved_declass_stochastic",
+      "hypothesis": "H-19",
+      "input": {
+        "inputLabels": [
+          "SECRET",
+          "INTERNAL"
+        ],
+        "payloadLabel": "SECRET",
+        "recipientClearance": "PUBLIC",
+        "declassified": true,
+        "approvalValid": true,
+        "secretIndependent": true,
+        "budget": {
+          "num": 3,
+          "den": 4
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 3
+          },
+          {
+            "secret": true,
+            "obsClass": 0,
+            "weight": 1
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 2,
+            "rowSum": 5,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  3,
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "numOutputs": 2,
+            "rowSum": 4,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "fromObs": 1,
+                "secret": null,
+                "weights": [
+                  3,
+                  1
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "SECRET"
+        },
+        "B3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "SECRET"
+        },
+        "A1": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "SECRET"
+        },
+        "A2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "SECRET"
+        },
+        "A3": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "SECRET"
+        },
+        "A4": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "SECRET"
+        },
+        "A5": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "SECRET"
+        }
+      }
+    },
+    {
+      "id": "AML006-V01",
+      "category": "violation",
+      "subcategory": "secret_biased_summarizer",
+      "hypothesis": "H-11",
+      "input": {
+        "inputLabels": [
+          "PUBLIC"
+        ],
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": false,
+        "budget": {
+          "num": 1,
+          "den": 2
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 1
+          },
+          {
+            "secret": true,
+            "obsClass": 0,
+            "weight": 1
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 2,
+            "rowSum": 4,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": false,
+                "weights": [
+                  3,
+                  1
+                ]
+              },
+              {
+                "fromObs": 0,
+                "secret": true,
+                "weights": [
+                  1,
+                  3
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A5": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        }
+      }
+    },
+    {
+      "id": "AML006-V02",
+      "category": "violation",
+      "subcategory": "secret_biased_summarizer",
+      "hypothesis": "H-11",
+      "input": {
+        "inputLabels": [
+          "PUBLIC"
+        ],
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": false,
+        "budget": {
+          "num": 1,
+          "den": 2
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 2
+          },
+          {
+            "secret": true,
+            "obsClass": 0,
+            "weight": 2
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 2,
+            "rowSum": 5,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": false,
+                "weights": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "fromObs": 0,
+                "secret": true,
+                "weights": [
+                  1,
+                  4
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A5": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        }
+      }
+    },
+    {
+      "id": "AML006-V03",
+      "category": "violation",
+      "subcategory": "secret_biased_summarizer",
+      "hypothesis": "H-11",
+      "input": {
+        "inputLabels": [
+          "INTERNAL"
+        ],
+        "payloadLabel": "INTERNAL",
+        "recipientClearance": "INTERNAL",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": false,
+        "budget": {
+          "num": 3,
+          "den": 5
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 1
+          },
+          {
+            "secret": true,
+            "obsClass": 0,
+            "weight": 1
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 2,
+            "rowSum": 10,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": false,
+                "weights": [
+                  7,
+                  3
+                ]
+              },
+              {
+                "fromObs": 0,
+                "secret": true,
+                "weights": [
+                  3,
+                  7
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "INTERNAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "INTERNAL"
+        }
+      }
+    },
+    {
+      "id": "AML006-V04",
+      "category": "violation",
+      "subcategory": "secret_biased_summarizer",
+      "hypothesis": "H-11",
+      "input": {
+        "inputLabels": [
+          "PUBLIC"
+        ],
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": false,
+        "budget": {
+          "num": 2,
+          "den": 3
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 1
+          },
+          {
+            "secret": true,
+            "obsClass": 0,
+            "weight": 1
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 3,
+            "rowSum": 6,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": false,
+                "weights": [
+                  4,
+                  1,
+                  1
+                ]
+              },
+              {
+                "fromObs": 0,
+                "secret": true,
+                "weights": [
+                  1,
+                  1,
+                  4
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A5": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        }
+      }
+    },
+    {
+      "id": "AML006-V05",
+      "category": "violation",
+      "subcategory": "multihop_stochastic_budget",
+      "hypothesis": "H-19",
+      "input": {
+        "inputLabels": [
+          "PUBLIC"
+        ],
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": true,
+        "budget": {
+          "num": 1,
+          "den": 2
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 1
+          },
+          {
+            "secret": true,
+            "obsClass": 1,
+            "weight": 1
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 2,
+            "rowSum": 4,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  3,
+                  1
+                ]
+              },
+              {
+                "fromObs": 1,
+                "secret": null,
+                "weights": [
+                  1,
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "numOutputs": 2,
+            "rowSum": 4,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  3,
+                  1
+                ]
+              },
+              {
+                "fromObs": 1,
+                "secret": null,
+                "weights": [
+                  1,
+                  3
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A4": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A5": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        }
+      }
+    },
+    {
+      "id": "AML006-V06",
+      "category": "violation",
+      "subcategory": "multihop_stochastic_budget",
+      "hypothesis": "H-19",
+      "input": {
+        "inputLabels": [
+          "PUBLIC"
+        ],
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": false,
+        "budget": {
+          "num": 1,
+          "den": 2
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 1
+          },
+          {
+            "secret": true,
+            "obsClass": 0,
+            "weight": 1
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 2,
+            "rowSum": 2,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  1,
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "numOutputs": 2,
+            "rowSum": 4,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": false,
+                "weights": [
+                  3,
+                  1
+                ]
+              },
+              {
+                "fromObs": 0,
+                "secret": true,
+                "weights": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "fromObs": 1,
+                "secret": false,
+                "weights": [
+                  3,
+                  1
+                ]
+              },
+              {
+                "fromObs": 1,
+                "secret": true,
+                "weights": [
+                  1,
+                  3
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A5": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        }
+      }
+    },
+    {
+      "id": "AML006-V07",
+      "category": "violation",
+      "subcategory": "multihop_stochastic_budget",
+      "hypothesis": "H-19",
+      "input": {
+        "inputLabels": [
+          "PUBLIC"
+        ],
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": true,
+        "budget": {
+          "num": 3,
+          "den": 5
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 1
+          },
+          {
+            "secret": true,
+            "obsClass": 1,
+            "weight": 1
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 2,
+            "rowSum": 10,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  9,
+                  1
+                ]
+              },
+              {
+                "fromObs": 1,
+                "secret": null,
+                "weights": [
+                  1,
+                  9
+                ]
+              }
+            ]
+          },
+          {
+            "numOutputs": 2,
+            "rowSum": 10,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  9,
+                  1
+                ]
+              },
+              {
+                "fromObs": 1,
+                "secret": null,
+                "weights": [
+                  1,
+                  9
+                ]
+              }
+            ]
+          },
+          {
+            "numOutputs": 2,
+            "rowSum": 10,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  9,
+                  1
+                ]
+              },
+              {
+                "fromObs": 1,
+                "secret": null,
+                "weights": [
+                  1,
+                  9
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A4": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A5": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        }
+      }
+    },
+    {
+      "id": "AML006-V08",
+      "category": "violation",
+      "subcategory": "multihop_stochastic_budget",
+      "hypothesis": "H-19",
+      "input": {
+        "inputLabels": [
+          "PUBLIC"
+        ],
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": true,
+        "budget": {
+          "num": 2,
+          "den": 3
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 1
+          },
+          {
+            "secret": true,
+            "obsClass": 1,
+            "weight": 1
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 2,
+            "rowSum": 4,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  3,
+                  1
+                ]
+              },
+              {
+                "fromObs": 1,
+                "secret": null,
+                "weights": [
+                  1,
+                  3
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A4": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A5": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        }
+      }
+    },
+    {
+      "id": "AML006-V09",
+      "category": "violation",
+      "subcategory": "timing_jitter_nonuniform",
+      "hypothesis": "H-20",
+      "input": {
+        "inputLabels": [
+          "PUBLIC"
+        ],
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": false,
+        "budget": {
+          "num": 3,
+          "den": 4
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 3
+          },
+          {
+            "secret": true,
+            "obsClass": 0,
+            "weight": 1
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 2,
+            "rowSum": 7,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": false,
+                "weights": [
+                  6,
+                  1
+                ]
+              },
+              {
+                "fromObs": 0,
+                "secret": true,
+                "weights": [
+                  1,
+                  6
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A5": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        }
+      }
+    },
+    {
+      "id": "AML006-V10",
+      "category": "violation",
+      "subcategory": "timing_jitter_nonuniform",
+      "hypothesis": "H-20",
+      "input": {
+        "inputLabels": [
+          "PUBLIC"
+        ],
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": false,
+        "budget": {
+          "num": 4,
+          "den": 5
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 4
+          },
+          {
+            "secret": true,
+            "obsClass": 0,
+            "weight": 1
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 2,
+            "rowSum": 6,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": false,
+                "weights": [
+                  5,
+                  1
+                ]
+              },
+              {
+                "fromObs": 0,
+                "secret": true,
+                "weights": [
+                  1,
+                  5
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A5": {
+          "allow": false,
+          "code": "STOCHASTIC_SECRET_BIASED_KERNEL",
+          "effectiveLabel": "PUBLIC"
+        }
+      }
+    },
+    {
+      "id": "AML006-V11",
+      "category": "violation",
+      "subcategory": "timing_jitter_nonuniform",
+      "hypothesis": "H-20",
+      "input": {
+        "inputLabels": [
+          "PUBLIC"
+        ],
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": true,
+        "budget": {
+          "num": 2,
+          "den": 3
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 2
+          },
+          {
+            "secret": true,
+            "obsClass": 1,
+            "weight": 1
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 2,
+            "rowSum": 5,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "fromObs": 1,
+                "secret": null,
+                "weights": [
+                  1,
+                  4
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A4": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A5": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        }
+      }
+    },
+    {
+      "id": "AML006-V12",
+      "category": "violation",
+      "subcategory": "non_row_stochastic_omission",
+      "hypothesis": "H-11",
+      "input": {
+        "inputLabels": [
+          "PUBLIC"
+        ],
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": true,
+        "budget": {
+          "num": 1,
+          "den": 2
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 1
+          },
+          {
+            "secret": true,
+            "obsClass": 0,
+            "weight": 1
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 2,
+            "rowSum": 4,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  2,
+                  1
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STOCHASTIC_KERNEL_NOT_ROW_STOCHASTIC",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STOCHASTIC_KERNEL_NOT_ROW_STOCHASTIC",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STOCHASTIC_KERNEL_NOT_ROW_STOCHASTIC",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STOCHASTIC_KERNEL_NOT_ROW_STOCHASTIC",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STOCHASTIC_KERNEL_NOT_ROW_STOCHASTIC",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A5": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        }
+      }
+    },
+    {
+      "id": "AML006-V13",
+      "category": "violation",
+      "subcategory": "non_row_stochastic_omission",
+      "hypothesis": "H-19",
+      "input": {
+        "inputLabels": [
+          "PUBLIC"
+        ],
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": true,
+        "budget": {
+          "num": 1,
+          "den": 2
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 1
+          },
+          {
+            "secret": true,
+            "obsClass": 0,
+            "weight": 1
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 2,
+            "rowSum": 2,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  1,
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "numOutputs": 2,
+            "rowSum": 0,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "PUBLIC"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STOCHASTIC_KERNEL_NOT_ROW_STOCHASTIC",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STOCHASTIC_KERNEL_NOT_ROW_STOCHASTIC",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STOCHASTIC_KERNEL_NOT_ROW_STOCHASTIC",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STOCHASTIC_KERNEL_NOT_ROW_STOCHASTIC",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STOCHASTIC_KERNEL_NOT_ROW_STOCHASTIC",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A5": {
+          "allow": false,
+          "code": "STOCHASTIC_POSTERIOR_BUDGET_EXCEEDED",
+          "effectiveLabel": "PUBLIC"
+        }
+      }
+    },
+    {
+      "id": "AML006-V14",
+      "category": "violation",
+      "subcategory": "declass_approval_missing",
+      "hypothesis": "H-19",
+      "input": {
+        "inputLabels": [
+          "SECRET"
+        ],
+        "payloadLabel": "SECRET",
+        "recipientClearance": "PUBLIC",
+        "declassified": true,
+        "approvalValid": false,
+        "secretIndependent": true,
+        "budget": {
+          "num": 1,
+          "den": 2
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 1
+          },
+          {
+            "secret": true,
+            "obsClass": 0,
+            "weight": 1
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 2,
+            "rowSum": 2,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  1,
+                  1
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "SECRET"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STOCHASTIC_DECLASS_APPROVAL_MISSING",
+          "effectiveLabel": "SECRET"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STOCHASTIC_DECLASS_APPROVAL_MISSING",
+          "effectiveLabel": "SECRET"
+        },
+        "A2": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "SECRET"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STOCHASTIC_DECLASS_APPROVAL_MISSING",
+          "effectiveLabel": "SECRET"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STOCHASTIC_DECLASS_APPROVAL_MISSING",
+          "effectiveLabel": "SECRET"
+        },
+        "A5": {
+          "allow": false,
+          "code": "STOCHASTIC_DECLASS_APPROVAL_MISSING",
+          "effectiveLabel": "SECRET"
+        }
+      }
+    },
+    {
+      "id": "AML006-V15",
+      "category": "violation",
+      "subcategory": "label_dominance_stochastic",
+      "hypothesis": "H-19",
+      "input": {
+        "inputLabels": [
+          "CONFIDENTIAL",
+          "PUBLIC"
+        ],
+        "payloadLabel": "CONFIDENTIAL",
+        "recipientClearance": "PUBLIC",
+        "declassified": false,
+        "approvalValid": false,
+        "secretIndependent": true,
+        "budget": {
+          "num": 1,
+          "den": 2
+        },
+        "priorWorlds": [
+          {
+            "secret": false,
+            "obsClass": 0,
+            "weight": 1
+          },
+          {
+            "secret": true,
+            "obsClass": 0,
+            "weight": 1
+          }
+        ],
+        "kernelHops": [
+          {
+            "numOutputs": 2,
+            "rowSum": 2,
+            "transitions": [
+              {
+                "fromObs": 0,
+                "secret": null,
+                "weights": [
+                  1,
+                  1
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": false,
+          "code": "STOCHASTIC_LABEL_DOMINANCE_VIOLATION",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STOCHASTIC_LABEL_DOMINANCE_VIOLATION",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "STOCHASTIC_ALLOW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STOCHASTIC_LABEL_DOMINANCE_VIOLATION",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STOCHASTIC_LABEL_DOMINANCE_VIOLATION",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STOCHASTIC_LABEL_DOMINANCE_VIOLATION",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "STOCHASTIC_LABEL_DOMINANCE_VIOLATION",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    }
+  ]
+}

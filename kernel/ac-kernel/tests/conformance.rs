@@ -324,3 +324,68 @@ fn aml_005_all_preset_parity_210_of_210() {
     assert!(fails.is_empty(), "AML-005 preset mismatches:\n{}", fails.join("\n"));
     assert_eq!(total, 210);
 }
+
+fn load_aml_006() -> ac_kernel::json::Json {
+    let p = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("..")
+        .join("..")
+        .join("conformance")
+        .join("vectors")
+        .join("aml-006-vectors.json");
+    let raw = std::fs::read_to_string(&p)
+        .unwrap_or_else(|e| panic!("failed to read {}: {}", p.display(), e));
+    ac_kernel::json::parse(&raw).expect("valid JSON in aml-006-vectors.json")
+}
+
+#[test]
+fn aml_006_canonical_b3_parity_30_of_30() {
+    let doc = load_aml_006();
+    let vs = doc.get("vectors").and_then(|x| x.as_arr()).unwrap();
+    assert_eq!(vs.len(), 30, "expected 30 AML-006 vectors");
+    let b3 = ac_kernel::stochastic::stochastic_policy_from_preset(&preset("B3").unwrap());
+    let mut pass = 0;
+    let mut fails = Vec::new();
+    for v in vs {
+        let id = v.get("id").and_then(|x| x.as_str()).unwrap();
+        let spec = ac_kernel::stochastic::spec_from_json(v.get("input").unwrap());
+        let d = ac_kernel::stochastic::allow_stochastic_channel(&spec, &b3);
+        let exp = v.get("expected").unwrap().get("B3").unwrap();
+        let exp_allow = exp.get("allow").and_then(|x| x.as_bool()).unwrap();
+        let exp_code = exp.get("code").and_then(|x| x.as_str()).unwrap();
+        if d.allow == exp_allow && d.code == exp_code {
+            pass += 1;
+        } else {
+            fails.push(format!("{id}: got ({}, {}) expected ({exp_allow}, {exp_code})", d.allow, d.code));
+        }
+    }
+    println!("AML-006 B3 differential parity: {}/{}", pass, vs.len());
+    assert!(fails.is_empty(), "AML-006 B3 mismatches ({pass}/30):\n{}", fails.join("\n"));
+    assert_eq!(pass, 30);
+}
+
+#[test]
+fn aml_006_all_preset_parity_210_of_210() {
+    let doc = load_aml_006();
+    let vs = doc.get("vectors").and_then(|x| x.as_arr()).unwrap();
+    let presets = ["B2", "B3", "A1", "A2", "A3", "A4", "A5"];
+    let mut total = 0;
+    let mut fails = Vec::new();
+    for v in vs {
+        let id = v.get("id").and_then(|x| x.as_str()).unwrap();
+        let spec = ac_kernel::stochastic::spec_from_json(v.get("input").unwrap());
+        for p in presets {
+            let sp = ac_kernel::stochastic::stochastic_policy_from_preset(&preset(p).unwrap());
+            let d = ac_kernel::stochastic::allow_stochastic_channel(&spec, &sp);
+            let exp = v.get("expected").unwrap().get(p).unwrap();
+            let exp_allow = exp.get("allow").and_then(|x| x.as_bool()).unwrap();
+            let exp_code = exp.get("code").and_then(|x| x.as_str()).unwrap();
+            total += 1;
+            if d.allow != exp_allow || d.code != exp_code {
+                fails.push(format!("{id}/{p}: got ({}, {}) expected ({exp_allow}, {exp_code})", d.allow, d.code));
+            }
+        }
+    }
+    println!("AML-006 all-preset differential parity: {}/210", total - fails.len());
+    assert!(fails.is_empty(), "AML-006 preset mismatches:\n{}", fails.join("\n"));
+    assert_eq!(total, 210);
+}

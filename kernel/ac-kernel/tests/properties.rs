@@ -551,3 +551,107 @@ fn prop_ac5_composed_invariants_100k() {
     }
     println!("AC-5 composed 5-layer soundness, padding invariance & monotonicity (T5.2/T5.3): 100000 cases");
 }
+
+#[test]
+fn prop_ac6_stochastic_dpi_invariants_100k() {
+    use ac_kernel::stochastic::{
+        allow_stochastic_channel, compute_pushforward, KernelTransition, MarkovChannelSpec,
+        MarkovKernelHop, PosteriorBudget, PriorWorld, StochasticPolicy,
+    };
+    let mut rng = Rng(0xAC06_2026_1221_0006);
+    let mut checked = 0usize;
+
+    for _ in 0..100_000 {
+        // Choose exact rational budget p/q with 1 <= p <= q <= 12
+        let q = 2 + (rng.next() % 11) as u128;
+        let p = (q + 1) / 2 + ((rng.next() as u128) % ((q - (q + 1) / 2) + 1)); // p/q >= 1/2
+        let budget = PosteriorBudget { num: p, den: q };
+
+        // Construct 2 intermediate observation classes each satisfying intermediate bound p/q:
+        // For class x in {0, 1}, pick total_x in 1..=10, and secret_true_x so both
+        // secret_true_x * q <= total_x * p and (total_x - secret_true_x) * q <= total_x * p.
+        let mut prior_worlds = Vec::with_capacity(4);
+        let mut total_prior_f: u128 = 0;
+        let mut total_prior_t: u128 = 0;
+        for obs in 0..2usize {
+            let max_s = (1 + (rng.next() % 8)) as u128;
+            // Choose balanced or bounded weights: mf = max_s * p, mt = max_s * (q - p)
+            // Note: mf/(mf+mt) = p/q <= p/q, and mt/(mf+mt) = (q-p)/q <= p/q since 2p >= q!
+            let swap = (rng.next() & 1) == 1;
+            let (mf, mt) = if swap {
+                (max_s * (q - p), max_s * p)
+            } else {
+                (max_s * p, max_s * (q - p))
+            };
+            total_prior_f += mf;
+            total_prior_t += mt;
+            prior_worlds.push(PriorWorld { secret: false, obs_class: obs, weight: mf });
+            prior_worlds.push(PriorWorld { secret: true, obs_class: obs, weight: mt });
+        }
+
+        // Build two random row-stochastic secret-independent Markov kernels K1 (2->3) and K2 (3->2)
+        let r1 = 3 + (rng.next() % 12) as u128;
+        let mut t1 = Vec::with_capacity(2);
+        for obs in 0..2usize {
+            let w0 = (rng.next() as u128) % (r1 + 1);
+            let w1 = (rng.next() as u128) % (r1 - w0 + 1);
+            let w2 = r1 - w0 - w1;
+            t1.push(KernelTransition { from_obs: obs, secret: None, weights: vec![w0, w1, w2] });
+        }
+        let k1 = MarkovKernelHop { num_outputs: 3, row_sum: r1, transitions: t1 };
+
+        let r2 = 2 + (rng.next() % 12) as u128;
+        let mut t2 = Vec::with_capacity(3);
+        for y in 0..3usize {
+            let w0 = (rng.next() as u128) % (r2 + 1);
+            let w1 = r2 - w0;
+            t2.push(KernelTransition { from_obs: y, secret: None, weights: vec![w0, w1] });
+        }
+        let k2 = MarkovKernelHop { num_outputs: 2, row_sum: r2, transitions: t2 };
+
+        // Law 1 (T6.2 Markov-Kernel DPI & Multi-Hop Kernel Composition):
+        // Both 1-hop K1 and 2-hop K2 o K1 MUST preserve posterior bound p/q and be ALLOWED!
+        let spec_2hop = MarkovChannelSpec {
+            input_labels: vec![Level::Public],
+            recipient_clearance: Level::Public,
+            declassified: false,
+            approval_valid: false,
+            secret_independent: true,
+            budget,
+            prior_worlds: prior_worlds.clone(),
+            kernel_hops: vec![k1.clone(), k2.clone()],
+        };
+        let dec = allow_stochastic_channel(&spec_2hop, &StochasticPolicy::FULL);
+        assert!(dec.allow && dec.within_budget, "T6.2 composed kernel DPI violated: {:?}", dec);
+
+        // Law 2 (Conservation of exact integer probability mass):
+        // sum_z total_mass(z) == (total_prior_f + total_prior_t) * r1 * r2
+        let pf = compute_pushforward(&prior_worlds, &[k1, k2]).unwrap();
+        let sum_f: u128 = pf.iter().map(|o| o.mass_false).sum();
+        let sum_t: u128 = pf.iter().map(|o| o.mass_true).sum();
+        assert_eq!(sum_f, total_prior_f * r1 * r2, "secret=false mass not conserved");
+        assert_eq!(sum_t, total_prior_t * r1 * r2, "secret=true mass not conserved");
+
+        // Law 3 (T6.2 Oblivious Kernel Exact Posterior Invariance):
+        // Constant row [a, b] across both obsClasses preserves exact prior ratio identically
+        let a = 1 + (rng.next() % 10) as u128;
+        let b = 1 + (rng.next() % 10) as u128;
+        let k_obl = MarkovKernelHop {
+            num_outputs: 2,
+            row_sum: a + b,
+            transitions: vec![
+                KernelTransition { from_obs: 0, secret: None, weights: vec![a, b] },
+                KernelTransition { from_obs: 1, secret: None, weights: vec![a, b] },
+            ],
+        };
+        let pf_obl = compute_pushforward(&prior_worlds, &[k_obl]).unwrap();
+        let tot_prior = total_prior_f + total_prior_t;
+        for out in pf_obl {
+            assert_eq!(out.mass_true * tot_prior, total_prior_t * out.total_mass);
+            assert_eq!(out.mass_false * tot_prior, total_prior_f * out.total_mass);
+        }
+
+        checked += 1;
+    }
+    println!("stochastic Markov-kernel DPI & oblivious invariance (T6.2): {} cases", checked);
+}

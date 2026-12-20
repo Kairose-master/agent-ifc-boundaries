@@ -89,11 +89,14 @@ def g2():
         return False, "AML-001 40/40 parity line not reported:\n" + tail(out, 25)
     if "AML-002 B3 differential parity: 30/30" not in out:
         return False, "AML-002 30/30 parity line not reported:\n" + tail(out, 25)
+    if "AML-006 B3 differential parity: 30/30" not in out:
+        return False, "AML-006 30/30 parity line not reported:\n" + tail(out, 25)
     for t in [
         "lattice_partial_order_laws_100k",
         "join_meet_absorption_and_bounds_100k",
         "allow_monotonicity_100k",
         "multihop_provenance_monotonicity_and_idempotence_100k",
+        "prop_ac6_stochastic_dpi_invariants_100k",
     ]:
         if not re.search(rf"test {t} \.\.\. ok", out):
             return False, f"property test {t} did not pass"
@@ -273,8 +276,14 @@ def g6():
     vec5 = json.loads((ROOT / "conformance" / "vectors" / "aml-005-vectors.json").read_text())
     if vec5.get("count") != 30 or len(vec5.get("vectors", [])) != 30:
         return False, "expected 30 AML-005 vectors"
-    total_vecs = vec1["count"] + vec2["count"] + vec3["count"] + vec4["count"] + vec5["count"]
-    return True, f"160/160 ({total_vecs} vectors) | {out1.strip()} | {out2.strip()} | {out3.strip()} | {out4.strip()} | {out5.strip()}"
+    code6, out6 = run(["node", "conformance/export-aml-006-vectors.mjs", "--check", "--lab", str(LAB)])
+    if code6 != 0:
+        return False, "AML-006: " + tail(out6)
+    vec6 = json.loads((ROOT / "conformance" / "vectors" / "aml-006-vectors.json").read_text())
+    if vec6.get("count") != 30 or len(vec6.get("vectors", [])) != 30:
+        return False, "expected 30 AML-006 vectors"
+    total_vecs = vec1["count"] + vec2["count"] + vec3["count"] + vec4["count"] + vec5["count"] + vec6["count"]
+    return True, f"190/190 ({total_vecs} vectors) | {out1.strip()} | {out2.strip()} | {out3.strip()} | {out4.strip()} | {out5.strip()} | {out6.strip()}"
 
 
 GATES = [("G0", "metadata & repo hygiene", g0), ("G1", "Python unit tests", g1),
