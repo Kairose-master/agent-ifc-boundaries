@@ -111,7 +111,7 @@ LABELS = [
     "ARCHITECTURE", "OBSERVATION MODEL", "DECODABILITY", "PLANNING", "PROTOCOL",
     "CONCURRENCY", "ANALYSIS", "JOINT EVALUATION", "COUNTING ARGUMENT", "RATTLE",
     "PARTITION SAFETY", "OFFLINE ALLOCATION", "PLACEMENT CENSUS",
-    "PROTOCOL MODEL", "COUNTEREXAMPLES", "PROCESS FAILURES", "TIMING SIDE-CHANNEL", "HANDOFF TOPOLOGY", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "CROSS-HOP REVOCATION", "FEDERATED EPOCH", "GOSSIP ECLIPSE", "DISCUSSION",
+    "PROTOCOL MODEL", "COUNTEREXAMPLES", "PROCESS FAILURES", "TIMING SIDE-CHANNEL", "HANDOFF TOPOLOGY", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "CROSS-HOP REVOCATION", "FEDERATED EPOCH", "GOSSIP ECLIPSE", "CLOCK-SKEW LEASE", "DISCUSSION",
 ]
 
 LANG_CONFIG = {
@@ -147,6 +147,19 @@ def section(md):
     # "**" is not right-flanking before a Hangul syllable. Insert an invisible
     # HTML comment so the emphasis closes; the manuscript itself is untouched.
     md = re.sub(r"(\*\*[^*\n]+?\*\*)(?=[\uac00-\ud7a3])", r"\1<!-- -->", md)
+    # H-28 T10.3 (added upstream in a1c68a5) puts absolute-value bars inside a code
+    # span in a table cell. GFM splits the cell at those bars and drops the rest of
+    # the cell. Escape bars that sit inside code spans on table rows before parsing;
+    # the manuscript itself is untouched.
+    def _escape_code_pipes(line):
+        if not line.lstrip().startswith("|"):
+            return line
+        parts = line.split(chr(96))
+        for k in range(1, len(parts), 2):
+            parts[k] = parts[k].replace("|", "\\|")
+        return chr(96).join(parts)
+
+    md = "\n".join(_escape_code_pipes(l) for l in md.split("\n"))
     return subprocess.check_output(
         ["pandoc", "-f", "gfm-smart", "-t", "html5", "--wrap=none", "--no-highlight"],
         input=md,
@@ -232,6 +245,21 @@ def build_lang(lang, refs_only=False, html_only=False):
             split_src.append(part[:h26].strip())
             split_src.append(part[h26:].strip())
     sheets_src = split_src
+    # H-28 (added upstream in a1c68a5) follows H-26 on the same manuscript sheet;
+    # it gets its own layout sheet, without touching the manuscript.
+    split_src = []
+    for part in sheets_src:
+        h28 = None
+        for marker in ("\n## 비동기 릴레이 환경의 시계 편차", "\n## Clock-Skew-Tolerant Bounded Leases"):
+            if marker in part:
+                h28 = part.index(marker)
+                break
+        if h28 is None:
+            split_src.append(part)
+        else:
+            split_src.append(part[:h28].strip())
+            split_src.append(part[h28:].strip())
+    sheets_src = split_src
     pages = [typeset_blocks(section(part)) for part in sheets_src]
 
     def wrap_latency_header(fragment):
@@ -291,6 +319,10 @@ def build_lang(lang, refs_only=False, html_only=False):
                     # Unnumbered H-26 subsection: listed under chapter 14 with its tag.
                     h26_title = re.sub(r"\s*\(H-26,[^)]*\)\s*$", "", line[3:].strip())
                     chapters[-1][1].append(("H-26", h26_title, pageno))
+                elif line.startswith(("## 비동기 릴레이 환경의 시계 편차", "## Clock-Skew-Tolerant Bounded Leases")):
+                    # Unnumbered H-28 subsection: listed under chapter 14 with its tag.
+                    h28_title = re.sub(r"\s*\(H-28,[^)]*\)\s*$", "", line[3:].strip())
+                    chapters[-1][1].append(("H-28", h28_title, pageno))
 
         def entry(num, title, pageno, cls):
             return (

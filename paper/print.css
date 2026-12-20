@@ -207,7 +207,7 @@ html[lang="en"] .toc .e .dots { flex: 1 1 0; min-width: 0 }
 /* ---- §14.5 handoff topology sheet (added upstream in f046266) ---- */
 /* The discussion sheet moved from .p37 to .p38; keep its original base size. */
 html[lang="ko"] article.p37:not(.ref) { font-size:10.0pt; line-height:1.58 }
-article.p43:not(.ref) { font-size:10.45pt }
+article.p44:not(.ref) { font-size:10.45pt }
 .p37 h1 { margin-bottom: 4mm }
 .p37 h2 { margin: 4mm 0 1.5mm }
 .p37 p { margin-bottom: 2.2mm }
@@ -220,7 +220,7 @@ html[lang="ko"] .p37 td:first-child { white-space:nowrap }
 .p37 pre { font-size:7.15pt; line-height:1.42; padding:2.4mm 3.2mm; margin:2.4mm 0 3mm }
 
 html[lang="en"] article.p37:not(.toc):not(.ref) { font-size: 10.0pt; line-height: 1.58 }
-html[lang="en"] article.p43:not(.ref) { font-size: 10.0pt; line-height: 1.60 }
+html[lang="en"] article.p44:not(.ref) { font-size: 10.0pt; line-height: 1.60 }
 html[lang="en"] .p37 td:first-child, html[lang="en"] .p37 th:first-child { width: 30%; white-space: normal }
 html[lang="en"] .p37 th { white-space: normal; font-size: 8.2pt }
 
@@ -249,7 +249,8 @@ html[lang="en"] .p37 p { hyphens: manual }
    scripts/paper.py); the discussion sheet moved from .p38 to .p40 (rules above). Later, H-13 took
    its own sheet .p40 and the discussion sheet moved from .p40 to .p41. Later, H-24 took
    its own sheet .p41 and the discussion sheet moved from .p41 to .p42. Later, H-26 took
-   its own sheet .p42 and the discussion sheet moved from .p42 to .p43. */
+   its own sheet .p42 and the discussion sheet moved from .p42 to .p43. Later, H-28 took
+   its own sheet .p43 and the discussion sheet moved from .p43 to .p44. */
 article.p38:not(.ref), article.p39:not(.ref) { font-size: 9.9pt; line-height: 1.58 }
 .p38 h1 { margin-bottom: 4mm }
 .p38 h2, .p39 h2 { margin: 4mm 0 1.6mm }
@@ -343,3 +344,28 @@ html[lang="ko"] .toc .e.sub { line-height: 1.36 }
 html[lang="ko"] article.toc h1 { margin-bottom: 5mm }
 html[lang="ko"] .toc .chap { margin-bottom: 1.2mm }
 html[lang="ko"] .toc .e.sub { line-height: 1.33 }
+
+/* H-28 clock-skew lease sheet (.p43, split off after H-26 in scripts/paper.py).
+   Same short-sheet treatment as H-13/H-24/H-26: normal reading size, three-column theorem
+   table with a narrow ID column and a narrow grade column. */
+article.p43:not(.ref) { font-size: 10.45pt; line-height: 1.72 }
+.p43 h2:first-child { margin-top: 0; margin-bottom: 3.2mm }
+.p43 p { margin-bottom: 3mm }
+.p43 table { font-size: 8.9pt; line-height: 1.5; margin: 3.4mm 0 3.8mm }
+.p43 td, .p43 th { padding: 1.9mm 2.2mm; vertical-align: top }
+.p43 td:first-child, .p43 th:first-child { width: 9%; white-space: nowrap }
+.p43 td:nth-child(2), .p43 th:nth-child(2) { width: auto }
+.p43 td:nth-child(3), .p43 th:nth-child(3) { width: 7%; text-align: center; white-space: nowrap }
+.p43 th { vertical-align: bottom }
+html[lang="en"] article.p43:not(.toc):not(.ref) { font-size: 10.15pt; line-height: 1.62 }
+html[lang="en"] .p43 table { font-size: 8.8pt; line-height: 1.46 }
+html[lang="en"] .p43 p { hyphens: manual }
+
+/* H-28 EN sheet runs longer than H-13/H-24/H-26: tighten it slightly so the
+   closing paragraph clears the footer. Table cells keep identifiers unhyphenated. */
+html[lang="en"] article.p43:not(.toc):not(.ref) { font-size: 10.0pt; line-height: 1.55 }
+html[lang="en"] .p43 h2:first-child { margin-bottom: 2.6mm }
+html[lang="en"] .p43 p { margin-bottom: 2.8mm; text-align: left }
+html[lang="en"] .p43 table { font-size: 8.8pt; line-height: 1.44; margin: 3.2mm 0 3.4mm }
+html[lang="en"] .p43 td, html[lang="en"] .p43 th { padding: 1.7mm 2.2mm }
+html[lang="en"] .p43 td { hyphens: none }
