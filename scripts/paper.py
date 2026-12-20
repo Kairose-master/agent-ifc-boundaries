@@ -111,7 +111,7 @@ LABELS = [
     "ARCHITECTURE", "OBSERVATION MODEL", "DECODABILITY", "PLANNING", "PROTOCOL",
     "CONCURRENCY", "ANALYSIS", "JOINT EVALUATION", "COUNTING ARGUMENT", "RATTLE",
     "PARTITION SAFETY", "OFFLINE ALLOCATION", "PLACEMENT CENSUS",
-    "PROTOCOL MODEL", "COUNTEREXAMPLES", "PROCESS FAILURES", "TIMING SIDE-CHANNEL", "HANDOFF TOPOLOGY", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "CROSS-HOP REVOCATION", "DISCUSSION",
+    "PROTOCOL MODEL", "COUNTEREXAMPLES", "PROCESS FAILURES", "TIMING SIDE-CHANNEL", "HANDOFF TOPOLOGY", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "CROSS-HOP REVOCATION", "FEDERATED EPOCH", "DISCUSSION",
 ]
 
 LANG_CONFIG = {
@@ -202,6 +202,21 @@ def build_lang(lang, refs_only=False, html_only=False):
             split_src.append(part[:h13].strip())
             split_src.append(part[h13:].strip())
     sheets_src = split_src
+    # H-24 (added upstream in 17d18a2) follows H-13 on the same manuscript sheet;
+    # it gets its own layout sheet, without touching the manuscript.
+    split_src = []
+    for part in sheets_src:
+        h24 = None
+        for marker in ("\n## 연합 릴레이 간 비잔틴", "\n## Byzantine / Split-Brain Epoch"):
+            if marker in part:
+                h24 = part.index(marker)
+                break
+        if h24 is None:
+            split_src.append(part)
+        else:
+            split_src.append(part[:h24].strip())
+            split_src.append(part[h24:].strip())
+    sheets_src = split_src
     pages = [typeset_blocks(section(part)) for part in sheets_src]
 
     def wrap_latency_header(fragment):
@@ -253,6 +268,10 @@ def build_lang(lang, refs_only=False, html_only=False):
                     # Unnumbered H-13 subsection: listed under chapter 14 with its tag.
                     h13_title = re.sub(r"\s*\(H-13,[^)]*\)\s*$", "", line[3:].strip())
                     chapters[-1][1].append(("H-13", h13_title, pageno))
+                elif line.startswith(("## 연합 릴레이 간 비잔틴", "## Byzantine / Split-Brain Epoch")):
+                    # Unnumbered H-24 subsection: listed under chapter 14 with its tag.
+                    h24_title = re.sub(r"\s*\(H-24,[^)]*\)\s*$", "", line[3:].strip())
+                    chapters[-1][1].append(("H-24", h24_title, pageno))
 
         def entry(num, title, pageno, cls):
             return (
