@@ -26,6 +26,41 @@ proof_targets = ["AC.SenderLeak.T1_1_oblivious", "AC.SenderLeak.T1_1_oblivious_w
 verification_cmd = "cd lean && lake build"
 
 [[claim]]
+id = "T1.2"
+title = "Termination-Insensitive Noninterference (TINI) of the Reference Monitor"
+statement = "For any clearance c and any two provenance-tagged message traces that are low-equivalent at c, the join-based reference monitor delivers identical observable output traces (including across silent steps); preserving sender identity on redacted high messages breaks TINI, and oblivious sender-masked redaction restores it for equal-length high traces."
+grade = "L"
+artifacts = ["lean/AC/Noninterference.lean", "lean/AC/Ref.lean"]
+proof_targets = [
+  "AC.Noninterference.labelsOk_iff_join",
+  "AC.Noninterference.lowEquiv_antitone_clearance",
+  "AC.Noninterference.monitorDeliver_eq_lowProject",
+  "AC.Noninterference.T1_2_TINI",
+  "AC.Noninterference.T1_2_high_insertion_invariant",
+  "AC.Noninterference.T1_2_run_TINI",
+  "AC.Noninterference.T1_2_sender_break",
+  "AC.Noninterference.T1_2_oblivious_restores_TINI",
+]
+verification_cmd = "cd lean && lake build"
+
+[[claim]]
+id = "T1.3"
+title = "Finite-Distribution Posterior Bound and Data-Processing Inequality"
+statement = "Over arbitrary non-uniform finite priors, an oblivious (constant) channel adds zero posterior gain; any deterministic coarsening preserves PosteriorBound (so a joint posterior bound implies both marginal bounds); the converse fails on a 4-world XOR witness; and PosteriorBound on uniform weights agrees identically with AC.Ref.posteriorWithin."
+grade = "L"
+artifacts = ["lean/AC/PosteriorBound.lean", "lean/AC/Ref.lean"]
+proof_targets = [
+  "AC.PosteriorBound.classSecretMass_le_classMass",
+  "AC.PosteriorBound.classSecretMass_partition",
+  "AC.PosteriorBound.T1_3_oblivious",
+  "AC.PosteriorBound.T1_3_data_processing",
+  "AC.PosteriorBound.T1_3_joint_dominates_marginals",
+  "AC.PosteriorBound.T1_3_marginal_not_sufficient",
+  "AC.PosteriorBound.T1_3_bridge_Ref",
+]
+verification_cmd = "cd lean && lake build"
+
+[[claim]]
 id = "T1.4"
 title = "Lattice Monotonicity of the reference monitor"
 statement = "If payload1 <= payload2 and clearance1 >= clearance2, then allow(payload2, clearance2) implies allow(payload1, clearance1)."
