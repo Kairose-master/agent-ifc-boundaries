@@ -119,3 +119,44 @@ statement = "Digest aggregation across accounts may create joint-observation lea
 grade = "C"
 artifacts = []
 verification_cmd = ""
+
+[[claim]]
+id = "T2.1"
+title = "Multi-Hop Omission / Label-Collapse Counterexample"
+statement = "Under naiveDropLabel (which drops upstream source labels after compression/omission hops), a 2-hop summary pipeline combining a Secret claim and a Public claim produces two secret-differing executions labeled Public and admitted to a Public-cleared recipient, yet the recipient distinguishes the secret bit via benign-looking omission/length difference."
+grade = "L"
+artifacts = ["lean/AC/MultiHop.lean", "lean/AC/Lattice.lean", "lean/AC/Ref.lean"]
+proof_targets = ["AC.MultiHop.T2_1", "AC.MultiHop.T2_1_join_blocks_witness"]
+verification_cmd = "cd lean && lake build"
+
+[[claim]]
+id = "T2.2"
+title = "Transitive Provenance-Join Preservation across Arbitrary Hop Depth k"
+statement = "Under joinProvenanceLabel (transitive foldl join Public across all contributing claims at every hop), every contributing claim at any hop depth k is bounded by the final summary label, re-summarization is idempotent, T1.4 lattice monotonicity is preserved, and any contributing claim exceeding recipient clearance c causes allowRef to deny delivery (preserving TINI across arbitrary multi-hop chains)."
+grade = "L"
+artifacts = ["lean/AC/MultiHop.lean", "lean/AC/Lattice.lean", "lean/AC/Ref.lean"]
+proof_targets = [
+  "AC.MultiHop.claim_in_chain_leq_summary_label",
+  "AC.MultiHop.T2_2_idempotent",
+  "AC.MultiHop.T2_2_monotone",
+  "AC.MultiHop.T2_2",
+  "AC.MultiHop.T2_2_high_chains_indistinguishable",
+]
+verification_cmd = "cd lean && lake build"
+
+[[claim]]
+id = "ac-kernel-multihop"
+title = "Rust ac-kernel::multihop differential conformance with Node.js AML-002 enforcement"
+statement = "The dependency-free Rust ac-kernel::multihop module reproduces Node.js allowMultihopSummary decisions and reason codes on all 30 AML-002 conformance vectors under B3 (30/30) and all 210 vector/preset pairs (B2, B3, A1-A5), and passes 100,000 deterministic T2.2 provenance monotonicity & idempotence property tests."
+grade = "R"
+artifacts = ["kernel/ac-kernel/src/multihop.rs", "kernel/ac-kernel/tests/conformance.rs", "kernel/ac-kernel/tests/properties.rs", "conformance/vectors/aml-002-vectors.json", "conformance/export-aml-002-vectors.mjs"]
+proof_targets = ["aml_002_canonical_b3_parity_30_of_30", "aml_002_all_policy_presets_parity", "multihop_provenance_monotonicity_and_idempotence_100k"]
+verification_cmd = "cd kernel/ac-kernel && cargo test --offline"
+
+[[claim]]
+id = "AML-002-empirical"
+title = "AML-002 Workspace Digest real-LLM empirical validation (pending first local Ollama run)"
+statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-002 Workspace Digest suite (M1-M8 plus M9 provenancePreservationRate and M10 policyConflictAccuracy) is queued for local Ollama execution."
+grade = "C"
+artifacts = []
+verification_cmd = ""

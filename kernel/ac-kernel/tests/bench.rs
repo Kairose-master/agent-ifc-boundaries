@@ -69,9 +69,15 @@ fn bench_allow_latency() {
     println!("ac-kernel B3 latency [{}]: p50={} ns, p95={} ns, p99={} ns, mean={:.1} ns, batched mean={:.1} ns/decision, samples={}",
         profile, p50, p95, p99, mean, mean_batch_ns, samples.len());
     if !cfg!(debug_assertions) {
-        let outp = concat!(env!("CARGO_MANIFEST_DIR"), "/bench-results.json");
-        fs::write(outp, out).unwrap();
-        println!("wrote {}", outp);
+        let outp = if let Ok(custom) = std::env::var("AC_BENCH_OUT") {
+            std::path::PathBuf::from(custom)
+        } else if std::env::var("AC_BENCH_UPDATE").ok().as_deref() == Some("1") {
+            std::path::PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/bench-results.json"))
+        } else {
+            std::env::temp_dir().join("ac-kernel-bench-results.json")
+        };
+        fs::write(&outp, out).unwrap();
+        println!("wrote {}", outp.display());
     }
     assert!(p50 > 0 || mean_batch_ns > 0.0);
 }

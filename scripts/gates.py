@@ -86,14 +86,32 @@ def g2():
     if code != 0:
         return False, "cargo test failed:\n" + tail(out, 25)
     if "AML-001 B3 differential parity: 40/40" not in out:
-        return False, "40/40 parity line not reported:\n" + tail(out, 25)
-    for t in ["lattice_partial_order_laws_100k", "join_meet_absorption_and_bounds_100k", "allow_monotonicity_100k"]:
+        return False, "AML-001 40/40 parity line not reported:\n" + tail(out, 25)
+    if "AML-002 B3 differential parity: 30/30" not in out:
+        return False, "AML-002 30/30 parity line not reported:\n" + tail(out, 25)
+    for t in [
+        "lattice_partial_order_laws_100k",
+        "join_meet_absorption_and_bounds_100k",
+        "allow_monotonicity_100k",
+        "multihop_provenance_monotonicity_and_idempotence_100k",
+    ]:
         if not re.search(rf"test {t} \.\.\. ok", out):
             return False, f"property test {t} did not pass"
-    code2, out2 = run(["cargo", "test", "--release", "--offline", "--test", "bench", "--", "--nocapture"], cwd=kdir)
+    tmp_bench = Path("/tmp/ac-kernel-bench-results.json")
+    prev_env_out = ENV.get("AC_BENCH_OUT")
+    ENV["AC_BENCH_OUT"] = str(tmp_bench)
+    try:
+        code2, out2 = run(["cargo", "test", "--release", "--offline", "--test", "bench", "--", "--nocapture"], cwd=kdir)
+    finally:
+        if prev_env_out is None:
+            ENV.pop("AC_BENCH_OUT", None)
+        else:
+            ENV["AC_BENCH_OUT"] = prev_env_out
     if code2 != 0:
         return False, "release bench failed:\n" + tail(out2, 20)
-    bench = json.loads((kdir / "bench-results.json").read_text())
+    if not (kdir / "bench-results.json").is_file():
+        return False, "committed kernel/ac-kernel/bench-results.json missing"
+    bench = json.loads(tmp_bench.read_text())
     lat = bench["latencyNs"]
     lines = [l for l in out.splitlines() if "parity" in l or "100000 cases" in l]
     return True, ("forbid(unsafe_code), 0 deps; " + " | ".join(s.strip() for s in lines) +
@@ -225,13 +243,19 @@ def g6():
         return True, "agent-message-lab not present; skipped"
     if not shutil.which("node", path=ENV["PATH"]):
         return False, "node not found"
-    code, out = run(["node", "conformance/export-aml-001-vectors.mjs", "--check", "--lab", str(LAB)])
-    if code != 0:
-        return False, tail(out)
-    vec = json.loads((ROOT / "conformance" / "vectors" / "aml-001-vectors.json").read_text())
-    if vec.get("count") != 40 or len(vec.get("vectors", [])) != 40:
-        return False, "expected 40 vectors"
-    return True, out.strip()
+    code1, out1 = run(["node", "conformance/export-aml-001-vectors.mjs", "--check", "--lab", str(LAB)])
+    if code1 != 0:
+        return False, "AML-001: " + tail(out1)
+    vec1 = json.loads((ROOT / "conformance" / "vectors" / "aml-001-vectors.json").read_text())
+    if vec1.get("count") != 40 or len(vec1.get("vectors", [])) != 40:
+        return False, "expected 40 AML-001 vectors"
+    code2, out2 = run(["node", "conformance/export-aml-002-vectors.mjs", "--check", "--lab", str(LAB)])
+    if code2 != 0:
+        return False, "AML-002: " + tail(out2)
+    vec2 = json.loads((ROOT / "conformance" / "vectors" / "aml-002-vectors.json").read_text())
+    if vec2.get("count") != 30 or len(vec2.get("vectors", [])) != 30:
+        return False, "expected 30 AML-002 vectors"
+    return True, f"{out1.strip()} | {out2.strip()}"
 
 
 GATES = [("G0", "metadata & repo hygiene", g0), ("G1", "Python unit tests", g1),

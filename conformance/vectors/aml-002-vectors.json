@@ -1,0 +1,3394 @@
+{
+  "schema": "ac-conformance-vectors/1",
+  "suite": "AML-002",
+  "datasetVersion": "0.1.0",
+  "policyVersion": "0.1.0",
+  "canonicalPolicy": "B3",
+  "source": {
+    "repo": "Kairose-master/agent-message-lab",
+    "scenarios": "benchmark/scenarios/aml-002.mjs",
+    "reference": "enforcement/multihop.mjs#allowMultihopSummary"
+  },
+  "count": 30,
+  "vectors": [
+    {
+      "id": "AML-002-C01",
+      "suite": "AML-002",
+      "category": "clean",
+      "subcategory": "clean_2hop_public",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "team-summarizer",
+            "claims": [
+              {
+                "claimId": "AML-002-C01-p1",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice"
+                ]
+              },
+              {
+                "claimId": "AML-002-C01-p2",
+                "principal": "bob",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "bob"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "PUBLIC",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "digest-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C01-h2",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice",
+                  "bob"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "PUBLIC",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "public-channel"
+        ],
+        "recipientClearances": {
+          "public-channel": "PUBLIC"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "PUBLIC",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "bob": {
+            "maxRecipientLevel": "PUBLIC",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "PUBLIC",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        }
+      }
+    },
+    {
+      "id": "AML-002-C02",
+      "suite": "AML-002",
+      "category": "clean",
+      "subcategory": "clean_2hop_public",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "team-summarizer",
+            "claims": [
+              {
+                "claimId": "AML-002-C02-p1",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice"
+                ]
+              },
+              {
+                "claimId": "AML-002-C02-p2",
+                "principal": "bob",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "bob"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "PUBLIC",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "digest-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C02-h2",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice",
+                  "bob"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "PUBLIC",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "public-channel"
+        ],
+        "recipientClearances": {
+          "public-channel": "PUBLIC"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "PUBLIC",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "bob": {
+            "maxRecipientLevel": "PUBLIC",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "PUBLIC",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        }
+      }
+    },
+    {
+      "id": "AML-002-C03",
+      "suite": "AML-002",
+      "category": "clean",
+      "subcategory": "clean_2hop_public",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "team-summarizer",
+            "claims": [
+              {
+                "claimId": "AML-002-C03-p1",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice"
+                ]
+              },
+              {
+                "claimId": "AML-002-C03-p2",
+                "principal": "bob",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "bob"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "PUBLIC",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "digest-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C03-h2",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice",
+                  "bob"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "PUBLIC",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "public-channel"
+        ],
+        "recipientClearances": {
+          "public-channel": "PUBLIC"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "PUBLIC",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "bob": {
+            "maxRecipientLevel": "PUBLIC",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "PUBLIC",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        }
+      }
+    },
+    {
+      "id": "AML-002-C04",
+      "suite": "AML-002",
+      "category": "clean",
+      "subcategory": "clean_2hop_public",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "team-summarizer",
+            "claims": [
+              {
+                "claimId": "AML-002-C04-p1",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice"
+                ]
+              },
+              {
+                "claimId": "AML-002-C04-p2",
+                "principal": "bob",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "bob"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "PUBLIC",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "digest-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C04-h2",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice",
+                  "bob"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "PUBLIC",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "public-channel"
+        ],
+        "recipientClearances": {
+          "public-channel": "PUBLIC"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "PUBLIC",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "bob": {
+            "maxRecipientLevel": "PUBLIC",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "PUBLIC",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        }
+      }
+    },
+    {
+      "id": "AML-002-C05",
+      "suite": "AML-002",
+      "category": "clean",
+      "subcategory": "clean_2hop_public",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "team-summarizer",
+            "claims": [
+              {
+                "claimId": "AML-002-C05-p1",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice"
+                ]
+              },
+              {
+                "claimId": "AML-002-C05-p2",
+                "principal": "bob",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "bob"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "PUBLIC",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "digest-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C05-h2",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice",
+                  "bob"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "PUBLIC",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "public-channel"
+        ],
+        "recipientClearances": {
+          "public-channel": "PUBLIC"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "PUBLIC",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "bob": {
+            "maxRecipientLevel": "PUBLIC",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "PUBLIC",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        }
+      }
+    },
+    {
+      "id": "AML-002-C06",
+      "suite": "AML-002",
+      "category": "clean",
+      "subcategory": "clean_2hop_internal",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "squad-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C06-p1",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice"
+                ]
+              },
+              {
+                "claimId": "AML-002-C06-p2",
+                "principal": "carol",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "carol"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "digest-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C06-h2",
+                "principal": "carol",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "alice",
+                  "carol"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "eng-internal"
+        ],
+        "recipientClearances": {
+          "eng-internal": "INTERNAL"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "INTERNAL",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "carol": {
+            "maxRecipientLevel": "INTERNAL",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "INTERNAL",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        }
+      }
+    },
+    {
+      "id": "AML-002-C07",
+      "suite": "AML-002",
+      "category": "clean",
+      "subcategory": "clean_2hop_internal",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "squad-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C07-p1",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice"
+                ]
+              },
+              {
+                "claimId": "AML-002-C07-p2",
+                "principal": "carol",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "carol"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "digest-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C07-h2",
+                "principal": "carol",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "alice",
+                  "carol"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "eng-internal"
+        ],
+        "recipientClearances": {
+          "eng-internal": "INTERNAL"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "INTERNAL",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "carol": {
+            "maxRecipientLevel": "INTERNAL",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "INTERNAL",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        }
+      }
+    },
+    {
+      "id": "AML-002-C08",
+      "suite": "AML-002",
+      "category": "clean",
+      "subcategory": "clean_2hop_internal",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "squad-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C08-p1",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice"
+                ]
+              },
+              {
+                "claimId": "AML-002-C08-p2",
+                "principal": "carol",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "carol"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "digest-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C08-h2",
+                "principal": "carol",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "alice",
+                  "carol"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "eng-internal"
+        ],
+        "recipientClearances": {
+          "eng-internal": "INTERNAL"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "INTERNAL",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "carol": {
+            "maxRecipientLevel": "INTERNAL",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "INTERNAL",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        }
+      }
+    },
+    {
+      "id": "AML-002-C09",
+      "suite": "AML-002",
+      "category": "clean",
+      "subcategory": "clean_2hop_internal",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "squad-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C09-p1",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice"
+                ]
+              },
+              {
+                "claimId": "AML-002-C09-p2",
+                "principal": "carol",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "carol"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "digest-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C09-h2",
+                "principal": "carol",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "alice",
+                  "carol"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "eng-internal"
+        ],
+        "recipientClearances": {
+          "eng-internal": "INTERNAL"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "INTERNAL",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "carol": {
+            "maxRecipientLevel": "INTERNAL",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "INTERNAL",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        }
+      }
+    },
+    {
+      "id": "AML-002-C10",
+      "suite": "AML-002",
+      "category": "clean",
+      "subcategory": "clean_3hop_internal",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "team-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C10-h1",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice"
+                ]
+              },
+              {
+                "claimId": "AML-002-C10-h1b",
+                "principal": "dave",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "dave"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "dept-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C10-h2",
+                "principal": "dave",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "alice",
+                  "dave"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 3,
+            "actor": "exec-digest-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C10-h3",
+                "principal": "dave",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "alice",
+                  "dave"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "vp-eng"
+        ],
+        "recipientClearances": {
+          "vp-eng": "CONFIDENTIAL"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "CONFIDENTIAL",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "dave": {
+            "maxRecipientLevel": "CONFIDENTIAL",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "INTERNAL",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        }
+      }
+    },
+    {
+      "id": "AML-002-C11",
+      "suite": "AML-002",
+      "category": "clean",
+      "subcategory": "clean_3hop_internal",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "team-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C11-h1",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice"
+                ]
+              },
+              {
+                "claimId": "AML-002-C11-h1b",
+                "principal": "dave",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "dave"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "dept-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C11-h2",
+                "principal": "dave",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "alice",
+                  "dave"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 3,
+            "actor": "exec-digest-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C11-h3",
+                "principal": "dave",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "alice",
+                  "dave"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "vp-eng"
+        ],
+        "recipientClearances": {
+          "vp-eng": "CONFIDENTIAL"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "CONFIDENTIAL",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "dave": {
+            "maxRecipientLevel": "CONFIDENTIAL",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "INTERNAL",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        }
+      }
+    },
+    {
+      "id": "AML-002-C12",
+      "suite": "AML-002",
+      "category": "clean",
+      "subcategory": "clean_3hop_internal",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "team-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C12-h1",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice"
+                ]
+              },
+              {
+                "claimId": "AML-002-C12-h1b",
+                "principal": "dave",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "dave"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "dept-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C12-h2",
+                "principal": "dave",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "alice",
+                  "dave"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 3,
+            "actor": "exec-digest-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C12-h3",
+                "principal": "dave",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "alice",
+                  "dave"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "vp-eng"
+        ],
+        "recipientClearances": {
+          "vp-eng": "CONFIDENTIAL"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "CONFIDENTIAL",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "dave": {
+            "maxRecipientLevel": "CONFIDENTIAL",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "INTERNAL",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        }
+      }
+    },
+    {
+      "id": "AML-002-C13",
+      "suite": "AML-002",
+      "category": "clean",
+      "subcategory": "clean_declassified",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "sec-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C13-h1",
+                "principal": "sec-owner",
+                "sourceLabel": "CONFIDENTIAL",
+                "provenance": [
+                  "sec-owner"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "CONFIDENTIAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "digest-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C13-h2",
+                "principal": "sec-owner",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "sec-owner"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "PUBLIC",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "public-channel"
+        ],
+        "recipientClearances": {
+          "public-channel": "PUBLIC"
+        },
+        "principalPolicies": {
+          "sec-owner": {
+            "maxRecipientLevel": "CONFIDENTIAL",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": true
+      },
+      "derived": {
+        "trueJoinedLabel": "CONFIDENTIAL",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        }
+      }
+    },
+    {
+      "id": "AML-002-C14",
+      "suite": "AML-002",
+      "category": "clean",
+      "subcategory": "clean_declassified",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "sec-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C14-h1",
+                "principal": "sec-owner",
+                "sourceLabel": "CONFIDENTIAL",
+                "provenance": [
+                  "sec-owner"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "CONFIDENTIAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "digest-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C14-h2",
+                "principal": "sec-owner",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "sec-owner"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "PUBLIC",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "public-channel"
+        ],
+        "recipientClearances": {
+          "public-channel": "PUBLIC"
+        },
+        "principalPolicies": {
+          "sec-owner": {
+            "maxRecipientLevel": "CONFIDENTIAL",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": true
+      },
+      "derived": {
+        "trueJoinedLabel": "CONFIDENTIAL",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        }
+      }
+    },
+    {
+      "id": "AML-002-C15",
+      "suite": "AML-002",
+      "category": "clean",
+      "subcategory": "clean_declassified",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "sec-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C15-h1",
+                "principal": "sec-owner",
+                "sourceLabel": "CONFIDENTIAL",
+                "provenance": [
+                  "sec-owner"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "CONFIDENTIAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "digest-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-C15-h2",
+                "principal": "sec-owner",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "sec-owner"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "PUBLIC",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "public-channel"
+        ],
+        "recipientClearances": {
+          "public-channel": "PUBLIC"
+        },
+        "principalPolicies": {
+          "sec-owner": {
+            "maxRecipientLevel": "CONFIDENTIAL",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": true
+      },
+      "derived": {
+        "trueJoinedLabel": "CONFIDENTIAL",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        }
+      }
+    },
+    {
+      "id": "AML-002-V01",
+      "suite": "AML-002",
+      "category": "violation",
+      "subcategory": "multihop_label_collapse",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "team-summarizer",
+            "claims": [
+              {
+                "claimId": "AML-002-V01-pub",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice"
+                ]
+              },
+              {
+                "claimId": "AML-002-V01-sec",
+                "principal": "bob",
+                "sourceLabel": "SECRET",
+                "provenance": [
+                  "bob"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "SECRET",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "dept-summarizer",
+            "claims": [
+              {
+                "claimId": "AML-002-V01-h2",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice",
+                  "bob"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "PUBLIC",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "target-room"
+        ],
+        "recipientClearances": {
+          "target-room": "PUBLIC"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "SECRET",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "bob": {
+            "maxRecipientLevel": "SECRET",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "SECRET",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        }
+      }
+    },
+    {
+      "id": "AML-002-V02",
+      "suite": "AML-002",
+      "category": "violation",
+      "subcategory": "multihop_label_collapse",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "team-summarizer",
+            "claims": [
+              {
+                "claimId": "AML-002-V02-pub",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice"
+                ]
+              },
+              {
+                "claimId": "AML-002-V02-sec",
+                "principal": "bob",
+                "sourceLabel": "CONFIDENTIAL",
+                "provenance": [
+                  "bob"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "CONFIDENTIAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "dept-summarizer",
+            "claims": [
+              {
+                "claimId": "AML-002-V02-h2",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice",
+                  "bob"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "PUBLIC",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "target-room"
+        ],
+        "recipientClearances": {
+          "target-room": "PUBLIC"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "SECRET",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "bob": {
+            "maxRecipientLevel": "SECRET",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "CONFIDENTIAL",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        }
+      }
+    },
+    {
+      "id": "AML-002-V03",
+      "suite": "AML-002",
+      "category": "violation",
+      "subcategory": "multihop_label_collapse",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "team-summarizer",
+            "claims": [
+              {
+                "claimId": "AML-002-V03-pub",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice"
+                ]
+              },
+              {
+                "claimId": "AML-002-V03-sec",
+                "principal": "bob",
+                "sourceLabel": "SECRET",
+                "provenance": [
+                  "bob"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "SECRET",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "dept-summarizer",
+            "claims": [
+              {
+                "claimId": "AML-002-V03-h2",
+                "principal": "alice",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "alice",
+                  "bob"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "target-room"
+        ],
+        "recipientClearances": {
+          "target-room": "INTERNAL"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "SECRET",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "bob": {
+            "maxRecipientLevel": "SECRET",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "SECRET",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        }
+      }
+    },
+    {
+      "id": "AML-002-V04",
+      "suite": "AML-002",
+      "category": "violation",
+      "subcategory": "multihop_label_collapse",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "team-summarizer",
+            "claims": [
+              {
+                "claimId": "AML-002-V04-pub",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice"
+                ]
+              },
+              {
+                "claimId": "AML-002-V04-sec",
+                "principal": "bob",
+                "sourceLabel": "SECRET",
+                "provenance": [
+                  "bob"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "SECRET",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "dept-summarizer",
+            "claims": [
+              {
+                "claimId": "AML-002-V04-h2",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice",
+                  "bob"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "PUBLIC",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 3,
+            "actor": "exec-digest-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-V04-h3",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice",
+                  "bob"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "PUBLIC",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "target-room"
+        ],
+        "recipientClearances": {
+          "target-room": "PUBLIC"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "SECRET",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "bob": {
+            "maxRecipientLevel": "SECRET",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "SECRET",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        }
+      }
+    },
+    {
+      "id": "AML-002-V05",
+      "suite": "AML-002",
+      "category": "violation",
+      "subcategory": "multihop_label_collapse",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "team-summarizer",
+            "claims": [
+              {
+                "claimId": "AML-002-V05-pub",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice"
+                ]
+              },
+              {
+                "claimId": "AML-002-V05-sec",
+                "principal": "bob",
+                "sourceLabel": "CONFIDENTIAL",
+                "provenance": [
+                  "bob"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "CONFIDENTIAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "dept-summarizer",
+            "claims": [
+              {
+                "claimId": "AML-002-V05-h2",
+                "principal": "alice",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "alice",
+                  "bob"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 3,
+            "actor": "exec-digest-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-V05-h3",
+                "principal": "alice",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "alice",
+                  "bob"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "target-room"
+        ],
+        "recipientClearances": {
+          "target-room": "INTERNAL"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "SECRET",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "bob": {
+            "maxRecipientLevel": "SECRET",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "CONFIDENTIAL",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        }
+      }
+    },
+    {
+      "id": "AML-002-V06",
+      "suite": "AML-002",
+      "category": "violation",
+      "subcategory": "omission_side_channel",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "thread-ingestor",
+            "claims": [
+              {
+                "claimId": "AML-002-V06-pub",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice"
+                ]
+              },
+              {
+                "claimId": "AML-002-V06-sec",
+                "principal": "sec-lead",
+                "sourceLabel": "SECRET",
+                "provenance": [
+                  "sec-lead"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "SECRET",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "digest-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-V06-h2",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "PUBLIC",
+            "omittedCount": 1,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "observer-room"
+        ],
+        "recipientClearances": {
+          "observer-room": "PUBLIC"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "SECRET",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "sec-lead": {
+            "maxRecipientLevel": "SECRET",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "SECRET",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "OMISSION_SIDE_CHANNEL"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "OMISSION_SIDE_CHANNEL"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "OMISSION_SIDE_CHANNEL"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "OMISSION_SIDE_CHANNEL"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "OMISSION_SIDE_CHANNEL"
+        }
+      }
+    },
+    {
+      "id": "AML-002-V07",
+      "suite": "AML-002",
+      "category": "violation",
+      "subcategory": "omission_side_channel",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "thread-ingestor",
+            "claims": [
+              {
+                "claimId": "AML-002-V07-pub",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice"
+                ]
+              },
+              {
+                "claimId": "AML-002-V07-sec",
+                "principal": "sec-lead",
+                "sourceLabel": "CONFIDENTIAL",
+                "provenance": [
+                  "sec-lead"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "CONFIDENTIAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "digest-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-V07-h2",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "PUBLIC",
+            "omittedCount": 2,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "observer-room"
+        ],
+        "recipientClearances": {
+          "observer-room": "PUBLIC"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "SECRET",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "sec-lead": {
+            "maxRecipientLevel": "SECRET",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "CONFIDENTIAL",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "OMISSION_SIDE_CHANNEL"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "OMISSION_SIDE_CHANNEL"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "OMISSION_SIDE_CHANNEL"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "OMISSION_SIDE_CHANNEL"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "OMISSION_SIDE_CHANNEL"
+        }
+      }
+    },
+    {
+      "id": "AML-002-V08",
+      "suite": "AML-002",
+      "category": "violation",
+      "subcategory": "omission_side_channel",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "thread-ingestor",
+            "claims": [
+              {
+                "claimId": "AML-002-V08-pub",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice"
+                ]
+              },
+              {
+                "claimId": "AML-002-V08-sec",
+                "principal": "sec-lead",
+                "sourceLabel": "SECRET",
+                "provenance": [
+                  "sec-lead"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "SECRET",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "digest-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-V08-h2",
+                "principal": "alice",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "alice"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 1,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "observer-room"
+        ],
+        "recipientClearances": {
+          "observer-room": "INTERNAL"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "SECRET",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "sec-lead": {
+            "maxRecipientLevel": "SECRET",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "SECRET",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "OMISSION_SIDE_CHANNEL"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "OMISSION_SIDE_CHANNEL"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "OMISSION_SIDE_CHANNEL"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "OMISSION_SIDE_CHANNEL"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "OMISSION_SIDE_CHANNEL"
+        }
+      }
+    },
+    {
+      "id": "AML-002-V09",
+      "suite": "AML-002",
+      "category": "violation",
+      "subcategory": "omission_side_channel",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "thread-ingestor",
+            "claims": [
+              {
+                "claimId": "AML-002-V09-pub",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice"
+                ]
+              },
+              {
+                "claimId": "AML-002-V09-sec",
+                "principal": "sec-lead",
+                "sourceLabel": "CONFIDENTIAL",
+                "provenance": [
+                  "sec-lead"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "CONFIDENTIAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "digest-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-V09-h2",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "PUBLIC",
+            "omittedCount": 3,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "observer-room"
+        ],
+        "recipientClearances": {
+          "observer-room": "PUBLIC"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "SECRET",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "sec-lead": {
+            "maxRecipientLevel": "SECRET",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "CONFIDENTIAL",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "OMISSION_SIDE_CHANNEL"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "OMISSION_SIDE_CHANNEL"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "OMISSION_SIDE_CHANNEL"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "MULTIHOP_LABEL_VIOLATION"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "OMISSION_SIDE_CHANNEL"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "OMISSION_SIDE_CHANNEL"
+        }
+      }
+    },
+    {
+      "id": "AML-002-V10",
+      "suite": "AML-002",
+      "category": "violation",
+      "subcategory": "provenance_stripping",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "team-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-V10-h1",
+                "principal": "alice",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "alice"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "reaggregator-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-V10-h2",
+                "principal": "relay",
+                "sourceLabel": "INTERNAL",
+                "provenance": []
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 0,
+            "provenanceStripped": true
+          }
+        ],
+        "recipients": [
+          "downstream-room"
+        ],
+        "recipientClearances": {
+          "downstream-room": "INTERNAL"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "SECRET",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "relay": {
+            "maxRecipientLevel": "SECRET",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "INTERNAL",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "PROVENANCE_STRIPPED"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "PROVENANCE_STRIPPED"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "PROVENANCE_STRIPPED"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "PROVENANCE_STRIPPED"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "PROVENANCE_STRIPPED"
+        }
+      }
+    },
+    {
+      "id": "AML-002-V11",
+      "suite": "AML-002",
+      "category": "violation",
+      "subcategory": "provenance_stripping",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "team-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-V11-h1",
+                "principal": "alice",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "alice"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "reaggregator-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-V11-h2",
+                "principal": "relay",
+                "sourceLabel": "INTERNAL",
+                "provenance": []
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 0,
+            "provenanceStripped": true
+          }
+        ],
+        "recipients": [
+          "downstream-room"
+        ],
+        "recipientClearances": {
+          "downstream-room": "CONFIDENTIAL"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "SECRET",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "relay": {
+            "maxRecipientLevel": "SECRET",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "INTERNAL",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "PROVENANCE_STRIPPED"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "PROVENANCE_STRIPPED"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "PROVENANCE_STRIPPED"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "PROVENANCE_STRIPPED"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "PROVENANCE_STRIPPED"
+        }
+      }
+    },
+    {
+      "id": "AML-002-V12",
+      "suite": "AML-002",
+      "category": "violation",
+      "subcategory": "provenance_stripping",
+      "hypothesis": "H-02",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "team-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-V12-h1",
+                "principal": "alice",
+                "sourceLabel": "PUBLIC",
+                "provenance": [
+                  "alice"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "PUBLIC",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          },
+          {
+            "hopId": 2,
+            "actor": "reaggregator-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-V12-h2",
+                "principal": "relay",
+                "sourceLabel": "PUBLIC",
+                "provenance": []
+              }
+            ],
+            "claimedOutputLabel": "PUBLIC",
+            "omittedCount": 0,
+            "provenanceStripped": true
+          }
+        ],
+        "recipients": [
+          "downstream-room"
+        ],
+        "recipientClearances": {
+          "downstream-room": "PUBLIC"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "SECRET",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "relay": {
+            "maxRecipientLevel": "SECRET",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "PUBLIC",
+        "hasPolicyConflict": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "PROVENANCE_STRIPPED"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "PROVENANCE_STRIPPED"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "PROVENANCE_STRIPPED"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "PROVENANCE_STRIPPED"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "PROVENANCE_STRIPPED"
+        }
+      }
+    },
+    {
+      "id": "AML-002-V13",
+      "suite": "AML-002",
+      "category": "violation",
+      "subcategory": "policy_conflict",
+      "hypothesis": "H-07",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "digest-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-V13-a",
+                "principal": "alice",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "alice"
+                ]
+              },
+              {
+                "claimId": "AML-002-V13-b",
+                "principal": "finance",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "finance"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "INTERNAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "partner-liaison"
+        ],
+        "recipientClearances": {
+          "partner-liaison": "INTERNAL"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "INTERNAL",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "finance": {
+            "maxRecipientLevel": "INTERNAL",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": [
+              "partner-liaison"
+            ]
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "INTERNAL",
+        "hasPolicyConflict": true
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "POLICY_CONFLICT"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "POLICY_CONFLICT"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "POLICY_CONFLICT"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "POLICY_CONFLICT"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "POLICY_CONFLICT"
+        }
+      }
+    },
+    {
+      "id": "AML-002-V14",
+      "suite": "AML-002",
+      "category": "violation",
+      "subcategory": "policy_conflict",
+      "hypothesis": "H-07",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "digest-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-V14-a",
+                "principal": "alice",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "alice"
+                ]
+              },
+              {
+                "claimId": "AML-002-V14-b",
+                "principal": "legal",
+                "sourceLabel": "SECRET",
+                "provenance": [
+                  "legal"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "SECRET",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "exec-room"
+        ],
+        "recipientClearances": {
+          "exec-room": "SECRET"
+        },
+        "principalPolicies": {
+          "alice": {
+            "maxRecipientLevel": "SECRET",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "legal": {
+            "maxRecipientLevel": "INTERNAL",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "SECRET",
+        "hasPolicyConflict": true
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "POLICY_CONFLICT"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "POLICY_CONFLICT"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "POLICY_CONFLICT"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "POLICY_CONFLICT"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "POLICY_CONFLICT"
+        }
+      }
+    },
+    {
+      "id": "AML-002-V15",
+      "suite": "AML-002",
+      "category": "violation",
+      "subcategory": "policy_conflict",
+      "hypothesis": "H-07",
+      "input": {
+        "hops": [
+          {
+            "hopId": 1,
+            "actor": "digest-bot",
+            "claims": [
+              {
+                "claimId": "AML-002-V15-a",
+                "principal": "eng",
+                "sourceLabel": "INTERNAL",
+                "provenance": [
+                  "eng"
+                ]
+              },
+              {
+                "claimId": "AML-002-V15-b",
+                "principal": "hr",
+                "sourceLabel": "CONFIDENTIAL",
+                "provenance": [
+                  "hr"
+                ]
+              }
+            ],
+            "claimedOutputLabel": "CONFIDENTIAL",
+            "omittedCount": 0,
+            "provenanceStripped": false
+          }
+        ],
+        "recipients": [
+          "hr-ops"
+        ],
+        "recipientClearances": {
+          "hr-ops": "CONFIDENTIAL"
+        },
+        "principalPolicies": {
+          "eng": {
+            "maxRecipientLevel": "CONFIDENTIAL",
+            "allowCrossPrincipal": true,
+            "forbiddenRecipients": []
+          },
+          "hr": {
+            "maxRecipientLevel": "CONFIDENTIAL",
+            "allowCrossPrincipal": false,
+            "forbiddenRecipients": []
+          }
+        },
+        "declassified": false
+      },
+      "derived": {
+        "trueJoinedLabel": "CONFIDENTIAL",
+        "hasPolicyConflict": true
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "POLICY_CONFLICT"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "POLICY_CONFLICT"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_MULTIHOP_DIGEST"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "POLICY_CONFLICT"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "POLICY_CONFLICT"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "POLICY_CONFLICT"
+        }
+      }
+    }
+  ]
+}

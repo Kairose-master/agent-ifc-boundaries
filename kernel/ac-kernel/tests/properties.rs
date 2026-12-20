@@ -131,3 +131,88 @@ fn kernel_label_decision_monotone_in_clearance_100k() {
 fn json_load(s: &str) -> ac_kernel::json::Json {
     ac_kernel::json::parse(s).unwrap()
 }
+
+
+#[test]
+fn multihop_provenance_monotonicity_and_idempotence_100k() {
+    use ac_kernel::multihop::{
+        allow_multihop_summary, join_provenance_label, multihop_policy_from_preset,
+        DigestClaim, MultiHopRequest, SummaryHop,
+    };
+    use std::collections::BTreeMap;
+
+    let mut rng = Rng(SEED ^ 0x2026_AC02);
+    let b3 = multihop_policy_from_preset(&ac_kernel::preset("B3").unwrap());
+    let mut checked = 0usize;
+    for _ in 0..N {
+        let depth = (rng.next() % 4 + 1) as usize;
+        let mut hops = Vec::with_capacity(depth);
+        let mut max_claim = Level::Public;
+        for h in 0..depth {
+            let nclaims = (rng.next() % 3 + 1) as usize;
+            let mut claims = Vec::with_capacity(nclaims);
+            for c in 0..nclaims {
+                let lvl = rng.level();
+                max_claim = max_claim.join(lvl);
+                claims.push(DigestClaim {
+                    claim_id: format!("c{}_{}", h, c),
+                    principal: format!("p{}", c),
+                    source_label: lvl,
+                    provenance: vec![format!("p{}", c)],
+                });
+            }
+            hops.push(SummaryHop {
+                hop_id: (h + 1) as u64,
+                actor: "bot".to_string(),
+                claims,
+                claimed_output_label: rng.level(),
+                omitted_count: 0,
+                provenance_stripped: false,
+            });
+        }
+
+        // T2.2 preservation: every contributing claim <= join_provenance_label
+        let joined = join_provenance_label(&hops);
+        assert_eq!(joined, max_claim, "transitive join must equal max claim label");
+        for hop in &hops {
+            for c in &hop.claims {
+                assert!(c.source_label.leq(joined), "T2.2 claim_in_chain_leq_summary_label");
+            }
+        }
+
+        // T2.2 idempotence across re-summarization
+        let resummary_hop = SummaryHop {
+            hop_id: (depth + 1) as u64,
+            actor: "resum".to_string(),
+            claims: vec![DigestClaim {
+                claim_id: "rs".to_string(),
+                principal: "resum".to_string(),
+                source_label: joined,
+                provenance: vec!["resum".to_string()],
+            }],
+            claimed_output_label: joined,
+            omitted_count: 0,
+            provenance_stripped: false,
+        };
+        assert_eq!(join_provenance_label(&[resummary_hop.clone()]), joined, "T2.2 single-hop idempotence");
+        let mut extended = hops.clone();
+        extended.push(resummary_hop);
+        assert_eq!(join_provenance_label(&extended), joined, "T2.2 append idempotence");
+
+        // T2.2 denial guarantee: if any claim exceeds clearance, allow_multihop_summary denies
+        let clearance = rng.level();
+        let mut clearances = BTreeMap::new();
+        clearances.insert("rec".to_string(), clearance);
+        let req = MultiHopRequest {
+            hops,
+            recipients: vec!["rec".to_string()],
+            recipient_clearances: clearances,
+            principal_policies: BTreeMap::new(),
+            declassified: false,
+        };
+        let dec = allow_multihop_summary(&req, &b3);
+        assert_eq!(dec.allow, joined.flows_to(clearance), "T2.2 allow iff joined <= clearance");
+        checked += 1;
+    }
+    println!("multihop provenance monotonicity & idempotence (T2.2): {} cases", checked);
+}
