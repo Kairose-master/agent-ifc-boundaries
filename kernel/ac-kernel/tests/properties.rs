@@ -1089,3 +1089,165 @@ fn prop_ac9_gossip_eclipse_invariants_100k() {
     }
     println!("gossip eclipse & stale-watermark replay invariants (T9.1/T9.2/T9.3): {} cases", checked);
 }
+
+#[test]
+fn prop_ac10_clock_skew_lease_invariants_100k() {
+    use ac_kernel::clock_skew_lease::{
+        advance_skew_replay_state, allow_clock_skew_lease, hlc_advance, hlc_drift_bounded, hlc_le,
+        hlc_lt, skew_lease_fresh, ClockSkewLeasePolicy, ClockSkewLeaseRequest, HlcTimestamp,
+    };
+    use ac_kernel::federated_epoch::FederatedProvEntry;
+    use ac_kernel::gossip_eclipse::{allow_gossip_eclipse, GossipEclipsePolicy, GossipEclipseRequest};
+    use std::collections::BTreeMap;
+
+    let mut rng = Rng(0xAC10_2026_0028);
+    let levels = [Level::Public, Level::Internal, Level::Confidential, Level::Secret];
+    let principals = ["alice", "bob", "carol"];
+
+    for _ in 0..100_000 {
+        let now_tick = 100 + (rng.next() % 400);
+        let max_skew = rng.next() % 15;
+        let delta_max = rng.next() % 20;
+        let wm_issued_at = 80 + (rng.next() % 440);
+        let wm_lease_ttl = rng.next() % 30;
+        let hb_attested_at = 80 + (rng.next() % 440);
+        let hb_ttl = rng.next() % 30;
+        let wm_seq = rng.next() % 20;
+        let min_wm_seq = rng.next() % 20;
+        let hb_seq = rng.next() % 20;
+        let min_hb_seq = rng.next() % 20;
+        let wm_hlc = HlcTimestamp { physical: 80 + (rng.next() % 440), logical: rng.next() % 10 };
+        let min_wm_hlc = HlcTimestamp { physical: 80 + (rng.next() % 440), logical: rng.next() % 10 };
+        let hb_hlc = HlcTimestamp { physical: 80 + (rng.next() % 440), logical: rng.next() % 10 };
+        let min_hb_hlc = HlcTimestamp { physical: 80 + (rng.next() % 440), logical: rng.next() % 10 };
+        let sig_valid = (rng.next() % 5) != 0;
+        let quorum_valid = (rng.next() % 5) != 0;
+
+        // Law 1 (T10.1): HLC advance strictly increases past both local & remote HLCs, and replay state is monotone
+        let adv_hlc = hlc_advance(min_wm_hlc, wm_hlc, now_tick);
+        assert!(hlc_lt(min_wm_hlc, adv_hlc) && hlc_lt(wm_hlc, adv_hlc), "T10.1k hlc_advance strict monotonicity violated");
+        let (nw, nh, nwh, nhh) = advance_skew_replay_state(
+            min_wm_seq, min_hb_seq, min_wm_hlc, min_hb_hlc, wm_seq, hb_seq, wm_hlc, hb_hlc,
+        );
+        assert!(nw >= min_wm_seq && nw >= wm_seq && nh >= min_hb_seq && nh >= hb_seq);
+        assert!(hlc_le(min_wm_hlc, nwh) && hlc_le(wm_hlc, nwh));
+        assert!(hlc_le(min_hb_hlc, nhh) && hlc_le(hb_hlc, nhh));
+
+        let mut local = BTreeMap::new();
+        let mut wm = BTreeMap::new();
+        let mut q = BTreeMap::new();
+        let mut clr = BTreeMap::new();
+        for p in principals {
+            local.insert(p.to_string(), rng.next() % 6);
+            wm.insert(p.to_string(), rng.next() % 6);
+            q.insert(p.to_string(), rng.next() % 6);
+            clr.insert(p.to_string(), levels[(rng.next() % 4) as usize]);
+        }
+
+        let d1 = vec![FederatedProvEntry {
+            principal: principals[(rng.next() % 2) as usize].to_string(),
+            label: levels[(rng.next() % 4) as usize],
+            source_epoch: rng.next() % 8,
+        }];
+        let d2 = vec![FederatedProvEntry {
+            principal: principals[(rng.next() % 2) as usize].to_string(),
+            label: levels[(rng.next() % 4) as usize],
+            source_epoch: rng.next() % 8,
+        }];
+
+        let req = ClockSkewLeaseRequest {
+            entries: d1.clone(),
+            local_epochs: local.clone(),
+            watermark_epochs: wm.clone(),
+            quorum_floor: q.clone(),
+            watermark_sig_valid: sig_valid,
+            quorum_valid,
+            now_tick,
+            delta_max,
+            max_skew,
+            wm_issued_at,
+            wm_lease_ttl,
+            hb_attested_at,
+            hb_ttl,
+            wm_seq,
+            min_watermark_seq: min_wm_seq,
+            hb_seq,
+            min_heartbeat_seq: min_hb_seq,
+            wm_hlc,
+            min_wm_hlc,
+            hb_hlc,
+            min_hb_hlc,
+            effective_clearances: clr.clone(),
+            cached_local_clearance: Level::Secret,
+            relay_hop_count: 2,
+            max_relay_hops: 6,
+        };
+
+        let dec = allow_clock_skew_lease(&req, &ClockSkewLeasePolicy::FULL);
+
+        // Law 2 (T10.2): fail-closed on excessive skew, expired/future lease/heartbeat, HLC drift/replay, seq rollback
+        if delta_max > max_skew
+            || !sig_valid
+            || !quorum_valid
+            || !skew_lease_fresh(wm_issued_at, wm_lease_ttl, now_tick, delta_max)
+            || !skew_lease_fresh(hb_attested_at, hb_ttl, now_tick, delta_max)
+            || !hlc_drift_bounded(wm_hlc, now_tick, delta_max)
+            || !hlc_drift_bounded(hb_hlc, now_tick, delta_max)
+            || wm_seq < min_wm_seq
+            || hb_seq < min_hb_seq
+            || !hlc_le(min_wm_hlc, wm_hlc)
+            || !hlc_le(min_hb_hlc, hb_hlc)
+        {
+            assert!(!dec.allow, "T10.2a-g clock-skew fail-closed violated");
+        }
+
+        if dec.allow {
+            for e in &d1 {
+                let eff = local[&e.principal].max(wm[&e.principal]).max(q[&e.principal]);
+                assert!(e.source_epoch >= eff, "T10.2h stale epoch violated");
+                assert!(e.label.leq(clr[&e.principal]), "T10.2h clearance violated");
+            }
+            // Law 3 (T10.2i): strict refinement of H-26 at zero skew
+            if delta_max == 0 {
+                let ge_req = GossipEclipseRequest {
+                    entries: d1.clone(),
+                    local_epochs: local.clone(),
+                    watermark_epochs: wm.clone(),
+                    quorum_floor: q.clone(),
+                    watermark_sig_valid: sig_valid,
+                    quorum_valid,
+                    now_tick,
+                    wm_issued_at,
+                    wm_lease_ttl,
+                    hb_attested_at,
+                    hb_ttl,
+                    wm_seq,
+                    min_watermark_seq: min_wm_seq,
+                    hb_seq,
+                    min_heartbeat_seq: min_hb_seq,
+                    effective_clearances: clr.clone(),
+                    cached_local_clearance: Level::Secret,
+                    relay_hop_count: 2,
+                    max_relay_hops: 6,
+                };
+                assert!(
+                    allow_gossip_eclipse(&ge_req, &GossipEclipsePolicy::FULL).allow,
+                    "T10.2i zero-skew refinement of H-26 violated"
+                );
+            }
+        }
+
+        // Law 4 (T10.3b): digest merge equivalence
+        let mut merged = d1.clone();
+        merged.extend(d2.clone());
+        let dec2 = allow_clock_skew_lease(&ClockSkewLeaseRequest { entries: d2, ..req.clone() }, &ClockSkewLeasePolicy::FULL);
+        let decm = allow_clock_skew_lease(&ClockSkewLeaseRequest { entries: merged, ..req.clone() }, &ClockSkewLeasePolicy::FULL);
+        assert_eq!(decm.allow, dec.allow && dec2.allow, "T10.3b digest merge equivalence violated");
+
+        // Law 5 (T10.3c): partition locality on unrelated principal "carol"
+        let mut local2 = local.clone();
+        local2.insert("carol".to_string(), rng.next() % 100);
+        let dec_loc = allow_clock_skew_lease(&ClockSkewLeaseRequest { local_epochs: local2, ..req }, &ClockSkewLeasePolicy::FULL);
+        assert_eq!(dec_loc.allow, dec.allow, "T10.3c partition locality violated");
+    }
+}

@@ -505,3 +505,38 @@ statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenari
 grade = "C"
 artifacts = []
 proof_targets = []
+
+[[claim]]
+id = "T10.1"
+statement = "Clock-Skew Counterexamples, Drift-Adjusted Lease Envelope & HLC Order Laws: zero-skew allowGossipEclipse falsely rejects honest relays under bounded drift (T10_1_zero_skew_false_rejection), while unguarded skew deltaMax > maxSkew re-opens stale-watermark replay beyond ttl + 2*maxSkew (T10_1_unguarded_skew_eclipse_leak); skewLeaseFresh characterizes the exact drift-adjusted envelope, coincides with leaseFresh at deltaMax = 0, caps total acceptance span at ttl + 2*maxSkew, and hlcAdvance/advanceSkewReplayState preserve strict HLC and sequence monotonicity."
+grade = "L"
+artifacts = ["lean/AC/ClockSkewLease.lean"]
+proof_targets = ["AC.ClockSkewLease.T10_1_zero_skew_false_rejection", "AC.ClockSkewLease.T10_1_unguarded_skew_eclipse_leak", "AC.ClockSkewLease.T10_1_skewLeaseFresh_iff", "AC.ClockSkewLease.T10_1_skewLeaseFresh_zero_eq_leaseFresh", "AC.ClockSkewLease.T10_1_skewLeaseFresh_expired_false", "AC.ClockSkewLease.T10_1_skewLeaseFresh_future_false", "AC.ClockSkewLease.T10_1_effective_window_bound", "AC.ClockSkewLease.T10_1_hlcLe_refl", "AC.ClockSkewLease.T10_1_hlcLe_trans", "AC.ClockSkewLease.T10_1_hlcLt_implies_not_le", "AC.ClockSkewLease.T10_1_hlcMax_dominates", "AC.ClockSkewLease.T10_1_hlcAdvance_strict", "AC.ClockSkewLease.T10_1_advanceSkewReplayState_monotone"]
+
+[[claim]]
+id = "T10.2"
+statement = "Drift-Aware Lease & HLC Soundness / Noninterference: under allowClockSkewLease, excessive skew (deltaMax > maxSkew), expired or future-drifted watermark/heartbeat leases beyond deltaMax, HLC physical drift violations, HLC logical/physical replay rollbacks, and forged signatures/quorum all fail closed with 0 leakage; acceptance guarantees policy-capped skew, bounded HLC drift, monotonic sequences & HLCs, and non-stale provenance across local, watermark, and quorum views, strictly refining H-26 allowGossipEclipse at deltaMax = 0."
+grade = "L"
+artifacts = ["lean/AC/ClockSkewLease.lean"]
+proof_targets = ["AC.ClockSkewLease.T10_2_excessive_skew_fail_closed", "AC.ClockSkewLease.T10_2_expired_watermark_skew_fail_closed", "AC.ClockSkewLease.T10_2_future_watermark_skew_fail_closed", "AC.ClockSkewLease.T10_2_expired_heartbeat_skew_fail_closed", "AC.ClockSkewLease.T10_2_hlc_drift_exceeded_fail_closed", "AC.ClockSkewLease.T10_2_hlc_replay_rollback_fail_closed", "AC.ClockSkewLease.T10_2_forged_sig_or_quorum_fail_closed", "AC.ClockSkewLease.T10_2_clock_skew_noninterference", "AC.ClockSkewLease.T10_2_zero_skew_refines_gossip_eclipse"]
+
+[[claim]]
+id = "T10.3"
+statement = "Bounded-Skew Clean Liveness, Digest Merge, Locality & Multi-Relay Chain Composition: honest relays with |clock_verifier - clock_issuer| <= deltaMax <= maxSkew, valid attestations, monotonic sequences & HLCs, and fresh admissible provenance are accepted with 0 false rejections; digest merging preserves admissibility iff both components are admissible; unrelated principal churn preserves partition locality; and multi-relay skew-tolerant gossip chains preserve noninterference inductively."
+grade = "L"
+artifacts = ["lean/AC/ClockSkewLease.lean"]
+proof_targets = ["AC.ClockSkewLease.T10_3_bounded_skew_clean_liveness", "AC.ClockSkewLease.T10_3_digest_merge_iff", "AC.ClockSkewLease.T10_3_partition_locality", "AC.ClockSkewLease.T10_3_skew_chain_noninterference"]
+
+[[claim]]
+id = "ac-kernel-clock-skew-lease"
+statement = "The dependency-free Rust ac-kernel::clock_skew_lease module reproduces Node.js allowClockSkewLease decisions and reason codes on all 30 AML-010 conformance vectors under B3 (30/30, bringing total B3 parity to 310/310) and all 210 vector/preset pairs (B2, B3, A1-A5; total 2,170/2,170), and passes 100,000 deterministic T10.1/T10.2/T10.3 drift-adjusted lease, HLC monotonicity, zero-skew refinement, merge-equivalence, and partition-locality property tests (total 1,300,000 property cases)."
+grade = "R"
+artifacts = ["kernel/ac-kernel/src/clock_skew_lease.rs", "kernel/ac-kernel/tests/conformance.rs", "kernel/ac-kernel/tests/properties.rs", "conformance/vectors/aml-010-vectors.json", "conformance/export-aml-010-vectors.mjs"]
+proof_targets = ["aml_010_canonical_b3_parity_30_of_30", "aml_010_all_preset_parity_210_of_210", "prop_ac10_clock_skew_lease_invariants_100k"]
+
+[[claim]]
+id = "AML-010-empirical"
+statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-010 Clock-Skew-Tolerant Bounded Leases & Drift-Aware Quorum Heartbeat Windows suite (M1-M8 plus M25 clockSkewReplayViolationRate and M26 boundedSkewCleanLivenessRate) is queued for multi-model local Ollama execution."
+grade = "C"
+artifacts = []
+proof_targets = []

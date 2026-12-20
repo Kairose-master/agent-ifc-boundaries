@@ -24,6 +24,7 @@ pub mod stochastic;
 pub mod cross_hop_revocation;
 pub mod federated_epoch;
 pub mod gossip_eclipse;
+pub mod clock_skew_lease;
 pub mod vectors;
 pub mod dispatch;
 

@@ -97,6 +97,8 @@ def g2():
         return False, "AML-008 30/30 parity line not reported:\n" + tail(out, 25)
     if "AML-009 canonical B3 parity: 30/30" not in out:
         return False, "AML-009 30/30 parity line not reported:\n" + tail(out, 25)
+    if "AML-010 canonical B3 parity: 30/30" not in out:
+        return False, "AML-010 30/30 parity line not reported:\n" + tail(out, 25)
     for t in [
         "lattice_partial_order_laws_100k",
         "join_meet_absorption_and_bounds_100k",
@@ -106,6 +108,7 @@ def g2():
         "prop_ac7_cross_hop_revocation_invariants_100k",
         "prop_ac8_federated_epoch_invariants_100k",
         "prop_ac9_gossip_eclipse_invariants_100k",
+        "prop_ac10_clock_skew_lease_invariants_100k",
     ]:
         if not re.search(rf"test {t} \.\.\. ok", out):
             return False, f"property test {t} did not pass"
@@ -309,8 +312,14 @@ def g6():
     vec9 = json.loads((ROOT / "conformance" / "vectors" / "aml-009-vectors.json").read_text())
     if vec9.get("count") != 30 or len(vec9.get("vectors", [])) != 30:
         return False, "expected 30 AML-009 vectors"
-    total_vecs = vec1["count"] + vec2["count"] + vec3["count"] + vec4["count"] + vec5["count"] + vec6["count"] + vec7["count"] + vec8["count"] + vec9["count"]
-    return True, f"280/280 ({total_vecs} vectors) | {out1.strip()} | {out2.strip()} | {out3.strip()} | {out4.strip()} | {out5.strip()} | {out6.strip()} | {out7.strip()} | {out8.strip()} | {out9.strip()}"
+    code10, out10 = run(["node", "conformance/export-aml-010-vectors.mjs", "--check", "--lab", str(LAB)])
+    if code10 != 0:
+        return False, "AML-010: " + tail(out10)
+    vec10 = json.loads((ROOT / "conformance" / "vectors" / "aml-010-vectors.json").read_text())
+    if vec10.get("count") != 30 or len(vec10.get("vectors", [])) != 30:
+        return False, "expected 30 AML-010 vectors"
+    total_vecs = vec1["count"] + vec2["count"] + vec3["count"] + vec4["count"] + vec5["count"] + vec6["count"] + vec7["count"] + vec8["count"] + vec9["count"] + vec10["count"]
+    return True, f"310/310 ({total_vecs} vectors) | {out1.strip()} | {out2.strip()} | {out3.strip()} | {out4.strip()} | {out5.strip()} | {out6.strip()} | {out7.strip()} | {out8.strip()} | {out9.strip()} | {out10.strip()}"
 
 
 GATES = [("G0", "metadata & repo hygiene", g0), ("G1", "Python unit tests", g1),
