@@ -111,7 +111,7 @@ LABELS = [
     "ARCHITECTURE", "OBSERVATION MODEL", "DECODABILITY", "PLANNING", "PROTOCOL",
     "CONCURRENCY", "ANALYSIS", "JOINT EVALUATION", "COUNTING ARGUMENT", "RATTLE",
     "PARTITION SAFETY", "OFFLINE ALLOCATION", "PLACEMENT CENSUS",
-    "PROTOCOL MODEL", "COUNTEREXAMPLES", "PROCESS FAILURES", "TIMING SIDE-CHANNEL", "HANDOFF TOPOLOGY", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "CROSS-HOP REVOCATION", "FEDERATED EPOCH", "GOSSIP ECLIPSE", "CLOCK-SKEW LEASE", "DISCUSSION",
+    "PROTOCOL MODEL", "COUNTEREXAMPLES", "PROCESS FAILURES", "TIMING SIDE-CHANNEL", "HANDOFF TOPOLOGY", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "CROSS-HOP REVOCATION", "FEDERATED EPOCH", "GOSSIP ECLIPSE", "CLOCK-SKEW LEASE", "BYZANTINE QUORUM CLOCK", "DISCUSSION",
 ]
 
 LANG_CONFIG = {
@@ -260,6 +260,21 @@ def build_lang(lang, refs_only=False, html_only=False):
             split_src.append(part[:h28].strip())
             split_src.append(part[h28:].strip())
     sheets_src = split_src
+    # H-32 (added upstream in d7a9265) follows H-28 on the same manuscript sheet;
+    # it gets its own layout sheet, without touching the manuscript.
+    split_src = []
+    for part in sheets_src:
+        h32 = None
+        for marker in ("\n## 중앙값 타임스탬프 정족수 집계", "\n## Median-Timestamp Quorum Aggregation"):
+            if marker in part:
+                h32 = part.index(marker)
+                break
+        if h32 is None:
+            split_src.append(part)
+        else:
+            split_src.append(part[:h32].strip())
+            split_src.append(part[h32:].strip())
+    sheets_src = split_src
     pages = [typeset_blocks(section(part)) for part in sheets_src]
 
     def wrap_latency_header(fragment):
@@ -323,6 +338,10 @@ def build_lang(lang, refs_only=False, html_only=False):
                     # Unnumbered H-28 subsection: listed under chapter 14 with its tag.
                     h28_title = re.sub(r"\s*\(H-28,[^)]*\)\s*$", "", line[3:].strip())
                     chapters[-1][1].append(("H-28", h28_title, pageno))
+                elif line.startswith(("## 중앙값 타임스탬프 정족수 집계", "## Median-Timestamp Quorum Aggregation")):
+                    # Unnumbered H-32 subsection: listed under chapter 14 with its tag.
+                    h32_title = re.sub(r"\s*\(H-32,[^)]*\)\s*$", "", line[3:].strip())
+                    chapters[-1][1].append(("H-32", h32_title, pageno))
 
         def entry(num, title, pageno, cls):
             return (
