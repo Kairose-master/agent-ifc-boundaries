@@ -1,4 +1,4 @@
-//! Unified JSON dispatcher for all 6 canonical AML suites (AML-001 .. AML-006).
+//! Unified JSON dispatcher for all 7 canonical AML suites (AML-001 .. AML-007).
 //! Used by both ac-kernel-cli (streaming NDJSON/batch binary) and ac-kernel-ffi (C-ABI).
 //! Remains strictly memory-safe (#![forbid(unsafe_code)] inherited from crate root) with 0 deps.
 
@@ -115,6 +115,12 @@ pub fn eval_json_value(obj: &Json) -> Result<DispatchDecision, String> {
             let spec = crate::stochastic::spec_from_json(input);
             let p = crate::stochastic::stochastic_policy_from_preset(&policy);
             let d = crate::stochastic::allow_stochastic_channel(&spec, &p);
+            (d.allow, d.code)
+        }
+        "AML-007" | "AC-7" => {
+            let req = crate::cross_hop_revocation::request_from_json(input);
+            let p = crate::cross_hop_revocation::cross_hop_revocation_policy_from_preset(&policy);
+            let d = crate::cross_hop_revocation::allow_cross_hop_revocation(&req, &p);
             (d.allow, d.code)
         }
         _ => return Err(format!("unsupported suite '{}'", suite_raw)),

@@ -21,6 +21,7 @@ pub mod epoch;
 pub mod approval;
 pub mod composition;
 pub mod stochastic;
+pub mod cross_hop_revocation;
 pub mod vectors;
 pub mod dispatch;
 

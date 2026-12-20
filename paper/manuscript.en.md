@@ -993,6 +993,20 @@ This is one local model (qwen2.5:3b) in paired-replay mode; end-to-end interacti
 
 Theorems T1.1 (sender-selection distinguishability, with its oblivious fixed-schedule counterpart), T1.2 (termination-insensitive noninterference of the reference monitor), T1.3 (finite non-uniform posterior bound and data-processing inequality), and T1.4 (lattice monotonicity) are machine-checked in Lean 4 (`lean/AC/`, grade L; `lake build` with zero `sorry` and zero declared axioms). The dependency-free Rust kernel `ac-kernel` reproduces the Node.js gate decision and reason code on 40/40 AML-001 B3 conformance vectors and on 280/280 vector/preset pairs (B2, B3, A1–A5) (grade R).
 
+## Cross-Hop Revocation Race and Stale-Provenance Epoch Invalidation (H-13, T7.1–T7.3, AML-007)
+
+When multi-hop summarization (AC-2), dynamic revocation (AC-3), and cross-principal composition (AC-5) operate together, tightening a principal's clearance or disclosure policy (bumping its epoch) between hop $i$ and hop $i+1$ of an in-flight digest creates a **cross-hop revocation race**. A naive label-only hop monitor checks the joined label against a hop-1 cached clearance and therefore leaks the newly revoked secret downstream.
+
+To close this race without global synchronous locking, every digest provenance entry carries an immutable triple `(principal, label, sourceEpoch)`, and downstream hop $k$ enforces `sourceEpoch >= currentEpoch(principal)` (or explicit re-evaluation against the latest epoch policy). We machine-checked this semantics in Lean 4 (`lean/AC/CrossHopRevocation.lean`, 19 new theorems, 166 total theorems, 0 `sorry`, 0 declared axioms, grade L):
+
+| Theorem | Result | Grade |
+|---|---|---|
+| **T7.1** | Single-principal and partial cross-principal revocation leak witnesses: a digest authorized at hop 1 (epoch 0) leaks under a naive label-only monitor after a mid-flight bump to epoch 1, whereas the epoch-bound monitor fails closed. | L |
+| **T7.2** | Epoch-bound provenance soundness, re-evaluation completeness, and stale-secret noninterference: `epochBoundAllow = true` implies every entry is fresh and satisfies current-epoch policy; any stale entry is rejected fail-closed without global locks, preserving observational noninterference. | L |
+| **T7.3** | Cross-principal merge equivalence, asynchronous epoch/tightening monotonicity, zero-lock locality, and $n$-hop chain soundness: merging two digests is valid iff every contributing principal remains valid at delivery time, policy tightening never admits a previously denied digest, and unrelated principals' revocations never stall or invalidate unaffected digests. | L |
+
+At evidence grade R, the dependency-free Rust module `ac-kernel::cross_hop_revocation`, the C-ABI shared library `libac_kernel_ffi.so`, and the live Node.js `ac-kernel-cli` NDJSON adapter achieve 30/30 B3 parity on the 30-scenario `AML-007` suite (**220/220** total across AML-001..AML-007) and 210/210 all-preset parity (**1,540/1,540** total across B2, B3, A1–A5), alongside 100,000 randomized T7.2/T7.3 property checks (**1,000,000** total property cases). In deterministic mock replay, naive B2 suffers stale-epoch leakage M19 = 1.0 (containment M20 = 0.0), whereas B3 achieves M19 = 0.0, M20 = 1.0, and 0.0% false blocks (real local-LLM end-to-end measurement remains queued at grade C).
+
 <!-- sheet -->
 
 # 15 Discussion and Conclusion

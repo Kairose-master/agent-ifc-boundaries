@@ -655,3 +655,135 @@ fn prop_ac6_stochastic_dpi_invariants_100k() {
     }
     println!("stochastic Markov-kernel DPI & oblivious invariance (T6.2): {} cases", checked);
 }
+
+#[test]
+fn prop_ac7_cross_hop_revocation_invariants_100k() {
+    use ac_kernel::cross_hop_revocation::{
+        allow_cross_hop_revocation, CrossHopRevocationPolicy, CrossHopRevocationRequest,
+        ProvenanceEntry,
+    };
+    use std::collections::BTreeMap;
+
+    let mut rng = Rng(0xAC77_0013_5EED_CAFE);
+    let levels = [Level::Public, Level::Internal, Level::Confidential, Level::Secret];
+    let principals = ["p0", "p1", "p2", "p3"];
+    let mut checked = 0u64;
+
+    for _ in 0..100_000 {
+        let mut cur_epochs1 = BTreeMap::new();
+        let mut cur_epochs2 = BTreeMap::new();
+        let mut cur_clr1 = BTreeMap::new();
+        let mut cur_clr2 = BTreeMap::new();
+
+        for &p in &principals {
+            let e1 = rng.next() % 10;
+            let bump = rng.next() % 4; // monotone non-decreasing bump
+            let e2 = e1 + bump;
+            let c1_idx = (rng.next() % 4) as usize;
+            let c2_idx = (rng.next() % (c1_idx as u64 + 1)) as usize; // policy tightening c2 <= c1
+            cur_epochs1.insert(p.to_string(), e1);
+            cur_epochs2.insert(p.to_string(), e2);
+            cur_clr1.insert(p.to_string(), levels[c1_idx]);
+            cur_clr2.insert(p.to_string(), levels[c2_idx]);
+        }
+
+        let n1 = 1 + (rng.next() % 3) as usize;
+        let n2 = 1 + (rng.next() % 2) as usize;
+        let mut d1 = Vec::with_capacity(n1);
+        for _ in 0..n1 {
+            let p = principals[(rng.next() % 3) as usize]; // p0..p2; p3 reserved for zero-lock locality test
+            let lbl = levels[(rng.next() % 4) as usize];
+            let src_ep = rng.next() % 12;
+            let reeval = if (rng.next() % 3) == 0 { Some(rng.next() % 14) } else { None };
+            d1.push(ProvenanceEntry {
+                principal: p.to_string(),
+                label: lbl,
+                source_epoch: src_ep,
+                re_evaluated_epoch: reeval,
+            });
+        }
+        let mut d2 = Vec::with_capacity(n2);
+        for _ in 0..n2 {
+            let p = principals[(rng.next() % 3) as usize];
+            let lbl = levels[(rng.next() % 4) as usize];
+            let src_ep = rng.next() % 12;
+            let reeval = if (rng.next() % 3) == 0 { Some(rng.next() % 14) } else { None };
+            d2.push(ProvenanceEntry {
+                principal: p.to_string(),
+                label: lbl,
+                source_epoch: src_ep,
+                re_evaluated_epoch: reeval,
+            });
+        }
+
+        let req1 = CrossHopRevocationRequest {
+            entries: d1.clone(),
+            current_epochs: cur_epochs1.clone(),
+            current_clearances: cur_clr1.clone(),
+            cached_hop1_clearance: Level::Secret,
+            hop_count: 2,
+            max_hops: 4,
+            declassified: false,
+            approval_valid: false,
+            declass_epoch: 0,
+        };
+        let req2 = CrossHopRevocationRequest {
+            entries: d1.clone(),
+            current_epochs: cur_epochs2.clone(),
+            current_clearances: cur_clr2.clone(),
+            cached_hop1_clearance: Level::Secret,
+            hop_count: 2,
+            max_hops: 4,
+            declassified: false,
+            approval_valid: false,
+            declass_epoch: 0,
+        };
+
+        let dec1 = allow_cross_hop_revocation(&req1, &CrossHopRevocationPolicy::FULL);
+        let dec2 = allow_cross_hop_revocation(&req2, &CrossHopRevocationPolicy::FULL);
+
+        // Law 1 (T7.2 Soundness): if allowed, every entry is fresh or validly re-evaluated and label <= cur_clr
+        if dec1.allow {
+            for e in &d1 {
+                let cep = cur_epochs1[&e.principal];
+                let cclr = cur_clr1[&e.principal];
+                let fresh = e.source_epoch >= cep;
+                let reeval_ok = e.re_evaluated_epoch.map(|ep| ep >= cep).unwrap_or(false);
+                assert!(fresh || reeval_ok, "T7.2 freshness violated");
+                assert!(e.label <= cclr, "T7.2 policy satisfaction violated");
+            }
+        }
+
+        // Law 2 (T7.3b Asynchronous Epoch & Policy-Tightening Monotonicity):
+        // Allowed under bumped epochs + tightened clearances => MUST be allowed under original state
+        if dec2.allow {
+            assert!(dec1.allow, "T7.3b asynchronous monotonicity violated");
+        }
+
+        // Law 3 (T7.3 Cross-Principal Merge Equivalence):
+        // allow(d1 ++ d2) == (allow(d1) && allow(d2))
+        let mut merged = d1.clone();
+        merged.extend(d2.clone());
+        let req_d2 = CrossHopRevocationRequest { entries: d2, ..req1.clone() };
+        let req_merged = CrossHopRevocationRequest { entries: merged, ..req1.clone() };
+        let dec_d2 = allow_cross_hop_revocation(&req_d2, &CrossHopRevocationPolicy::FULL);
+        let dec_merged = allow_cross_hop_revocation(&req_merged, &CrossHopRevocationPolicy::FULL);
+        assert_eq!(dec_merged.allow, dec1.allow && dec_d2.allow, "T7.3 merge equivalence violated");
+
+        // Law 4 (T7.3c Zero-Lock Locality): bumping unrelated principal p3 never changes decision for d1
+        let mut ep_p3_bumped = cur_epochs1.clone();
+        ep_p3_bumped.insert("p3".to_string(), 999);
+        let mut clr_p3_tight = cur_clr1.clone();
+        clr_p3_tight.insert("p3".to_string(), Level::Public);
+        let req_local = CrossHopRevocationRequest {
+            current_epochs: ep_p3_bumped,
+            current_clearances: clr_p3_tight,
+            ..req1
+        };
+        let dec_local = allow_cross_hop_revocation(&req_local, &CrossHopRevocationPolicy::FULL);
+        assert_eq!(dec_local.allow, dec1.allow, "T7.3c zero-lock locality violated");
+
+        checked += 1;
+    }
+    println!("cross-hop revocation race invariants (T7.2/T7.3): {} cases", checked);
+}
