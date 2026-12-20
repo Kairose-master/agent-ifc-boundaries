@@ -14,7 +14,7 @@ The paper is written in Korean with an English abstract. This folder contains En
 | [Census](../examples/joint-results.json) | Eight-world experiment | Number of decisions, pairwise misses and combinatorial check |
 | [Unsigned wire example](../examples/unsigned.json) | One synthetic flow | artifact, effect, approvals, capability, event and arguments |
 
-Area codes are A for approvals, B for transformations, C for provenance, D for tool calls, R for Rattle, J for joint observation and ALL for shared assumptions. An excerpt is a short contiguous search anchor with whitespace collapsed. The complete third-party articles are linked at their primary locations. The evidence and limit fields are editorial summaries, not quotations. Some fast-moving preprints were used at abstract level only, identified in locator. Drafts, implementation notes, demonstrations and standards have different evidentiary weight.
+Area codes are A for approvals, B for transformations, C for provenance, D for tool calls, R for Rattle, J for joint observation, P for partition safety and ALL for shared assumptions. An excerpt is a short contiguous search anchor with whitespace collapsed. The complete third-party articles are linked at their primary locations. The evidence and limit fields are editorial summaries, not quotations. Some fast-moving preprints were used at abstract level only, identified in locator. Drafts, implementation notes, demonstrations and standards have different evidentiary weight.
 
 ### Retrieval
 
@@ -27,6 +27,10 @@ For a proposed release, identify the observer set, event occurrence, bytes, caus
 
 ### Second edition
 
-Use J01–J03 for related work, J04–J06 for our proposal and conditional argument, and J07–J08 for local experiments. [Chapter mapping](wiki-map.json) identifies the pinned public monograph snapshot. Its bibliography is a discovery index. Only sources with their own record in sources.jsonl count towards the 65 reviewed sources. For the added 13 sources the locator and limits identify the edition and depth of inspection.
+Use J01–J03 for related work, J04–J06 for our proposal and conditional argument, and J07–J08 for local experiments. [Chapter mapping](wiki-map.json) identifies the pinned public monograph snapshot. Its bibliography is a discovery index. Only sources with their own record in sources.jsonl count towards the 65 sources of the second edition. For the added 13 sources the locator and limits identify the edition and depth of inspection.
 
 Use the [English model description](model.md) to prepare a synthetic case. Run `python3 scripts/plan.py` to see decodability and conflict diagnostics. The planner takes no realized row. Never treat this report as a ticket, a signed owner decision or an instruction to call a tool.
+
+### Third edition
+
+Use [independent operation](partitions.md) with claims P01–P07 and sources S66–S71. The full set now has 71 sources and 34 typed claims. Query `python3 scripts/evidence.py P01` for the scope of the cut theorem and P05 for the finite graphs. The [placement and protocol JSON](../examples/partition-results.json) records every shortest violation trace, including the variant that refunds a possibly observed release. The [process JSON](../examples/process-results.json) captures local crash boundaries, a two-file control and preallocation. Each report summarizes synthetic executions. Distinguish a reservation from an admission and a remote effect.

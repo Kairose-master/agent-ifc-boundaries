@@ -149,16 +149,21 @@ class Profile:
                         break
         return tuple(edges)
 
-    def best(self, history: tuple[str, ...], jobs: tuple[str, ...]) -> tuple[str, ...]:
+    def best(self, history: tuple[str, ...], jobs: tuple[str, ...], *,
+             available: frozenset[str] | None = None) -> tuple[str, ...]:
         """Maximize public utility, then choose the lexicographically first ID tuple."""
         catalog = self.catalog()
         by_job = {t.name: t for t in self.tasks}
         require(self.safe(history) and len(set(jobs)) == len(jobs) and set(jobs) <= by_job.keys())
         require(set(jobs).isdisjoint(catalog[k][0].name for k in history))
+        if available is not None:
+            require(available <= catalog.keys() and set(jobs) <= {catalog[k][0].name for k in available})
         choices = []
         for job in sorted(jobs):
             task = by_job[job]
-            choices.append((None,) + tuple(v.name for v in task.options if decodes(v.values, task.required)))
+            choices.append((None,) + tuple(v.name for v in task.options
+                                             if (available is None or v.name in available)
+                                             and decodes(v.values, task.required)))
         winner = (0, ())
         for candidate in product(*choices):
             names = tuple(v for v in candidate if v is not None)
@@ -194,6 +199,16 @@ def rotate(path, profile: Profile, new_epoch: int):
         db.execute("UPDATE domain SET rev=rev+1, epoch=?", (new_epoch,))
 
 
+def offline_scope(db, profile, epoch, who):
+    """Read only host-provisioned limits. Absence is the original shared mode."""
+    site = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='site_scope'").fetchone()
+    if site is None:
+        return None
+    row = db.execute("SELECT tenant, root, epoch, views FROM site_scope WHERE id=1").fetchone()
+    require(row is not None and row[:3] == (who.tenant, profile.root, epoch))
+    return frozenset(json.loads(row[3]))
+
+
 def reserve(path, profile: Profile, who: Auth, revision: int, epoch: int, jobs: tuple[str, ...]):
     """Serialize the cross-room decision. Output is private to trusted services.
 
@@ -205,7 +220,8 @@ def reserve(path, profile: Profile, who: Auth, revision: int, epoch: int, jobs: 
         db.execute("BEGIN IMMEDIATE")
         require(snapshot(db, profile) == (revision, epoch))
         history = tuple(r[0] for r in db.execute("SELECT view FROM reservation ORDER BY rev, job"))
-        selected = profile.best(history, jobs)
+        limits = offline_scope(db, profile, epoch, who)
+        selected = profile.best(history, jobs, available=limits)
         catalog = profile.catalog()
         result = {}
         for name in selected:
@@ -237,6 +253,8 @@ class LocalBinding:
         _, epoch = snapshot(db, self.profile)
         row = db.execute("SELECT view,who,epoch FROM reservation WHERE nonce=?", (scope.nonce,)).fetchone()
         require(row is not None and row[1:] == (enc(asdict(a)), epoch))
+        limits = offline_scope(db, self.profile, epoch, a)
+        require(limits is None or row[0] in limits)
         task, view = self.profile.catalog()[row[0]]
         require(task.readers == (e.destination,) and 0 <= self.world < len(view.values))
         require(e.artifact == self.artifact(scope.nonce) and e.body == view.values[self.world].encode())

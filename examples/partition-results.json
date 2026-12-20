@@ -1,0 +1,219 @@
+{
+  "schedule": {
+    "placement": {
+      "east-slot": "site-A",
+      "west-slot": "site-B",
+      "copy-slot": "site-B"
+    },
+    "crossing": [
+      [
+        "copy-slot",
+        "east-slot"
+      ],
+      [
+        "east-slot",
+        "west-slot"
+      ]
+    ],
+    "first_bad_union": [
+      "copy-slot",
+      "east-slot"
+    ],
+    "offline": {
+      "kept": [
+        "copy-slot",
+        "west-slot"
+      ],
+      "withheld": [
+        "east-slot"
+      ],
+      "total_utility": 24,
+      "request_sets": 7
+    },
+    "central": {
+      "kept": [
+        "copy-slot",
+        "east-slot",
+        "west-slot"
+      ],
+      "withheld": [],
+      "total_utility": 33,
+      "request_sets": 7
+    }
+  },
+  "placement_census": {
+    "layouts": 164220,
+    "unsafe_layouts": 114972,
+    "safe_layouts": 49248,
+    "closed_form_safe": 49248,
+    "pair_only_predicted_safe": 49824,
+    "degrees_by_k": [
+      69,
+      39,
+      35,
+      39,
+      69
+    ],
+    "pair_only_false_negatives": 576,
+    "criterion_disagreements": 0
+  },
+  "graphs": {
+    "shared": {
+      "reachable_states": 40,
+      "transitions": 63,
+      "sites_with_some_effect": [
+        "east",
+        "west"
+      ],
+      "violating_states": {
+        "unsafe_reservation_union": 0,
+        "unaccounted_effect": 0,
+        "joint_disclosure": 0,
+        "stale_effect": 0,
+        "duplicate_effect": 0
+      },
+      "shortest_witness": {
+        "unsafe_reservation_union": null,
+        "unaccounted_effect": null,
+        "joint_disclosure": null,
+        "stale_effect": null,
+        "duplicate_effect": null
+      }
+    },
+    "preallocated": {
+      "reachable_states": 21,
+      "transitions": 32,
+      "sites_with_some_effect": [
+        "west"
+      ],
+      "violating_states": {
+        "unsafe_reservation_union": 0,
+        "unaccounted_effect": 0,
+        "joint_disclosure": 0,
+        "stale_effect": 0,
+        "duplicate_effect": 0
+      },
+      "shortest_witness": {
+        "unsafe_reservation_union": null,
+        "unaccounted_effect": null,
+        "joint_disclosure": null,
+        "stale_effect": null,
+        "duplicate_effect": null
+      }
+    },
+    "independent": {
+      "reachable_states": 245,
+      "transitions": 623,
+      "sites_with_some_effect": [
+        "east",
+        "west"
+      ],
+      "violating_states": {
+        "unsafe_reservation_union": 205,
+        "unaccounted_effect": 0,
+        "joint_disclosure": 80,
+        "stale_effect": 0,
+        "duplicate_effect": 0
+      },
+      "shortest_witness": {
+        "unsafe_reservation_union": [
+          "east.reserve",
+          "west.reserve"
+        ],
+        "unaccounted_effect": null,
+        "joint_disclosure": [
+          "east.reserve",
+          "east.apply_and_ack",
+          "west.reserve",
+          "west.apply_and_ack"
+        ],
+        "stale_effect": null,
+        "duplicate_effect": null
+      }
+    },
+    "refund_unknown": {
+      "reachable_states": 91,
+      "transitions": 142,
+      "sites_with_some_effect": [
+        "east",
+        "west"
+      ],
+      "violating_states": {
+        "unsafe_reservation_union": 0,
+        "unaccounted_effect": 55,
+        "joint_disclosure": 31,
+        "stale_effect": 0,
+        "duplicate_effect": 0
+      },
+      "shortest_witness": {
+        "unsafe_reservation_union": null,
+        "unaccounted_effect": [
+          "east.reserve",
+          "east.apply_lose_ack",
+          "east.abandon"
+        ],
+        "joint_disclosure": [
+          "east.reserve",
+          "east.apply_lose_ack",
+          "east.abandon",
+          "west.reserve",
+          "west.apply_and_ack"
+        ],
+        "stale_effect": null,
+        "duplicate_effect": null
+      }
+    },
+    "skip_epoch": {
+      "reachable_states": 46,
+      "transitions": 73,
+      "sites_with_some_effect": [
+        "east",
+        "west"
+      ],
+      "violating_states": {
+        "unsafe_reservation_union": 0,
+        "unaccounted_effect": 0,
+        "joint_disclosure": 0,
+        "stale_effect": 8,
+        "duplicate_effect": 0
+      },
+      "shortest_witness": {
+        "unsafe_reservation_union": null,
+        "unaccounted_effect": null,
+        "joint_disclosure": null,
+        "stale_effect": [
+          "east.reserve",
+          "roster.rotate",
+          "east.apply_and_ack"
+        ],
+        "duplicate_effect": null
+      }
+    },
+    "no_dedup": {
+      "reachable_states": 64,
+      "transitions": 103,
+      "sites_with_some_effect": [
+        "east",
+        "west"
+      ],
+      "violating_states": {
+        "unsafe_reservation_union": 0,
+        "unaccounted_effect": 0,
+        "joint_disclosure": 0,
+        "stale_effect": 0,
+        "duplicate_effect": 24
+      },
+      "shortest_witness": {
+        "unsafe_reservation_union": null,
+        "unaccounted_effect": null,
+        "joint_disclosure": null,
+        "stale_effect": null,
+        "duplicate_effect": [
+          "east.reserve",
+          "east.apply_lose_ack",
+          "east.apply_and_ack"
+        ]
+      }
+    }
+  }
+}

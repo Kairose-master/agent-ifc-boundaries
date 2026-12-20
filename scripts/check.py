@@ -25,7 +25,7 @@ index = {s["id"]: s for s in sources}
 quotes = rows("agents/excerpts.jsonl")
 claims = rows("agents/claims.jsonl")
 body, refs = read("paper/manuscript.ko.md").split("<!-- bibliography -->")
-verify(len(sources) == len(index) == 65, "sources")
+verify(len(sources) == len(index) == 71, "sources")
 verify(set(index) == set(re.findall(r"\[(S\d+)\]",body)), "paper source coverage")
 verify({x["source_id"] for x in quotes} == set(index) and len(quotes)==len(index), "excerpts")
 verify(len({c["id"] for c in claims}) == len(claims), "claim IDs")
@@ -106,4 +106,21 @@ verify(preview == json.loads(read("examples/joint-plan.json")), "stale batch pre
 verify(preview["selected"] == joint["schedule"]["batch"]["views"], "batch mismatch")
 verify(preview["minimal_required_answer_conflicts"] == joint["schedule"]["minimal_conflicts"], "conflicts")
 print("Finite profile, batch preview, complete triple census and combinatorial count match.")
+partition = json.loads(subprocess.check_output([sys.executable,"scripts/partition_experiment.py"],cwd=ROOT))
+verify(partition == json.loads(read("examples/partition-results.json")), "stale placement or protocol results")
+counts = partition["placement_census"]
+for key in ("layouts", "unsafe_layouts", "safe_layouts", "pair_only_predicted_safe", "pair_only_false_negatives"):
+    verify(format(counts[key], ",") in body, "missing placement result "+key)
+verify(counts["layouts"] == counts["unsafe_layouts"] + counts["safe_layouts"], "layout count")
+verify(counts["pair_only_false_negatives"] == 3*joint["census"]["false_accept_pair_only"], "layout misses")
+verify(counts["criterion_disagreements"] == 0 and counts["safe_layouts"] == counts["closed_form_safe"],
+       "independent placement counts")
+for mode, graph in partition["graphs"].items():
+    verify(f'{graph["reachable_states"]} · {graph["transitions"]}' in body, "graph count "+mode)
+    verify(any(graph["violating_states"].values()) == (mode not in {"shared","preallocated"}), "protocol "+mode)
+    for key, path in graph["shortest_witness"].items():
+        verify(bool(path) == bool(graph["violating_states"][key]), "missing witness")
+processes = json.loads(subprocess.check_output([sys.executable,"scripts/process_experiment.py"],cwd=ROOT))
+verify(processes == json.loads(read("examples/process-results.json")), "worker replay differs")
+print("Site layouts, six reachable-state graphs, witnesses and fresh subprocess runs reproduced.")
 subprocess.run([sys.executable,"-m","unittest","discover","-s","tests","-v"],cwd=ROOT,check=True)

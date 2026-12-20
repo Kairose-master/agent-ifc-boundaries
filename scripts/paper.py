@@ -37,8 +37,8 @@ def section(md):
 index = {s["id"]:s["url"] for s in sources}
 pages = [section(part.strip()) for part in paper.split("<!-- sheet -->")]
 nbody = len(pages)
-for i in range(0,len(sources),13):
-    chunk = sources[i:i+13]
+for i in range(0,len(sources),12):
+    chunk = sources[i:i+12]
     content = '<h1>참고문헌 <span class="range">'+chunk[0]["id"]+" &nbsp;–&nbsp; "+chunk[-1]["id"]+'</span></h1>'
     content += '<p class="refnote">각 항목은 확인한 원문으로 연결된다. 문헌별 근거와 적용 한계는 sources.jsonl에 수록했다.</p>'
     def ref(s):
@@ -50,7 +50,9 @@ def wrap(i,content):
               "GENERATION","GENERATION","GENERATION","PROVENANCE","PROVENANCE","EXECUTION","EXECUTION",
               "EXECUTION","ANALYSIS","RATTLE","EVALUATION","MESSAGING","RELATED WORK",
               "ARCHITECTURE","OBSERVATION MODEL","DECODABILITY","PLANNING","PROTOCOL",
-              "CONCURRENCY","ANALYSIS","JOINT EVALUATION","COUNTING ARGUMENT","RATTLE","DISCUSSION"]
+              "CONCURRENCY","ANALYSIS","JOINT EVALUATION","COUNTING ARGUMENT","RATTLE",
+              "PARTITION SAFETY","OFFLINE ALLOCATION","PLACEMENT CENSUS",
+              "PROTOCOL MODEL","COUNTEREXAMPLES","PROCESS FAILURES","DISCUSSION"]
     assert len(labels)==nbody
     label = labels[i] if i<len(labels) else 'REFERENCES'
     return (f'<article class="p{i+1} {"ref" if i>=nbody else ""}">'

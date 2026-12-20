@@ -1,0 +1,66 @@
+{
+  "environment": "local Python spawn, SQLite files, synthetic approvals and fixed clock",
+  "shared": {
+    "workers": 2,
+    "ledger_files": 1,
+    "reservations": 1,
+    "jointly_safe_to_materialize": true,
+    "actual_messages_sent": 0
+  },
+  "independent": {
+    "workers": 2,
+    "ledger_files": 2,
+    "reservations": 2,
+    "jointly_safe_to_materialize": false,
+    "actual_messages_sent": 0
+  },
+  "preallocated": {
+    "workers": 2,
+    "ledger_files": 2,
+    "reservations": 1,
+    "jointly_safe_to_materialize": true,
+    "actual_messages_sent": 0
+  },
+  "reservation_exit_before_commit": {
+    "reservations_after_exit": 0,
+    "west_can_reserve": true
+  },
+  "admission_exit_before_commit": {
+    "after_exit": {
+      "reservation": 1,
+      "spent": 0,
+      "audit": 0,
+      "evidence": 0
+    },
+    "same_request_retry": "admitted",
+    "after_retry": {
+      "reservation": 1,
+      "spent": 1,
+      "audit": 1,
+      "evidence": 1
+    }
+  },
+  "reservation_exit_after_commit": {
+    "reservations_after_exit": 1,
+    "west_can_reserve": false
+  },
+  "admission_exit_after_commit": {
+    "after_exit": {
+      "reservation": 1,
+      "spent": 1,
+      "audit": 1,
+      "evidence": 1
+    },
+    "same_request_retry": "denied",
+    "after_retry": {
+      "reservation": 1,
+      "spent": 1,
+      "audit": 1,
+      "evidence": 1
+    }
+  },
+  "rotation": {
+    "old_ticket": "denied",
+    "west_can_reserve": false
+  }
+}

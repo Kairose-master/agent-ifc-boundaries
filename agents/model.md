@@ -1,6 +1,6 @@
 # Release Planning under Joint Observation
 
-Use this note with §§9–13 of the Korean manuscript and claims J01–J08. It specifies a finite research model. Treat example utilities as public inputs for a synthetic batch. No CLI output conveys execution authority.
+Use this note with §§9–12 of the Korean manuscript and claims J01–J08. It specifies a finite research model. Treat example utilities as public inputs for a synthetic batch. No CLI output conveys execution authority.
 
 ## What the designer supplies
 
@@ -47,7 +47,7 @@ Run `python3 scripts/plan.py` to reproduce [the private diagnostic report](../ex
 
 The two database transactions serve different purposes. Reservation linearizes knowledge commitments across tasks. Admission binds a particular signed effect to one reservation. Further reservations do not invalidate older nonconflicting tickets. Rotation does. The implemented adapter covers one fixed mailbox and slot. The ledger stores **private** IDs and requester metadata in SQLite and assumes a trusted database administrator. It is neither a replicated log nor a public transparency service. Plan failures are not comprehensive signed audit events in this prototype.
 
-A new room member who can read backscroll needs a replay of historical **functions** under a new access model. A changed profile is rejected here. A production migration must conservatively transfer all exposure, fence stale writers, and guard against rollback. Concurrent domains cannot independently spend the same policy budget without coordination. No silent reset on policy change, new session, exposure deletion, delivery timeout or user revocation.
+A new room member who can read backscroll needs a replay of historical **functions** under a new access model. A changed profile is rejected here. A production migration must conservatively transfer all exposure, fence stale writers, and guard against rollback. Concurrent domains cannot independently spend the same policy budget without coordination. No silent reset on policy change, new session, exposure deletion, delivery timeout or user revocation. See [independent site placement](partitions.md) for the separate pre-service allocation experiment and its stronger assumptions.
 
 ## Files to verify
 
