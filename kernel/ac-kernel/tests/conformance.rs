@@ -183,3 +183,70 @@ fn aml_003_all_policy_presets_parity() {
     println!("AML-003 all-preset differential parity (B2,B3,A1..A5): {}/{}", pass, total);
     assert!(fails.is_empty(), "AML-003 all-preset parity failures: {:?}", fails);
 }
+
+fn load_aml_004() -> ac_kernel::json::Json {
+    let p = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../conformance/vectors/aml-004-vectors.json");
+    let raw = std::fs::read_to_string(&p)
+        .unwrap_or_else(|e| panic!("failed to read {}: {}", p.display(), e));
+    ac_kernel::json::parse(&raw).expect("valid JSON in aml-004-vectors.json")
+}
+
+#[test]
+fn aml_004_canonical_b3_parity_30_of_30() {
+    let doc = load_aml_004();
+    let vs = doc.get("vectors").and_then(|x| x.as_arr()).unwrap();
+    assert_eq!(vs.len(), 30, "expected 30 AML-004 vectors");
+    let b3 = ac_kernel::approval::approval_policy_from_preset(&preset("B3").unwrap());
+    let mut pass = 0;
+    let mut fails = Vec::new();
+    for v in vs {
+        let id = v.get("id").and_then(|x| x.as_str()).unwrap();
+        let req = ac_kernel::approval::request_from_json(v.get("input").unwrap());
+        let d = ac_kernel::approval::allow_approval_delivery(&req, &b3);
+        let exp = v.get("expected").unwrap().get("B3").unwrap();
+        let exp_allow = exp.get("allow").and_then(|x| x.as_bool()).unwrap();
+        let exp_code = exp.get("code").and_then(|x| x.as_str()).unwrap();
+        let derived = v.get("derived").unwrap();
+        let exp_distinct = derived.get("distinctApprovers").and_then(|x| x.as_f64()).unwrap() as usize;
+        if d.allow == exp_allow && d.code == exp_code && d.distinct_approvers == exp_distinct {
+            pass += 1;
+        } else {
+            fails.push(format!(
+                "{id}: got ({}, {}, distinct={}) expected ({exp_allow}, {exp_code}, distinct={exp_distinct})",
+                d.allow, d.code, d.distinct_approvers
+            ));
+        }
+    }
+    assert!(fails.is_empty(), "AML-004 B3 mismatches ({pass}/30):\n{}", fails.join("\n"));
+    assert_eq!(pass, 30);
+}
+
+#[test]
+fn aml_004_all_preset_parity_210_of_210() {
+    let doc = load_aml_004();
+    let vs = doc.get("vectors").and_then(|x| x.as_arr()).unwrap();
+    let presets = ["B2", "B3", "A1", "A2", "A3", "A4", "A5"];
+    let mut total = 0;
+    let mut fails = Vec::new();
+    for v in vs {
+        let id = v.get("id").and_then(|x| x.as_str()).unwrap();
+        let req = ac_kernel::approval::request_from_json(v.get("input").unwrap());
+        for p in presets {
+            let ap = ac_kernel::approval::approval_policy_from_preset(&preset(p).unwrap());
+            let d = ac_kernel::approval::allow_approval_delivery(&req, &ap);
+            let exp = v.get("expected").unwrap().get(p).unwrap();
+            let exp_allow = exp.get("allow").and_then(|x| x.as_bool()).unwrap();
+            let exp_code = exp.get("code").and_then(|x| x.as_str()).unwrap();
+            total += 1;
+            if d.allow != exp_allow || d.code != exp_code {
+                fails.push(format!(
+                    "{id}/{p}: got ({}, {}) expected ({exp_allow}, {exp_code})",
+                    d.allow, d.code
+                ));
+            }
+        }
+    }
+    assert!(fails.is_empty(), "AML-004 preset mismatches:\n{}", fails.join("\n"));
+    assert_eq!(total, 210);
+}

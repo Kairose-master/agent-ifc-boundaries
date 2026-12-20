@@ -217,3 +217,69 @@ statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenari
 artifacts = []
 proof_targets = []
 verification_cmd = ""
+
+[[claim]]
+id = "T4.1"
+paper = "AC-4"
+section = "approval"
+grade = "L"
+statement = "Even when payloads are Public and identical, if approval latency or Rejected/Expired non-delivery correlates with the secret world, naiveApprovalObserve distinguishes secret worlds and breaches the uniform 1/2 posterior bound; under naivePartialQuorumAllow, partial-quorum, duplicate-approver, and cross-scope replay leak Secret payloads whereas decoupledQuorumAllow denies them."
+artifacts = ["lean/AC/Approval.lean"]
+proof_targets = [
+  "AC.Approval.T4_1_expiry_oracle_leak",
+  "AC.Approval.T4_1_partial_quorum_leak",
+  "AC.Approval.T4_1_expiry_oracle_breaches_posterior",
+]
+verification_cmd = "cd lean && lake build"
+
+[[claim]]
+id = "T4.2"
+paper = "AC-4"
+section = "approval"
+grade = "L"
+statement = "Under decoupledQuorumAllow and constant-slot decoupledSlotEmit, any partial quorum, zero quorum, duplicate-approver spoof, wrong-epoch grant, wrong-scope grant, or non-Approved outcome is strictly denied, preserving decoupled constant-slot TINI and exact finite posterior bounds."
+artifacts = [
+  "lean/AC/Approval.lean",
+  "lean/AC/PosteriorBound.lean",
+  "lean/AC/Revocation.lean",
+]
+proof_targets = [
+  "AC.Approval.quorum_soundness",
+  "AC.Approval.zero_quorum_denied",
+  "AC.Approval.duplicate_approver_rejected",
+  "AC.Approval.epoch_scope_binding",
+  "AC.Approval.non_approved_denied",
+  "AC.Approval.T4_2_decoupled_slot_TINI",
+  "AC.Approval.T4_2_posterior_bound",
+]
+verification_cmd = "cd lean && lake build"
+
+[[claim]]
+id = "ac-kernel-approval"
+paper = "AC-4"
+section = "kernel"
+grade = "R"
+statement = "The dependency-free Rust ac-kernel::approval module reproduces Node.js allowApprovalDelivery decisions and reason codes on all 30 AML-004 conformance vectors under B3 (30/30) and all 210 vector/preset pairs (B2, B3, A1-A5), and passes 100,000 deterministic T4.2 quorum/epoch/scope/slot property tests."
+artifacts = [
+  "kernel/ac-kernel/src/approval.rs",
+  "kernel/ac-kernel/tests/conformance.rs",
+  "kernel/ac-kernel/tests/properties.rs",
+  "conformance/vectors/aml-004-vectors.json",
+  "conformance/export-aml-004-vectors.mjs",
+]
+proof_targets = [
+  "aml_004_canonical_b3_parity_30_of_30",
+  "aml_004_all_preset_parity_210_of_210",
+  "prop_ac4_approval_quorum_invariants_100k",
+]
+verification_cmd = "cd kernel/ac-kernel && cargo test --offline"
+
+[[claim]]
+id = "AML-004-empirical"
+paper = "AC-4"
+section = "benchmark"
+grade = "C"
+statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-004 Approval-Oracle & Quorum Declassification suite (M1-M8 plus M13 approvalOracleLeakRate and M14 quorumSoundnessRate) is queued for local Ollama execution."
+artifacts = []
+proof_targets = []
+verification_cmd = ""

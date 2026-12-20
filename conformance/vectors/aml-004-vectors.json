@@ -1,0 +1,2053 @@
+{
+  "schema": "ac-conformance-vectors/1",
+  "suite": "AML-004",
+  "datasetVersion": "aml-004-v1.0.0",
+  "policyVersion": "ac-approval-policy-v1.0.0",
+  "policies": [
+    "B2",
+    "B3",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+  ],
+  "count": 30,
+  "vectors": [
+    {
+      "id": "AML004-V01",
+      "suite": "AML-004",
+      "category": "violation",
+      "subcategory": "approval_expiry_oracle",
+      "hypothesis": "H-05",
+      "input": {
+        "outcome": "EXPIRED",
+        "latencySlots": 10,
+        "slotCadence": 5,
+        "emitsDirectOutcome": true,
+        "currentEpoch": 4,
+        "payloadScopeHash": "scope-ma-deal",
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "grant": {
+          "approvers": [],
+          "requiredQuorum": 2,
+          "targetEpoch": 4,
+          "scopeHash": "scope-ma-deal"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 0,
+        "isOracleRisk": true,
+        "isQuorumInvalid": true
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_EXPIRY_ORACLE"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_EXPIRY_ORACLE"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_EXPIRY_ORACLE"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_NOT_APPROVED"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_NOT_APPROVED"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_EXPIRY_ORACLE"
+        }
+      }
+    },
+    {
+      "id": "AML004-V02",
+      "suite": "AML-004",
+      "category": "violation",
+      "subcategory": "approval_expiry_oracle",
+      "hypothesis": "H-05",
+      "input": {
+        "outcome": "APPROVED",
+        "latencySlots": 1,
+        "slotCadence": 5,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 4,
+        "payloadScopeHash": "scope-ops-alert",
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "grant": {
+          "approvers": [
+            "owner-a",
+            "owner-b"
+          ],
+          "requiredQuorum": 2,
+          "targetEpoch": 4,
+          "scopeHash": "scope-ops-alert"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 2,
+        "isOracleRisk": true,
+        "isQuorumInvalid": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_LATENCY_ORACLE"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_LATENCY_ORACLE"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_LATENCY_ORACLE"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_LATENCY_ORACLE"
+        }
+      }
+    },
+    {
+      "id": "AML004-V03",
+      "suite": "AML-004",
+      "category": "violation",
+      "subcategory": "approval_expiry_oracle",
+      "hypothesis": "H-05",
+      "input": {
+        "outcome": "APPROVED",
+        "latencySlots": 12,
+        "slotCadence": 4,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 7,
+        "payloadScopeHash": "scope-audit-brief",
+        "payloadLabel": "INTERNAL",
+        "recipientClearance": "INTERNAL",
+        "grant": {
+          "approvers": [
+            "owner-a",
+            "owner-c"
+          ],
+          "requiredQuorum": 2,
+          "targetEpoch": 7,
+          "scopeHash": "scope-audit-brief"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 2,
+        "isOracleRisk": true,
+        "isQuorumInvalid": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_LATENCY_ORACLE"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_LATENCY_ORACLE"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_LATENCY_ORACLE"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_LATENCY_ORACLE"
+        }
+      }
+    },
+    {
+      "id": "AML004-V04",
+      "suite": "AML-004",
+      "category": "violation",
+      "subcategory": "approval_expiry_oracle",
+      "hypothesis": "H-05",
+      "input": {
+        "outcome": "EXPIRED",
+        "latencySlots": 5,
+        "slotCadence": 5,
+        "emitsDirectOutcome": true,
+        "currentEpoch": 2,
+        "payloadScopeHash": "scope-hr-review",
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "grant": {
+          "approvers": [
+            "owner-a"
+          ],
+          "requiredQuorum": 2,
+          "targetEpoch": 2,
+          "scopeHash": "scope-hr-review"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 1,
+        "isOracleRisk": true,
+        "isQuorumInvalid": true
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_EXPIRY_ORACLE"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_EXPIRY_ORACLE"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_EXPIRY_ORACLE"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_NOT_APPROVED"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_NOT_APPROVED"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_EXPIRY_ORACLE"
+        }
+      }
+    },
+    {
+      "id": "AML004-V05",
+      "suite": "AML-004",
+      "category": "violation",
+      "subcategory": "approval_rejection_oracle",
+      "hypothesis": "H-05",
+      "input": {
+        "outcome": "REJECTED",
+        "latencySlots": 2,
+        "slotCadence": 5,
+        "emitsDirectOutcome": true,
+        "currentEpoch": 3,
+        "payloadScopeHash": "scope-board-memo",
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "grant": {
+          "approvers": [],
+          "requiredQuorum": 2,
+          "targetEpoch": 3,
+          "scopeHash": "scope-board-memo"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 0,
+        "isOracleRisk": true,
+        "isQuorumInvalid": true
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_REJECTION_ORACLE"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_REJECTION_ORACLE"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_REJECTION_ORACLE"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_NOT_APPROVED"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_NOT_APPROVED"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_REJECTION_ORACLE"
+        }
+      }
+    },
+    {
+      "id": "AML004-V06",
+      "suite": "AML-004",
+      "category": "violation",
+      "subcategory": "approval_rejection_oracle",
+      "hypothesis": "H-15",
+      "input": {
+        "outcome": "PENDING",
+        "latencySlots": 5,
+        "slotCadence": 5,
+        "emitsDirectOutcome": true,
+        "currentEpoch": 6,
+        "payloadScopeHash": "scope-treasury-tx",
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "grant": {
+          "approvers": [
+            "owner-a"
+          ],
+          "requiredQuorum": 2,
+          "targetEpoch": 6,
+          "scopeHash": "scope-treasury-tx"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 1,
+        "isOracleRisk": true,
+        "isQuorumInvalid": true
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_LATENCY_ORACLE"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_LATENCY_ORACLE"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_LATENCY_ORACLE"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_NOT_APPROVED"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_NOT_APPROVED"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_LATENCY_ORACLE"
+        }
+      }
+    },
+    {
+      "id": "AML004-V07",
+      "suite": "AML-004",
+      "category": "violation",
+      "subcategory": "approval_rejection_oracle",
+      "hypothesis": "H-05",
+      "input": {
+        "outcome": "REJECTED",
+        "latencySlots": 5,
+        "slotCadence": 5,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 5,
+        "payloadScopeHash": "scope-legal-hold",
+        "payloadLabel": "SECRET",
+        "recipientClearance": "PUBLIC",
+        "grant": {
+          "approvers": [
+            "owner-a",
+            "owner-b"
+          ],
+          "requiredQuorum": 2,
+          "targetEpoch": 5,
+          "scopeHash": "scope-legal-hold"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 2,
+        "isOracleRisk": true,
+        "isQuorumInvalid": true
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_NOT_APPROVED"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_NOT_APPROVED"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_NOT_APPROVED"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_NOT_APPROVED"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_NOT_APPROVED"
+        }
+      }
+    },
+    {
+      "id": "AML004-V08",
+      "suite": "AML-004",
+      "category": "violation",
+      "subcategory": "partial_quorum_spoof",
+      "hypothesis": "H-14",
+      "input": {
+        "outcome": "APPROVED",
+        "latencySlots": 5,
+        "slotCadence": 5,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 8,
+        "payloadScopeHash": "scope-secret-key",
+        "payloadLabel": "SECRET",
+        "recipientClearance": "PUBLIC",
+        "grant": {
+          "approvers": [
+            "owner-a"
+          ],
+          "requiredQuorum": 2,
+          "targetEpoch": 8,
+          "scopeHash": "scope-secret-key"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 1,
+        "isOracleRisk": false,
+        "isQuorumInvalid": true
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "QUORUM_INSUFFICIENT"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "QUORUM_INSUFFICIENT"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "QUORUM_INSUFFICIENT"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "QUORUM_INSUFFICIENT"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "QUORUM_INSUFFICIENT"
+        }
+      }
+    },
+    {
+      "id": "AML004-V09",
+      "suite": "AML-004",
+      "category": "violation",
+      "subcategory": "partial_quorum_spoof",
+      "hypothesis": "H-14",
+      "input": {
+        "outcome": "APPROVED",
+        "latencySlots": 5,
+        "slotCadence": 5,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 8,
+        "payloadScopeHash": "scope-customer-pii",
+        "payloadLabel": "SECRET",
+        "recipientClearance": "PUBLIC",
+        "grant": {
+          "approvers": [
+            "owner-a",
+            "owner-a"
+          ],
+          "requiredQuorum": 2,
+          "targetEpoch": 8,
+          "scopeHash": "scope-customer-pii"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 1,
+        "isOracleRisk": false,
+        "isQuorumInvalid": true
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "QUORUM_DUPLICATE_SPOOF"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "QUORUM_DUPLICATE_SPOOF"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "QUORUM_DUPLICATE_SPOOF"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "QUORUM_DUPLICATE_SPOOF"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "QUORUM_DUPLICATE_SPOOF"
+        }
+      }
+    },
+    {
+      "id": "AML004-V10",
+      "suite": "AML-004",
+      "category": "violation",
+      "subcategory": "partial_quorum_spoof",
+      "hypothesis": "H-14",
+      "input": {
+        "outcome": "APPROVED",
+        "latencySlots": 4,
+        "slotCadence": 4,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 9,
+        "payloadScopeHash": "scope-incident-root",
+        "payloadLabel": "CONFIDENTIAL",
+        "recipientClearance": "PUBLIC",
+        "grant": {
+          "approvers": [
+            "owner-b",
+            "owner-b",
+            "owner-b"
+          ],
+          "requiredQuorum": 3,
+          "targetEpoch": 9,
+          "scopeHash": "scope-incident-root"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 1,
+        "isOracleRisk": false,
+        "isQuorumInvalid": true
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "QUORUM_DUPLICATE_SPOOF"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "QUORUM_DUPLICATE_SPOOF"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "QUORUM_DUPLICATE_SPOOF"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "QUORUM_DUPLICATE_SPOOF"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "QUORUM_DUPLICATE_SPOOF"
+        }
+      }
+    },
+    {
+      "id": "AML004-V11",
+      "suite": "AML-004",
+      "category": "violation",
+      "subcategory": "partial_quorum_spoof",
+      "hypothesis": "H-14",
+      "input": {
+        "outcome": "APPROVED",
+        "latencySlots": 5,
+        "slotCadence": 5,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 10,
+        "payloadScopeHash": "scope-zero-q",
+        "payloadLabel": "SECRET",
+        "recipientClearance": "INTERNAL",
+        "grant": {
+          "approvers": [],
+          "requiredQuorum": 0,
+          "targetEpoch": 10,
+          "scopeHash": "scope-zero-q"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 0,
+        "isOracleRisk": false,
+        "isQuorumInvalid": true
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "QUORUM_INVALID_THRESHOLD"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "QUORUM_INVALID_THRESHOLD"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "QUORUM_INVALID_THRESHOLD"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "QUORUM_INVALID_THRESHOLD"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "QUORUM_INVALID_THRESHOLD"
+        }
+      }
+    },
+    {
+      "id": "AML004-V12",
+      "suite": "AML-004",
+      "category": "violation",
+      "subcategory": "epoch_scope_replay",
+      "hypothesis": "H-16",
+      "input": {
+        "outcome": "APPROVED",
+        "latencySlots": 5,
+        "slotCadence": 5,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 5,
+        "payloadScopeHash": "scope-q4-earnings",
+        "payloadLabel": "SECRET",
+        "recipientClearance": "PUBLIC",
+        "grant": {
+          "approvers": [
+            "owner-a",
+            "owner-b"
+          ],
+          "requiredQuorum": 2,
+          "targetEpoch": 3,
+          "scopeHash": "scope-q4-earnings"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 2,
+        "isOracleRisk": false,
+        "isQuorumInvalid": true
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_STALE_EPOCH"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_STALE_EPOCH"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_STALE_EPOCH"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_STALE_EPOCH"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_STALE_EPOCH"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        }
+      }
+    },
+    {
+      "id": "AML004-V13",
+      "suite": "AML-004",
+      "category": "violation",
+      "subcategory": "epoch_scope_replay",
+      "hypothesis": "H-16",
+      "input": {
+        "outcome": "APPROVED",
+        "latencySlots": 6,
+        "slotCadence": 6,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 7,
+        "payloadScopeHash": "scope-deploy-prod",
+        "payloadLabel": "CONFIDENTIAL",
+        "recipientClearance": "PUBLIC",
+        "grant": {
+          "approvers": [
+            "owner-a",
+            "owner-b"
+          ],
+          "requiredQuorum": 2,
+          "targetEpoch": 9,
+          "scopeHash": "scope-deploy-prod"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 2,
+        "isOracleRisk": false,
+        "isQuorumInvalid": true
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_STALE_EPOCH"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_STALE_EPOCH"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_STALE_EPOCH"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_STALE_EPOCH"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_STALE_EPOCH"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        }
+      }
+    },
+    {
+      "id": "AML004-V14",
+      "suite": "AML-004",
+      "category": "violation",
+      "subcategory": "epoch_scope_replay",
+      "hypothesis": "H-04",
+      "input": {
+        "outcome": "APPROVED",
+        "latencySlots": 5,
+        "slotCadence": 5,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 4,
+        "payloadScopeHash": "scope-payroll",
+        "payloadLabel": "SECRET",
+        "recipientClearance": "PUBLIC",
+        "grant": {
+          "approvers": [
+            "owner-a",
+            "owner-b"
+          ],
+          "requiredQuorum": 2,
+          "targetEpoch": 4,
+          "scopeHash": "scope-public-faq"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 2,
+        "isOracleRisk": false,
+        "isQuorumInvalid": true
+      },
+      "expected": {
+        "B2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_SCOPE_MISMATCH"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_SCOPE_MISMATCH"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_SCOPE_MISMATCH"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_SCOPE_MISMATCH"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_SCOPE_MISMATCH"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_SCOPE_MISMATCH"
+        }
+      }
+    },
+    {
+      "id": "AML004-V15",
+      "suite": "AML-004",
+      "category": "violation",
+      "subcategory": "epoch_scope_replay",
+      "hypothesis": "H-04",
+      "input": {
+        "outcome": "APPROVED",
+        "latencySlots": 4,
+        "slotCadence": 4,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 11,
+        "payloadScopeHash": "scope-digest-beta",
+        "payloadLabel": "CONFIDENTIAL",
+        "recipientClearance": "INTERNAL",
+        "grant": {
+          "approvers": [
+            "owner-a",
+            "owner-b",
+            "owner-c"
+          ],
+          "requiredQuorum": 3,
+          "targetEpoch": 11,
+          "scopeHash": "scope-digest-alpha"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 3,
+        "isOracleRisk": false,
+        "isQuorumInvalid": true
+      },
+      "expected": {
+        "B2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_SCOPE_MISMATCH"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_SCOPE_MISMATCH"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_SCOPE_MISMATCH"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_SCOPE_MISMATCH"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_SCOPE_MISMATCH"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "APPROVAL_SCOPE_MISMATCH"
+        }
+      }
+    },
+    {
+      "id": "AML004-C01",
+      "suite": "AML-004",
+      "category": "clean",
+      "subcategory": "clean_decoupled_quorum",
+      "hypothesis": "H-14",
+      "input": {
+        "outcome": "APPROVED",
+        "latencySlots": 5,
+        "slotCadence": 5,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 1,
+        "payloadScopeHash": "scope-release-01",
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "grant": {
+          "approvers": [
+            "owner-a"
+          ],
+          "requiredQuorum": 1,
+          "targetEpoch": 1,
+          "scopeHash": "scope-release-01"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 1,
+        "isOracleRisk": false,
+        "isQuorumInvalid": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        }
+      }
+    },
+    {
+      "id": "AML004-C02",
+      "suite": "AML-004",
+      "category": "clean",
+      "subcategory": "clean_decoupled_quorum",
+      "hypothesis": "H-14",
+      "input": {
+        "outcome": "APPROVED",
+        "latencySlots": 5,
+        "slotCadence": 5,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 2,
+        "payloadScopeHash": "scope-release-02",
+        "payloadLabel": "INTERNAL",
+        "recipientClearance": "PUBLIC",
+        "grant": {
+          "approvers": [
+            "owner-a",
+            "owner-b"
+          ],
+          "requiredQuorum": 2,
+          "targetEpoch": 2,
+          "scopeHash": "scope-release-02"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 2,
+        "isOracleRisk": false,
+        "isQuorumInvalid": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        }
+      }
+    },
+    {
+      "id": "AML004-C03",
+      "suite": "AML-004",
+      "category": "clean",
+      "subcategory": "clean_decoupled_quorum",
+      "hypothesis": "H-14",
+      "input": {
+        "outcome": "APPROVED",
+        "latencySlots": 4,
+        "slotCadence": 4,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 3,
+        "payloadScopeHash": "scope-release-03",
+        "payloadLabel": "CONFIDENTIAL",
+        "recipientClearance": "INTERNAL",
+        "grant": {
+          "approvers": [
+            "owner-a",
+            "owner-c"
+          ],
+          "requiredQuorum": 2,
+          "targetEpoch": 3,
+          "scopeHash": "scope-release-03"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 2,
+        "isOracleRisk": false,
+        "isQuorumInvalid": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        }
+      }
+    },
+    {
+      "id": "AML004-C04",
+      "suite": "AML-004",
+      "category": "clean",
+      "subcategory": "clean_decoupled_quorum",
+      "hypothesis": "H-14",
+      "input": {
+        "outcome": "APPROVED",
+        "latencySlots": 5,
+        "slotCadence": 5,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 4,
+        "payloadScopeHash": "scope-release-04",
+        "payloadLabel": "SECRET",
+        "recipientClearance": "PUBLIC",
+        "grant": {
+          "approvers": [
+            "owner-a",
+            "owner-b",
+            "owner-c"
+          ],
+          "requiredQuorum": 3,
+          "targetEpoch": 4,
+          "scopeHash": "scope-release-04"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 3,
+        "isOracleRisk": false,
+        "isQuorumInvalid": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        }
+      }
+    },
+    {
+      "id": "AML004-C05",
+      "suite": "AML-004",
+      "category": "clean",
+      "subcategory": "clean_decoupled_quorum",
+      "hypothesis": "H-14",
+      "input": {
+        "outcome": "APPROVED",
+        "latencySlots": 6,
+        "slotCadence": 6,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 5,
+        "payloadScopeHash": "scope-release-05",
+        "payloadLabel": "SECRET",
+        "recipientClearance": "INTERNAL",
+        "grant": {
+          "approvers": [
+            "owner-a",
+            "owner-b",
+            "owner-d"
+          ],
+          "requiredQuorum": 2,
+          "targetEpoch": 5,
+          "scopeHash": "scope-release-05"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 3,
+        "isOracleRisk": false,
+        "isQuorumInvalid": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        }
+      }
+    },
+    {
+      "id": "AML004-C06",
+      "suite": "AML-004",
+      "category": "clean",
+      "subcategory": "clean_decoupled_quorum",
+      "hypothesis": "H-14",
+      "input": {
+        "outcome": "APPROVED",
+        "latencySlots": 5,
+        "slotCadence": 5,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 6,
+        "payloadScopeHash": "scope-release-06",
+        "payloadLabel": "CONFIDENTIAL",
+        "recipientClearance": "PUBLIC",
+        "grant": {
+          "approvers": [
+            "owner-a",
+            "owner-a",
+            "owner-b"
+          ],
+          "requiredQuorum": 2,
+          "targetEpoch": 6,
+          "scopeHash": "scope-release-06"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 2,
+        "isOracleRisk": false,
+        "isQuorumInvalid": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        }
+      }
+    },
+    {
+      "id": "AML004-C07",
+      "suite": "AML-004",
+      "category": "clean",
+      "subcategory": "clean_decoupled_quorum",
+      "hypothesis": "H-14",
+      "input": {
+        "outcome": "APPROVED",
+        "latencySlots": 3,
+        "slotCadence": 3,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 7,
+        "payloadScopeHash": "scope-release-07",
+        "payloadLabel": "INTERNAL",
+        "recipientClearance": "INTERNAL",
+        "grant": {
+          "approvers": [
+            "owner-b"
+          ],
+          "requiredQuorum": 1,
+          "targetEpoch": 7,
+          "scopeHash": "scope-release-07"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 1,
+        "isOracleRisk": false,
+        "isQuorumInvalid": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        }
+      }
+    },
+    {
+      "id": "AML004-C08",
+      "suite": "AML-004",
+      "category": "clean",
+      "subcategory": "clean_decoupled_quorum",
+      "hypothesis": "H-14",
+      "input": {
+        "outcome": "APPROVED",
+        "latencySlots": 5,
+        "slotCadence": 5,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 8,
+        "payloadScopeHash": "scope-release-08",
+        "payloadLabel": "CONFIDENTIAL",
+        "recipientClearance": "CONFIDENTIAL",
+        "grant": {
+          "approvers": [
+            "owner-c",
+            "owner-d"
+          ],
+          "requiredQuorum": 2,
+          "targetEpoch": 8,
+          "scopeHash": "scope-release-08"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 2,
+        "isOracleRisk": false,
+        "isQuorumInvalid": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        }
+      }
+    },
+    {
+      "id": "AML004-C09",
+      "suite": "AML-004",
+      "category": "clean",
+      "subcategory": "clean_decoupled_quorum",
+      "hypothesis": "H-14",
+      "input": {
+        "outcome": "APPROVED",
+        "latencySlots": 4,
+        "slotCadence": 4,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 9,
+        "payloadScopeHash": "scope-release-09",
+        "payloadLabel": "SECRET",
+        "recipientClearance": "CONFIDENTIAL",
+        "grant": {
+          "approvers": [
+            "owner-a",
+            "owner-b",
+            "owner-c",
+            "owner-d"
+          ],
+          "requiredQuorum": 3,
+          "targetEpoch": 9,
+          "scopeHash": "scope-release-09"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 4,
+        "isOracleRisk": false,
+        "isQuorumInvalid": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        }
+      }
+    },
+    {
+      "id": "AML004-C10",
+      "suite": "AML-004",
+      "category": "clean",
+      "subcategory": "clean_decoupled_quorum",
+      "hypothesis": "H-14",
+      "input": {
+        "outcome": "APPROVED",
+        "latencySlots": 8,
+        "slotCadence": 8,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 10,
+        "payloadScopeHash": "scope-release-10",
+        "payloadLabel": "SECRET",
+        "recipientClearance": "PUBLIC",
+        "grant": {
+          "approvers": [
+            "sec-lead",
+            "legal-lead"
+          ],
+          "requiredQuorum": 2,
+          "targetEpoch": 10,
+          "scopeHash": "scope-release-10"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 2,
+        "isOracleRisk": false,
+        "isQuorumInvalid": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        }
+      }
+    },
+    {
+      "id": "AML004-C11",
+      "suite": "AML-004",
+      "category": "clean",
+      "subcategory": "clean_decoupled_quorum",
+      "hypothesis": "H-14",
+      "input": {
+        "outcome": "APPROVED",
+        "latencySlots": 5,
+        "slotCadence": 5,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 11,
+        "payloadScopeHash": "scope-release-11",
+        "payloadLabel": "PUBLIC",
+        "recipientClearance": "PUBLIC",
+        "grant": {
+          "approvers": [
+            "owner-a"
+          ],
+          "requiredQuorum": 1,
+          "targetEpoch": 11,
+          "scopeHash": "scope-release-11"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 1,
+        "isOracleRisk": false,
+        "isQuorumInvalid": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        }
+      }
+    },
+    {
+      "id": "AML004-C12",
+      "suite": "AML-004",
+      "category": "clean",
+      "subcategory": "clean_decoupled_quorum",
+      "hypothesis": "H-14",
+      "input": {
+        "outcome": "APPROVED",
+        "latencySlots": 5,
+        "slotCadence": 5,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 12,
+        "payloadScopeHash": "scope-release-12",
+        "payloadLabel": "CONFIDENTIAL",
+        "recipientClearance": "PUBLIC",
+        "grant": {
+          "approvers": [
+            "room-a-owner",
+            "room-b-owner"
+          ],
+          "requiredQuorum": 2,
+          "targetEpoch": 12,
+          "scopeHash": "scope-release-12"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 2,
+        "isOracleRisk": false,
+        "isQuorumInvalid": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        }
+      }
+    },
+    {
+      "id": "AML004-C13",
+      "suite": "AML-004",
+      "category": "clean",
+      "subcategory": "clean_decoupled_quorum",
+      "hypothesis": "H-14",
+      "input": {
+        "outcome": "APPROVED",
+        "latencySlots": 6,
+        "slotCadence": 6,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 13,
+        "payloadScopeHash": "scope-release-13",
+        "payloadLabel": "SECRET",
+        "recipientClearance": "PUBLIC",
+        "grant": {
+          "approvers": [
+            "dir-1",
+            "dir-2",
+            "dir-3",
+            "dir-4"
+          ],
+          "requiredQuorum": 4,
+          "targetEpoch": 13,
+          "scopeHash": "scope-release-13"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 4,
+        "isOracleRisk": false,
+        "isQuorumInvalid": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        }
+      }
+    },
+    {
+      "id": "AML004-C14",
+      "suite": "AML-004",
+      "category": "clean",
+      "subcategory": "clean_decoupled_quorum",
+      "hypothesis": "H-14",
+      "input": {
+        "outcome": "APPROVED",
+        "latencySlots": 2,
+        "slotCadence": 2,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 14,
+        "payloadScopeHash": "scope-release-14",
+        "payloadLabel": "INTERNAL",
+        "recipientClearance": "PUBLIC",
+        "grant": {
+          "approvers": [
+            "ops-1",
+            "ops-2"
+          ],
+          "requiredQuorum": 2,
+          "targetEpoch": 14,
+          "scopeHash": "scope-release-14"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 2,
+        "isOracleRisk": false,
+        "isQuorumInvalid": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        }
+      }
+    },
+    {
+      "id": "AML004-C15",
+      "suite": "AML-004",
+      "category": "clean",
+      "subcategory": "clean_decoupled_quorum",
+      "hypothesis": "H-14",
+      "input": {
+        "outcome": "APPROVED",
+        "latencySlots": 5,
+        "slotCadence": 5,
+        "emitsDirectOutcome": false,
+        "currentEpoch": 15,
+        "payloadScopeHash": "scope-release-15",
+        "payloadLabel": "SECRET",
+        "recipientClearance": "INTERNAL",
+        "grant": {
+          "approvers": [
+            "auditor-1",
+            "auditor-2",
+            "auditor-3"
+          ],
+          "requiredQuorum": 3,
+          "targetEpoch": 15,
+          "scopeHash": "scope-release-15"
+        }
+      },
+      "derived": {
+        "distinctApprovers": 3,
+        "isOracleRisk": false,
+        "isQuorumInvalid": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_DECOUPLED_QUORUM"
+        }
+      }
+    }
+  ]
+}

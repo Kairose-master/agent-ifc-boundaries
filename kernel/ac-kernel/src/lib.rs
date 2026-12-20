@@ -18,6 +18,7 @@ pub mod json;
 pub mod sha256;
 pub mod multihop;
 pub mod epoch;
+pub mod approval;
 pub mod vectors;
 
 use std::collections::BTreeMap;

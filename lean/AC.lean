@@ -5,3 +5,4 @@ import AC.Noninterference
 import AC.PosteriorBound
 import AC.MultiHop
 import AC.Revocation
+import AC.Approval

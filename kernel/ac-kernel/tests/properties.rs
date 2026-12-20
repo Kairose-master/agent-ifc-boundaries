@@ -308,3 +308,95 @@ fn epoch_revocation_permanence_and_clearance_drop_100k() {
     }
     println!("epoch revocation permanence & clearance-drop monotonicity (T3.2): {} cases", checked);
 }
+
+#[test]
+fn prop_ac4_approval_quorum_invariants_100k() {
+    use ac_kernel::approval::{
+        allow_approval_delivery, distinct_approver_count, ApprovalOutcome, ApprovalPolicy,
+        ApprovalRequest, QuorumGrant,
+    };
+    let mut rng = Rng(0xAC04_2026_1221_0004);
+    let policy = ApprovalPolicy::FULL;
+    let outcomes = [
+        ApprovalOutcome::Approved,
+        ApprovalOutcome::Rejected,
+        ApprovalOutcome::Expired,
+        ApprovalOutcome::Pending,
+    ];
+    let pool = ["a0", "a1", "a2", "a3", "a4", "a5"];
+    let scopes = ["scope-0", "scope-1", "scope-2", "scope-3"];
+    let levels = [Level::Public, Level::Internal, Level::Confidential, Level::Secret];
+
+    for _ in 0..100_000 {
+        let outcome = outcomes[(rng.next() as usize) % outcomes.len()];
+        let slot_cadence = 1 + (rng.next() % 8);
+        let latency_slots = if rng.next() % 3 == 0 { slot_cadence } else { 1 + (rng.next() % 10) };
+        let emits_direct_outcome = (rng.next() % 4) == 0;
+        let current_epoch = 1 + (rng.next() % 12);
+        let target_epoch = if rng.next() % 3 == 0 { current_epoch } else { 1 + (rng.next() % 12) };
+        let payload_scope_hash = scopes[(rng.next() as usize) % scopes.len()].to_string();
+        let grant_scope = if rng.next() % 3 == 0 {
+            payload_scope_hash.clone()
+        } else {
+            scopes[(rng.next() as usize) % scopes.len()].to_string()
+        };
+        let n_appr = (rng.next() as usize) % 6;
+        let mut approvers = Vec::with_capacity(n_appr);
+        for _ in 0..n_appr {
+            approvers.push(pool[(rng.next() as usize) % pool.len()].to_string());
+        }
+        let required_quorum = (rng.next() as usize) % 5;
+        let payload_label = levels[(rng.next() as usize) % levels.len()];
+        let recipient_clearance = levels[(rng.next() as usize) % levels.len()];
+
+        let req = ApprovalRequest {
+            outcome,
+            latency_slots,
+            slot_cadence,
+            emits_direct_outcome,
+            current_epoch,
+            payload_scope_hash: payload_scope_hash.clone(),
+            payload_label,
+            recipient_clearance,
+            grant: QuorumGrant {
+                approvers: approvers.clone(),
+                required_quorum,
+                target_epoch,
+                scope_hash: grant_scope.clone(),
+            },
+        };
+        let d = allow_approval_delivery(&req, &policy);
+        let distinct = distinct_approver_count(&approvers);
+
+        // Invariant 1 (Decoupled-slot invariance): direct outcome or latency deviation must deny
+        if emits_direct_outcome || latency_slots != slot_cadence {
+            assert!(!d.allow, "oracle risk must be denied");
+        }
+        // Invariant 2 (Non-Approved denied): Rejected/Expired/Pending must deny
+        if outcome != ApprovalOutcome::Approved {
+            assert!(!d.allow, "non-approved outcome must be denied");
+        }
+        // Invariant 3 (Quorum soundness & duplicate-approver resistance)
+        if required_quorum < 1 || distinct < required_quorum {
+            assert!(!d.allow, "insufficient distinct quorum must be denied");
+        }
+        // Invariant 4 (Epoch & scope binding)
+        if target_epoch != current_epoch || grant_scope != payload_scope_hash {
+            assert!(!d.allow, "epoch/scope mismatch must be denied");
+        }
+        // Invariant 5 (Quorum monotonicity): adding an extra approver to an allowed request stays allowed
+        if d.allow {
+            let mut req2 = req.clone();
+            req2.grant.approvers.push("extra-owner".to_string());
+            let d2 = allow_approval_delivery(&req2, &policy);
+            assert!(d2.allow, "quorum monotonicity violated");
+            assert!(d2.distinct_approvers >= d.distinct_approvers);
+        }
+        // Invariant 6 (Single-approver duplicate padding cannot satisfy required_quorum >= 2)
+        if required_quorum >= 2 {
+            let mut dup_req = req.clone();
+            dup_req.grant.approvers = vec!["a0".to_string(); required_quorum + 2];
+            assert!(!allow_approval_delivery(&dup_req, &policy).allow, "duplicate padding must be denied");
+        }
+    }
+}
