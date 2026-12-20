@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C-ABI smoke test for libac_kernel_ffi.so across all 10 suites (AML-001..AML-010)."""
+"""C-ABI smoke test for libac_kernel_ffi.so across all 11 suites (AML-001..AML-011)."""
 import ctypes
 import json
 import pathlib
@@ -41,7 +41,7 @@ finally:
     lib.ac_kernel_free_string(null_ptr)
 assert null_resp["ok"] is False
 
-# Verify 100% parity across all 310 canonical B3 vectors via C-ABI cdylib
+# Verify 100% parity across all 340 canonical B3 vectors via C-ABI cdylib
 suites = [
     ("AML-001", "aml-001-vectors.json"),
     ("AML-002", "aml-002-vectors.json"),
@@ -53,6 +53,7 @@ suites = [
     ("AML-008", "aml-008-vectors.json"),
     ("AML-009", "aml-009-vectors.json"),
     ("AML-010", "aml-010-vectors.json"),
+    ("AML-011", "aml-011-vectors.json"),
 ]
 
 total = 0

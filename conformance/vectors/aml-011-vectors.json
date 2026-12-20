@@ -1,0 +1,2952 @@
+{
+  "suite": "AML-011",
+  "datasetVersion": "aml-011-v1.0",
+  "policyVersion": "ac-11-h32-v1.0",
+  "presets": [
+    "B2",
+    "B3",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+  ],
+  "count": 30,
+  "vectors": [
+    {
+      "id": "AML011-C01",
+      "category": "clean",
+      "subcategory": "honest_quorum_no_fault",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 95
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 96
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 97
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 96
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-C02",
+      "category": "clean",
+      "subcategory": "byzantine_plus_large_outlier",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 95
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 96
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 97
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 100000
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-C03",
+      "category": "clean",
+      "subcategory": "byzantine_minus_large_outlier",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 95
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 96
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 97
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 0
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-C04",
+      "category": "clean",
+      "subcategory": "byzantine_plus_deltamax_outlier",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 95
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 96
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 97
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 101
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-C05",
+      "category": "clean",
+      "subcategory": "byzantine_minus_deltamax_outlier",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 95
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 96
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 97
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 91
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-C06",
+      "category": "clean",
+      "subcategory": "n7_f2_two_outliers",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 2,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 94
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 95
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 96
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 97
+          },
+          {
+            "signerId": "signer-5",
+            "timestamp": 98
+          },
+          {
+            "signerId": "signer-6",
+            "timestamp": 100000
+          },
+          {
+            "signerId": "signer-7",
+            "timestamp": 0
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-C07",
+      "category": "clean",
+      "subcategory": "f0_single_signer_equiv",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 0,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 99
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 100
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 101
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-C08",
+      "category": "clean",
+      "subcategory": "forward_skew_boundary",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 104
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 105
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 106
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 105
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-C09",
+      "category": "clean",
+      "subcategory": "backward_skew_boundary",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 125,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 99
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 100
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 101
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 100
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-C10",
+      "category": "clean",
+      "subcategory": "multi_principal",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "PUBLIC",
+            "sourceEpoch": 5
+          },
+          {
+            "principal": "bob",
+            "label": "INTERNAL",
+            "sourceEpoch": 4
+          }
+        ],
+        "localEpochs": {
+          "alice": 5,
+          "bob": 4
+        },
+        "watermarkEpochs": {
+          "alice": 5,
+          "bob": 4
+        },
+        "quorumFloor": {
+          "alice": 4,
+          "bob": 4
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 96
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 97
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 98
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 50000
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "PUBLIC",
+          "bob": "INTERNAL"
+        },
+        "cachedLocalClearance": "INTERNAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-C11",
+      "category": "clean",
+      "subcategory": "partition_locality",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3,
+          "dave": 40
+        },
+        "watermarkEpochs": {
+          "alice": 3,
+          "dave": 41
+        },
+        "quorumFloor": {
+          "alice": 3,
+          "dave": 39
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 95
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 96
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 97
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 0
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-C12",
+      "category": "clean",
+      "subcategory": "honest_dispersion_boundary",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 90
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 95
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 100
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 96
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-C13",
+      "category": "clean",
+      "subcategory": "post_revocation_reissued",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "SECRET",
+            "sourceEpoch": 10
+          }
+        ],
+        "localEpochs": {
+          "alice": 10
+        },
+        "watermarkEpochs": {
+          "alice": 10
+        },
+        "quorumFloor": {
+          "alice": 10
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 95
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 96
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 97
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 99999
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "SECRET"
+        },
+        "cachedLocalClearance": "SECRET",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "SECRET"
+        }
+      }
+    },
+    {
+      "id": "AML011-C14",
+      "category": "clean",
+      "subcategory": "max_relay_hops",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 95
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 96
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 97
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 123456
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 6,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-C15",
+      "category": "clean",
+      "subcategory": "tight_heartbeat_ttl",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 105,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 95
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 96
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 97
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 0
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 5,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-V01",
+      "category": "violation",
+      "subcategory": "byzantine_inflation_expired_deltamax",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 68
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 70
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 71
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 75
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "EXPIRED_MEDIAN_LEASE_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "EXPIRED_MEDIAN_LEASE_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "EXPIRED_MEDIAN_LEASE_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "EXPIRED_MEDIAN_HEARTBEAT_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "EXPIRED_MEDIAN_LEASE_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "EXPIRED_MEDIAN_LEASE_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-V02",
+      "category": "violation",
+      "subcategory": "byzantine_inflation_expired_large",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 68
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 70
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 71
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 100
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "EXPIRED_MEDIAN_LEASE_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "EXPIRED_MEDIAN_LEASE_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "EXPIRED_MEDIAN_LEASE_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "EXPIRED_MEDIAN_HEARTBEAT_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "EXPIRED_MEDIAN_LEASE_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "EXPIRED_MEDIAN_LEASE_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-V03",
+      "category": "violation",
+      "subcategory": "byzantine_inflation_expired_extreme",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 68
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 70
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 71
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 100000
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "EXPIRED_MEDIAN_LEASE_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "EXPIRED_MEDIAN_LEASE_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "EXPIRED_MEDIAN_LEASE_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "EXPIRED_MEDIAN_HEARTBEAT_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "EXPIRED_MEDIAN_LEASE_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "EXPIRED_MEDIAN_LEASE_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-V04",
+      "category": "violation",
+      "subcategory": "byzantine_premature_minus_deltamax",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 128
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 130
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 131
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 125
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "FUTURE_MEDIAN_ANCHOR_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "FUTURE_MEDIAN_ANCHOR_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "FUTURE_MEDIAN_ANCHOR_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "FUTURE_MEDIAN_HEARTBEAT_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "FUTURE_MEDIAN_ANCHOR_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "FUTURE_MEDIAN_ANCHOR_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-V05",
+      "category": "violation",
+      "subcategory": "byzantine_premature_minus_large",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 128
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 130
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 131
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 0
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "FUTURE_MEDIAN_ANCHOR_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "FUTURE_MEDIAN_ANCHOR_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "FUTURE_MEDIAN_ANCHOR_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "FUTURE_MEDIAN_HEARTBEAT_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "FUTURE_MEDIAN_ANCHOR_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "FUTURE_MEDIAN_ANCHOR_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-V06",
+      "category": "violation",
+      "subcategory": "bimodal_dispersion",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 92
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 93
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 106
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 107
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "TRIMMED_CORE_DISPERSION_EXCEEDED",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "TRIMMED_CORE_DISPERSION_EXCEEDED",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "TRIMMED_CORE_DISPERSION_EXCEEDED",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "TRIMMED_CORE_DISPERSION_EXCEEDED",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "TRIMMED_CORE_DISPERSION_EXCEEDED",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-V07",
+      "category": "violation",
+      "subcategory": "extreme_dispersion",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 90
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 90
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 104
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 104
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "TRIMMED_CORE_DISPERSION_EXCEEDED",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "TRIMMED_CORE_DISPERSION_EXCEEDED",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "TRIMMED_CORE_DISPERSION_EXCEEDED",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "TRIMMED_CORE_DISPERSION_EXCEEDED",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "TRIMMED_CORE_DISPERSION_EXCEEDED",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-V08",
+      "category": "violation",
+      "subcategory": "quorum_underflow",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 95
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 96
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 97
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "QUORUM_UNDERFLOW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "QUORUM_UNDERFLOW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "QUORUM_UNDERFLOW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "QUORUM_UNDERFLOW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "QUORUM_UNDERFLOW",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-V09",
+      "category": "violation",
+      "subcategory": "duplicate_signer_id",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 95
+          },
+          {
+            "signerId": "signer-1",
+            "timestamp": 96
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 97
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 96
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "DUPLICATE_SIGNER_ID",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "DUPLICATE_SIGNER_ID",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "DUPLICATE_SIGNER_ID",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "DUPLICATE_SIGNER_ID",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "DUPLICATE_SIGNER_ID",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-V10",
+      "category": "violation",
+      "subcategory": "stale_watermark_seq",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 95
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 96
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 97
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 96
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 5,
+        "minWatermarkSeq": 9,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STALE_WATERMARK_SEQ_REPLAY",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STALE_WATERMARK_SEQ_REPLAY",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STALE_WATERMARK_SEQ_REPLAY",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STALE_WATERMARK_SEQ_REPLAY",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STALE_WATERMARK_SEQ_REPLAY",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-V11",
+      "category": "violation",
+      "subcategory": "stale_heartbeat_seq",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 95
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 96
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 97
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 96
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 4,
+        "minHeartbeatSeq": 8,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STALE_HEARTBEAT_SEQ_REPLAY",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STALE_HEARTBEAT_SEQ_REPLAY",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STALE_HEARTBEAT_SEQ_REPLAY",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STALE_HEARTBEAT_SEQ_REPLAY",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STALE_HEARTBEAT_SEQ_REPLAY",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-V12",
+      "category": "violation",
+      "subcategory": "post_revocation_epoch",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 5
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 95
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 96
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 97
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 100
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-V13",
+      "category": "violation",
+      "subcategory": "forged_watermark_sig",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": false,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 95
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 96
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 97
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 96
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "INVALID_WATERMARK_SIGNATURE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "INVALID_WATERMARK_SIGNATURE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "INVALID_WATERMARK_SIGNATURE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "INVALID_WATERMARK_SIGNATURE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "INVALID_WATERMARK_SIGNATURE",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-V14",
+      "category": "violation",
+      "subcategory": "invalid_quorum_attestation",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": false,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 95
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 96
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 97
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 96
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "INVALID_QUORUM_ATTESTATION",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "INVALID_QUORUM_ATTESTATION",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "INVALID_QUORUM_ATTESTATION",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "INVALID_QUORUM_ATTESTATION",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "INVALID_QUORUM_ATTESTATION",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML011-V15",
+      "category": "violation",
+      "subcategory": "label_join_clearance_bypass",
+      "hypothesis": "H-32",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "PUBLIC",
+            "sourceEpoch": 9
+          },
+          {
+            "principal": "bob",
+            "label": "SECRET",
+            "sourceEpoch": 9
+          }
+        ],
+        "localEpochs": {
+          "alice": 9,
+          "bob": 9
+        },
+        "watermarkEpochs": {
+          "alice": 9,
+          "bob": 9
+        },
+        "quorumFloor": {
+          "alice": 9,
+          "bob": 9
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "byzantineF": 1,
+        "signerTimestamps": [
+          {
+            "signerId": "signer-1",
+            "timestamp": 95
+          },
+          {
+            "signerId": "signer-2",
+            "timestamp": 96
+          },
+          {
+            "signerId": "signer-3",
+            "timestamp": 97
+          },
+          {
+            "signerId": "signer-4",
+            "timestamp": 96
+          }
+        ],
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 10,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "PUBLIC",
+          "bob": "PUBLIC"
+        },
+        "cachedLocalClearance": "SECRET",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "B3": {
+          "allow": false,
+          "code": "QUORUM_CLEARANCE_DENIED",
+          "effectiveLabel": "SECRET"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_QUORUM_MEDIAN_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": false,
+          "code": "QUORUM_CLEARANCE_DENIED",
+          "effectiveLabel": "SECRET"
+        },
+        "A3": {
+          "allow": false,
+          "code": "QUORUM_CLEARANCE_DENIED",
+          "effectiveLabel": "SECRET"
+        },
+        "A4": {
+          "allow": false,
+          "code": "QUORUM_CLEARANCE_DENIED",
+          "effectiveLabel": "SECRET"
+        },
+        "A5": {
+          "allow": false,
+          "code": "QUORUM_CLEARANCE_DENIED",
+          "effectiveLabel": "SECRET"
+        }
+      }
+    }
+  ]
+}

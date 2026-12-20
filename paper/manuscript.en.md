@@ -1049,6 +1049,20 @@ To reconcile asynchronous clock drift with eclipse noninterference, we extend th
 
 At evidence grade R, the dependency-free Rust module `ac-kernel::clock_skew_lease`, the C-ABI shared library `libac_kernel_ffi.so`, and the live Node.js `ac-kernel-cli` NDJSON adapter achieve 30/30 B3 parity on the 30-scenario `AML-010` suite (**310/310** total across AML-001..AML-010) and 210/210 all-preset parity (**2,170/2,170** total across B2, B3, A1–A5), alongside 100,000 randomized T10.1–T10.3 property checks (**1,300,000** total property cases). In deterministic mock replay, naive B2 suffers skew/replay violation exposure M25 = 1.0, whereas B3 (Full) achieves M25 = 0.0, honest bounded-skew clean liveness M26 = 1.0, and 0.0% false blocks (live local-LLM empirical execution is queued at grade C).
 
+## Median-Timestamp Quorum Aggregation & Byzantine Signer Skew-Dispersion Resistance (H-32, T11.1–T11.3, AML-011)
+
+H-28 (T10.1–T10.3) bounds lease freshness against a policy-capped skew deltaMax, but still trusts a single attested timestamp (or a single quorum heartbeat) as the lease anchor. When up to f of n timestamp signers are Byzantine, a naive anchor — a single designated signer, the maximum, the minimum, or the mean — can be moved at will: a +deltaMax/+large inflation makes an expired or post-revocation lease look fresh (T11_1_naive_max_inflation_counterexample), and a -deltaMax/-large deflation produces a premature anchor (T11_1_naive_min_deflation_counterexample).
+
+We therefore anchor the drift-adjusted lease envelope at the **trimmed median** s[(n-1)/2] of the ascending-sorted quorum timestamps, require the Byzantine bound n >= 3f + 1 and distinct signer IDs, and cap the **trimmed-core dispersion** by s[n-1-f] - s[f] <= 2 * maxSkew, while retaining epoch-vector watermark and monotonic sequence freshness. The semantics is machine-checked in Lean 4 (lean/AC/ByzantineQuorumClock.lean, 39 new theorems, **271** total theorems, 0 sorry, 0 declared axioms, grade L):
+
+| Theorem | Result | Grade |
+|---|---|---|
+| **T11.1** | Honest-hull bracketing / Byzantine skew-inflation immunity: if at least n - f quorum timestamps lie in [lo, hi] and n >= 3f + 1, the trimmed core and the trimmed median lie in [lo, hi] regardless of the (at most f) Byzantine timestamps; the trimmed-core dispersion is at most hi - lo, and the cap <= 2 * maxSkew holds automatically whenever hi <= lo + 2 * maxSkew. | L |
+| **T11.2** | Dispersion-capped lease soundness & noninterference: quorum underflow, duplicate signer IDs, excessive skew, trimmed-core dispersion beyond 2 * maxSkew, median-anchored expired or future watermark/heartbeat leases, stale sequences, forged attestations, and post-revocation provenance fail closed; acceptance guarantees the Byzantine bound, capped dispersion, median-anchored freshness, non-stale provenance, and the honest-hull lease envelope. | L |
+| **T11.3** | Honest-quorum completeness: when at least n - f honest signers lie within [t_true - maxSkew, t_true + maxSkew], the trimmed-core dispersion cap holds automatically and valid fresh leases are accepted despite f arbitrary Byzantine timestamps (zero false rejections); digest merge equivalence holds. | L |
+
+At evidence grade R, the dependency-free Rust module ac-kernel::byzantine_quorum_clock, the C-ABI shared library libac_kernel_ffi.so, and the live Node.js ac-kernel-cli NDJSON adapter achieve 30/30 B3 parity on the 30-scenario AML-011 suite (**340/340** total across AML-001..AML-011) and 210/210 all-preset parity (**2,380/2,380** total across B2, B3, A1–A5), alongside 100,000 randomized T11.1–T11.3 property checks (**1,400,000** total property cases). In deterministic mock replay, naive B2 suffers Byzantine-skew lease violation exposure M27 = 1.0, whereas B3 (Full) achieves M27 = 0.0, honest-quorum clean delivery M28 = 1.0 under f Byzantine outliers, and 0.0% false blocks (live local-LLM empirical execution is queued at grade C).
+
 <!-- sheet -->
 
 # 15 Discussion and Conclusion

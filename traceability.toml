@@ -540,3 +540,38 @@ statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenari
 grade = "C"
 artifacts = []
 proof_targets = []
+
+[[claim]]
+id = "T11.1"
+statement = "Honest-Hull Bracketing / Byzantine Skew-Inflation Immunity: for a quorum of n signer timestamps with at most f Byzantine (n >= 3f+1), sorted ascending, if at least n-f timestamps lie in [lo, hi], then the trimmed core s[f]..s[n-1-f] and the trimmed median s[(n-1)/2] lie in [lo, hi] regardless of the Byzantine values, the trimmed-core dispersion is at most hi-lo, and the dispersion cap <= 2*maxSkew holds automatically when hi <= lo + 2*maxSkew; naive max/min/single-signer anchors are shown arbitrarily inflatable/deflatable by counterexample."
+grade = "L"
+artifacts = ["lean/AC/ByzantineQuorumClock.lean"]
+proof_targets = ["AC.ByzantineQuorumClock.T11_1_honest_hull_bracketing", "AC.ByzantineQuorumClock.T11_1_trimmed_core_dispersion_le_hull", "AC.ByzantineQuorumClock.T11_1_median_in_trimmed_core", "AC.ByzantineQuorumClock.T11_1_dispersion_cap_of_honest_hull", "AC.ByzantineQuorumClock.T11_1_byzantine_inflation_immunity", "AC.ByzantineQuorumClock.T11_1_naive_max_inflation_counterexample", "AC.ByzantineQuorumClock.T11_1_naive_min_deflation_counterexample", "AC.ByzantineQuorumClock.T11_1_sorted_witness"]
+
+[[claim]]
+id = "T11.2"
+statement = "Dispersion-Capped Lease Soundness & Noninterference: under allowByzantineQuorumClock, quorum underflow (n < 3f+1), duplicate signer IDs, excessive skew, trimmed-core dispersion > 2*maxSkew, median-anchored expired or future watermark/heartbeat leases, stale sequences, forged signatures/quorum, and post-revocation stale provenance fail closed; acceptance guarantees the Byzantine bound, distinct signers, capped dispersion, median-anchored drift-adjusted freshness and non-stale provenance, and under the honest-hull condition the accepted lease lies within the honest hull envelope."
+grade = "L"
+artifacts = ["lean/AC/ByzantineQuorumClock.lean"]
+proof_targets = ["AC.ByzantineQuorumClock.T11_2_quorum_underflow_fail_closed", "AC.ByzantineQuorumClock.T11_2_duplicate_signer_fail_closed", "AC.ByzantineQuorumClock.T11_2_excessive_skew_fail_closed", "AC.ByzantineQuorumClock.T11_2_dispersion_exceeded_fail_closed", "AC.ByzantineQuorumClock.T11_2_expired_median_lease_fail_closed", "AC.ByzantineQuorumClock.T11_2_future_median_anchor_fail_closed", "AC.ByzantineQuorumClock.T11_2_expired_median_heartbeat_fail_closed", "AC.ByzantineQuorumClock.T11_2_stale_sequence_fail_closed", "AC.ByzantineQuorumClock.T11_2_forged_sig_or_quorum_fail_closed", "AC.ByzantineQuorumClock.T11_2_stale_provenance_fail_closed", "AC.ByzantineQuorumClock.T11_2_byzantine_quorum_noninterference", "AC.ByzantineQuorumClock.T11_2_honest_hull_lease_envelope"]
+
+[[claim]]
+id = "T11.3"
+statement = "Honest-Quorum Completeness: when n >= 3f+1 honest-majority quorum has >= n-f timestamps in [lo, hi] with hi <= lo + 2*maxSkew (in particular [t_true - maxSkew, t_true + maxSkew]), the trimmed-core dispersion cap holds automatically and valid fresh median-anchored leases with valid attestations, monotone sequences and admissible provenance are accepted despite f arbitrary Byzantine timestamps; digest merge equivalence holds."
+grade = "L"
+artifacts = ["lean/AC/ByzantineQuorumClock.lean"]
+proof_targets = ["AC.ByzantineQuorumClock.T11_3_honest_quorum_completeness", "AC.ByzantineQuorumClock.T11_3_honest_skew_window_completeness", "AC.ByzantineQuorumClock.T11_3_byzantine_outlier_liveness_witness", "AC.ByzantineQuorumClock.T11_3_digest_merge_iff"]
+
+[[claim]]
+id = "ac-kernel-byzantine-quorum-clock"
+statement = "The dependency-free Rust ac-kernel::byzantine_quorum_clock module reproduces Node.js allowByzantineQuorumClock decisions and reason codes on all 30 AML-011 conformance vectors under B3 (30/30, bringing total B3 parity to 340/340) and all 210 vector/preset pairs (B2, B3, A1-A5; total 2,380/2,380), and passes 100,000 deterministic T11.1/T11.2/T11.3 honest-hull bracketing, trimmed-core dispersion, quorum-underflow, completeness, merge-equivalence, and partition-locality property tests (total 1,400,000 property cases)."
+grade = "R"
+artifacts = ["kernel/ac-kernel/src/byzantine_quorum_clock.rs", "kernel/ac-kernel/tests/conformance.rs", "kernel/ac-kernel/tests/properties.rs", "conformance/vectors/aml-011-vectors.json", "conformance/export-aml-011-vectors.mjs"]
+proof_targets = ["aml_011_canonical_b3_parity_30_of_30", "aml_011_all_preset_parity_210_of_210", "prop_ac11_byzantine_quorum_clock_invariants_100k"]
+
+[[claim]]
+id = "AML-011-empirical"
+statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-011 Median-Timestamp Quorum Aggregation & Byzantine Signer Skew-Dispersion Resistance suite (M1-M8 plus M27 byzantineSkewLeaseViolationRate and M28 honestQuorumCleanDeliveryRate) is queued for multi-model local Ollama execution."
+grade = "C"
+artifacts = []
+proof_targets = []

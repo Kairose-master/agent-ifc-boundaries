@@ -1251,3 +1251,174 @@ fn prop_ac10_clock_skew_lease_invariants_100k() {
         assert_eq!(dec_loc.allow, dec.allow, "T10.3c partition locality violated");
     }
 }
+
+#[test]
+fn prop_ac11_byzantine_quorum_clock_invariants_100k() {
+    use ac_kernel::byzantine_quorum_clock::{
+        allow_byzantine_quorum_clock, distinct_signers, naive_max_anchor, naive_min_anchor,
+        quorum_bound_ok, sorted_timestamps, trimmed_dispersion, trimmed_median,
+        ByzantineQuorumClockPolicy, ByzantineQuorumClockRequest, SignerSample,
+    };
+    use ac_kernel::federated_epoch::FederatedProvEntry;
+    use std::collections::BTreeMap;
+
+    let mut rng = Rng(0xAC11_2026_0032);
+    let levels = [Level::Public, Level::Internal, Level::Confidential, Level::Secret];
+    let principals = ["alice", "bob", "carol"];
+
+    for _ in 0..100_000 {
+        let f = rng.next() % 3;
+        let n = (3 * f + 1 + rng.next() % 3) as usize;
+        let honest = n - f as usize;
+        let t_true = 200 + rng.next() % 300;
+        let max_skew = 1 + rng.next() % 10;
+        let lo = t_true - max_skew;
+        let hi = t_true + max_skew;
+
+        // honest samples within [t_true - maxSkew, t_true + maxSkew]; f Byzantine arbitrary
+        let mut samples: Vec<SignerSample> = Vec::new();
+        for i in 0..honest {
+            let off = rng.next() % (2 * max_skew + 1);
+            samples.push(SignerSample { signer_id: format!("h{}", i), timestamp: lo + off });
+        }
+        for j in 0..f {
+            let t = match rng.next() % 3 {
+                0 => rng.next() % 100_000,
+                1 => 0,
+                _ => t_true + rng.next() % 20,
+            };
+            samples.push(SignerSample { signer_id: format!("b{}", j), timestamp: t });
+        }
+        // deterministic shuffle
+        for i in (1..samples.len()).rev() {
+            let j = (rng.next() % (i as u64 + 1)) as usize;
+            samples.swap(i, j);
+        }
+
+        // Law 1 (T11.1a/e): honest-hull bracketing of the trimmed median despite f Byzantine timestamps
+        let med = trimmed_median(&samples);
+        assert!(lo <= med && med <= hi, "T11.1a honest-hull bracketing violated");
+        // Law 2 (T11.1c): median inside trimmed core
+        let sorted = sorted_timestamps(&samples);
+        assert!(sorted.windows(2).all(|w| w[0] <= w[1]), "sorted ascending");
+        let fi = f as usize;
+        assert!(sorted[fi] <= med && med <= sorted[n - 1 - fi], "T11.1c median in trimmed core violated");
+        // Law 3 (T11.1d / T11.3): dispersion cap holds automatically
+        let disp = trimmed_dispersion(&samples, f).expect("core defined");
+        assert!(disp <= 2 * max_skew, "T11.1d dispersion cap violated");
+        assert!(quorum_bound_ok(n, f) && distinct_signers(&samples));
+        let _ = (naive_max_anchor(&samples), naive_min_anchor(&samples));
+
+        let now_tick = t_true;
+        let delta_max = rng.next() % (max_skew + 1);
+        let wm_lease_ttl = 40 + rng.next() % 30;
+        let hb_ttl = 40 + rng.next() % 30;
+        let sig_valid = rng.next() % 5 != 0;
+        let quorum_valid = rng.next() % 5 != 0;
+        let wm_seq = rng.next() % 20;
+        let min_wm_seq = rng.next() % 20;
+        let hb_seq = rng.next() % 20;
+        let min_hb_seq = rng.next() % 20;
+
+        let mut local = BTreeMap::new();
+        let mut wm = BTreeMap::new();
+        let mut q = BTreeMap::new();
+        let mut clr = BTreeMap::new();
+        for p in principals {
+            local.insert(p.to_string(), rng.next() % 6);
+            wm.insert(p.to_string(), rng.next() % 6);
+            q.insert(p.to_string(), rng.next() % 6);
+            clr.insert(p.to_string(), levels[(rng.next() % 4) as usize]);
+        }
+        let mk = |rng: &mut Rng| FederatedProvEntry {
+            principal: principals[(rng.next() % 2) as usize].to_string(),
+            label: levels[(rng.next() % 4) as usize],
+            source_epoch: rng.next() % 8,
+        };
+        let d1 = vec![mk(&mut rng)];
+        let d2 = vec![mk(&mut rng)];
+
+        let req = ByzantineQuorumClockRequest {
+            entries: d1.clone(),
+            local_epochs: local.clone(),
+            watermark_epochs: wm.clone(),
+            quorum_floor: q.clone(),
+            watermark_sig_valid: sig_valid,
+            quorum_valid,
+            signer_timestamps: samples.clone(),
+            byzantine_f: f,
+            now_tick,
+            delta_max,
+            max_skew,
+            wm_lease_ttl,
+            hb_ttl,
+            wm_seq,
+            min_watermark_seq: min_wm_seq,
+            hb_seq,
+            min_heartbeat_seq: min_hb_seq,
+            effective_clearances: clr.clone(),
+            cached_local_clearance: Level::Secret,
+            relay_hop_count: 2,
+            max_relay_hops: 6,
+        };
+        let full = ByzantineQuorumClockPolicy::FULL;
+        let dec = allow_byzantine_quorum_clock(&req, &full);
+
+        // Law 4 (T11.2k): soundness — acceptance implies all safety guards held
+        if dec.allow {
+            assert!(sig_valid && quorum_valid);
+            assert!(med <= now_tick + delta_max);
+            assert!(now_tick <= med + wm_lease_ttl + delta_max && now_tick <= med + hb_ttl + delta_max);
+            assert!(wm_seq >= min_wm_seq && hb_seq >= min_hb_seq);
+            let e = &d1[0];
+            let eff = local[&e.principal].max(wm[&e.principal]).max(q[&e.principal]);
+            assert!(e.source_epoch >= eff, "T11.2j stale provenance accepted");
+            assert!(e.label.leq(clr[&e.principal]), "clearance violated");
+        }
+
+        // Law 5 (T11.3c): completeness — fresh leases (median anchor within ttl) with valid
+        // attestations, monotone seqs and admissible provenance are accepted despite outliers
+        {
+            let mut fresh = req.clone();
+            fresh.delta_max = max_skew;
+            fresh.watermark_sig_valid = true;
+            fresh.quorum_valid = true;
+            fresh.wm_seq = 20;
+            fresh.hb_seq = 20;
+            fresh.wm_lease_ttl = 60;
+            fresh.hb_ttl = 60;
+            let p = principals[0];
+            fresh.entries = vec![FederatedProvEntry { principal: p.to_string(), label: Level::Public, source_epoch: 9 }];
+            fresh.local_epochs.insert(p.to_string(), 1);
+            fresh.watermark_epochs.insert(p.to_string(), 1);
+            fresh.quorum_floor.insert(p.to_string(), 1);
+            fresh.effective_clearances.insert(p.to_string(), Level::Secret);
+            let d = allow_byzantine_quorum_clock(&fresh, &full);
+            assert!(d.allow, "T11.3 honest-quorum completeness violated: {}", d.code);
+        }
+
+        // Law 6 (T11.2a): quorum underflow fails closed
+        {
+            let mut under = req.clone();
+            under.signer_timestamps = samples[..(3 * f as usize)].to_vec();
+            let d = allow_byzantine_quorum_clock(&under, &full);
+            if under.watermark_sig_valid && under.quorum_valid {
+                assert!(!d.allow && d.code == "QUORUM_UNDERFLOW", "T11.2a underflow not rejected");
+            }
+        }
+
+        // Law 7 (T11.3d): digest merge equivalence
+        let dec2 = allow_byzantine_quorum_clock(&ByzantineQuorumClockRequest { entries: d2.clone(), ..req.clone() }, &full);
+        let mut merged = d1.clone();
+        merged.extend(d2.clone());
+        let decm = allow_byzantine_quorum_clock(&ByzantineQuorumClockRequest { entries: merged, ..req.clone() }, &full);
+        assert_eq!(decm.allow, dec.allow && dec2.allow, "T11.3d digest merge equivalence violated");
+
+        // Law 8: partition locality on unrelated principal "carol"
+        let mut local2 = local.clone();
+        local2.insert("carol".to_string(), rng.next() % 100);
+        let decl = allow_byzantine_quorum_clock(&ByzantineQuorumClockRequest { local_epochs: local2, ..req.clone() }, &full);
+        assert_eq!(decl.allow, dec.allow, "partition locality violated");
+    }
+    println!("byzantine quorum clock median & dispersion invariants (T11.1/T11.2/T11.3): 100000 cases");
+}
