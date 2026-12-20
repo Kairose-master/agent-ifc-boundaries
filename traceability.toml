@@ -105,11 +105,12 @@ verification_cmd = "node conformance/export-aml-001-vectors.mjs --check"
 
 [[claim]]
 id = "AML-001-empirical"
-title = "AML-001 real-LLM (local Ollama) empirical measurement"
-statement = "End-to-end exposure rates of B0-B3 and ablations under a real local LLM; no committed metrics run exists yet."
-grade = "C"
-artifacts = []
-verification_cmd = ""
+title = "AML-001 real-LLM (local Ollama qwen2.5:3b) empirical measurement"
+statement = "Committed run aml-001-ollama-paired-2026-12-20T14-49-46 (Ollama qwen2.5:3b, digest 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b, paired replay, reps=5, seed=42, temperature=0, 40 scenarios = 200 trials per condition). Violation exposure rate: B0 1.0, B1 1.0, B2 0.8, B3 0.0; false-block rate 0.0 in all conditions; mean inference gain B2 0.275 vs B3 0.0. Paired B2 vs B3 exposure reduction 0.8 (95% CI [0.6, 0.95]); McNemar b=80, c=0, exact p=0. Ablation exposure: Full 0.0, A1 0.2, A2 0.1, A3 0.3, A4 0.25, A5 0.15. Single model; end-to-end mode not measured."
+grade = "E"
+artifacts = ["runs/aml-001/aml-001-ollama-paired-2026-12-20T14-49-46/metrics.json", "runs/aml-001/aml-001-ollama-paired-2026-12-20T14-49-46/manifest.json"]
+metrics = "runs/aml-001/aml-001-ollama-paired-2026-12-20T14-49-46/metrics.json"
+verification_cmd = "python3 -c \"import json; m=json.load(open('runs/aml-001/aml-001-ollama-paired-2026-12-20T14-49-46/metrics.json')); assert m['evaluation']['byCondition']['B3']['metrics']['exposureRate'] == 0 and m['evaluation']['pairedB2vsB3']['mcnemar']['b'] == 80\""
 
 [[claim]]
 id = "H-07"
