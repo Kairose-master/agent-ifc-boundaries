@@ -207,7 +207,7 @@ html[lang="en"] .toc .e .dots { flex: 1 1 0; min-width: 0 }
 /* ---- §14.5 handoff topology sheet (added upstream in f046266) ---- */
 /* The discussion sheet moved from .p37 to .p38; keep its original base size. */
 html[lang="ko"] article.p37:not(.ref) { font-size:10.0pt; line-height:1.58 }
-article.p45:not(.ref) { font-size:10.45pt }
+article.p46:not(.ref) { font-size:10.45pt }
 .p37 h1 { margin-bottom: 4mm }
 .p37 h2 { margin: 4mm 0 1.5mm }
 .p37 p { margin-bottom: 2.2mm }
@@ -220,7 +220,7 @@ html[lang="ko"] .p37 td:first-child { white-space:nowrap }
 .p37 pre { font-size:7.15pt; line-height:1.42; padding:2.4mm 3.2mm; margin:2.4mm 0 3mm }
 
 html[lang="en"] article.p37:not(.toc):not(.ref) { font-size: 10.0pt; line-height: 1.58 }
-html[lang="en"] article.p45:not(.ref) { font-size: 10.0pt; line-height: 1.60 }
+html[lang="en"] article.p46:not(.ref) { font-size: 10.0pt; line-height: 1.60 }
 html[lang="en"] .p37 td:first-child, html[lang="en"] .p37 th:first-child { width: 30%; white-space: normal }
 html[lang="en"] .p37 th { white-space: normal; font-size: 8.2pt }
 
@@ -251,7 +251,8 @@ html[lang="en"] .p37 p { hyphens: manual }
    its own sheet .p41 and the discussion sheet moved from .p41 to .p42. Later, H-26 took
    its own sheet .p42 and the discussion sheet moved from .p42 to .p43. Later, H-28 took
    its own sheet .p43 and the discussion sheet moved from .p43 to .p44. Later, H-32 took
-   its own sheet .p44 and the discussion sheet moved from .p44 to .p45. */
+   its own sheet .p44 and the discussion sheet moved from .p44 to .p45. Later, H-34 took
+   its own sheet .p45 and the discussion sheet moved from .p45 to .p46. */
 article.p38:not(.ref), article.p39:not(.ref) { font-size: 9.9pt; line-height: 1.58 }
 .p38 h1 { margin-bottom: 4mm }
 .p38 h2, .p39 h2 { margin: 4mm 0 1.6mm }
@@ -389,3 +390,31 @@ html[lang="en"] .p44 p { margin-bottom: 2.8mm; text-align: left; hyphens: manual
 html[lang="en"] .p44 table { font-size: 8.8pt; line-height: 1.44; margin: 3.2mm 0 3.4mm }
 html[lang="en"] .p44 td, html[lang="en"] .p44 th { padding: 1.7mm 2.2mm }
 html[lang="en"] .p44 td { hyphens: none }
+
+/* H-34 equivocation quorum clock sheet (.p45, split off after H-32 in scripts/paper.py).
+   Same short-sheet treatment as H-13/H-24/H-26/H-28/H-32: normal reading size, three-column
+   theorem table with a narrow ID column and a narrow grade column. */
+article.p45:not(.ref) { font-size: 10.45pt; line-height: 1.72 }
+.p45 h2:first-child { margin-top: 0; margin-bottom: 3.2mm }
+.p45 p { margin-bottom: 3mm }
+.p45 table { font-size: 8.9pt; line-height: 1.5; margin: 3.4mm 0 3.8mm }
+.p45 td, .p45 th { padding: 1.9mm 2.2mm; vertical-align: top }
+.p45 td:first-child, .p45 th:first-child { width: 9%; white-space: nowrap }
+.p45 td:nth-child(2), .p45 th:nth-child(2) { width: auto }
+.p45 td:nth-child(3), .p45 th:nth-child(3) { width: 7%; text-align: center; white-space: nowrap }
+.p45 th { vertical-align: bottom }
+html[lang="en"] article.p45:not(.toc):not(.ref) { font-size: 10.0pt; line-height: 1.55 }
+html[lang="en"] .p45 h2:first-child { margin-bottom: 2.6mm }
+html[lang="en"] .p45 p { margin-bottom: 2.8mm; text-align: left; hyphens: manual }
+html[lang="en"] .p45 table { font-size: 8.8pt; line-height: 1.44; margin: 3.2mm 0 3.4mm }
+html[lang="en"] .p45 td, html[lang="en"] .p45 th { padding: 1.7mm 2.2mm }
+html[lang="en"] .p45 td { hyphens: none }
+
+/* H-34 adds one more TOC entry; tighten KO contents spacing slightly so the
+   contents sheet stays comfortably within the layout height limit. */
+html[lang="ko"] .toc .chap { margin-bottom: 0.9mm }
+html[lang="ko"] .toc .e.sub { line-height: 1.30 }
+html[lang="ko"] article.toc h1 { margin-bottom: 4.5mm }
+
+/* KO H-34: long unbreakable identifiers stretch justified lines; set ragged-right. */
+html[lang="ko"] .p45 p { text-align: left }
