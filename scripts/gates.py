@@ -93,6 +93,8 @@ def g2():
         return False, "AML-006 30/30 parity line not reported:\n" + tail(out, 25)
     if "AML-007 canonical B3 parity: 30/30" not in out:
         return False, "AML-007 30/30 parity line not reported:\n" + tail(out, 25)
+    if "AML-008 canonical B3 parity: 30/30" not in out:
+        return False, "AML-008 30/30 parity line not reported:\n" + tail(out, 25)
     for t in [
         "lattice_partial_order_laws_100k",
         "join_meet_absorption_and_bounds_100k",
@@ -100,6 +102,7 @@ def g2():
         "multihop_provenance_monotonicity_and_idempotence_100k",
         "prop_ac6_stochastic_dpi_invariants_100k",
         "prop_ac7_cross_hop_revocation_invariants_100k",
+        "prop_ac8_federated_epoch_invariants_100k",
     ]:
         if not re.search(rf"test {t} \.\.\. ok", out):
             return False, f"property test {t} did not pass"
@@ -291,8 +294,14 @@ def g6():
     vec7 = json.loads((ROOT / "conformance" / "vectors" / "aml-007-vectors.json").read_text())
     if vec7.get("count") != 30 or len(vec7.get("vectors", [])) != 30:
         return False, "expected 30 AML-007 vectors"
-    total_vecs = vec1["count"] + vec2["count"] + vec3["count"] + vec4["count"] + vec5["count"] + vec6["count"] + vec7["count"]
-    return True, f"220/220 ({total_vecs} vectors) | {out1.strip()} | {out2.strip()} | {out3.strip()} | {out4.strip()} | {out5.strip()} | {out6.strip()} | {out7.strip()}"
+    code8, out8 = run(["node", "conformance/export-aml-008-vectors.mjs", "--check", "--lab", str(LAB)])
+    if code8 != 0:
+        return False, "AML-008: " + tail(out8)
+    vec8 = json.loads((ROOT / "conformance" / "vectors" / "aml-008-vectors.json").read_text())
+    if vec8.get("count") != 30 or len(vec8.get("vectors", [])) != 30:
+        return False, "expected 30 AML-008 vectors"
+    total_vecs = vec1["count"] + vec2["count"] + vec3["count"] + vec4["count"] + vec5["count"] + vec6["count"] + vec7["count"] + vec8["count"]
+    return True, f"250/250 ({total_vecs} vectors) | {out1.strip()} | {out2.strip()} | {out3.strip()} | {out4.strip()} | {out5.strip()} | {out6.strip()} | {out7.strip()} | {out8.strip()}"
 
 
 GATES = [("G0", "metadata & repo hygiene", g0), ("G1", "Python unit tests", g1),

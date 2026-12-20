@@ -123,6 +123,12 @@ pub fn eval_json_value(obj: &Json) -> Result<DispatchDecision, String> {
             let d = crate::cross_hop_revocation::allow_cross_hop_revocation(&req, &p);
             (d.allow, d.code)
         }
+        "AML-008" | "AC-8" => {
+            let req = crate::federated_epoch::request_from_json(input);
+            let p = crate::federated_epoch::federated_epoch_policy_from_preset(&policy);
+            let d = crate::federated_epoch::allow_federated(&req, &p);
+            (d.allow, d.code)
+        }
         _ => return Err(format!("unsupported suite '{}'", suite_raw)),
     };
     let latency_ns = t0.elapsed().as_nanos();

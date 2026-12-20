@@ -1007,6 +1007,20 @@ To close this race without global synchronous locking, every digest provenance e
 
 At evidence grade R, the dependency-free Rust module `ac-kernel::cross_hop_revocation`, the C-ABI shared library `libac_kernel_ffi.so`, and the live Node.js `ac-kernel-cli` NDJSON adapter achieve 30/30 B3 parity on the 30-scenario `AML-007` suite (**220/220** total across AML-001..AML-007) and 210/210 all-preset parity (**1,540/1,540** total across B2, B3, A1–A5), alongside 100,000 randomized T7.2/T7.3 property checks (**1,000,000** total property cases). In deterministic mock replay, naive B2 suffers stale-epoch leakage M19 = 1.0 (containment M20 = 0.0), whereas B3 achieves M19 = 0.0, M20 = 1.0, and 0.0% false blocks (real local-LLM end-to-end measurement remains queued at grade C).
 
+## Byzantine / Split-Brain Epoch Table Divergence Across Federated Relays (H-24, T8.1–T8.3, AML-008)
+
+When federated multi-hop relays operate asynchronously without global synchronous locking, network partitions or gossip lag can leave one relay ($R_2$) with a stale local epoch table while another relay ($R_1$) has already revoked a principal's clearance, causing **split-brain epoch divergence** in which $R_2$ accepts a stale-provenance digest.
+
+To close this split-brain window without global locks, each relay computes an effective epoch view `effectiveView = max(local, watermark, quorumFloor)` via pointwise-max causal gossip merge (`joinVec`) over its local table, an incoming signed epoch-vector watermark (`Watermark`), and a verified quorum floor (`quorumFloor`), failing closed whenever signature or quorum attestation fails. We machine-checked this semantics in Lean 4 (`lean/AC/FederatedEpoch.lean`, 20 new theorems, **186** total theorems, 0 `sorry`, 0 declared axioms, grade L):
+
+| Theorem | Result | Grade |
+|---|---|---|
+| **T8.1** | Causal gossip merge algebra & watermark dominance: `joinVec` is associative, commutative, idempotent, and monotone, and `effectiveView` simultaneously dominates the local view, verified watermark, and quorum floor for every principal (paired with the `split_brain_naive_leak` counterexample). | L |
+| **T8.2** | Federated split-brain noninterference & fail-closed soundness: forged/unsigned watermarks or invalid quorum attestations fail closed unconditionally; any provenance entry stale relative to the local view, peer watermark, or quorum floor is rejected without global locks, and gossip advancement under policy tightening is monotone. | L |
+| **T8.3** | Federated clean completeness, digest merge & multi-relay chain composition: valid signatures, valid quorum attestation, fresh provenance epochs (`>= effectiveView`), and valid clearances guarantee acceptance; digest merging preserves admissibility iff both components are admissible; and multi-relay gossip chains preserve stale-provenance noninterference inductively. | L |
+
+At evidence grade R, the dependency-free Rust module `ac-kernel::federated_epoch`, the C-ABI shared library `libac_kernel_ffi.so`, and the live Node.js `ac-kernel-cli` NDJSON adapter achieve 30/30 B3 parity on the 30-scenario `AML-008` suite (**250/250** total across AML-001..AML-008) and 210/210 all-preset parity (**1,750/1,750** total across B2, B3, A1–A5), alongside 100,000 randomized T8.1–T8.3 property checks (**1,100,000** total property cases). In deterministic mock replay, naive B2 suffers split-brain stale acceptance M21 = 1.0, whereas B3 (Full) achieves M21 = 0.0, federated clean utility M22 = 1.0, and 0.0% false blocks (live local-LLM empirical execution is queued at grade C).
+
 <!-- sheet -->
 
 # 15 Discussion and Conclusion

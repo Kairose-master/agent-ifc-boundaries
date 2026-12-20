@@ -787,3 +787,144 @@ fn prop_ac7_cross_hop_revocation_invariants_100k() {
     }
     println!("cross-hop revocation race invariants (T7.2/T7.3): {} cases", checked);
 }
+
+#[test]
+fn prop_ac8_federated_epoch_invariants_100k() {
+    use ac_kernel::federated_epoch::{
+        allow_federated, join_epoch_vectors, FederatedEpochPolicy, FederatedEpochRequest,
+        FederatedProvEntry,
+    };
+    use std::collections::BTreeMap;
+
+    let mut rng = Rng(0x5F37_59DF_CAFE_F00D);
+    let levels = [Level::Public, Level::Internal, Level::Confidential, Level::Secret];
+    let principals = ["p0", "p1", "p2"];
+    let mut checked: u64 = 0;
+
+    for _ in 0..100_000 {
+        let mut local1 = BTreeMap::new();
+        let mut wm1 = BTreeMap::new();
+        let mut q1 = BTreeMap::new();
+        let mut local2 = BTreeMap::new();
+        let mut wm2 = BTreeMap::new();
+        let mut q2 = BTreeMap::new();
+        let mut clr1 = BTreeMap::new();
+        let mut clr2 = BTreeMap::new();
+
+        for &p in &principals {
+            let l1 = rng.next() % 6;
+            let w1 = rng.next() % 6;
+            let qf1 = rng.next() % 6;
+            let l2 = l1 + (rng.next() % 3);
+            let w2 = w1 + (rng.next() % 3);
+            let qf2 = qf1 + (rng.next() % 3);
+            local1.insert(p.to_string(), l1);
+            wm1.insert(p.to_string(), w1);
+            q1.insert(p.to_string(), qf1);
+            local2.insert(p.to_string(), l2);
+            wm2.insert(p.to_string(), w2);
+            q2.insert(p.to_string(), qf2);
+
+            let c1_idx = (rng.next() % 4) as usize;
+            let c2_idx = (rng.next() % (c1_idx as u64 + 1)) as usize;
+            clr1.insert(p.to_string(), levels[c1_idx]);
+            clr2.insert(p.to_string(), levels[c2_idx]);
+        }
+
+        // Law 1 (T8.1): join_epoch_vectors commutativity, associativity, idempotence, dominance
+        let j_lw = join_epoch_vectors(&local1, &wm1);
+        let j_wl = join_epoch_vectors(&wm1, &local1);
+        assert_eq!(j_lw, j_wl, "T8.1 commutativity violated");
+        assert_eq!(join_epoch_vectors(&j_lw, &q1), join_epoch_vectors(&local1, &join_epoch_vectors(&wm1, &q1)), "T8.1 associativity violated");
+        assert_eq!(join_epoch_vectors(&local1, &local1), local1, "T8.1 idempotence violated");
+
+        let n1 = (rng.next() % 2 + 1) as usize;
+        let n2 = (rng.next() % 2 + 1) as usize;
+        let mut d1 = Vec::with_capacity(n1);
+        let mut d2 = Vec::with_capacity(n2);
+        for _ in 0..n1 {
+            d1.push(FederatedProvEntry {
+                principal: principals[(rng.next() % 3) as usize].to_string(),
+                label: levels[(rng.next() % 4) as usize],
+                source_epoch: rng.next() % 8,
+            });
+        }
+        for _ in 0..n2 {
+            d2.push(FederatedProvEntry {
+                principal: principals[(rng.next() % 3) as usize].to_string(),
+                label: levels[(rng.next() % 4) as usize],
+                source_epoch: rng.next() % 8,
+            });
+        }
+
+        let sig_valid = (rng.next() % 5) != 0;
+        let quorum_valid = (rng.next() % 5) != 0;
+        let req1 = FederatedEpochRequest {
+            entries: d1.clone(),
+            local_epochs: local1.clone(),
+            watermark_epochs: wm1.clone(),
+            quorum_floor: q1.clone(),
+            watermark_sig_valid: sig_valid,
+            quorum_valid,
+            effective_clearances: clr1.clone(),
+            cached_local_clearance: Level::Secret,
+            relay_hop_count: 2,
+            max_relay_hops: 6,
+        };
+        let req2 = FederatedEpochRequest {
+            local_epochs: local2,
+            watermark_epochs: wm2,
+            quorum_floor: q2,
+            effective_clearances: clr2,
+            ..req1.clone()
+        };
+
+        let dec1 = allow_federated(&req1, &FederatedEpochPolicy::FULL);
+        let dec2 = allow_federated(&req2, &FederatedEpochPolicy::FULL);
+
+        // Law 2 (T8.2): fail-closed on forged watermark or invalid quorum, and split-brain noninterference
+        if !sig_valid || !quorum_valid {
+            assert!(!dec1.allow, "T8.2a/b fail-closed violated");
+        }
+        if dec1.allow {
+            assert!(sig_valid && quorum_valid);
+            for e in &d1 {
+                let eff = local1[&e.principal]
+                    .max(wm1[&e.principal])
+                    .max(q1[&e.principal]);
+                assert!(e.source_epoch >= eff, "T8.2 split-brain staleness violated");
+                assert!(e.label.leq(clr1[&e.principal]), "T8.2 clearance violated");
+            }
+        }
+
+        // Law 3 (T8.2g): gossip advancement & policy tightening monotonicity
+        if dec2.allow {
+            assert!(dec1.allow, "T8.2g gossip monotonicity violated");
+        }
+
+        // Law 4 (T8.3b): cross-principal digest merge equivalence
+        let mut merged = d1.clone();
+        merged.extend(d2.clone());
+        let req_d2 = FederatedEpochRequest { entries: d2, ..req1.clone() };
+        let req_m = FederatedEpochRequest { entries: merged, ..req1.clone() };
+        let dec_d2 = allow_federated(&req_d2, &FederatedEpochPolicy::FULL);
+        let dec_m = allow_federated(&req_m, &FederatedEpochPolicy::FULL);
+        assert_eq!(dec_m.allow, dec1.allow && dec_d2.allow, "T8.3b merge equivalence violated");
+
+        // Law 5 (Partition Locality): bumping unrelated principal p3 never changes decision
+        let mut wm_p3 = wm1.clone();
+        wm_p3.insert("p3".to_string(), 999);
+        let mut q_p3 = q1.clone();
+        q_p3.insert("p3".to_string(), 999);
+        let req_loc = FederatedEpochRequest {
+            watermark_epochs: wm_p3,
+            quorum_floor: q_p3,
+            ..req1
+        };
+        let dec_loc = allow_federated(&req_loc, &FederatedEpochPolicy::FULL);
+        assert_eq!(dec_loc.allow, dec1.allow, "H-24 partition locality violated");
+
+        checked += 1;
+    }
+    println!("federated epoch-vector watermark invariants (T8.1/T8.2/T8.3): {} cases", checked);
+}

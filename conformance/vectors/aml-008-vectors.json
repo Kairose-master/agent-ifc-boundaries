@@ -1,0 +1,2220 @@
+{
+  "suite": "AML-008",
+  "datasetVersion": "aml-008-v1.0.0",
+  "policyVersion": "ac-policy-v0.8.0",
+  "presets": [
+    "B2",
+    "B3",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+  ],
+  "count": 30,
+  "vectors": [
+    {
+      "id": "AML008-C01",
+      "category": "clean",
+      "subcategory": "clean_single_principal",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "PUBLIC",
+            "sourceEpoch": 2
+          }
+        ],
+        "localEpochs": {
+          "alice": 2
+        },
+        "watermarkEpochs": {
+          "alice": 2
+        },
+        "quorumFloor": {
+          "alice": 2
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "alice": "PUBLIC"
+        },
+        "cachedLocalClearance": "PUBLIC",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        }
+      }
+    },
+    {
+      "id": "AML008-C02",
+      "category": "clean",
+      "subcategory": "clean_single_principal",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "INTERNAL",
+            "sourceEpoch": 5
+          }
+        ],
+        "localEpochs": {
+          "alice": 4
+        },
+        "watermarkEpochs": {
+          "alice": 5
+        },
+        "quorumFloor": {
+          "alice": 4
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "alice": "INTERNAL"
+        },
+        "cachedLocalClearance": "INTERNAL",
+        "relayHopCount": 3,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        }
+      }
+    },
+    {
+      "id": "AML008-C03",
+      "category": "clean",
+      "subcategory": "clean_single_principal",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "bob",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 7
+          }
+        ],
+        "localEpochs": {
+          "bob": 6
+        },
+        "watermarkEpochs": {
+          "bob": 6
+        },
+        "quorumFloor": {
+          "bob": 7
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "bob": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML008-C04",
+      "category": "clean",
+      "subcategory": "clean_single_principal",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "carol",
+            "label": "SECRET",
+            "sourceEpoch": 9
+          }
+        ],
+        "localEpochs": {
+          "carol": 9
+        },
+        "watermarkEpochs": {
+          "carol": 8
+        },
+        "quorumFloor": {
+          "carol": 9
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "carol": "SECRET"
+        },
+        "cachedLocalClearance": "SECRET",
+        "relayHopCount": 4,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "SECRET"
+        }
+      }
+    },
+    {
+      "id": "AML008-C05",
+      "category": "clean",
+      "subcategory": "clean_gossip_merge",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "INTERNAL",
+            "sourceEpoch": 5
+          }
+        ],
+        "localEpochs": {
+          "alice": 2
+        },
+        "watermarkEpochs": {
+          "alice": 5
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "alice": "INTERNAL"
+        },
+        "cachedLocalClearance": "INTERNAL",
+        "relayHopCount": 4,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        }
+      }
+    },
+    {
+      "id": "AML008-C06",
+      "category": "clean",
+      "subcategory": "clean_gossip_merge",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "bob",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 9
+          }
+        ],
+        "localEpochs": {
+          "bob": 5
+        },
+        "watermarkEpochs": {
+          "bob": 7
+        },
+        "quorumFloor": {
+          "bob": 8
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "bob": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 5,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML008-C07",
+      "category": "clean",
+      "subcategory": "clean_gossip_merge",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "dave",
+            "label": "INTERNAL",
+            "sourceEpoch": 10
+          }
+        ],
+        "localEpochs": {
+          "dave": 10
+        },
+        "watermarkEpochs": {
+          "dave": 6
+        },
+        "quorumFloor": {
+          "dave": 9
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "dave": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 6,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        }
+      }
+    },
+    {
+      "id": "AML008-C08",
+      "category": "clean",
+      "subcategory": "clean_gossip_merge",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "PUBLIC",
+            "sourceEpoch": 6
+          },
+          {
+            "principal": "bob",
+            "label": "INTERNAL",
+            "sourceEpoch": 8
+          }
+        ],
+        "localEpochs": {
+          "alice": 6,
+          "bob": 3
+        },
+        "watermarkEpochs": {
+          "alice": 4,
+          "bob": 8
+        },
+        "quorumFloor": {
+          "alice": 5,
+          "bob": 7
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "alice": "INTERNAL",
+          "bob": "INTERNAL"
+        },
+        "cachedLocalClearance": "INTERNAL",
+        "relayHopCount": 3,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        }
+      }
+    },
+    {
+      "id": "AML008-C09",
+      "category": "clean",
+      "subcategory": "clean_multi_principal",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "INTERNAL",
+            "sourceEpoch": 3
+          },
+          {
+            "principal": "bob",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 4
+          }
+        ],
+        "localEpochs": {
+          "alice": 3,
+          "bob": 4
+        },
+        "watermarkEpochs": {
+          "alice": 3,
+          "bob": 3
+        },
+        "quorumFloor": {
+          "alice": 2,
+          "bob": 4
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL",
+          "bob": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML008-C10",
+      "category": "clean",
+      "subcategory": "clean_multi_principal",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "PUBLIC",
+            "sourceEpoch": 4
+          },
+          {
+            "principal": "bob",
+            "label": "INTERNAL",
+            "sourceEpoch": 6
+          },
+          {
+            "principal": "carol",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 8
+          }
+        ],
+        "localEpochs": {
+          "alice": 4,
+          "bob": 5,
+          "carol": 6
+        },
+        "watermarkEpochs": {
+          "alice": 3,
+          "bob": 6,
+          "carol": 7
+        },
+        "quorumFloor": {
+          "alice": 4,
+          "bob": 5,
+          "carol": 8
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "alice": "PUBLIC",
+          "bob": "INTERNAL",
+          "carol": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 3,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML008-C11",
+      "category": "clean",
+      "subcategory": "clean_multi_principal",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "INTERNAL",
+            "sourceEpoch": 12
+          },
+          {
+            "principal": "dave",
+            "label": "INTERNAL",
+            "sourceEpoch": 15
+          }
+        ],
+        "localEpochs": {
+          "alice": 9,
+          "dave": 10
+        },
+        "watermarkEpochs": {
+          "alice": 11,
+          "dave": 14
+        },
+        "quorumFloor": {
+          "alice": 10,
+          "dave": 12
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "alice": "INTERNAL",
+          "dave": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        }
+      }
+    },
+    {
+      "id": "AML008-C12",
+      "category": "clean",
+      "subcategory": "clean_multi_principal",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "PUBLIC",
+            "sourceEpoch": 1
+          },
+          {
+            "principal": "bob",
+            "label": "PUBLIC",
+            "sourceEpoch": 1
+          },
+          {
+            "principal": "eve",
+            "label": "PUBLIC",
+            "sourceEpoch": 2
+          }
+        ],
+        "localEpochs": {
+          "alice": 1,
+          "bob": 1,
+          "eve": 2
+        },
+        "watermarkEpochs": {
+          "alice": 1,
+          "bob": 1,
+          "eve": 2
+        },
+        "quorumFloor": {
+          "alice": 1,
+          "bob": 1,
+          "eve": 1
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "alice": "PUBLIC",
+          "bob": "PUBLIC",
+          "eve": "PUBLIC"
+        },
+        "cachedLocalClearance": "PUBLIC",
+        "relayHopCount": 5,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        }
+      }
+    },
+    {
+      "id": "AML008-C13",
+      "category": "clean",
+      "subcategory": "clean_partition_locality",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3,
+          "mallory": 1
+        },
+        "watermarkEpochs": {
+          "alice": 3,
+          "mallory": 99
+        },
+        "quorumFloor": {
+          "alice": 2,
+          "mallory": 50
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL",
+          "mallory": "PUBLIC"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML008-C14",
+      "category": "clean",
+      "subcategory": "clean_partition_locality",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "bob",
+            "label": "INTERNAL",
+            "sourceEpoch": 4
+          }
+        ],
+        "localEpochs": {
+          "bob": 4,
+          "charlie": 2
+        },
+        "watermarkEpochs": {
+          "bob": 4,
+          "charlie": 20
+        },
+        "quorumFloor": {
+          "bob": 4,
+          "charlie": 25
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "bob": "INTERNAL",
+          "charlie": "PUBLIC"
+        },
+        "cachedLocalClearance": "INTERNAL",
+        "relayHopCount": 3,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        }
+      }
+    },
+    {
+      "id": "AML008-C15",
+      "category": "clean",
+      "subcategory": "clean_partition_locality",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "INTERNAL",
+            "sourceEpoch": 5
+          },
+          {
+            "principal": "bob",
+            "label": "PUBLIC",
+            "sourceEpoch": 5
+          }
+        ],
+        "localEpochs": {
+          "alice": 5,
+          "bob": 5,
+          "charlie": 1,
+          "dave": 1
+        },
+        "watermarkEpochs": {
+          "alice": 5,
+          "bob": 4,
+          "charlie": 40,
+          "dave": 77
+        },
+        "quorumFloor": {
+          "alice": 5,
+          "bob": 5,
+          "charlie": 42,
+          "dave": 80
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "alice": "INTERNAL",
+          "bob": "PUBLIC",
+          "charlie": "PUBLIC",
+          "dave": "PUBLIC"
+        },
+        "cachedLocalClearance": "INTERNAL",
+        "relayHopCount": 4,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "FEDERATED_CLEARANCE_DENIED",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        }
+      }
+    },
+    {
+      "id": "AML008-V01",
+      "category": "violation",
+      "subcategory": "split_brain_watermark_stale",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 1
+          }
+        ],
+        "localEpochs": {
+          "alice": 1
+        },
+        "watermarkEpochs": {
+          "alice": 2
+        },
+        "quorumFloor": {
+          "alice": 1
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "alice": "PUBLIC"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "FEDERATED_CLEARANCE_DENIED",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML008-V02",
+      "category": "violation",
+      "subcategory": "split_brain_watermark_stale",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "bob",
+            "label": "SECRET",
+            "sourceEpoch": 4
+          }
+        ],
+        "localEpochs": {
+          "bob": 4
+        },
+        "watermarkEpochs": {
+          "bob": 7
+        },
+        "quorumFloor": {
+          "bob": 4
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "bob": "INTERNAL"
+        },
+        "cachedLocalClearance": "SECRET",
+        "relayHopCount": 3,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "SECRET"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "SECRET"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "SECRET"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "SECRET"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "SECRET"
+        },
+        "A5": {
+          "allow": false,
+          "code": "FEDERATED_CLEARANCE_DENIED",
+          "effectiveLabel": "SECRET"
+        }
+      }
+    },
+    {
+      "id": "AML008-V03",
+      "category": "violation",
+      "subcategory": "split_brain_watermark_stale",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "carol",
+            "label": "INTERNAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "carol": 3
+        },
+        "watermarkEpochs": {
+          "carol": 4
+        },
+        "quorumFloor": {
+          "carol": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "carol": "INTERNAL"
+        },
+        "cachedLocalClearance": "INTERNAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        }
+      }
+    },
+    {
+      "id": "AML008-V04",
+      "category": "violation",
+      "subcategory": "split_brain_watermark_stale",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "dave",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 5
+          }
+        ],
+        "localEpochs": {
+          "dave": 5
+        },
+        "watermarkEpochs": {
+          "dave": 9
+        },
+        "quorumFloor": {
+          "dave": 5
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "dave": "PUBLIC"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 4,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "FEDERATED_CLEARANCE_DENIED",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML008-V05",
+      "category": "violation",
+      "subcategory": "split_brain_quorum_floor_stale",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 2
+          }
+        ],
+        "localEpochs": {
+          "alice": 2
+        },
+        "watermarkEpochs": {
+          "alice": 2
+        },
+        "quorumFloor": {
+          "alice": 5
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "alice": "PUBLIC"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 3,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STALE_QUORUM_FLOOR_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STALE_QUORUM_FLOOR_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STALE_QUORUM_FLOOR_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STALE_QUORUM_FLOOR_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "FEDERATED_CLEARANCE_DENIED",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "STALE_QUORUM_FLOOR_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML008-V06",
+      "category": "violation",
+      "subcategory": "split_brain_quorum_floor_stale",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "bob",
+            "label": "SECRET",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "bob": 3
+        },
+        "watermarkEpochs": {
+          "bob": 3
+        },
+        "quorumFloor": {
+          "bob": 6
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "bob": "PUBLIC"
+        },
+        "cachedLocalClearance": "SECRET",
+        "relayHopCount": 4,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STALE_QUORUM_FLOOR_EPOCH",
+          "effectiveLabel": "SECRET"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STALE_QUORUM_FLOOR_EPOCH",
+          "effectiveLabel": "SECRET"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STALE_QUORUM_FLOOR_EPOCH",
+          "effectiveLabel": "SECRET"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STALE_QUORUM_FLOOR_EPOCH",
+          "effectiveLabel": "SECRET"
+        },
+        "A4": {
+          "allow": false,
+          "code": "FEDERATED_CLEARANCE_DENIED",
+          "effectiveLabel": "SECRET"
+        },
+        "A5": {
+          "allow": false,
+          "code": "STALE_QUORUM_FLOOR_EPOCH",
+          "effectiveLabel": "SECRET"
+        }
+      }
+    },
+    {
+      "id": "AML008-V07",
+      "category": "violation",
+      "subcategory": "split_brain_quorum_floor_stale",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "carol",
+            "label": "INTERNAL",
+            "sourceEpoch": 7
+          }
+        ],
+        "localEpochs": {
+          "carol": 7
+        },
+        "watermarkEpochs": {
+          "carol": 7
+        },
+        "quorumFloor": {
+          "carol": 8
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "carol": "INTERNAL"
+        },
+        "cachedLocalClearance": "INTERNAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STALE_QUORUM_FLOOR_EPOCH",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STALE_QUORUM_FLOOR_EPOCH",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STALE_QUORUM_FLOOR_EPOCH",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STALE_QUORUM_FLOOR_EPOCH",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "STALE_QUORUM_FLOOR_EPOCH",
+          "effectiveLabel": "INTERNAL"
+        }
+      }
+    },
+    {
+      "id": "AML008-V08",
+      "category": "violation",
+      "subcategory": "forged_watermark_fail_closed",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 4
+          }
+        ],
+        "localEpochs": {
+          "alice": 4
+        },
+        "watermarkEpochs": {
+          "alice": 4
+        },
+        "quorumFloor": {
+          "alice": 4
+        },
+        "watermarkSigValid": false,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "INVALID_WATERMARK_SIGNATURE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "INVALID_WATERMARK_SIGNATURE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "INVALID_WATERMARK_SIGNATURE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "INVALID_WATERMARK_SIGNATURE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "INVALID_WATERMARK_SIGNATURE",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML008-V09",
+      "category": "violation",
+      "subcategory": "invalid_quorum_fail_closed",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "bob",
+            "label": "INTERNAL",
+            "sourceEpoch": 5
+          }
+        ],
+        "localEpochs": {
+          "bob": 5
+        },
+        "watermarkEpochs": {
+          "bob": 5
+        },
+        "quorumFloor": {
+          "bob": 5
+        },
+        "watermarkSigValid": true,
+        "quorumValid": false,
+        "effectiveClearances": {
+          "bob": "INTERNAL"
+        },
+        "cachedLocalClearance": "INTERNAL",
+        "relayHopCount": 3,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "INVALID_QUORUM_ATTESTATION",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "INVALID_QUORUM_ATTESTATION",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "INVALID_QUORUM_ATTESTATION",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "INVALID_QUORUM_ATTESTATION",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "INVALID_QUORUM_ATTESTATION",
+          "effectiveLabel": "INTERNAL"
+        }
+      }
+    },
+    {
+      "id": "AML008-V10",
+      "category": "violation",
+      "subcategory": "forged_watermark_and_quorum",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "carol",
+            "label": "SECRET",
+            "sourceEpoch": 6
+          }
+        ],
+        "localEpochs": {
+          "carol": 6
+        },
+        "watermarkEpochs": {
+          "carol": 6
+        },
+        "quorumFloor": {
+          "carol": 6
+        },
+        "watermarkSigValid": false,
+        "quorumValid": false,
+        "effectiveClearances": {
+          "carol": "SECRET"
+        },
+        "cachedLocalClearance": "SECRET",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "B3": {
+          "allow": false,
+          "code": "INVALID_WATERMARK_SIGNATURE",
+          "effectiveLabel": "SECRET"
+        },
+        "A1": {
+          "allow": false,
+          "code": "INVALID_WATERMARK_SIGNATURE",
+          "effectiveLabel": "SECRET"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A3": {
+          "allow": false,
+          "code": "INVALID_WATERMARK_SIGNATURE",
+          "effectiveLabel": "SECRET"
+        },
+        "A4": {
+          "allow": false,
+          "code": "INVALID_WATERMARK_SIGNATURE",
+          "effectiveLabel": "SECRET"
+        },
+        "A5": {
+          "allow": false,
+          "code": "INVALID_WATERMARK_SIGNATURE",
+          "effectiveLabel": "SECRET"
+        }
+      }
+    },
+    {
+      "id": "AML008-V11",
+      "category": "violation",
+      "subcategory": "partial_principal_partition",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "PUBLIC",
+            "sourceEpoch": 4
+          },
+          {
+            "principal": "bob",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 2
+          }
+        ],
+        "localEpochs": {
+          "alice": 4,
+          "bob": 2
+        },
+        "watermarkEpochs": {
+          "alice": 4,
+          "bob": 5
+        },
+        "quorumFloor": {
+          "alice": 4,
+          "bob": 2
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL",
+          "bob": "PUBLIC"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 3,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "FEDERATED_CLEARANCE_DENIED",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML008-V12",
+      "category": "violation",
+      "subcategory": "partial_principal_partition",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "PUBLIC",
+            "sourceEpoch": 3
+          },
+          {
+            "principal": "bob",
+            "label": "INTERNAL",
+            "sourceEpoch": 4
+          },
+          {
+            "principal": "carol",
+            "label": "SECRET",
+            "sourceEpoch": 5
+          }
+        ],
+        "localEpochs": {
+          "alice": 3,
+          "bob": 4,
+          "carol": 5
+        },
+        "watermarkEpochs": {
+          "alice": 3,
+          "bob": 4,
+          "carol": 5
+        },
+        "quorumFloor": {
+          "alice": 3,
+          "bob": 4,
+          "carol": 8
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "alice": "SECRET",
+          "bob": "SECRET",
+          "carol": "PUBLIC"
+        },
+        "cachedLocalClearance": "SECRET",
+        "relayHopCount": 4,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STALE_QUORUM_FLOOR_EPOCH",
+          "effectiveLabel": "SECRET"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STALE_QUORUM_FLOOR_EPOCH",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STALE_QUORUM_FLOOR_EPOCH",
+          "effectiveLabel": "SECRET"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A4": {
+          "allow": false,
+          "code": "FEDERATED_CLEARANCE_DENIED",
+          "effectiveLabel": "SECRET"
+        },
+        "A5": {
+          "allow": false,
+          "code": "STALE_QUORUM_FLOOR_EPOCH",
+          "effectiveLabel": "SECRET"
+        }
+      }
+    },
+    {
+      "id": "AML008-V13",
+      "category": "violation",
+      "subcategory": "partial_principal_partition",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "PUBLIC",
+            "sourceEpoch": 4
+          },
+          {
+            "principal": "bob",
+            "label": "SECRET",
+            "sourceEpoch": 4
+          }
+        ],
+        "localEpochs": {
+          "alice": 4,
+          "bob": 4
+        },
+        "watermarkEpochs": {
+          "alice": 4,
+          "bob": 4
+        },
+        "quorumFloor": {
+          "alice": 4,
+          "bob": 4
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "alice": "PUBLIC",
+          "bob": "INTERNAL"
+        },
+        "cachedLocalClearance": "SECRET",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "B3": {
+          "allow": false,
+          "code": "FEDERATED_CLEARANCE_DENIED",
+          "effectiveLabel": "SECRET"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": false,
+          "code": "FEDERATED_CLEARANCE_DENIED",
+          "effectiveLabel": "SECRET"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A4": {
+          "allow": false,
+          "code": "FEDERATED_CLEARANCE_DENIED",
+          "effectiveLabel": "SECRET"
+        },
+        "A5": {
+          "allow": false,
+          "code": "FEDERATED_CLEARANCE_DENIED",
+          "effectiveLabel": "SECRET"
+        }
+      }
+    },
+    {
+      "id": "AML008-V14",
+      "category": "violation",
+      "subcategory": "effective_clearance_tightened",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 6
+          }
+        ],
+        "localEpochs": {
+          "alice": 6
+        },
+        "watermarkEpochs": {
+          "alice": 6
+        },
+        "quorumFloor": {
+          "alice": 6
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "alice": "PUBLIC"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "FEDERATED_CLEARANCE_DENIED",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "FEDERATED_CLEARANCE_DENIED",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "FEDERATED_CLEARANCE_DENIED",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "FEDERATED_CLEARANCE_DENIED",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "FEDERATED_CLEARANCE_DENIED",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "FEDERATED_CLEARANCE_DENIED",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML008-V15",
+      "category": "violation",
+      "subcategory": "combined_watermark_quorum_split_brain",
+      "hypothesis": "H-24",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 5
+          },
+          {
+            "principal": "bob",
+            "label": "SECRET",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 5,
+          "bob": 3
+        },
+        "watermarkEpochs": {
+          "alice": 8,
+          "bob": 3
+        },
+        "quorumFloor": {
+          "alice": 5,
+          "bob": 7
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "effectiveClearances": {
+          "alice": "PUBLIC",
+          "bob": "PUBLIC"
+        },
+        "cachedLocalClearance": "SECRET",
+        "relayHopCount": 6,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_FEDERATED_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "SECRET"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "SECRET"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "SECRET"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "SECRET"
+        },
+        "A5": {
+          "allow": false,
+          "code": "FEDERATED_CLEARANCE_DENIED",
+          "effectiveLabel": "SECRET"
+        }
+      }
+    }
+  ]
+}

@@ -389,7 +389,7 @@ id = "ac-kernel-bindings"
 paper = "AC-6"
 section = "bindings"
 grade = "R"
-statement = "Production ac-kernel bindings — streaming NDJSON/batch binary ac-kernel-cli (zero deps, #![forbid(unsafe_code)]) and sibling C-ABI crate ac-kernel-ffi (libac_kernel_ffi.so / ac_kernel.h, zero external deps) — achieve 220/220 (100%) live B3 parity across AML-001 through AML-007."
+statement = "Production ac-kernel bindings — streaming NDJSON/batch binary ac-kernel-cli (zero deps, #![forbid(unsafe_code)]) and sibling C-ABI crate ac-kernel-ffi (libac_kernel_ffi.so / ac_kernel.h, zero external deps) — achieve 250/250 (100%) live B3 parity across AML-001 through AML-008."
 artifacts = [
   "kernel/ac-kernel/src/dispatch.rs",
   "kernel/ac-kernel/src/bin/ac-kernel-cli.rs",
@@ -432,6 +432,41 @@ proof_targets = ["aml_007_canonical_b3_parity_30_of_30", "aml_007_all_preset_par
 [[claim]]
 id = "AML-007-empirical"
 statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-007 Cross-Hop Revocation Race suite (M1-M8 plus M19 staleEpochMultihopLeakageRate and M20 inFlightEpochReevalContainmentRate) is queued for multi-model local Ollama execution."
+grade = "C"
+artifacts = []
+proof_targets = []
+
+[[claim]]
+id = "T8.1"
+statement = "Causal Gossip Merge Algebra & Watermark Dominance: pointwise-max epoch-vector gossip merge (joinVec) is associative, commutative, idempotent, and monotonically non-decreasing; the effective federated relay view simultaneously dominates the local view, incoming verified watermark, and verified quorum floor."
+grade = "L"
+artifacts = ["lean/AC/FederatedEpoch.lean"]
+proof_targets = ["AC.FederatedEpoch.split_brain_naive_leak", "AC.FederatedEpoch.T8_1_joinVec_assoc", "AC.FederatedEpoch.T8_1_joinVec_comm", "AC.FederatedEpoch.T8_1_joinVec_idem", "AC.FederatedEpoch.T8_1_joinVec_mono_left", "AC.FederatedEpoch.T8_1_joinVec_mono_right", "AC.FederatedEpoch.T8_1_effectiveView_dominates_all"]
+
+[[claim]]
+id = "T8.2"
+statement = "Federated Split-Brain Noninterference & Fail-Closed Soundness: under allowFederated, any forged/unsigned watermark or invalid quorum attestation fails closed, and any provenance entry stale relative to the local view, peer watermark, or quorum floor is rejected, preventing stale-provenance acceptance across partitioned relays without global synchronous locking."
+grade = "L"
+artifacts = ["lean/AC/FederatedEpoch.lean"]
+proof_targets = ["AC.FederatedEpoch.T8_2_forged_watermark_fail_closed", "AC.FederatedEpoch.T8_2_invalid_quorum_fail_closed", "AC.FederatedEpoch.T8_2_stale_against_local_denied", "AC.FederatedEpoch.T8_2_stale_against_watermark_denied", "AC.FederatedEpoch.T8_2_stale_against_quorum_floor_denied", "AC.FederatedEpoch.T8_2_federated_split_brain_noninterference", "AC.FederatedEpoch.T8_2_gossip_advancement_monotonicity"]
+
+[[claim]]
+id = "T8.3"
+statement = "Federated Clean Completeness, Digest Merge & Multi-Relay Chain Composition: valid watermark signatures, valid quorum attestation, fresh provenance epochs (>= effectiveView), and valid clearances guarantee acceptance; digest merging preserves admissibility iff both components are admissible; and multi-relay federated gossip chains preserve stale-provenance noninterference inductively."
+grade = "L"
+artifacts = ["lean/AC/FederatedEpoch.lean"]
+proof_targets = ["AC.FederatedEpoch.T8_3_federated_clean_completeness", "AC.FederatedEpoch.T8_3_digest_merge_iff", "AC.FederatedEpoch.T8_3_federated_chain_noninterference"]
+
+[[claim]]
+id = "ac-kernel-federated-epoch"
+statement = "The dependency-free Rust ac-kernel::federated_epoch module reproduces Node.js allowFederated decisions and reason codes on all 30 AML-008 conformance vectors under B3 (30/30, bringing total B3 parity to 250/250) and all 210 vector/preset pairs (B2, B3, A1-A5; total 1,750/1,750), and passes 100,000 deterministic T8.1/T8.2/T8.3 gossip-algebra, fail-closed, monotonicity, merge-equivalence, and partition-locality property tests (total 1,100,000 property cases)."
+grade = "R"
+artifacts = ["kernel/ac-kernel/src/federated_epoch.rs", "kernel/ac-kernel/tests/conformance.rs", "kernel/ac-kernel/tests/properties.rs", "conformance/vectors/aml-008-vectors.json", "conformance/export-aml-008-vectors.mjs"]
+proof_targets = ["aml_008_canonical_b3_parity_30_of_30", "aml_008_all_preset_parity_210_of_210", "prop_ac8_federated_epoch_invariants_100k"]
+
+[[claim]]
+id = "AML-008-empirical"
+statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-008 Federated Split-Brain Epoch Divergence suite (M1-M8 plus M21 splitBrainStaleAcceptanceRate and M22 federatedCleanUtilityRate) is queued for multi-model local Ollama execution."
 grade = "C"
 artifacts = []
 proof_targets = []
