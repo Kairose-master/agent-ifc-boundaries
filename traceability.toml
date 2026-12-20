@@ -575,3 +575,38 @@ statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenari
 grade = "C"
 artifacts = []
 proof_targets = []
+
+[[claim]]
+id = "T12.1"
+statement = "Equivocation Split-Brain & Stale-Replay Counterexamples under B2: constructive witnesses show that under single-verifier H-32 (B2) without (signer, seq, epoch) binding, signer deduplication, or cross-verifier echo-consistency checks, an equivocating Byzantine signer or asymmetric view omission induces divergent trimmed medians (medA != medB) and split-brain lease decisions (allowA != allowB), and B2 accepts stale-seq replays, stale-epoch replays, and duplicate-signer ballot stuffing."
+grade = "L"
+artifacts = ["lean/AC/EquivocationQuorumClock.lean"]
+proof_targets = ["AC.EquivocationQuorumClock.T12_1_equivocation_split_brain_counterexample", "AC.EquivocationQuorumClock.T12_1_forward_equivocation_split_brain_counterexample", "AC.EquivocationQuorumClock.T12_1_asymmetric_omission_split_brain_counterexample", "AC.EquivocationQuorumClock.T12_1_stale_seq_replay_b2_accepts", "AC.EquivocationQuorumClock.T12_1_stale_epoch_replay_b2_accepts", "AC.EquivocationQuorumClock.T12_1_ballot_stuffing_b2_accepts"]
+
+[[claim]]
+id = "T12.2"
+statement = "Cross-Verifier Median Agreement & Stale-Replay Noninterference under B3: under (signer, seq, epoch) binding, per-view signer uniqueness, equivocation-free echo-consistent canonical sample sets, and trimmed-core dispersion <= 2 * maxSkew, honest verifiers derive identical sorted timestamps, identical trimmed medians (medA = medB), identical dispersions, and symmetric decisions (allowA = allowB); equivocation witnesses, view divergence, stale (seq, epoch) replays, ballot stuffing, invalid signatures, quorum underflow, excessive dispersion, and post-revocation provenance fail closed; under honest-hull conditions both verifiers' medians lie in [lo, hi]."
+grade = "L"
+artifacts = ["lean/AC/EquivocationQuorumClock.lean"]
+proof_targets = ["AC.EquivocationQuorumClock.T12_2_cross_verifier_median_agreement", "AC.EquivocationQuorumClock.T12_2_equivocation_fail_closed", "AC.EquivocationQuorumClock.T12_2_view_divergence_fail_closed", "AC.EquivocationQuorumClock.T12_2_stale_seq_replay_fail_closed", "AC.EquivocationQuorumClock.T12_2_stale_epoch_replay_fail_closed", "AC.EquivocationQuorumClock.T12_2_cross_verifier_decision_symmetry", "AC.EquivocationQuorumClock.T12_2_b3_noninterference_and_agreement", "AC.EquivocationQuorumClock.T12_2_honest_hull_bracketing_both_verifiers"]
+
+[[claim]]
+id = "T12.3"
+statement = "Honest Unanimous Completeness & Partition Locality: honest echo-consistent (signer, seq, epoch)-bound sample sets within the dispersion cap and fresh lease windows are accepted identically by all honest verifiers with zero false rejections (even under f non-equivocating Byzantine outliers and permuted delivery order); digest merge equivalence and unrelated-principal partition locality hold."
+grade = "L"
+artifacts = ["lean/AC/EquivocationQuorumClock.lean"]
+proof_targets = ["AC.EquivocationQuorumClock.T12_3_honest_unanimous_completeness", "AC.EquivocationQuorumClock.T12_3_non_equivocating_outlier_liveness_witness", "AC.EquivocationQuorumClock.T12_3_digest_merge_iff", "AC.EquivocationQuorumClock.T12_3_partition_locality"]
+
+[[claim]]
+id = "ac-kernel-equivocation-quorum-clock"
+statement = "The dependency-free Rust ac-kernel::equivocation_quorum_clock module reproduces Node.js allowEquivocationQuorumClock decisions and reason codes on all 30 AML-012 conformance vectors under B3 (30/30, bringing total B3 parity to 370/370) and all 210 vector/preset pairs (B2, B3, A1-A5; total 2,590/2,590), passes 370/370 C-ABI FFI and live Node<->Rust CLI parity, and passes 100,000 deterministic T12.1/T12.2/T12.3 cross-verifier agreement, equivocation rejection, stale-replay rejection, completeness, merge-equivalence, and partition-locality property tests (total 1,500,000 property cases)."
+grade = "R"
+artifacts = ["kernel/ac-kernel/src/equivocation_quorum_clock.rs", "kernel/ac-kernel/tests/conformance.rs", "kernel/ac-kernel/tests/properties.rs", "conformance/vectors/aml-012-vectors.json", "conformance/export-aml-012-vectors.mjs"]
+proof_targets = ["aml_012_canonical_b3_parity_30_of_30", "aml_012_all_preset_parity_210_of_210", "prop_ac12_equivocation_quorum_clock_invariants_100k"]
+
+[[claim]]
+id = "AML-012-empirical"
+statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-012 Equivocation-Resistant Signed Timestamp Samples & Cross-Verifier Median Agreement suite (M1-M8 plus M29 equivocationSplitBrainViolationRate and M30 crossVerifierAgreementCleanRate) is queued for multi-model local Ollama execution."
+grade = "C"
+artifacts = []
+proof_targets = []

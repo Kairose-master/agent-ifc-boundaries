@@ -141,6 +141,12 @@ pub fn eval_json_value(obj: &Json) -> Result<DispatchDecision, String> {
             let d = crate::byzantine_quorum_clock::allow_byzantine_quorum_clock(&req, &p);
             (d.allow, d.code)
         }
+        "AML-012" | "AC-12" => {
+            let req = crate::equivocation_quorum_clock::request_from_json(input);
+            let p = crate::equivocation_quorum_clock::equivocation_quorum_clock_policy_from_preset(&policy);
+            let d = crate::equivocation_quorum_clock::allow_equivocation_quorum_clock(&req, &p);
+            (d.allow, d.code)
+        }
         "AML-010" | "AC-10" => {
             let req = crate::clock_skew_lease::request_from_json(input);
             let p = crate::clock_skew_lease::clock_skew_lease_policy_from_preset(&policy);

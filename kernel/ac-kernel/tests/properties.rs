@@ -1422,3 +1422,219 @@ fn prop_ac11_byzantine_quorum_clock_invariants_100k() {
     }
     println!("byzantine quorum clock median & dispersion invariants (T11.1/T11.2/T11.3): 100000 cases");
 }
+
+#[test]
+fn prop_ac12_equivocation_quorum_clock_invariants_100k() {
+    use ac_kernel::equivocation_quorum_clock::{
+        allow_equivocation_quorum_clock, distinct_sample_signers, has_equivocation,
+        sample_dispersion, sample_median, views_echo_consistent, EquivocationQuorumClockPolicy,
+        EquivocationQuorumClockRequest, SignedSample,
+    };
+    use ac_kernel::federated_epoch::FederatedProvEntry;
+    use ac_kernel::Level;
+    use std::collections::BTreeMap;
+
+    let mut rng = Rng(0xAC12_F034_2026);
+    let full = EquivocationQuorumClockPolicy::FULL;
+    let principals = ["alice", "bob"];
+    let levels = [Level::Public, Level::Internal, Level::Confidential, Level::Secret];
+
+    for _ in 0..100_000 {
+        let f = (rng.next() % 3) as u64; // 0, 1, 2
+        let n = (3 * f + 1) as usize;
+        let max_skew: u64 = 1 + (rng.next() % 10);
+        let t_true: u64 = 100 + (rng.next() % 200);
+        let expected_seq: u64 = 1 + (rng.next() % 50);
+        let expected_epoch: u64 = 1 + (rng.next() % 20);
+
+        let mut base_samples = Vec::with_capacity(n);
+        let honest_cnt = n - (f as usize);
+        for i in 0..honest_cnt {
+            let off = rng.next() % (2 * max_skew + 1);
+            let ts = t_true.saturating_sub(max_skew).saturating_add(off);
+            base_samples.push(SignedSample {
+                signer_id: format!("s{i}"),
+                seq: expected_seq,
+                epoch: expected_epoch,
+                timestamp: ts,
+                sig_valid: true,
+            });
+        }
+        for i in honest_cnt..n {
+            let ts = match rng.next() % 3 {
+                0 => 0,
+                1 => t_true + 100_000,
+                _ => t_true.saturating_sub(max_skew) + (rng.next() % (2 * max_skew + 1)),
+            };
+            base_samples.push(SignedSample {
+                signer_id: format!("s{i}"),
+                seq: expected_seq,
+                epoch: expected_epoch,
+                timestamp: ts,
+                sig_valid: true,
+            });
+        }
+
+        // Permute view_b deterministically
+        let mut view_b = base_samples.clone();
+        if rng.next() % 2 == 0 {
+            view_b.reverse();
+        }
+
+        let delta_max = rng.next() % (max_skew + 3);
+        let now_tick = t_true.saturating_sub(max_skew) + (rng.next() % (2 * max_skew + 40));
+        let wm_lease_ttl = 10 + (rng.next() % 40);
+        let hb_ttl = 10 + (rng.next() % 40);
+        let min_wm_seq = 5;
+        let min_hb_seq = 5;
+        let wm_seq = 3 + (rng.next() % 10);
+        let hb_seq = 3 + (rng.next() % 10);
+
+        let mut local = BTreeMap::new();
+        let mut wm = BTreeMap::new();
+        let mut q = BTreeMap::new();
+        let mut clr = BTreeMap::new();
+        for &p in &principals {
+            local.insert(p.to_string(), rng.next() % 5);
+            wm.insert(p.to_string(), rng.next() % 5);
+            q.insert(p.to_string(), rng.next() % 5);
+            clr.insert(p.to_string(), levels[(rng.next() as usize) % 4]);
+        }
+
+        let mk_entry = |rng: &mut Rng| FederatedProvEntry {
+            principal: principals[(rng.next() as usize) % 2].to_string(),
+            label: levels[(rng.next() as usize) % 4],
+            source_epoch: rng.next() % 6,
+        };
+        let d1 = vec![mk_entry(&mut rng)];
+        let d2 = vec![mk_entry(&mut rng)];
+
+        let req = EquivocationQuorumClockRequest {
+            entries: d1.clone(),
+            local_epochs: local.clone(),
+            watermark_epochs: wm.clone(),
+            quorum_floor: q.clone(),
+            watermark_sig_valid: rng.next() % 10 != 0,
+            quorum_valid: rng.next() % 10 != 0,
+            verifier_a_samples: base_samples.clone(),
+            verifier_b_samples: view_b.clone(),
+            echo_samples: Vec::new(),
+            expected_seq,
+            expected_epoch,
+            byzantine_f: f,
+            now_tick,
+            delta_max,
+            max_skew,
+            wm_lease_ttl,
+            hb_ttl,
+            wm_seq,
+            min_watermark_seq: min_wm_seq,
+            hb_seq,
+            min_heartbeat_seq: min_hb_seq,
+            effective_clearances: clr.clone(),
+            cached_local_clearance: Level::Secret,
+            relay_hop_count: 2,
+            max_relay_hops: 6,
+        };
+
+        // Law 1 (T12.2): echo-consistent views always derive identical median and dispersion
+        assert!(views_echo_consistent(&base_samples, &view_b));
+        assert_eq!(sample_median(&base_samples), sample_median(&view_b));
+        assert_eq!(sample_dispersion(&base_samples, f), sample_dispersion(&view_b, f));
+
+        // Law 2 (T12.2): cross-verifier decision symmetry (swapping viewA and viewB preserves decision)
+        let dec = allow_equivocation_quorum_clock(&req, &full);
+        let mut swapped = req.clone();
+        swapped.verifier_a_samples = req.verifier_b_samples.clone();
+        swapped.verifier_b_samples = req.verifier_a_samples.clone();
+        let dec_swapped = allow_equivocation_quorum_clock(&swapped, &full);
+        assert_eq!(dec.allow, dec_swapped.allow, "T12.2 cross-verifier symmetry violated");
+
+        // Law 3 (T12.2): injecting equivocation in echo_samples fails closed
+        {
+            let mut eq_req = req.clone();
+            let mut bad = base_samples[0].clone();
+            bad.timestamp = bad.timestamp.wrapping_add(1);
+            eq_req.echo_samples.push(bad);
+            assert!(has_equivocation(&[base_samples.as_slice(), eq_req.echo_samples.as_slice()].concat()));
+            let d = allow_equivocation_quorum_clock(&eq_req, &full);
+            assert!(!d.allow, "T12.2 equivocation witness not rejected");
+        }
+
+        // Law 4 (T12.2): stale seq replay fails closed
+        {
+            let mut stale = req.clone();
+            stale.verifier_a_samples[0].seq = expected_seq.wrapping_sub(1);
+            stale.verifier_b_samples = stale.verifier_a_samples.clone();
+            let d = allow_equivocation_quorum_clock(&stale, &full);
+            assert!(!d.allow, "T12.2 stale seq replay not rejected");
+        }
+
+        // Law 5 (T12.2): stale epoch replay fails closed
+        {
+            let mut stale = req.clone();
+            stale.verifier_a_samples[0].epoch = expected_epoch.wrapping_sub(1);
+            stale.verifier_b_samples = stale.verifier_a_samples.clone();
+            let d = allow_equivocation_quorum_clock(&stale, &full);
+            assert!(!d.allow, "T12.2 stale epoch replay not rejected");
+        }
+
+        // Law 6 (T12.2): noninterference — acceptance guarantees agreement, binding, distinctness, freshness, clearance
+        if dec.allow {
+            assert_eq!(sample_median(&req.verifier_a_samples), sample_median(&req.verifier_b_samples));
+            assert!(distinct_sample_signers(&req.verifier_a_samples));
+            assert!(views_echo_consistent(&req.verifier_a_samples, &req.verifier_b_samples));
+            let e = &d1[0];
+            let eff = local[&e.principal].max(wm[&e.principal]).max(q[&e.principal]);
+            assert!(e.source_epoch >= eff);
+            assert!(e.label.leq(clr[&e.principal]));
+        }
+
+        // Law 7 (T12.3): honest unanimous completeness under non-equivocating outliers
+        {
+            let mut fresh = req.clone();
+            fresh.delta_max = max_skew;
+            fresh.now_tick = t_true;
+            fresh.watermark_sig_valid = true;
+            fresh.quorum_valid = true;
+            fresh.wm_seq = 20;
+            fresh.hb_seq = 20;
+            fresh.wm_lease_ttl = 60;
+            fresh.hb_ttl = 60;
+            let p = principals[0];
+            fresh.entries = vec![FederatedProvEntry {
+                principal: p.to_string(),
+                label: Level::Public,
+                source_epoch: 9,
+            }];
+            fresh.local_epochs.insert(p.to_string(), 1);
+            fresh.watermark_epochs.insert(p.to_string(), 1);
+            fresh.quorum_floor.insert(p.to_string(), 1);
+            fresh.effective_clearances.insert(p.to_string(), Level::Secret);
+            let d = allow_equivocation_quorum_clock(&fresh, &full);
+            assert!(d.allow, "T12.3 honest unanimous completeness violated: {}", d.code);
+        }
+
+        // Law 8 (T12.3): digest merge equivalence & partition locality
+        let dec2 = allow_equivocation_quorum_clock(
+            &EquivocationQuorumClockRequest { entries: d2.clone(), ..req.clone() },
+            &full,
+        );
+        let mut merged = d1.clone();
+        merged.extend(d2.clone());
+        let decm = allow_equivocation_quorum_clock(
+            &EquivocationQuorumClockRequest { entries: merged, ..req.clone() },
+            &full,
+        );
+        assert_eq!(decm.allow, dec.allow && dec2.allow, "T12.3 digest merge equivalence violated");
+
+        let mut local2 = local.clone();
+        local2.insert("carol".to_string(), rng.next() % 100);
+        let decl = allow_equivocation_quorum_clock(
+            &EquivocationQuorumClockRequest { local_epochs: local2, ..req.clone() },
+            &full,
+        );
+        assert_eq!(decl.allow, dec.allow, "T12.3 partition locality violated");
+    }
+    println!("equivocation quorum clock agreement & replay invariants (T12.1/T12.2/T12.3): 100000 cases");
+}
