@@ -913,6 +913,44 @@ Symmetric reservation (timed_gate) eliminates leakage but blocks even the second
 
 <!-- sheet -->
 
+# 14.5 Handoff Topology, Silence-as-Signal Leakage, and the Oblivious Turn-Scheduling Invariant
+
+## Pure-Metadata Counterexample with Zero Content Entropy and Fixed Cadence
+
+Even when a multi-agent room enforces the Section 14.4 fixed-cadence invariant (fixed_cadence) and fixes every message body to a constant ("ok") with zero content entropy, a passive room observer still sees two routing-metadata channels: next-speaker activation ([HANDOFF] target Sᵥ(w) ∈ {east, west}) and early termination/silence ([FINAL]/silence Eᵥ(w) ∈ {CONTINUE, FINAL}). Over four uniform worlds Ω = {00, 01, 10, 11} with secret S(w) = b₀ ⊕ b₁ and bound τ = 1/2, holding body constant at "ok" and delivery at slot_fixed while setting S₁ = (east, east, west, west) and E₂ = (CONTINUE, FINAL, CONTINUE, FINAL) satisfies content-only (1/2), timing-only (1/2), speaker-only (1/2), silence-only (1/2), and content+timing (1/2), yet the joint routing trace (S₁, E₂) collapses the posterior to 1/1.
+
+```rust
+#[total]
+pub fn handoff_balanced4(eq_c00_01: bool, eq_c11_10: bool,
+                         eq_c00_10: bool, eq_c11_01: bool,
+                         eq_s00_01: bool, eq_s11_10: bool,
+                         eq_s00_10: bool, eq_s11_01: bool,
+                         eq_e00_01: bool, eq_e11_10: bool,
+                         eq_e00_10: bool, eq_e11_01: bool) -> bool
+    ensures { result ≡ (((eq_c00_01 && eq_s00_01 && eq_e00_01) && (eq_c11_10 && eq_s11_10 && eq_e11_10)) ||
+                        ((eq_c00_10 && eq_s00_10 && eq_e00_10) && (eq_c11_01 && eq_s11_01 && eq_e11_01))) }
+{
+    ((eq_c00_01 && eq_s00_01 && eq_e00_01) && (eq_c11_10 && eq_s11_10 && eq_e11_10)) ||
+    ((eq_c00_10 && eq_s00_10 && eq_e00_10) && (eq_c11_01 && eq_s11_01 && eq_e11_01))
+}
+```
+
+## Limits of Partial Mitigations and Exhaustive Oblivious-Schedule Census
+
+Across all 16 four-world binary routing schedules (6 individually safe, 2 constant), 8 of 36 individually safe pure-metadata (S, E) pairs leak jointly. Partial mitigations remain vulnerable when combined with safe content: silence_suppressed leaks in 16 of 72 triples, and speaker_masked_only leaks in 16 of 72 triples. Enforcing the oblivious turn-scheduling invariant (oblivious_turn_schedule: both world-independent speaker order and constant padded round horizon) yields 0 leaks across all 24 triples. Across the 70 eight-world parity-balanced functions, 1,152 of 67,576 pairwise-safe (content, speaker, silence) triples violate the 3-way bound, versus 0 violations across all 280 oblivious-schedule triples.
+
+| Room Handoff Protocol Mode | States · Transitions | All Worlds Complete | Violations | Mean Rounds (Overhead) |
+|---|---:|---|---:|---:|
+| adaptive_handoff | 5 · 4 | Yes | 2 | 1.5 (baseline) |
+| silence_suppressed | 5 · 4 | Yes | 2 | 2.0 (+33.3%) |
+| speaker_masked_only | 5 · 4 | Yes | 2 | 1.5 (0.0%) |
+| strict_halt_gate | 5 · 4 | No | 0 | 1.0 (-33.3%) |
+| oblivious_turn_schedule | 5 · 4 | Yes | 0 | 2.0 (+33.3%) |
+
+Halting the room on unsafe routing (strict_halt_gate) achieves zero leakage only by sacrificing task-completion liveness. By contrast, oblivious_turn_schedule aligns both speaker order and turn horizon to a public padded schedule, achieving zero leakage and full liveness at a quantified +33.3% mean round overhead.
+
+<!-- sheet -->
+
 # 15 Discussion and Conclusion
 
 ## 15.1 What Can Be Trusted and Where

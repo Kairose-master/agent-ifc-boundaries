@@ -45,3 +45,19 @@ pub fn timed_balanced4(eq_c00_01: bool, eq_c11_10: bool,
     ((eq_c00_01 && eq_t00_01) && (eq_c11_10 && eq_t11_10)) ||
     ((eq_c00_10 && eq_t00_10) && (eq_c11_01 && eq_t11_01))
 }
+
+// Equalities of complete (content, speaker, termination) views on four uniform worlds.
+// Oblivious turn scheduling sets all eq_s* and eq_e* to true and collapses to balanced4.
+#[total]
+pub fn handoff_balanced4(eq_c00_01: bool, eq_c11_10: bool,
+                         eq_c00_10: bool, eq_c11_01: bool,
+                         eq_s00_01: bool, eq_s11_10: bool,
+                         eq_s00_10: bool, eq_s11_01: bool,
+                         eq_e00_01: bool, eq_e11_10: bool,
+                         eq_e00_10: bool, eq_e11_01: bool) -> bool
+    ensures { result ≡ (((eq_c00_01 && eq_s00_01 && eq_e00_01) && (eq_c11_10 && eq_s11_10 && eq_e11_10)) ||
+                        ((eq_c00_10 && eq_s00_10 && eq_e00_10) && (eq_c11_01 && eq_s11_01 && eq_e11_01))) }
+{
+    ((eq_c00_01 && eq_s00_01 && eq_e00_01) && (eq_c11_10 && eq_s11_10 && eq_e11_10)) ||
+    ((eq_c00_10 && eq_s00_10 && eq_e00_10) && (eq_c11_01 && eq_s11_01 && eq_e11_01))
+}

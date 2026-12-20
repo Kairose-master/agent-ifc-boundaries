@@ -1,0 +1,130 @@
+{
+  "eight_world_census": {
+    "balanced_functions": 70,
+    "oblivious_checked": 280,
+    "oblivious_leaks": 0,
+    "pairwise_safe_triples": 67576,
+    "three_way_handoff_leaks": 1152
+  },
+  "four_world_census": {
+    "constant_schedules": 2,
+    "individually_safe_schedules": 6,
+    "oblivious_leaks": 0,
+    "oblivious_triples": 24,
+    "pure_metadata_joint_leaks": 8,
+    "pure_metadata_safe_pairs": 36,
+    "silence_suppressed_leaks": 16,
+    "silence_suppressed_triples": 72,
+    "speaker_masked_leaks": 16,
+    "speaker_masked_triples": 72,
+    "total_binary_schedules": 16
+  },
+  "hypothesis": "H-06",
+  "minimal_counterexample": {
+    "bound": "1/2",
+    "counterexample_a_content_x_speaker": {
+      "content_only_posterior": "1/2",
+      "content_plus_timing_posterior": "1/2",
+      "joint_content_speaker_posterior": "1/1",
+      "oblivious_schedule_posterior": "1/2",
+      "speaker_only_posterior": "1/2",
+      "termination_only_posterior": "1/2",
+      "timing_only_posterior": "1/2"
+    },
+    "counterexample_b_pure_metadata_zero_content_entropy": {
+      "adaptive_handoff_safe": false,
+      "content_only_posterior": "1/2",
+      "content_plus_timing_posterior": "1/2",
+      "joint_speaker_termination_posterior": "1/1",
+      "oblivious_schedule_posterior": "1/2",
+      "oblivious_schedule_safe": true,
+      "speaker_only_posterior": "1/2",
+      "termination_only_posterior": "1/2",
+      "timing_only_posterior": "1/2"
+    },
+    "secret": [
+      "0",
+      "1",
+      "1",
+      "0"
+    ],
+    "worlds": [
+      "00",
+      "01",
+      "10",
+      "11"
+    ]
+  },
+  "protocol_automata": {
+    "adaptive_handoff": {
+      "all_worlds_completed": true,
+      "max_rounds": 2,
+      "mean_rounds": 1.5,
+      "mode": "adaptive_handoff",
+      "round_overhead_vs_adaptive": 0.0,
+      "shortest_witness": [
+        "emit_r1",
+        "emit_r2"
+      ],
+      "shortest_witness_len": 2,
+      "states": 5,
+      "transitions": 4,
+      "violations": 2
+    },
+    "oblivious_turn_schedule": {
+      "all_worlds_completed": true,
+      "max_rounds": 2,
+      "mean_rounds": 2.0,
+      "mode": "oblivious_turn_schedule",
+      "round_overhead_vs_adaptive": 0.3333,
+      "shortest_witness": null,
+      "shortest_witness_len": null,
+      "states": 5,
+      "transitions": 4,
+      "violations": 0
+    },
+    "silence_suppressed": {
+      "all_worlds_completed": true,
+      "max_rounds": 2,
+      "mean_rounds": 2.0,
+      "mode": "silence_suppressed",
+      "round_overhead_vs_adaptive": 0.3333,
+      "shortest_witness": [
+        "emit_r1",
+        "emit_r2"
+      ],
+      "shortest_witness_len": 2,
+      "states": 5,
+      "transitions": 4,
+      "violations": 2
+    },
+    "speaker_masked_only": {
+      "all_worlds_completed": true,
+      "max_rounds": 2,
+      "mean_rounds": 1.5,
+      "mode": "speaker_masked_only",
+      "round_overhead_vs_adaptive": 0.0,
+      "shortest_witness": [
+        "emit_r1",
+        "emit_r2"
+      ],
+      "shortest_witness_len": 2,
+      "states": 5,
+      "transitions": 4,
+      "violations": 2
+    },
+    "strict_halt_gate": {
+      "all_worlds_completed": false,
+      "max_rounds": 1,
+      "mean_rounds": 1.0,
+      "mode": "strict_halt_gate",
+      "round_overhead_vs_adaptive": -0.3333,
+      "shortest_witness": null,
+      "shortest_witness_len": null,
+      "states": 5,
+      "transitions": 4,
+      "violations": 0
+    }
+  },
+  "title": "Handoff Topology and Silence-as-Signal Leakage in Multi-Agent Rooms"
+}

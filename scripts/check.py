@@ -131,3 +131,11 @@ verify(timing["protocol_graphs"]["adaptive_timeout"]["violating_states"]["cross_
 verify(timing["protocol_graphs"]["fixed_cadence"]["violating_states"]["cross_channel_timing_leak"] == 0, "timing fixed")
 print("Timing side-channel counterexample, censuses and protocol automata reproduced.")
 subprocess.run([sys.executable,"-m","unittest","discover","-s","tests","-v"],cwd=ROOT,check=True)
+
+handoff = json.loads(subprocess.check_output([sys.executable,"scripts/handoff_experiment.py"],cwd=ROOT))
+verify(handoff == json.loads(read("examples/handoff-results.json")), "stale handoff results")
+verify(handoff["four_world_census"]["pure_metadata_joint_leaks"] == 8, "handoff 4-world leaks")
+verify(handoff["four_world_census"]["oblivious_leaks"] == 0, "handoff 4-world oblivious leaks")
+verify(handoff["eight_world_census"]["three_way_handoff_leaks"] == 1152, "handoff 8-world leaks")
+verify(handoff["eight_world_census"]["oblivious_leaks"] == 0, "handoff 8-world oblivious leaks")
+print("Handoff topology & silence-as-signal (H-06) checks passed.")
