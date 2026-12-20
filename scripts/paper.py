@@ -111,7 +111,7 @@ LABELS = [
     "ARCHITECTURE", "OBSERVATION MODEL", "DECODABILITY", "PLANNING", "PROTOCOL",
     "CONCURRENCY", "ANALYSIS", "JOINT EVALUATION", "COUNTING ARGUMENT", "RATTLE",
     "PARTITION SAFETY", "OFFLINE ALLOCATION", "PLACEMENT CENSUS",
-    "PROTOCOL MODEL", "COUNTEREXAMPLES", "PROCESS FAILURES", "TIMING SIDE-CHANNEL", "HANDOFF TOPOLOGY", "DISCUSSION",
+    "PROTOCOL MODEL", "COUNTEREXAMPLES", "PROCESS FAILURES", "TIMING SIDE-CHANNEL", "HANDOFF TOPOLOGY", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "DISCUSSION",
 ]
 
 LANG_CONFIG = {
@@ -165,7 +165,34 @@ def build_lang(lang, refs_only=False, html_only=False):
     if refs_only:
         return
 
-    pages = [typeset_blocks(section(part.strip())) for part in paper.split("<!-- sheet -->")]
+    # §14.6 (added upstream in 037db23) is too long for one sheet: it is split for
+    # layout only, before its ablation subsection, without touching the manuscript.
+    sheets_src = []
+    for part in paper.split("<!-- sheet -->"):
+        part = part.strip()
+        m = re.match(r"# 14\.6(?:\u3000|\s)", part)
+        split_at = None
+        if m:
+            for marker in ("\n## 절제 실험 A1–A5", "\n## Ablation A1–A5"):
+                if marker in part:
+                    split_at = part.index(marker)
+                    break
+            assert split_at is not None, "§14.6 split marker not found"
+        if split_at is None:
+            sheets_src.append(part)
+        else:
+            sheets_src.append(part[:split_at].strip())
+            sheets_src.append(part[split_at:].strip())
+    pages = [typeset_blocks(section(part)) for part in sheets_src]
+
+    def wrap_latency_header(fragment):
+        # Presentation only: let the long last-column header break before "p99".
+        return fragment.replace("p95 / p99 (ms)", "p95 / <wbr>p99 (ms)")
+
+    pages = [
+        wrap_latency_header(x) if i in (37, 38) else x
+        for i, x in enumerate(pages)
+    ]
     nbody = len(pages)
     assert len(LABELS) == nbody, f"[{lang}] Expected {len(LABELS)} sheets, got {nbody}"
 
@@ -184,7 +211,7 @@ def build_lang(lang, refs_only=False, html_only=False):
 
     # Contents page (inserted after the title sheet). Printed page numbers:
     # title = 1, contents = 2, first body sheet = 3.
-    sheets_md = [part.strip() for part in paper.split("<!-- sheet -->")]
+    sheets_md = sheets_src
 
     def toc_html():
         chapters = []  # [ [num, title, page], [ (num, title, page), ... ] ]
