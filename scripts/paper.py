@@ -111,7 +111,7 @@ LABELS = [
     "ARCHITECTURE", "OBSERVATION MODEL", "DECODABILITY", "PLANNING", "PROTOCOL",
     "CONCURRENCY", "ANALYSIS", "JOINT EVALUATION", "COUNTING ARGUMENT", "RATTLE",
     "PARTITION SAFETY", "OFFLINE ALLOCATION", "PLACEMENT CENSUS",
-    "PROTOCOL MODEL", "COUNTEREXAMPLES", "PROCESS FAILURES", "TIMING SIDE-CHANNEL", "HANDOFF TOPOLOGY", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "DISCUSSION",
+    "PROTOCOL MODEL", "COUNTEREXAMPLES", "PROCESS FAILURES", "TIMING SIDE-CHANNEL", "HANDOFF TOPOLOGY", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "CROSS-HOP REVOCATION", "DISCUSSION",
 ]
 
 LANG_CONFIG = {
@@ -143,6 +143,10 @@ LANG_CONFIG = {
 def section(md):
     # Stable source links in the PDF. Markdown uses reference-style links.
     md = re.sub(r"\[(S\d+)\]", lambda m: "[" + m[1] + "](" + index[m[1]] + ")", md)
+    # CommonMark treats "**...race)**이" as literal asterisks because the closing
+    # "**" is not right-flanking before a Hangul syllable. Insert an invisible
+    # HTML comment so the emphasis closes; the manuscript itself is untouched.
+    md = re.sub(r"(\*\*[^*\n]+?\*\*)(?=[\uac00-\ud7a3])", r"\1<!-- -->", md)
     return subprocess.check_output(
         ["pandoc", "-f", "gfm-smart", "-t", "html5", "--wrap=none", "--no-highlight"],
         input=md,
@@ -183,6 +187,21 @@ def build_lang(lang, refs_only=False, html_only=False):
         else:
             sheets_src.append(part[:split_at].strip())
             sheets_src.append(part[split_at:].strip())
+    # H-13 (added upstream in 58edb14) follows the end of §14.6 on the same
+    # manuscript sheet; it gets its own layout sheet, without touching the manuscript.
+    split_src = []
+    for part in sheets_src:
+        h13 = None
+        for marker in ("\n## 교차 홉 회수 경합", "\n## Cross-Hop Revocation Race"):
+            if marker in part:
+                h13 = part.index(marker)
+                break
+        if h13 is None:
+            split_src.append(part)
+        else:
+            split_src.append(part[:h13].strip())
+            split_src.append(part[h13:].strip())
+    sheets_src = split_src
     pages = [typeset_blocks(section(part)) for part in sheets_src]
 
     def wrap_latency_header(fragment):
@@ -230,6 +249,10 @@ def build_lang(lang, refs_only=False, html_only=False):
                         chapters[-1][1].append((num, title, pageno))
                 elif m2:
                     chapters[-1][1].append((m2.group(1), m2.group(2).strip(), pageno))
+                elif line.startswith(("## 교차 홉 회수 경합", "## Cross-Hop Revocation Race")):
+                    # Unnumbered H-13 subsection: listed under chapter 14 with its tag.
+                    h13_title = re.sub(r"\s*\(H-13,[^)]*\)\s*$", "", line[3:].strip())
+                    chapters[-1][1].append(("H-13", h13_title, pageno))
 
         def entry(num, title, pageno, cls):
             return (
