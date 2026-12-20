@@ -25,7 +25,7 @@ index = {s["id"]: s for s in sources}
 quotes = rows("agents/excerpts.jsonl")
 claims = rows("agents/claims.jsonl")
 body, refs = read("paper/manuscript.ko.md").split("<!-- bibliography -->")
-verify(len(sources) == len(index) == 52, "sources")
+verify(len(sources) == len(index) == 65, "sources")
 verify(set(index) == set(re.findall(r"\[(S\d+)\]",body)), "paper source coverage")
 verify({x["source_id"] for x in quotes} == set(index) and len(quotes)==len(index), "excerpts")
 verify(len({c["id"] for c in claims}) == len(claims), "claim IDs")
@@ -65,8 +65,8 @@ verify(len(data) == e["payload"]["length"] and hashlib.sha256(data).hexdigest()=
 print("Five schemas, unsigned fixture, negative structure checks and cross-document bindings passed.")
 rt = "\n".join(line for line in read("rattle/src/lib.rt").splitlines()
                if not line.startswith(("//","#!"))).strip()
-rt_quoted = body.split("```rust\n")[1].split("```")[0].strip()
-verify(rt_quoted == rt, "Rattle listing mismatch")
+rt_quoted = "\n\n".join(part.split("```")[0].strip() for part in body.split("```rust\n")[1:])
+verify(re.sub(r"\n{2,}", "\n\n", rt_quoted) == re.sub(r"\n{2,}", "\n\n", rt), "Rattle listing mismatch")
 print("Rattle listing matches the source fragment. No Rattle proof or compilation performed.")
 result = json.loads(subprocess.check_output([sys.executable,"scripts/enumerate_policy.py"],cwd=ROOT))
 verify(result==json.loads(read("examples/enumeration.json")), "stale enumeration")
@@ -74,4 +74,36 @@ for number in [result["cases"], result["oracle_allow"], result["oracle_deny"], r
                *[a for v in result["variants"].values() for a in v.values() if a]]:
     verify(format(number,",") in body,"paper totals")
 print("Policy enumeration reproducible and consistent with manuscript.")
+wiki = json.loads(read("agents/wiki-map.json"))
+verify([x["chapter"] for x in wiki["chapters"]] == list(range(1,10)), "chapter coverage")
+verify(all(wiki["snapshot"] in row["pinned"] for row in wiki["chapters"]), "unpinned chapter")
+pointers = wiki["external_index"]
+verify(len(pointers)==len({row["key"] for row in pointers})==56, "wiki index")
+for classification, expected in (("index_only",39),("related",3),("same_work",14)):
+    verify(sum(row["status"] == classification for row in pointers) == expected, "wiki classification")
+for row in pointers:
+    verify(set(row["source_ids"]) <= index.keys() and
+           bool(row["source_ids"]) == (row["status"] != "index_only"), "crosswalk")
+print("Wiki map checks passed for 9 chapters and 56 discovery pointers.")
+schema = json.loads(read("schemas/joint-profile.schema.json"))
+profile = json.loads(read("examples/joint-profile.json"))
+Draft202012Validator.check_schema(schema)
+validator = Draft202012Validator(schema)
+validator.validate(profile)
+for field in profile:
+    mutant = {k:v for k,v in profile.items() if k != field}
+    verify(not validator.is_valid(mutant), "missing profile property accepted")
+verify(not validator.is_valid(dict(profile, world=1)), "realized state must not be a planner input")
+joint = json.loads(subprocess.check_output([sys.executable,"scripts/joint_experiment.py"],cwd=ROOT))
+verify(joint == json.loads(read("examples/joint-results.json")), "stale joint census")
+for key, val in joint["census"].items():
+    if isinstance(val,int) and val >= 10:
+        verify(format(val,",") in body, "missing paper count "+key)
+verify(joint["census"]["false_accept_pair_only"] == joint["census"]["closed_form_pair_only_misses"],
+       "independent combinatorial check failed")
+preview = json.loads(subprocess.check_output([sys.executable,"scripts/plan.py"],cwd=ROOT))
+verify(preview == json.loads(read("examples/joint-plan.json")), "stale batch preview")
+verify(preview["selected"] == joint["schedule"]["batch"]["views"], "batch mismatch")
+verify(preview["minimal_required_answer_conflicts"] == joint["schedule"]["minimal_conflicts"], "conflicts")
+print("Finite profile, batch preview, complete triple census and combinatorial count match.")
 subprocess.run([sys.executable,"-m","unittest","discover","-s","tests","-v"],cwd=ROOT,check=True)

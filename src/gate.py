@@ -171,6 +171,9 @@ class Monitor:
     audit_key: bytes
     vault_key: bytes
     clock: Callable[[], int]
+    # Installed by the host, never a request option. A provisioned joint
+    # database rejects legacy monitors even if the caller holds valid seals.
+    binding: object | None = None
 
     def redeem(self, a: Auth, e: Effect, scope: Scope, cap: Seal, approvals: tuple[Seal, ...]):
         # PRE: a is from authenticated transport. e is immutable and host-resolved.
@@ -180,6 +183,10 @@ class Monitor:
             row = db.execute("SELECT state FROM live WHERE auth=?", (enc(asdict(a)),)).fetchone()
             require(row is not None)
             state = state_read(row[0])
+            joint = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='domain'").fetchone()
+            require(bool(joint) == (self.binding is not None))
+            if self.binding is not None:
+                self.binding.check(db, a, e, scope)
             doc = manifest(a, e, state, scope)
             need = set(doc["from_blockers"])
             require(e.destination == "mailbox:partner-17" and e.account == "ops"

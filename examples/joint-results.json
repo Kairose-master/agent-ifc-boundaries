@@ -1,0 +1,45 @@
+{
+  "census": {
+    "worlds": 8,
+    "secret": "parity of three slots",
+    "prior": "uniform",
+    "threshold": "1/2",
+    "observers": "all selected columns together",
+    "tables": 256,
+    "safe_singles": 70,
+    "pairs_of_safe_singles": 2415,
+    "safe_pairs": 1323,
+    "distinct_triples_of_safe_singles": 54740,
+    "pass_all_pairs": 9928,
+    "pass_joint": 9736,
+    "false_accept_single_only": 45004,
+    "false_accept_pair_only": 192,
+    "closed_form_pair_only_misses": 192,
+    "disagreements_vs_sorted_multisets": 0
+  },
+  "schedule": {
+    "greedy": {
+      "views": [
+        "east-slot"
+      ],
+      "utility": 5
+    },
+    "batch": {
+      "views": [
+        "west-slot",
+        "copy-slot"
+      ],
+      "utility": 6
+    },
+    "minimal_conflicts": [
+      [
+        "east",
+        "west"
+      ],
+      [
+        "east",
+        "west-copy"
+      ]
+    ]
+  }
+}

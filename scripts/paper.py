@@ -24,7 +24,7 @@ def bib(s):
 p = D/"manuscript.ko.md"
 paper = p.read_text(encoding="utf-8").split("<!-- bibliography -->")[0].strip()
 references = "\n".join(f"[{s['id']}]: {s['url']}" for s in sources)
-mdrefs = "\n\n".join(f"**[{s['id']}]** {s['author']}. {s['title']}. {s['venue']}." for s in sources)
+mdrefs = "\n\n".join(f"**[{s['id']}]** {s['author'].rstrip('.')}. {s['title']}. {s['venue']}." for s in sources)
 p.write_text(paper+"\n\n<!-- bibliography -->\n\n# 참고문헌\n\n"+mdrefs+"\n\n"+references+"\n",encoding="utf-8")
 if "--refs-only" in sys.argv:
     sys.exit(0)
@@ -42,13 +42,16 @@ for i in range(0,len(sources),13):
     content = '<h1>참고문헌 <span class="range">'+chunk[0]["id"]+" &nbsp;–&nbsp; "+chunk[-1]["id"]+'</span></h1>'
     content += '<p class="refnote">각 항목은 확인한 원문으로 연결된다. 문헌별 근거와 적용 한계는 sources.jsonl에 수록했다.</p>'
     def ref(s):
-        return (f'<a class="entry" href="{escape(s["url"])}"><b>{s["id"]}</b><div>{escape(s["author"])}. '
+        return (f'<a class="entry" href="{escape(s["url"])}"><b>{s["id"]}</b><div>{escape(s["author"].rstrip("."))}. '
                 f'<strong>{escape(s["title"])}</strong>. <span>{escape(s["venue"])}.</span></div></a>')
     pages.append(content+"<div class='refs'>"+"".join(map(ref,chunk))+"</div>")
 def wrap(i,content):
     labels = ["RESEARCH ARTICLE","INTRODUCTION","SECURITY MODEL","APPROVAL","APPROVAL","APPROVAL",
               "GENERATION","GENERATION","GENERATION","PROVENANCE","PROVENANCE","EXECUTION","EXECUTION",
-              "EXECUTION","ANALYSIS","RATTLE","EVALUATION","DISCUSSION"]
+              "EXECUTION","ANALYSIS","RATTLE","EVALUATION","MESSAGING","RELATED WORK",
+              "ARCHITECTURE","OBSERVATION MODEL","DECODABILITY","PLANNING","PROTOCOL",
+              "CONCURRENCY","ANALYSIS","JOINT EVALUATION","COUNTING ARGUMENT","RATTLE","DISCUSSION"]
+    assert len(labels)==nbody
     label = labels[i] if i<len(labels) else 'REFERENCES'
     return (f'<article class="p{i+1} {"ref" if i>=nbody else ""}">'
             f'<header><b>IFC&nbsp; / &nbsp;DIFC</b><span>AGENT SECURITY &nbsp; &nbsp;·&nbsp; &nbsp; {label}</span></header>'

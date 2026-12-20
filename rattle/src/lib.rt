@@ -20,3 +20,14 @@ pub fn eligible(high: bool, approved: bool, control_ok: bool,
 {
     control_ok && cap_ok && current && (!high || approved)
 }
+
+// Equalities of COMPLETE views of two worlds. Uniform 00, 01, 10, 11.
+// Secret = whether the bits agree. Bound = one half. Research sketch.
+#[total]
+pub fn balanced4(eq00_01: bool, eq11_10: bool,
+                 eq00_10: bool, eq11_01: bool) -> bool
+    ensures { result ≡ ((eq00_01 && eq11_10) ||
+                        (eq00_10 && eq11_01)) }
+{
+    (eq00_01 && eq11_10) || (eq00_10 && eq11_01)
+}

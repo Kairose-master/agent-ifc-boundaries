@@ -48,7 +48,17 @@ code {font:inherit}
 .entry b {font: bold 9pt "DejaVu Sans Mono"; color:#007669; padding-top:.6mm; min-width:9mm}
 .entry strong {font: bold 9.6pt/1.4 "DejaVu Sans",sans-serif}
 .entry span {color:#48606c}
-article:not(.p1):not(.p18):not(.ref) { font-size:10.85pt; line-height:1.78 }
+article:not(.p1):not(.p30):not(.ref) { font-size:10.85pt; line-height:1.78 }
 .p10 table, .p13 table, .p15 table { font-size:9.6pt }
 .p5 pre, .p11 pre, .p14 pre { font-size:9.2pt }
 .p17 th:not(:first-child), .p17 td:not(:first-child) {text-align:right!important}
+
+main img { width:100%; height:auto; display:block }
+.p20 img {margin:4mm 0 2mm}
+.p20 p:has(img)+p {font:9.1pt/1.6 "Noto Sans CJK KR";color:#40586a}
+.p19 table {font-size:9.1pt}
+.p19 td:first-child {width:18%}
+.p27 td:first-child {width:62%}
+.p27 td:nth-child(2) {width:19%}
+.p27 th:not(:first-child),.p27 td:not(:first-child) {text-align:right!important;font-variant-numeric:tabular-nums}
+.p21 pre,.p23 pre,.p24 pre {font-size:8.8pt}

@@ -1,25 +1,25 @@
 # 다중 주체 LLM 에이전트의 정보 흐름 통제
 
-## 승인한 정보와 실제로 전달된 정보 사이의 네 가지 집행 경계
+## 공동 관찰을 고려한 공개 계획과 네 가지 집행 경계
 
 **Enforcing Information Flow in Multi-Principal LLM Agents**  
-Signed release decisions, lossy transformations, external provenance and delegated execution
+Release Planning under Joint Observation
 
 ### 초록
 
-사내 문서를 요약한 에이전트가 거래처에 ‘검토 중’을 뜻하는 여섯 바이트의 영문 상태 코드 REVIEW만 전달했다고 하자. 거래가 성사될 때만 이 알림을 보낸다면, 수신자는 본문을 읽기 전에 이미 거래 결과를 안다. 이 사례에서는 메시지의 내용, 발송 여부, 수신자와 그 관찰 기록까지 보호해야 한다.
+동부와 서부 지점이 각자의 출하 시간대만 알려 주도록 허가받았다. 두 시간대가 독립이고 오전과 오후가 같은 확률이라면 각각의 답으로는 두 지점의 출하가 겹치는지 알 수 없다. 그러나 두 답을 모으면 겹치는지를 확정할 수 있다. 두 건의 서명이 모두 유효해도 이 사실은 달라지지 않는다.
 
-본 연구는 분권형 정보 흐름 통제(DIFC)의 소유자별 정책과 권한 위임을 기준으로 인간의 승인, 언어 모델의 변환, 외부 감사 기록, MCP 도구 호출을 분석한다. 기존 연구와 표준에서 확인한 보장 범위를 구분하고, 동일한 관찰을 모든 단계에서 대조하는 프로토콜을 제안한다. 구체적으로 승인자는 변경 불가능한 공개 명세에 서명하고, 실행기는 실제 목적지와 최신 세션 상태를 확인한 뒤 한 번만 승인권을 소비한다. 원본과 파생 객체에는 기존 레이블을 보존한다.
+이 연구는 인간 승인, 손실 변환, 외부 감사, MCP 도구 실행에서 정보 흐름 통제가 실패하는 조건을 분석한다. 그 위에 **공동 관찰 기반 공개 계획 모델**을 제안한다. 소유자가 지정한 필수 답과 공개 가능한 표현을 분리하고, 실제 비밀값을 읽기 전에 수신자 집단별로 과거 이력과 후보 공개를 결합한다. 선택한 함수 전체를 공유 원장에 예약한 뒤 최종 실행기가 실제 바이트와 권한을 확인한다.
 
-고정된 관찰자에 대한 조건부 안전 명제를 제시하고 로컬 참조 구현으로 검토한다. 16개 동시 요청 중 하나만 승인 소비에 성공했다. 이 결과는 로컬 트랜잭션에 한정된다. 원격 효과의 단일 실행, 사용자의 이해, 추적되지 않은 부채널은 별도 가정으로 남는다.
+필수 답만 합쳐도 추측 확률의 상한을 넘는다면 정확한 답을 보존하는 어떤 표현도 그 위반을 해소할 수 없음을 보인다. 8개 상태에서 개별 검사를 통과한 이진 함수의 세 항 조합 54,740개를 열거했다. 모든 두 항 검사를 통과하고도 세 항을 합치면 정책을 위반하는 조합은 192개였다. 이 결과는 명시한 유한 모형에 한정된다.
 
 ### Abstract
 
-A constant notification can reveal a secret when its occurrence depends on that secret. We model disclosure as an observer-specific event encompassing content, routing and occurrence. We connect owner-specific authority, conservative generation labels, independent provenance and invocation capabilities through a shared, immutable effect description. The proposed executor checks live state and atomically redeems a single grant. A local implementation tests substitution, replay and audit integrity. These tests establish neither distributed exactly-once execution nor end-to-end noninterference. We identify where stronger results require trusted mediation, narrower release functions or cooperation from the recipient.
+Two individually authorized messages can jointly settle a protected fact. We propose a planner that checks the pooled observations of specified coalitions before reading the actual private state. It reserves whole release functions across rooms and binds their realization to a signed local admission. If the required answers alone violate a worst-case posterior bound, no lossless encoding can repair the violation. In a finite eight-world census, 192 of 54,740 triples pass every pair check yet fail jointly. A separate combinatorial count agrees. The guarantee depends on a complete observation model, a fixed prior and a trusted execution boundary.
 
-**주제어**　정보 흐름 통제 · 기밀 해제 · 권한 위임 · 실행 출처 · MCP · Rattle
+**주제어**　정보 흐름 통제 · 기밀 해제 · 공동 관찰 · 실행 출처 · MCP · Rattle
 
-**논문 유형**　기술 종합 및 설계 연구　 /　심사 전 연구 원고　 /　2026년 12월 20일
+**논문 유형**　기술 종합 및 설계 연구　 /　심사 전 원고 제2판　 /　2026년 12월 20일
 
 <!-- sheet -->
 
@@ -29,7 +29,7 @@ A constant notification can reveal a secret when its occurrence depends on that 
 
 이 논문은 하나의 질문에서 출발한다. 사용자가 확인한 공개 범위를 최종 실행기가 어떤 증거로 다시 판정할 수 있는가. 완전한 중재 원칙과 Flume의 통신 종단별 특권 분리는 모든 외부 효과를 집행 지점에 연결할 근거를 제공한다. [S05] [S06] 최근의 행동 증명서 연구도 행위, 승인 방식, 외부 결과의 연결을 다룬다. [S46] 본고는 이를 소유자별 정책, 발송 여부, 세션 변화에 함께 적용한다.
 
-**연구 방법.** 2026년 12월 20일 기준으로 논문, 기술 명세, 구현 문서, 공개 시연을 목적 표집했다. 각 문헌에서 집행 주체, 신뢰하는 입력, 보장 대상, 제외한 채널을 추출했다. §3~6은 경계별 반례와 설계를 대응시키며 §7~8에서 조건부 명제와 구현을 검토한다. 문헌 검색의 완전성이나 사고 발생률을 추정하는 메타분석은 수행하지 않았다. 출처 번호는 원문으로 연결된다. 사전 공개 논문은 동료 심사 여부와 무관하게 해당 판본에서 확인한 주장만 사용했다.
+**연구 방법.** 2026년 12월 20일 기준으로 논문, 기술 명세, 구현 문서, 공개 시연을 목적 표집했다. 각 문헌에서 집행 주체, 신뢰하는 입력, 보장 대상, 제외한 채널을 추출했다. §3~8은 개별 효과를 다룬다. §9~12는 메시징 위키의 문제를 선행 연구와 대조하고 공동 관찰 모델을 제안·검토한다. [S53] 실제 사고율을 추정하지 않는다. 인용 번호는 원문으로 연결되며 초록만 검토한 문헌은 근거 자료에 표시했다.
 
 ## 1.2　공통 사례와 공격자
 
@@ -377,7 +377,7 @@ Permit = CallerBound ∧ DelegationValid ∧ ControlOK ∧ SnapshotCurrent
 
 ## Rattle로 표현한 순수 판정
 
-Anthropic의 Rattle은 AnTT로 계약을 기술하는 연구 프리뷰다. 계약은 런타임 검사가 아니다. 소스에서 MIR로의 변환, 환경 가정과 외부 함수 계약도 검토 대상이다. [S47] [S48] [S49] 아래 스케치는 서명 검증과 네트워크를 제외하고, 이미 신뢰하는 상태를 조합하는 두 함수만 표현한다.
+Anthropic의 Rattle은 AnTT로 계약을 기술하는 연구 프리뷰다. 계약은 런타임 검사가 아니다. 소스에서 MIR로의 변환, 환경 가정과 외부 함수 계약도 검토 대상이다. [S47] [S48] [S49] 아래 스케치는 서명 검증과 네트워크를 제외하고, 이미 신뢰하는 상태를 조합하는 두 함수를 표현한다. §12.3에서는 공동 관찰의 특수한 경우를 다룬다.
 
 ```rust
 #[total]
@@ -429,30 +429,319 @@ Python 3.12, cryptography 50.0.0, SQLite를 사용했다. 두 소유자, 하나�
 
 <!-- sheet -->
 
-# 9　논의와 결론
+# 9　메시지가 방을 건너갈 때
 
-## 9.1　검증된 범위와 남은 공백
+## 9.1　하나씩 허용한 답을 누가 모을 수 있는가
 
-| 경계 | 이번 연구에서 확인한 것 | 배포 전 추가로 필요한 증거 |
+『Agent Messaging Architecture』는 여러 소유자의 에이전트가 통신할 때 책임과 권한의 경계를 묻는다. §2.7에서는 요약이 연속될수록 조건이 사라지는 문제를, §6에서는 소유자의 승인과 격리된 방을, §9에서는 공동 감사와 승인 피로를 다룬다. [S53] 이 논문은 세 문제를 같은 사례에서 검토한다.
+
+**사례.** 동부 지점과 서부 지점이 서로 다른 운송사에 오전 또는 오후 중 하나를 통보한다. 각 운송사는 자기 작업을 위해 정확한 시간대가 필요하다. 두 지점의 공동 출하 여부는 계약상 비공개다. 예시에서 ‘공동 출하’는 두 시간대가 같다는 뜻으로 한정한다. 다음 네 상태는 각각 확률 1/4이다.
+
+| 가능한 상태 | 동부 운송사와 서부 운송사가 받는 답 | 두 답을 모으면 아는 사실 |
 |---|---|---|
-| 승인 | 페이로드·대상·서명자·기한 대조, 병렬 재사용 방지 | 실제 검토자가 숨은 수신자와 발생 조건을 이해하는지 측정 |
-| 모델과 기억 | 고정 독자에서 합류와 제어 의존성의 유한 상태 비교 | 실제 모델 입력의 완전한 포착, 인덱스와 캐시의 비간섭 |
-| 감사 | 키 기반 태그, 인증 암호화, 고정된 체인 머리와 대조 | 독립 증인, 금고의 조직적 분리, 누락과 분기 감시, 키 교체 |
-| 도구 | 수신처가 고정된 로컬 판정과 권한 검증 | 실제 MCP 인증, 다중 리전 회수, 수신처의 멱등성과 ACL 고정 |
+| 00 | 오전 · 오전 | 공동 출하 |
+| 01 | 오전 · 오후 | 별도 출하 |
+| 10 | 오후 · 오전 | 별도 출하 |
+| 11 | 오후 · 오후 | 공동 출하 |
 
-구현은 하나의 로컬 승인 소비를 관찰한다. 문서용 전체 프로토콜과 달리 승인·호출에 공통 nonce를 쓰고, 신뢰된 어댑터가 제공한 인증 상태와 차단 소유자 집합을 입력으로 받는다. 승인 도메인과 호출 도메인에는 별도 키를 쓴다. 감사와 금고 테이블이 같은 데이터베이스에 있으므로 독립적인 저장 관리자까지 가정한 실험은 아니다. 실제 프롬프트 주입 성공률, 사용자 반응 시간과 네트워크 지연은 측정하지 않았다.
+동부 운송사가 오전을 관찰하면 00과 01이 남는다. 비밀의 두 값은 여전히 반반이다. 서부 운송사의 답도 마찬가지다. 그러나 같은 배차 플랫폼이 두 메시지를 보관하면 플랫폼 한 곳에서 정답이 결정된다. **공모를 가정하지 않아도 공유 인덱스가 두 관찰을 합칠 수 있다.** 반대로 두 운송사의 결합이 물리적·정책적으로 불가능하다면 같은 제한은 과도할 수 있다.
 
-## 9.2　연구 우선순위
+## 명단, 전송, 추론의 구분
 
-**첫째, 수신자별 관찰 예산을 검증한다.** 같은 사람에게 전달된 여러 공개 결과를 묶어 특정 사실의 일회 추측 성공률이 얼마나 달라지는지 측정한다. 횟수 제한과 정보량 제한은 별개의 지표다. 집단 간 공모와 외부 지식에 따라 평가를 반복해야 한다.
+PeerSync 설계 초안은 소유자가 서명하는 봇 인증서와 호출 조건, 응답 한도를 기술한다. 원격 메시지만으로 실행을 시작하지 않는다는 규칙도 둔다. [S54] 위키 8장의 구분에 따라 이 부분은 설계 사례로 사용한다. MLS는 그룹의 상태를 세대로 나눈다. [S56] 멤버 교체와 키 갱신 뒤에도 과거 수신자가 기억한 오전이라는 사실은 남는다. 따라서 이력의 단위는 방의 키나 세션 번호보다 오래 지속되어야 한다.
 
-**둘째, 두 실행을 짝지어 비교한다.** 공개 입력과 허용 함수값은 동일하게 유지하고 비밀만 바꾼다. 수신함뿐 아니라 오류, 빈 검색 결과, 푸시 알림, 접근 가능한 로그까지 비교한다. 확률적 생성에는 여러 번의 재실행과 불확실성 구간이 필요하다.
+**설계 기준.** 공개 이력의 범위는 “같은 방에 속했는가”보다 “같은 사실을 추론하는 데 두 결과를 함께 쓸 수 있는가”로 정한다. 한 소유자가 다른 소유자의 방에 접근할 수 없는 경우에도 이 판정은 필요하다.
 
-**셋째, 실패 시점을 이동한다.** 사용자 거절, 병렬 승인, 권한 회수, 발송 직후 응답 손실을 서로 다른 순서로 주입한다. 금지된 효과와 허용했지만 유실된 효과를 따로 센다.
+<!-- sheet -->
 
-## 9.3　결론
+# 9.2　어디까지 선행 연구가 설명하는가
 
-설계 검토에서 가장 먼저 물어야 할 것은 “거래가 다른 결과로 끝났어도 이 사람이 같은 것을 보았을까?”이다. 답이 달라진다면 그 차이가 승인된 공개 범위에 들어 있어야 한다. 이를 실제로 확인하려면 원래 레이블을 보존하고, 검토한 관찰을 고정하고, 마지막으로 권한을 행사하는 곳에서 동일성을 다시 검증해야 한다.
+## 기존의 보장과 이 논문의 질문
+
+| 연구 | 기존 연구에서 가져온 근거 | 이 논문의 추가 판정 |
+|---|---|---|
+| LLMbda [S57] | 대화·레이블·재분류를 계산 언어 안에서 다루며 확률적 비간섭 정리를 제시한다. | 허용된 재분류 여러 건이 함께 암시하는 사실을 계산한다. |
+| RTBAS [S58] | 모델 판정과 어텐션 기반 의존성 추정으로 사람의 확인을 줄인다. | 신뢰된 입력 목록 밖의 추정치에 해제 권한을 부여하지 않는다. |
+| Progent [S59] | 도구와 인수에 관한 기호 규칙을 검사하고 정책의 확장을 구분한다. | 각각 허용되는 호출의 결과가 여러 방에서 합쳐지는 경우를 검사한다. |
+| Agent-Sentry [S60] | 기존 실행의 구조와 인수 출처, 민감한 값, 잔여 판단을 함께 사용한다. | 정상적인 실행 기록끼리도 추론이 생기는지 확인한다. |
+| Patil 등 [S61] | 여러 응답과 보조지식이 결합하는 프라이버시 문제와 협력 방어를 연구한다. | 유한한 업무 표에서 금지되는 최소 작업 집합을 계산한다. |
+| MNC [S23] | 공개 범위를 타입으로 제한하고 MNC-L에서 선행 공개를 반영한다. | 실제 답이 정해지기 전 가능한 결과 전체를 공동으로 예약한다. |
+| SICC [S62] | 허가된 정보가 같더라도 비밀에 따른 표현 선택에서 추가 정보가 샐 수 있다. | 표현을 고르기 전, 허가할 정보 자체의 조합을 결정한다. |
+
+온라인 질의 감사는 거절 자체의 누설을 이미 다뤘다. [S63] 지식 기반 정책은 가능한 모든 출력에 대해 관찰자의 믿음이 임계값을 넘는지 검사한다. [S64] 관찰을 동치관계로 보고 여러 관찰을 합치는 수학 역시 선행 연구에 속한다. [S65]
+
+**제안의 범위.** 여기서 결합하는 요소는 업무상 반드시 복원할 답, 방을 넘는 관찰 집단, 비밀을 읽기 전의 작업 선택, 승인 소비와 연결된 지속적 예약이다. 기초 정리의 우선권이나 기존 시스템 대비 성능 우위를 주장하지 않는다. 위키의 문헌 56건 중 이 논문과 같은 저작 14건, 관련 판본·자료 3건과 탐색용 39건을 별도 색인에서 구분했다. 앞의 네 연구는 각 논문의 초록에 근거해 비교했다.
+
+<!-- sheet -->
+
+# 10　공동 관찰 기반 공개 계획 모델
+
+## 10.1　실제 값을 보기 전에 공개 함수를 정한다
+
+업무 담당자는 답을 받아야 할 사람, 반드시 알려야 할 사실과 제한 조건을 등록한다. 공개 계획기는 입력의 실제 값에 접근하지 않고, 가능한 입력 각각에서 어떤 답과 외부 효과가 생기는지 기술한 표를 받는다. 런타임은 그 표에서 허용되는 작업 묶음을 먼저 정한다. 표에 민감한 업무 규칙이 포함될 수 있으므로 이 경로에도 접근 권한을 둔다.
+
+![공개 계획기와 예약 원장, 격리된 자료원, 최종 실행기의 연결](../figures/joint-architecture.svg)
+
+**그림 1.** 원장은 계획기에 과거 관찰을 제공하고 선택된 함수의 예약을 직렬화한다. 아래쪽 실행기는 발송 직전 원장을 다시 읽는다. 감사의 점선은 증거 참조가 이동하는 경로다.
+
+## 두 단계에서 권한을 나누는 이유
+
+계획기는 사전에 정한 작업을 고르되 발송 권한은 갖지 않는다. 자료원은 예약된 함수에 값을 넣을 수 있지만 다른 방을 선택할 수 없다. 실행기는 예약이 유효해도 §3의 소유자 정책과 §6의 호출 권한을 통과해야 한다. 반대로 사용자가 개별 바이트를 승인했어도 공동 관찰 제한이 남아 있다면 실행을 거절한다.
+
+자유 형식 요약은 높은 레이블의 내부 초안으로 남긴다. 외부로 나갈 시간대는 검증된 일정 필드에서 계산한다. 문장에 “변경 불가”가 필수라면 그 조건도 업무 명세의 필드로 지정한다. 자동으로 이 경로를 쓰기 어려운 업무는 본 정리의 적용 범위에서 분리한다.
+
+<!-- sheet -->
+
+# 10.2　관찰 집단과 정책의 정의
+
+## 가능한 상태와 관찰의 범위
+
+유한 집합 Ω의 원소 w는 가능한 상태다. 각 상태의 양의 정수 가중치를 m(w), 보호할 사실을 S(w)라 쓴다. 정규화한 가중치가 사전분포다. 관찰을 합칠 수 있는 주체의 집합 G를 정책에 열거한다. 같은 계정의 여러 세션, 공동 분석 서비스, 필요하다면 수신자 간 공모도 포함한다. 집단별로 보조지식 Z와 이전에 예약한 관찰의 벡터 H를 둔다.
+
+업무 i에는 고정 독자 Dᵢ, 필수 답 Tᵢ(w), 양의 업무 가치 uᵢ, 후보 함수 목록이 있다. 후보 v가 만드는 집단별 관찰 Vᵥᴳ(w)는 해당 집단의 구성원이 볼 수 있는 모든 결과의 튜플이다. 독자가 한 명도 속하지 않고 외부에서 사건의 존재도 보이지 않을 때만 빈 관찰을 쓴다. 공개 작업 집합 P가 만드는 집단별 기록과 그 값 y에 대응하는 상태 묶음을 정의한다.
+
+```text
+Y_G(P,w) = (Z_G(w), H_G(w), (V_v^G(w)) for v in P)
+B_G(P,y) = { w in Ω | Y_G(P,w) = y }
+M(B)     = sum of m(w) over w in B
+r(B)     = max_s M({ w in B | S(w) = s }) / M(B)
+Safe(P)  ⇔  for every G and nonempty B_G(P,y), r(B_G(P,y)) ≤ τ_G
+```
+
+§4.2의 평균 추측 성공률과 달리 **여기서는 가장 위험한 관찰 결과 하나에도 상한을 적용한다.** 드문 알림 하나에서만 비밀을 확정할 수 있어도 위반이다. 집단별 상한 τ가 a/b라면 각 비밀값의 질량에 b를 곱해 전체 질량의 a배와 비교한다. 반올림은 필요 없다. 보조지식만으로 이미 위반하면 계획을 생성하지 않는다.
+
+## 적용할 수 없는 경우
+
+고정 분포에서 한 사실의 일회 추측 성공률만 제한한다. 상한이 1/2라도 다른 사실을 배울 수 있다. 분포와 상한이 다르면 같은 메시지의 판정도 달라진다. 서로 다른 관찰자가 다른 사전분포를 가진다면 각 분포에 대해 별도로 검사해야 한다. 현재 코드는 모든 집단이 하나의 분포를 공유하고 관찰할 수 있는 보조지식만 달라지는 경우를 다룬다.
+
+**민감도 점검.** 표의 00, 01, 10, 11에 가중치 9, 1, 9, 1을 주면 공동 출하의 사전확률은 여전히 1/2다. 그러나 동부가 오전이라고 밝히면 00의 조건부 확률이 9/10이 된다. 균등 분포에서 허용되던 동부 단독 공개가 같은 상한에서 거부된다. 상대가 서부 시간대를 미리 안다면 균등 분포에서도 동부 단독 공개는 금지된다.
+
+<!-- sheet -->
+
+# 10.3　어떤 요약으로도 해결할 수 없는 충돌
+
+## 필수 답과 표현의 구별
+
+“오전인지 오후인지 알려 달라”는 요구에 “일정이 잡혔습니다”라고 답하면 비밀을 지킬 수 있지만 업무가 끝나지 않는다. 반면 날짜, 시각, 담당자까지 답하면 업무를 수행하더라도 과도하게 공개한다. 본고는 수신자가 제공된 관찰에서 정확한 필수 답을 복원할 수 있는지를 먼저 확인한다.
+
+```text
+Decodes(V,T)  ⇔  ∀ w,w′. V(w) = V(w′) ⇒ T(w) = T(w′)
+              ⇔  ∃ d. T = d ∘ V    (on the modeled support)
+```
+
+V가 같은 모든 행에서 T가 하나의 값이면 그 값을 대응시키는 복원 함수 d가 존재한다. 반대 방향은 함수의 정의에서 따른다. 이 조건은 정보가 존재한다는 뜻이다. 사람이 해독할 수 있는 표기인지, 실제 소비자가 지정된 복원기를 갖고 있는지, 문장이 정확한지는 따로 검증한다.
+
+## 명제 2 · 필수 답이 이미 위험하면 무손실 재표현도 위험하다
+
+집단 G가 보조지식 및 과거 이력과 함께 업무 묶음의 필수 답을 얻었다고 하자. 이 관찰로 만들어지는 상태 묶음 B 중 하나에서 r(B)가 τ보다 크다면, G가 그 답들을 모두 정확히 복원할 수 있는 어떤 관찰로도 정책을 만족시킬 수 없다.
+
+**증명.** B 안에서 상한을 위반한 비밀값을 s라 놓는다. 새 관찰에서 모든 필수 답과 기존 정보를 복원할 수 있으므로 새 관찰의 상태 묶음들은 B를 더 잘게 나누거나 그대로 둔다. B에서 s의 확률은 그렇게 나눈 각 부분에서 s가 갖는 확률의 질량 가중평균이다. 모든 부분의 확률이 τ 이하라면 평균도 τ 이하여야 하므로 모순이다. 따라서 어떤 부분은 여전히 위반한다. □
+
+**귀결.** 필수 답의 충돌은 업무를 더 추가해도 사라지지 않는다. 이때 다시 요약시키는 시도는 중단한다. 수신자를 분리하거나 업무를 줄이거나, 권한 있는 소유자가 허용 오차를 포함해 업무 자체를 다시 정의해야 한다. 반대로 필수 답의 검사를 통과해도 실제 표현이 덧붙이는 정보는 위험할 수 있다. [S62]
+
+## 구체적인 복원 검사
+
+동부 시간대를 요구한 경우, 네 상태의 출력이 순서대로 (오전, 오전, 오후, 오후)이면 복원 가능하고 단독 관찰도 안전하다. (확인, 확인, 확인, 확인)은 안전해도 복원할 수 없다. (00, 01, 10, 11)은 복원이 가능해도 공동 출하 여부를 노출한다. 이 세 후보는 저장소의 같은 업무 안에서 비교할 수 있다.
+
+<!-- sheet -->
+
+# 10.4　작업을 함께 선택하는 알고리즘
+
+## 가장 작은 충돌 집합
+
+두 업무씩만 비교하면 세 번째 답에서 드러나는 사실을 놓칠 수 있다. 주어진 이력에서 필수 답을 함께 제공할 때 위반하고 진부분집합은 모두 안전한 작업 묶음을 최소 충돌 집합으로 정의한다. 업무를 꼭짓점으로, 이 묶음을 하이퍼그래프의 간선으로 놓을 수 있다. 한 간선을 모두 포함하는 계획은 명제 2로 제외한다.
+
+주어진 후보의 표현이 필수 답보다 더 자세할 수 있다. 따라서 간선을 피하는 것은 필요조건이다. 마지막에는 실제 후보의 결합을 다시 검사한다. 허용 가능한 후보가 부족해 업무를 수행하지 못한 경우와 어떤 무손실 표현도 불가능한 경우를 내부 진단에서 구분한다.
+
+```text
+valid[i] = { v in catalog[i] | Decodes(v,T_i) and PolicyAdmits(v) }
+choices  = product over tasks i of ({skip} union valid[i])
+feasible = { P in choices | Safe(P) }
+score(P) = sum of u_i for i with P[i] != skip
+choose a maximum score, breaking ties by fixed public view IDs
+```
+
+**선택 규칙.** 공개 우선순위와 동률 처리 순서, 작업 목록, 후보 함수, 정책, 제안 시각은 실제 비밀값과 독립적으로 정한다. 정책 권한은 후보 등록 때와 최종 실행 때 재검사한다. 생략도 수신자가 볼 수 있다면 관찰에 포함한다. 계획 결과에 따라 사람이 비밀을 보고 다른 후보를 다시 선택하면 이 독립성이 깨진다.
+
+## 계산 비용과 구현 범위
+
+작업 수 n, 업무당 후보 수 상한 k, 상태 수 W, 집단 수 g, 기존 이력 길이 h라 두자. 각 관찰과 집단 포함 검사가 상수 비용일 때 직접 탐색의 관찰 계산량은 최대 (k+1)ⁿ × g × W × (h+n)에 비례한다. 모든 최소 충돌을 진단하는 탐색 역시 최악에는 지수적이다. 구현은 두 탐색을 분리했다. 계획기는 선택지를 직접 비교하고 진단기는 작은 집합부터 확장한다. 최적성은 입력된 한 묶음과 카탈로그 안에서만 성립한다. 온라인 도착 순서 전체에는 적용되지 않는다.
+
+**두 종류의 실패.** 계획기가 정해진 시간 안에 탐색을 끝내지 못하면 안전성이 확인된 부분 계획만 쓴다. 이때 최적이라는 표시는 제거한다. 관찰 집단이나 메시지 형식 자체를 모르면 안전성을 평가할 수 없으므로 해당 후보를 격리한다. 타임아웃이 비밀과 연동될 수 있는 실행 단계에는 이 규칙만으로 충분하지 않다.
+
+<!-- sheet -->
+
+# 11　예약에서 실행까지의 프로토콜
+
+## 11.1　사람, 에이전트, 수신 서버가 확인할 것
+
+**제안 프로토콜.** 관리자는 공통 정책 영역과 장기적으로 안정된 주체 식별자를 정한다. 소유자는 신뢰된 화면에서 업무의 필수 답, 후보 함수, 독자, 목적, 전송 시간대와 사용 한도를 검토한다. 원격 편지와 모델은 업무를 제안할 수 있다. 실제 등록과 격리 세션 시작은 별도의 권한을 요구한다. [S53] [S54]
+
+```text
+Profile = (domain, worlds, mass, secret, rules, tasks, catalog_version)
+Batch   = (profile_root, public_jobs, schedule, auth, expected_rev)
+Reserve = (domain, profile_root, rev, roster_epoch, task, view,
+           auth, slot, ticket, expires, source_snapshot_rule)
+Bind    = (ticket, profile_root, view, source_ref, effect_hash)
+```
+
+1. **등록과 예약.** 계획기는 방을 가로질러 적용되는 이력을 읽고 전체 작업을 선택한다. 원장은 버전과 명단 세대를 재확인한 뒤 선택한 함수를 한 번에 예약한다. 실제 입력 행은 이 과정에 필요 없다.
+2. **결과 고정.** 예약 뒤에만 신뢰된 자료원이 입력 버전을 고정한다. 어댑터는 등록된 함수의 결과로 본문과 봉투를 만들고 계보와 예약 참조를 §3.4의 E 안에 넣는다. 최종 E를 해시한 뒤 별도 결속 기록 Bind에 그 값을 남긴다. 순환 참조는 없다.
+3. **인가와 집행.** 각 소유자의 위임과 호출 권한을 구분한다. 실행기는 E의 바이트, 관찰자와 예약된 함수의 실제 결과를 대조하고, 상태를 확인한 뒤 일회용 권한을 소비한다. 예약 자체에는 발송 권한이 없다.
+
+## 외부 프로토콜과의 접점
+
+A2A는 확장 지점을 제공한다. [S55] 이 설계에서는 필요 시 수신 서비스용 불투명 참조만 별도 확장에 싣고, 경로가 필수 검사를 지원하지 않으면 전송을 중지한다. MCP 실행기는 호출자와 세션을 인증하고 §6의 효과별 검사를 적용한다. [S34] 위 필드는 논문의 응용 계층 제안이다. 두 표준이 이 절차를 자동으로 제공하지 않는다.
+
+**코드와의 대응.** 합성 예시의 상태는 배열 순서로 식별한다. 각 영역은 하나의 불변 프로필을 쓴다. 실행 시 nonce를 예약 참조로 재사용하고 프로필과 계보를 E의 artifact 필드에 결속한다. 세대는 예약 행에서, 발송 기한은 서명된 호출 범위에서 확인한다. 별도 예약 만료와 조직 간 결속 기록은 설계에만 포함했다.
+
+<!-- sheet -->
+
+# 11.2　병렬 발송과 비공개 공동 감사
+
+## 같은 상태를 읽은 두 작업
+
+동부와 서부가 같은 원장 버전 7을 읽었다고 하자. 둘 다 단독으로는 허용된다. 두 실행기가 읽기 직후 따로 발송하면 다음 원장 동기화 때 위반을 발견하더라도 이미 늦다. 따라서 **관찰이 가능해지는 첫 시점보다 먼저** 충돌하는 계획을 직렬화한다.
+
+| 사건 | 공유 상태 | 허용되는 동작 |
+|---|---|---|
+| 두 계획기가 버전 7을 조회 | 과거 공개 없음 | 각자 후보 계산 가능 |
+| 동부가 먼저 예약 | 버전 8, 동부 함수 기록 | 해당 함수만 값 생성 가능 |
+| 서부가 버전 7로 쓰기 시도 | 불일치 | 중단 후 버전 8에서 재계산 |
+| 서부가 재계산 | 두 시간대의 결합은 위반 | 서부 공개 보류 |
+| 동부의 전송 응답 소실 | 결과 불명, 예약 유지 | 자동 환급 금지, 독립 결과 조회 |
+
+기록의 대상은 ‘동부가 오전이었다’는 결과가 아니라 ‘동부 시간대를 알 수 있다’는 함수다. 후속 계획은 실제로 관찰되었을 수 있는 모든 결과를 동시에 고려한다. 명단 세대가 바뀌면 대기 중인 예약은 만료시킨다. 과거 이력은 남긴다. 새 구성원이 과거 대화도 읽게 되면 과거 함수의 독자 범위를 다시 계산하기 전까지 열람을 보류한다.
+
+## 증거를 얼마나 공유할 것인가
+
+§5의 사건 그래프에 계획, 예약, 수신 확인을 연결한다. 하나의 예약에 여러 공개 사건이 매달릴 수 있으므로 부모 참조와 순번을 분리한다. 각 소유자에게는 필요한 결정과 검증 가능한 참조만 제시한다. 다른 방의 명칭, 실제 입력, 최소 충돌 목록은 공개하지 않는다. 공동 감사자는 별도 인가로 암호화한 근거와 평가 버전을 대조한다. 정기적으로 독립적인 곳에 검증 기준점을 보관한다. [S29]
+
+결정 영수증을 읽는 사람도 관찰 집단에 넣는다. 일정과 공개 건수도 민감하다면 고정 주기·고정 크기의 영수증이 필요하다. 서명은 발행자를 확인한다. 누락이 없었는지, 비공개 함수의 평가가 옳았는지는 서명만으로 알 수 없다.
+
+<!-- sheet -->
+
+# 11.3　관찰 상한이 유지되는 조건
+
+## 명제 3 · 직렬 예약에 대한 조건부 보장
+
+비밀과 무관하게 고정된 공개 입력을 조건으로 둔다. 모든 작업은 같은 영역, 분포, 상태 집합과 정책을 사용한다. 초기 이력은 안전하고 모든 예약은 직렬화되며 새 계획을 더한 이력이 안전할 때만 확정된다. 실제로 집단이 볼 수 있는 모든 기록은 이력의 관찰과 보조지식의 함수여야 한다. 무작위성이 있다면 그 관찰을 조건으로 했을 때 비밀과 독립이어야 한다.
+
+**주장.** 이 가정 아래 유한한 확정 이력의 각 시점에서 모든 집단의 실제 관찰 결과별 일회 추측 확률은 지정된 상한 이하다.
+
+**증명.** 처음에는 전제로 성립한다. 다음 예약은 직전 이력과 함께 모든 상태 묶음을 검사한다. 직렬화 때문에 두 요청이 같은 직전 이력을 근거로 동시에 확정될 수 없다. 따라서 확정된 이력은 귀납적으로 매번 안전하다. 실제 기록이 이력의 함수이면 하나의 실제 관찰은 여러 이력 묶음을 합친 것이다. 각 비밀값의 확률은 해당 묶음의 확률을 가중평균한 값이므로 상한을 넘지 않는다. 조건부 독립인 무작위 출력도 관찰 후의 혼합 가중치만 바꾸므로 같은 결론을 얻는다. □
+
+## 왜 승인 절차가 이 명제를 깨뜨리는가
+
+이미 허가된 오전이라는 답을 보고 사람이 공동 출하일 때만 전송을 취소한다고 하자. 오전이라는 답을 관찰하는 것만으로는 00과 01을 구분할 수 없으나 수신자가 취소 여부까지 알면 둘을 구분한다. 이때 실제 관찰은 예약한 시간대만의 함수가 아니다. 질의 거절과 표현 선택에서도 비슷한 문제가 발생한다. [S63] [S62]
+
+**운영 원칙.** 저위험 업무에서는 사전에 소유자가 제한된 함수와 일정에 위임하고 격리된 승인기가 정해진 결과에만 서명한다. 실제 값을 본 사람이 매번 선택하는 업무는 판단 결과까지 모델에 포함해야 한다. 이를 할 수 없으면 해당 경로에 이 명제를 적용하지 않는다. 승인권자의 거절은 언제나 존중한다. 거절을 숨기기 위한 허위 성공 응답은 허용하지 않는다.
+
+**분산 운영의 한계.** 두 조직이 별도 원장을 쓰면서 같은 외부 집단에 대한 이력을 공유하지 않으면 각자의 검사 결과만으로 명제 3을 적용할 수 없다. 공통 집행자를 합의하거나 서로 결합되지 않는 업무별 공개 범위를 사전에 확정해야 한다. 어느 쪽도 확인할 수 없다면 공동 정책이 필요한 경로는 보류한다.
+
+<!-- sheet -->
+
+# 12　공동 관찰 실험
+
+## 12.1　두 개씩 비교해도 놓치는 공개
+
+세 지점 각각의 출하 시간대를 0과 1로 표시한다. 여덟 가지 조합은 같은 확률로 발생한다. 보호할 사실 S는 오후인 지점 수가 짝수인지 홀수인지다. 관찰 집단은 모든 답을 모을 수 있고 별도 보조지식은 없다. 임계값은 1/2이다. 각 지점의 시간대를 그대로 알려 줄 때, 어느 두 답을 보더라도 남은 한 지점 때문에 S는 반반이다. 세 답을 받으면 S가 확정된다.
+
+**설계.** 이 예를 넘어 여덟 상태에서 한 비트로 가는 함수 2⁸=256개를 모두 열거했다. 개별적으로 안전한 함수만 남기고 서로 다른 함수를 순서 없이 세 개씩 골랐다. 상수 함수와 값이 서로 반대인 함수도 별개의 진리표로 취급한다. 실제 업무의 빈도나 가치로 가중하지 않았다.
+
+| 검사의 단위 | 검사한 수 | 통과한 수 |
+|---|---:|---:|
+| 개별 이진 함수 | 256 | 70 |
+| 개별 통과 함수 중 두 개의 결합 | 2,415 | 1,323 |
+| 세 개를 골라 개별 판정만 적용 | 54,740 | 54,740 |
+| 세 개 안의 모든 두 항 조합 검사 | 54,740 | 9,928 |
+| 세 개를 동시에 관찰하는 검사 | 54,740 | 9,736 |
+
+개별 판정만 쓰면 공동 기준에 비해 45,004개를 잘못 허용한다. 모든 두 항 검사를 마쳐도 192개를 잘못 허용한다. 두 번째 수의 분모를 두 항 검사 통과 건수로 두면 192/9,928이다. 세 항의 결합이 안전하면 그 일부도 안전하므로 이 실험에서 두 항 검사에 의한 오거부는 없다.
+
+**교차 검사.** 첫 구현은 관찰 결과마다 비밀값의 질량을 센다. 별도로 짝수 상태와 홀수 상태에서 나오는 관찰 튜플을 각각 정렬하고, 중복 횟수를 포함해 두 목록이 같은지 비교했다. 모든 검사에서 두 구현이 일치했다. 두 번째 구현은 이 실험의 균등 분포와 상한에 한정된다.
+
+**해석의 제약.** 개별 검사를 통과한 함수로 후보를 제한했으므로 54,740개는 실제 메시지를 표집한 수가 아니다. 이 실험은 모든 두 항 검사가 충분하다는 가설의 반례를 세는 실험이다. 정책의 임계값, 비밀의 정의, 가능한 출력의 집합이 달라지면 수치도 달라진다.
+
+<!-- sheet -->
+
+# 12.2　왜 정확히 192개인가
+
+## 열거와 독립적인 조합론적 계산
+
+개별 함수가 안전하려면 짝수 상태 네 개와 홀수 상태 네 개에서 1이 나오는 횟수가 같아야 한다. 두 쪽에서 각각 k개를 고르는 경우를 합하면 1²+4²+6²+4²+1²=70이다. 따라서 서로 다른 세 함수의 조합은 70×69×68/6=54,740개다.
+
+순서가 있는 출력 세 자리 b에 대해 그 출력을 만드는 짝수 상태 수에서 홀수 상태 수를 뺀 정수를 D(b)라 하자. 모든 두 항 검사가 통과된다는 것은 어떤 두 자리의 값을 고정해도 남은 한 자리에 대해 D를 합한 값이 0이라는 뜻이다. 따라서 한 자리만 바꾸면 D의 부호가 반전된다.
+
+```text
+D(000) = d
+D(001) = D(010) = D(100) = −d
+D(011) = D(101) = D(110) = d
+D(111) = −d
+```
+
+세 항 검사가 실패하려면 d≠0이다. 양수인 출력 네 칸의 차이 합은 4|d|인데 짝수 입력 상태는 네 개뿐이다. 따라서 |d|=1이다. 짝수 입력 네 개가 양수인 네 칸에 하나씩 들어가고 홀수 입력 네 개는 나머지 네 칸을 하나씩 채운다. 반대로 이런 배치는 모두 두 항 검사를 통과하고 세 항 검사에 실패한다.
+
+부호를 고르는 두 가지 방법과 각 네 칸을 채우는 두 순열을 곱한다. 여덟 출력을 한 번씩 쓰므로 같은 열이 중복될 수 없다. 세 열의 순서를 무시하면 **2 × (4!)² / 3! = 192**를 얻는다. □
+
+## 또 다른 질문 · 먼저 온 요청부터 처리하면 충분한가
+
+§9.1의 네 상태로 돌아가 동부 통지의 가치를 5, 서부와 서부의 별도 배차 담당자에게 같은 서부 시간대를 알리는 가치를 각각 3으로 두었다. 세 수신자가 모두 정보를 합칠 수 있다. 최소 충돌은 {동부, 서부}와 {동부, 서부 배차 담당자} 두 쌍이다. 가치가 가장 큰 동부부터 고르면 5에서 끝난다. 서부의 두 수신자를 함께 고르면 서로 같은 사실을 얻으므로 총 6을 달성한다. 이것은 묶음 선택이 유리한 한 사례다. 반복 통지가 언제나 무해하다는 결론은 따르지 않는다.
+
+<!-- sheet -->
+
+# 12.3　실행 검사와 Rattle 스케치
+
+## 서명이 맞아도 거절해야 하는 요청
+
+Python의 공동 관찰 테스트 13개와 §8의 기존 13개를 실행했다. 같은 이력을 읽은 두 세션이 다른 방으로 출하 통지를 요청하면 한쪽만 예약하고, 다른 쪽은 재계산해도 통과하지 못했다. 명단 세대가 바뀌거나 송신 결과를 모르는 상황에서도 이전 예약은 유지됐다. 서명이 유효한 요청에 대해 예약 누락, 다른 세션, 다른 수신자, 변경된 본문, 잘못된 계보와 이전 명단을 각각 검사했다.
+
+로컬 구현은 단일 SQLite 파일에서 예약과 실행을 별도 트랜잭션으로 확정한다. 실행 중에는 예약 검사, 승인 소비, 감사 기록이 한 트랜잭션이다. 예약 뒤 실행이 실패하면 예약은 보수적으로 남는다. 결합된 실행 예시는 한 목적지와 고정된 통지 슬롯만 지원한다. 여러 독자의 최적 계획을 구하는 실험은 발송하지 않는다.
+
+## 네 상태에서의 관찰 균형 검사
+
+§9.1의 균등한 네 상태와 임계값 1/2에서는 공동 출하 두 상태와 별도 출하 두 상태 사이에 관찰이 같은 일대일 대응이 존재해야 한다. 각 관찰 결과에 대응하는 두 부류의 상태 수가 같다는 조건과 동치이기 때문이다. 가능한 두 대응만 검사하면 된다.
+
+```rust
+#[total]
+pub fn balanced4(eq00_01: bool, eq11_10: bool,
+                 eq00_10: bool, eq11_01: bool) -> bool
+    ensures { result ≡ ((eq00_01 && eq11_10) ||
+                        (eq00_10 && eq11_01)) }
+{
+    (eq00_01 && eq11_10) || (eq00_10 && eq11_01)
+}
+```
+
+예를 들어 eq00_01은 두 상태의 **전체 관찰**이 같다는 뜻이다. 각 입력은 호스트가 계산한다. 두 이진 함수의 순서 있는 조합 16²=256개에서 Python으로 위 대응식과 일반적인 질량 비교가 일치함을 확인했다. 이는 Rattle의 증명 결과가 아니다. [S47] [S48] 가중치가 다르거나 상한이 바뀌면 대응식은 일반적으로 성립하지 않는다.
+
+<!-- sheet -->
+
+# 13　논의와 결론
+
+## 13.1　어디까지 믿을 수 있는가
+
+| 경계 | 확인한 범위 | 배포 전 확인할 것 |
+|---|---|---|
+| 승인 | 서명과 실제 효과 대조, 로컬 재사용 방지 | 사용자가 발송 조건과 간접 수신자를 이해하는지 |
+| 모델과 기억 | 제어 의존성 합류, 필수 답 복원 검사 | 실제 모델·캐시·색인·기억의 의존성을 빠짐없이 잡는지 |
+| 감사 | 보호된 증거와 고정된 체인 머리 대조 | 독립 증인, 분기 감시, 키 교체, 영수증 자체의 누설 |
+| 도구 실행 | 세션·예약·명단을 대조한 로컬 승인 소비 | 원격 멱등성, 실제 MCP 인증, 조직 간 회수 지연 |
+| 공동 관찰 | 고정된 분포와 카탈로그에서의 정확한 상한 | 관찰 집단 누락, 과거 자료 재공개, 실제 사전분포 변화 |
+
+기존 승인 예시와 마찬가지로 신뢰하는 호스트가 인증 상태와 소유자 집합을 제공한다. 승인과 호출은 서로 다른 키를 사용하되 같은 로컬 nonce에 묶었다. 금고와 감사 테이블은 같은 데이터베이스에 있다. 조직 간 신뢰 서비스를 구현하거나 프롬프트 주입 성공률, 사용자 반응 시간, 네트워크 지연을 측정하지 않았다.
+
+## 13.2　다음 연구에서 반증할 가설
+
+**누락된 관찰자.** 공유 검색 서비스 하나를 명단에서 제거한 뒤 실제 수신 결과와 계획기의 예측을 비교한다. 불일치가 생기면 계획기의 계산과 관찰자 식별의 실패를 분리해 보고한다.
+
+**지연과 취소.** 허가한 답은 같고 실제 비밀은 다른 두 실행에서 오류, 응답 시간, 푸시 알림과 승인 거절의 분포를 비교한다. 구별할 수 있으면 §11.3의 관찰 가정이 깨진다.
+
+**실무 비용.** 일괄 예약과 순차 예약을 같은 도착 기록에서 비교한다. 업무 가치, 승인 횟수, 대기 시간, 결과 불명으로 남은 예약을 함께 보고한다.
+
+## 13.3　결론
+
+설계 검토에서 먼저 확인할 것은 “이 수신자들이 일을 끝내는 데 꼭 필요한 답을 모으면 무엇을 알게 되는가?”이다. 필수 답에서 이미 충돌이 생기면 업무와 수신자를 다시 정한다. 그다음에 표현을 제한하고 실제 실행이 검토한 범위 안에 머무르는지 확인한다.
 
 <!-- bibliography -->
 
@@ -468,13 +757,13 @@ Python 3.12, cryptography 50.0.0, SQLite를 사용했다. 두 소유자, 하나�
 
 **[S05]** J. H. Saltzer and M. D. Schroeder. The Protection of Information in Computer Systems. Proc. IEEE 1975.
 
-**[S06]** M. Krohn et al.. Information Flow Control for Standard OS Abstractions. SOSP 2007.
+**[S06]** M. Krohn et al. Information Flow Control for Standard OS Abstractions. SOSP 2007.
 
-**[S07]** A. Vance et al.. Tuning Out Security Warnings: A Longitudinal Examination of Habituation Through fMRI, Eye Tracking, and Field Experiments. MIS Quarterly 42(2), 355-380 (2018).
+**[S07]** A. Vance et al. Tuning Out Security Warnings: A Longitudinal Examination of Habituation Through fMRI, Eye Tracking, and Field Experiments. MIS Quarterly 42(2), 355-380 (2018).
 
 **[S08]** OWASP. Transaction Authorization Cheat Sheet. Cheat Sheet Series.
 
-**[S09]** B. Deng et al.. Auditable Authorization for LLM Agents: Empirical Evidence Across Model, Harness, and Workflow Layers. arXiv 2611.19237 (2026).
+**[S09]** B. Deng et al. Auditable Authorization for LLM Agents: Empirical Evidence Across Model, Harness, and Workflow Layers. arXiv 2611.19237 (2026).
 
 **[S10]** IETF RFC Editor. JSON Canonicalization Scheme (JCS). RFC 8785.
 
@@ -488,27 +777,27 @@ Python 3.12, cryptography 50.0.0, SQLite를 사용했다. 두 소유자, 하나�
 
 **[S15]** M. Featonby. Making retries safe with idempotent APIs. Amazon Builders’ Library.
 
-**[S16]** D. Stefan et al.. Flexible Dynamic Information Flow Control in Haskell. Haskell 2011.
+**[S16]** D. Stefan et al. Flexible Dynamic Information Flow Control in Haskell. Haskell 2011.
 
 **[S17]** G. Smith. On the Foundations of Quantitative Information Flow. FoSSaCS 2009, 288-302.
 
 **[S18]** S. Willison. The Dual LLM pattern for building AI assistants that can resist prompt injection. Design note (2023).
 
-**[S19]** E. Debenedetti et al.. Defeating Prompt Injections by Design. arXiv 2503.18813 (2025).
+**[S19]** E. Debenedetti et al. Defeating Prompt Injections by Design. arXiv 2503.18813 (2025).
 
-**[S20]** M. Costa et al.. Securing AI Agents with Information-Flow Control. arXiv 2505.23643 (2025).
+**[S20]** M. Costa et al. Securing AI Agents with Information-Flow Control. arXiv 2505.23643 (2025).
 
 **[S21]** Microsoft Agent Framework. Stop prompt injection from hijacking your agent, new security capabilities now released within Agent Framework. 20 May 2026.
 
-**[S22]** J. Morris et al.. Text Embeddings Reveal (Almost) As Much As Text. EMNLP 2023, 12448-12460.
+**[S22]** J. Morris et al. Text Embeddings Reveal (Almost) As Much As Text. EMNLP 2023, 12448-12460.
 
-**[S23]** J. Xu et al.. MNC: Scope-Bound Semantic Declassification for Private LLM-Agent Communication. arXiv 2608.01719 (2026).
+**[S23]** J. Xu et al. MNC: Scope-Bound Semantic Declassification for Private LLM-Agent Communication. arXiv 2608.01719 (2026).
 
 **[S24]** Y. Louck. Securing LLM-Agent Long-Term Memory Against Poisoning: Non-Malleable, Origin-Bound Authority with Machine-Checked Guarantees. arXiv 2606.24322 (2026).
 
-**[S25]** T. Pasquier et al.. Practical Whole-System Provenance Capture. SoCC 2017.
+**[S25]** T. Pasquier et al. Practical Whole-System Provenance Capture. SoCC 2017.
 
-**[S26]** R. Souza et al.. PROV-AGENT: Unified Provenance for Tracking AI Agent Interactions in Agentic Workflows. IEEE e-Science 2025.
+**[S26]** R. Souza et al. PROV-AGENT: Unified Provenance for Tracking AI Agent Interactions in Agentic Workflows. IEEE e-Science 2025.
 
 **[S27]** J. Shah. Causal Agent Replay: Counterfactual Attribution for LLM-Agent Failures. arXiv 2606.08275 (2026).
 
@@ -530,7 +819,7 @@ Python 3.12, cryptography 50.0.0, SQLite를 사용했다. 두 소유자, 하나�
 
 **[S36]** MCP. Security Best Practices. 2026-07-28.
 
-**[S37]** A. Birgisson et al.. Macaroons: Cookies with Contextual Caveats for Decentralized Authorization in the Cloud. NDSS 2014.
+**[S37]** A. Birgisson et al. Macaroons: Cookies with Contextual Caveats for Decentralized Authorization in the Cloud. NDSS 2014.
 
 **[S38]** Eclipse Biscuit. Biscuit, a bearer token with offline attenuation and decentralized verification. Specifications.
 
@@ -546,7 +835,7 @@ Python 3.12, cryptography 50.0.0, SQLite를 사용했다. 두 소유자, 하나�
 
 **[S44]** IETF RFC Editor. OAuth 2.0 Token Exchange. RFC 8693.
 
-**[S45]** G. Kim et al.. Sink-Scoped Control and Recovery for LLM Agents under Indirect Prompt Injection. arXiv 2612.15592 (2026).
+**[S45]** G. Kim et al. Sink-Scoped Control and Recovery for LLM Agents under Indirect Prompt Injection. arXiv 2612.15592 (2026).
 
 **[S46]** Z. Wang. Proof-Carrying Agent Actions: Model-Agnostic Runtime Governance for Heterogeneous Agent Systems. arXiv 2606.04104 (2026).
 
@@ -561,6 +850,32 @@ Python 3.12, cryptography 50.0.0, SQLite를 사용했다. 두 소유자, 하나�
 **[S51]** OpenTelemetry. Gen AI. Attribute registry.
 
 **[S52]** Amazon Web Services. Validating CloudTrail log file integrity. CloudTrail User Guide.
+
+**[S53]** Kairose-master. Agent Messaging Architecture. Online monograph, snapshot 79b2b3f (2026).
+
+**[S54]** BotArk contributors. PeerSync: BotArk-to-BotArk messaging. PeerSync design draft, revision 457d758.
+
+**[S55]** A2A project. Agent2Agent (A2A) Protocol Specification. Version 1.0.0.
+
+**[S56]** IETF. The Messaging Layer Security (MLS) Protocol. RFC 9420 (2023).
+
+**[S57]** Z. Garby and A. D. Gordon and D. Sands. The LLMbda Calculus: AI Agents, Conversations, and Information Flow. arXiv:2602.20064 (2026).
+
+**[S58]** P. Y. Zhong et al. RTBAS: Defending LLM Agents Against Prompt Injection and Privacy Leakage. arXiv:2502.08966 (2025).
+
+**[S59]** T. Shi et al. Progent: Securing AI Agents with Privilege Control. arXiv:2504.11703 (2025).
+
+**[S60]** R. Sequeira et al. Agent-Sentry: Bounding LLM Agents via Execution Provenance. arXiv:2603.22868 (2026).
+
+**[S61]** V. Patil et al. The Sum Leaks More Than Its Parts: Compositional Privacy Risks and Mitigations in Multi-Agent Collaboration. arXiv:2509.14284 (2025).
+
+**[S62]** J. Xu et al. Selection-Invariant Communication Compilers for Privacy-Aware Multi-Agent LLM Workflows. arXiv:2609.26076 (2026).
+
+**[S63]** K. Kenthapadi and N. Mishra and K. Nissim. Denials leak information: Simulatable auditing. J. Comput. Syst. Sci. 79, 1322–1340 (2013).
+
+**[S64]** P. Mardziel et al. Dynamic Enforcement of Knowledge-based Security Policies. CSF, 114–128 (2011).
+
+**[S65]** S. Hunt and D. Sands. A Quantale of Information. CSF, 94–108 (2021).
 
 [S01]: https://cs-www.cs.yale.edu/homes/dsc5/papers/sabelfeld-sands-jcs07.pdf
 [S02]: https://www.cs.cornell.edu/andru/papers/iflow-sosp97/
@@ -614,3 +929,16 @@ Python 3.12, cryptography 50.0.0, SQLite를 사용했다. 두 소유자, 하나�
 [S50]: https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview
 [S51]: https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/
 [S52]: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html
+[S53]: https://kairose-master.github.io/agent-messaging-architecture/en/
+[S54]: https://github.com/qybaihe/botark/blob/457d7588661cff0b09000e828fc9122b2bbe7cff/docs/peer-sync/README.md
+[S55]: https://a2a-protocol.org/v1.0.0/specification/
+[S56]: https://www.rfc-editor.org/rfc/rfc9420.html
+[S57]: https://arxiv.org/abs/2602.20064
+[S58]: https://arxiv.org/abs/2502.08966
+[S59]: https://arxiv.org/abs/2504.11703
+[S60]: https://arxiv.org/abs/2603.22868
+[S61]: https://arxiv.org/abs/2509.14284
+[S62]: https://arxiv.org/abs/2609.26076
+[S63]: https://theory.stanford.edu/~nmishra/Papers/denialsLeakInformation.pdf
+[S64]: https://www.cs.umd.edu/~mwh/papers/beliefpol.pdf
+[S65]: https://research.chalmers.se/publication/528939/file/528939_Fulltext.pdf

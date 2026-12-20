@@ -1,0 +1,60 @@
+{
+  "status": "analysis_only",
+  "domain": "demo-schedule-v1",
+  "prior_views": [],
+  "tasks": [
+    "east",
+    "west",
+    "west-copy"
+  ],
+  "candidates": [
+    {
+      "id": "east-erased",
+      "task": "east",
+      "decodes": false,
+      "safe_if_added_alone": true
+    },
+    {
+      "id": "east-slot",
+      "task": "east",
+      "decodes": true,
+      "safe_if_added_alone": true
+    },
+    {
+      "id": "east-extra",
+      "task": "east",
+      "decodes": true,
+      "safe_if_added_alone": false
+    },
+    {
+      "id": "west-slot",
+      "task": "west",
+      "decodes": true,
+      "safe_if_added_alone": true
+    },
+    {
+      "id": "copy-slot",
+      "task": "west-copy",
+      "decodes": true,
+      "safe_if_added_alone": true
+    }
+  ],
+  "minimal_required_answer_conflicts": [
+    [
+      "east",
+      "west"
+    ],
+    [
+      "east",
+      "west-copy"
+    ]
+  ],
+  "selected": [
+    "west-slot",
+    "copy-slot"
+  ],
+  "utility": 6,
+  "skipped": [
+    "east"
+  ]
+}

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="574" viewBox="0 0 1100 574" role="img">
+<title>공동 관찰을 고려한 공개 계획과 집행</title>
+<desc>공개 작업 목록과 가능한 출력 표로 계획해 공유 원장에 예약한다. 예약 뒤에만 실제 행을 읽으며, 집행기는 서명과 원장 상태를 다시 확인한다. 감사에는 사건 참조만 기록한다.</desc>
+<style>text{font-family:"Noto Sans CJK KR",sans-serif;fill:#16384a;font-size:22px}.hd{font-size:23px;font-weight:700}.tag{font-size:20px;font-weight:700;letter-spacing:1px;fill:#17685f}.meta{font-size:19px;fill:#536c78}.sub{font-size:20px;fill:#425d69}.lines{fill:none;stroke:#26675f;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.inv{fill:#fff}</style>
+<rect width="1100" height="248" rx="14" fill="#eaf5f2"/>
+<rect y="262" width="1100" height="234" rx="14" fill="#eef3f7"/>
+<text class="tag" x="27" y="36">01  /  사전 계획</text>
+<text class="meta" x="1070" y="36" text-anchor="end">실제 비밀값을 읽지 않는 경로</text>
+<text class="tag" x="27" y="300">02  /  실행 시점</text>
+<text class="meta" x="1070" y="300" text-anchor="end">신뢰 경계 안에서만 실제 행 선택</text>
+<rect x="27" y="62" width="285" height="156" rx="10" fill="#ffffff" stroke="#a8c9c8" stroke-width="2"/>
+<text x="169.5" y="114" text-anchor="middle" class="hd">소유자와 작업 정의</text>
+<text x="169.5" y="147" text-anchor="middle" class="sub">필수 답 · 우선순위</text>
+<text x="169.5" y="180" text-anchor="middle" class="sub">가능한 출력 · 관찰집단</text>
+<rect x="385" y="62" width="322" height="156" rx="10" fill="#09675f" stroke="#09675f" stroke-width="2"/>
+<text x="546" y="114" text-anchor="middle" class="hd inv">공개 계획기</text>
+<text x="546" y="147" text-anchor="middle" class="sub inv">복원 가능성 · 결합 위험</text>
+<text x="546" y="180" text-anchor="middle" class="sub inv">허용 작업 묶음 선택</text>
+<rect x="780" y="62" width="293" height="156" rx="10" fill="#ffffff" stroke="#a8c9c8" stroke-width="2"/>
+<text x="926.5" y="114" text-anchor="middle" class="hd">공유 예약 원장</text>
+<text x="926.5" y="147" text-anchor="middle" class="sub">방을 넘는 과거 관찰</text>
+<text x="926.5" y="180" text-anchor="middle" class="sub">버전 확인 · 함수 예약</text>
+<rect x="27" y="332" width="285" height="130" rx="10" fill="#fff" stroke="#a9bdcd" stroke-width="2"/>
+<text x="169.5" y="387.5" text-anchor="middle" class="hd">격리된 자료원</text>
+<text x="169.5" y="420.5" text-anchor="middle" class="sub">예약 후 입력 고정</text>
+<rect x="385" y="332" width="322" height="130" rx="10" fill="#fff" stroke="#a9bdcd" stroke-width="2"/>
+<text x="546" y="387.5" text-anchor="middle" class="hd">결과 생성기</text>
+<text x="546" y="420.5" text-anchor="middle" class="sub">승인된 함수로 본문 고정</text>
+<rect x="780" y="332" width="293" height="130" rx="10" fill="#183b50" stroke="#183b50" stroke-width="2"/>
+<text x="926.5" y="387.5" text-anchor="middle" class="hd inv">최종 실행기</text>
+<text x="926.5" y="420.5" text-anchor="middle" class="sub inv">서명 · 권한 · 예약 대조</text>
+<g class="lines">
+<path d="M312 140H375 m-12 -8 l12 8 -12 8 M780 105H718 m12 -8 l-12 8 12 8 M707 176H770 m-12 -8 l12 8 -12 8"/>
+<path d="M821 219V245H546V322 m-8 -12 l8 12 8 -12 M1024 219V248H1085V311H970V324 m-8 -10 l8 10 8 -10"/>
+<path d="M312 397H375 m-12 -8 l12 8 -12 8 M707 397H770 m-12 -8 l12 8 -12 8"/>
+<path d="M927 462V512 m-8 -12 l8 12 8 -12"/>
+<path d="M828 462V480H170V512 m-8 -12 l8 12 8 -12" stroke-dasharray="6 7"/>
+</g>
+<rect x="27" y="520" width="285" height="51" rx="9" fill="#f7f0df"/>
+<text x="169" y="553" text-anchor="middle" class="hd">비공개 감사 기록</text>
+<rect x="780" y="520" width="293" height="51" rx="9" fill="#d9eee7"/>
+<text x="927" y="553" text-anchor="middle" class="hd">허용된 수신자와 도구</text>
+<text class="meta" x="546" y="553" text-anchor="middle">점선은 별도로 보관하는 증거 참조</text>
+</svg>

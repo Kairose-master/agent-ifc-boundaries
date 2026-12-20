@@ -1,0 +1,163 @@
+{
+  "domain": "demo-schedule-v1",
+  "secret": [
+    "same",
+    "different",
+    "different",
+    "same"
+  ],
+  "mass": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "rules": [
+    {
+      "members": [
+        "mailbox:partner-17"
+      ],
+      "side": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "num": 1,
+      "den": 2
+    },
+    {
+      "members": [
+        "mailbox:staff-8"
+      ],
+      "side": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "num": 1,
+      "den": 2
+    },
+    {
+      "members": [
+        "mailbox:desk-2"
+      ],
+      "side": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "num": 1,
+      "den": 2
+    },
+    {
+      "members": [
+        "mailbox:partner-17",
+        "mailbox:staff-8",
+        "mailbox:desk-2"
+      ],
+      "side": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "num": 1,
+      "den": 2
+    }
+  ],
+  "tasks": [
+    {
+      "name": "east",
+      "readers": [
+        "mailbox:partner-17"
+      ],
+      "required": [
+        "AM",
+        "AM",
+        "PM",
+        "PM"
+      ],
+      "utility": 5,
+      "options": [
+        {
+          "name": "east-erased",
+          "values": [
+            "OK",
+            "OK",
+            "OK",
+            "OK"
+          ]
+        },
+        {
+          "name": "east-slot",
+          "values": [
+            "AM",
+            "AM",
+            "PM",
+            "PM"
+          ]
+        },
+        {
+          "name": "east-extra",
+          "values": [
+            "AA",
+            "AP",
+            "PA",
+            "PP"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "west",
+      "readers": [
+        "mailbox:staff-8"
+      ],
+      "required": [
+        "AM",
+        "PM",
+        "AM",
+        "PM"
+      ],
+      "utility": 3,
+      "options": [
+        {
+          "name": "west-slot",
+          "values": [
+            "AM",
+            "PM",
+            "AM",
+            "PM"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "west-copy",
+      "readers": [
+        "mailbox:desk-2"
+      ],
+      "required": [
+        "AM",
+        "PM",
+        "AM",
+        "PM"
+      ],
+      "utility": 3,
+      "options": [
+        {
+          "name": "copy-slot",
+          "values": [
+            "AM",
+            "PM",
+            "AM",
+            "PM"
+          ]
+        }
+      ]
+    }
+  ]
+}
