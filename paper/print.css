@@ -69,3 +69,64 @@ main img { width:100%; height:auto; display:block }
 .p33 td:first-child {width:23%} .p33 td:nth-child(2) {width:30%}
 .p34 td:first-child {width:35%} .p34 td:nth-child(2) {width:23%}
 .p35 td:first-child {width:24%}
+
+/* ---- 2026-12 re-typeset refinements ---- */
+/* Korean line breaking: keep words intact (overflow-wrap:anywhere broke
+   words such as 포함/승인 in the middle); only truly overlong tokens may break. */
+body { word-break: keep-all; overflow-wrap: break-word; line-break: strict }
+td, th, li, p { word-break: keep-all; overflow-wrap: break-word }
+h1, h2, h3 { break-after: avoid; page-break-after: avoid }
+table, pre, figure, blockquote, img { break-inside: avoid; page-break-inside: avoid }
+tr { break-inside: avoid }
+
+/* Mathematical scripts inside formula blocks */
+pre sub.m, pre sup.m { font-size: .72em; line-height: 0; font-family: inherit }
+pre sub.m { vertical-align: -.28em }
+pre sup.m { vertical-align: .48em }
+pre.formula { font-family: "DejaVu Sans Mono", "Noto Sans Mono CJK KR", "Noto Sans CJK KR" }
+
+/* Contents page */
+article.toc h1 { margin-bottom: 6mm }
+.toc ol.toclist { list-style: none; padding: 0; margin: 0 }
+.toc ol.toclist > li { margin: 0; padding: 0 }
+.toc ol.toclist > li > a { display: flex; align-items: baseline; gap: 2.4mm; text-decoration: none; color: #102e44;
+  font: 700 10.6pt/1.5 "Noto Sans CJK KR"; padding: 1.55mm 0 .9mm; border-bottom: .4pt solid #d3dee2 }
+.toc ol.toclist > li > a .num { color: #007768; min-width: 7mm; font-variant-numeric: tabular-nums }
+.toc ol.toclist > li > a .dots, .toc ol.sub a .dots { flex: 1; border-bottom: .6pt dotted #9fb3bb; margin: 0 1mm 1.1mm }
+.toc ol.toclist > li > a .pg, .toc ol.sub a .pg { font: 700 9.4pt "DejaVu Sans Mono"; color: #006f64; min-width: 7mm; text-align: right }
+.toc ol.sub { list-style: none; padding: 0 0 .6mm 9.4mm; margin: 0 }
+.toc ol.sub li { margin: 0; padding: 0 }
+.toc ol.sub a { display: flex; align-items: baseline; gap: 2mm; text-decoration: none; color: #3b5364;
+  font: 9.3pt/1.5 "Noto Sans CJK KR"; padding: .35mm 0 }
+.toc ol.sub a .num { color: #5b7484; min-width: 8mm; font-variant-numeric: tabular-nums }
+.toc ol.sub a .pg { font-weight: 400; color: #4b6573 }
+.toc a .num, .toc a .dots, .toc a .pg, .toc a .t { font-size: inherit }
+.toc p.tocnote { font: 9pt/1.55 "Noto Sans CJK KR"; color: #4b6573; margin-top: 5mm }
+
+/* Reference pages: consistent rhythm instead of stretching sparse pages */
+.refs { justify-content: flex-start; gap: 3.2mm }
+
+/* Contents: two balanced columns */
+.toccols { columns: 2; column-gap: 10mm; column-fill: balance }
+.toc .chap { break-inside: avoid; page-break-inside: avoid; margin: 0 0 2.8mm }
+.toc .e { display: flex; align-items: baseline; gap: 1.8mm }
+.toc .e .t { flex: 0 1 auto; min-width: 0 }
+.toc .e .num, .toc .e .pg { flex: none }
+.toc .e .dots { flex: 1 1 auto; min-width: 3mm; border-bottom: .6pt dotted #9fb3bb; margin: 0 .4mm 1mm }
+.toc .e.top { color: #102e44; font: 700 10.2pt/1.45 "Noto Sans CJK KR"; padding: 0 0 .7mm; border-bottom: .5pt solid #c9d6db; margin-bottom: .5mm }
+.toc .e.top .num { color: #007768; min-width: 6mm; font-variant-numeric: tabular-nums }
+.toc .e.top .pg { font: 700 9pt "DejaVu Sans Mono"; color: #006f64; min-width: 6mm; text-align: right }
+.toc .e.sub { color: #3b5364; font: 8.9pt/1.5 "Noto Sans CJK KR"; padding: .25mm 0 .25mm 6mm }
+.toc .e.sub .num { color: #5b7484; min-width: 8.5mm; font-variant-numeric: tabular-nums }
+.toc .e.sub .pg { font: 8.6pt "DejaVu Sans Mono"; color: #4b6573; min-width: 6mm; text-align: right }
+.toc .refs-entry { margin-top: 1mm }
+
+/* ---- §14.4 timing side-channel sheet (added upstream in 76a242e) ---- */
+/* The discussion sheet moved from .p36 to .p37, so keep its original base size. */
+article:not(.p1):not(.p36):not(.ref) { font-size:10.85pt; line-height:1.78 }
+article.p36:not(.toc) { font-size:10.85pt; line-height:1.78 }
+article.p37:not(.ref) { font-size:10.45pt }
+.p36 td:first-child, .p36 th:first-child { width:34% }
+.p36 td:first-child { white-space:nowrap }
+.p36 th { white-space:nowrap; vertical-align:bottom }
+.p36 th:not(:first-child), .p36 td:not(:first-child) { text-align:center; font-variant-numeric:tabular-nums; white-space:nowrap }
