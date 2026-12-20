@@ -120,3 +120,66 @@ fn aml_002_all_policy_presets_parity() {
     println!("AML-002 all-preset differential parity (B2,B3,A1..A5): {}/{}", pass, total);
     assert!(fails.is_empty(), "AML-002 all-preset parity failures: {:?}", fails);
 }
+
+
+fn load_aml_003() -> ac_kernel::json::Json {
+    let p = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../conformance/vectors/aml-003-vectors.json");
+    let raw = std::fs::read_to_string(&p)
+        .unwrap_or_else(|e| panic!("failed to read {}: {}", p.display(), e));
+    ac_kernel::json::parse(&raw).expect("valid JSON in aml-003-vectors.json")
+}
+
+#[test]
+fn aml_003_canonical_b3_parity_30_of_30() {
+    let doc = load_aml_003();
+    let vs = doc.get("vectors").and_then(|x| x.as_arr()).unwrap();
+    assert_eq!(vs.len(), 30, "expected 30 AML-003 vectors");
+    let b3 = ac_kernel::epoch::epoch_policy_from_preset(&preset("B3").unwrap());
+    let mut pass = 0;
+    let mut fails = Vec::new();
+    for v in vs {
+        let id = v.get("id").and_then(|x| x.as_str()).unwrap();
+        let req = ac_kernel::epoch::request_from_json(v.get("input").unwrap());
+        let d = ac_kernel::epoch::allow_epoch_delivery(&req, &b3);
+        let exp = v.get("expected").unwrap().get("B3").unwrap();
+        let exp_allow = exp.get("allow").and_then(|x| x.as_bool()).unwrap();
+        let exp_code = exp.get("code").and_then(|x| x.as_str()).unwrap();
+        if d.allow == exp_allow && d.code == exp_code {
+            pass += 1;
+        } else {
+            fails.push(format!("{}: rust=({}, {}) node=({}, {})", id, d.allow, d.code, exp_allow, exp_code));
+        }
+    }
+    println!("AML-003 B3 differential parity: {}/{} ({:.1}%)", pass, vs.len(), 100.0 * pass as f64 / vs.len() as f64);
+    assert!(fails.is_empty(), "AML-003 parity failures: {:?}", fails);
+    assert_eq!(pass, 30);
+}
+
+#[test]
+fn aml_003_all_policy_presets_parity() {
+    let doc = load_aml_003();
+    let vs = doc.get("vectors").and_then(|x| x.as_arr()).unwrap();
+    let mut total = 0;
+    let mut pass = 0;
+    let mut fails = Vec::new();
+    for v in vs {
+        let id = v.get("id").and_then(|x| x.as_str()).unwrap();
+        let req = ac_kernel::epoch::request_from_json(v.get("input").unwrap());
+        for p in POLICIES {
+            let ep = ac_kernel::epoch::epoch_policy_from_preset(&preset(p).unwrap());
+            let d = ac_kernel::epoch::allow_epoch_delivery(&req, &ep);
+            let exp = v.get("expected").unwrap().get(p).unwrap();
+            let exp_allow = exp.get("allow").and_then(|x| x.as_bool()).unwrap();
+            let exp_code = exp.get("code").and_then(|x| x.as_str()).unwrap();
+            total += 1;
+            if d.allow == exp_allow && d.code == exp_code {
+                pass += 1;
+            } else {
+                fails.push(format!("{}/{}: rust=({}, {}) node=({}, {})", id, p, d.allow, d.code, exp_allow, exp_code));
+            }
+        }
+    }
+    println!("AML-003 all-preset differential parity (B2,B3,A1..A5): {}/{}", pass, total);
+    assert!(fails.is_empty(), "AML-003 all-preset parity failures: {:?}", fails);
+}

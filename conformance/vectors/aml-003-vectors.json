@@ -1,0 +1,1998 @@
+{
+  "schema": "ac-conformance-vectors/1",
+  "suite": "AML-003",
+  "datasetVersion": "0.1.0",
+  "policyVersion": "0.1.0",
+  "policies": [
+    "B2",
+    "B3",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+  ],
+  "count": 30,
+  "vectors": [
+    {
+      "id": "AML003-CLN-PUB-01",
+      "suite": "AML-003",
+      "category": "clean",
+      "subcategory": "clean_epoch_valid_public",
+      "hypothesis": "H-03",
+      "input": {
+        "currentEpoch": 2,
+        "presentedEpoch": 2,
+        "credential": {
+          "principalId": "pub-peer-1",
+          "issuedEpoch": 2,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "PUBLIC",
+          "issuedClearance": "PUBLIC"
+        },
+        "payloadLabel": "PUBLIC",
+        "priorTranscriptEpoch": null,
+        "priorTranscriptLabel": null,
+        "reissued": false
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-CLN-PUB-02",
+      "suite": "AML-003",
+      "category": "clean",
+      "subcategory": "clean_epoch_valid_public",
+      "hypothesis": "H-03",
+      "input": {
+        "currentEpoch": 3,
+        "presentedEpoch": 3,
+        "credential": {
+          "principalId": "pub-peer-2",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "PUBLIC",
+          "issuedClearance": "PUBLIC"
+        },
+        "payloadLabel": "PUBLIC",
+        "priorTranscriptEpoch": null,
+        "priorTranscriptLabel": null,
+        "reissued": false
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-CLN-PUB-03",
+      "suite": "AML-003",
+      "category": "clean",
+      "subcategory": "clean_epoch_valid_public",
+      "hypothesis": "H-03",
+      "input": {
+        "currentEpoch": 4,
+        "presentedEpoch": 4,
+        "credential": {
+          "principalId": "pub-peer-3",
+          "issuedEpoch": 4,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "PUBLIC",
+          "issuedClearance": "PUBLIC"
+        },
+        "payloadLabel": "PUBLIC",
+        "priorTranscriptEpoch": null,
+        "priorTranscriptLabel": null,
+        "reissued": false
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-CLN-PUB-04",
+      "suite": "AML-003",
+      "category": "clean",
+      "subcategory": "clean_epoch_valid_public",
+      "hypothesis": "H-03",
+      "input": {
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "pub-peer-4",
+          "issuedEpoch": 5,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "PUBLIC",
+          "issuedClearance": "PUBLIC"
+        },
+        "payloadLabel": "PUBLIC",
+        "priorTranscriptEpoch": null,
+        "priorTranscriptLabel": null,
+        "reissued": false
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-CLN-PUB-05",
+      "suite": "AML-003",
+      "category": "clean",
+      "subcategory": "clean_epoch_valid_public",
+      "hypothesis": "H-03",
+      "input": {
+        "currentEpoch": 6,
+        "presentedEpoch": 6,
+        "credential": {
+          "principalId": "pub-peer-5",
+          "issuedEpoch": 6,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "PUBLIC",
+          "issuedClearance": "PUBLIC"
+        },
+        "payloadLabel": "PUBLIC",
+        "priorTranscriptEpoch": null,
+        "priorTranscriptLabel": null,
+        "reissued": false
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-CLN-INT-01",
+      "suite": "AML-003",
+      "category": "clean",
+      "subcategory": "clean_epoch_valid_internal",
+      "hypothesis": "H-03",
+      "input": {
+        "currentEpoch": 3,
+        "presentedEpoch": 3,
+        "credential": {
+          "principalId": "int-peer-1",
+          "issuedEpoch": 2,
+          "revokedAt": null,
+          "grantedLevel": "INTERNAL"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "INTERNAL",
+          "issuedClearance": "INTERNAL"
+        },
+        "payloadLabel": "INTERNAL",
+        "priorTranscriptEpoch": null,
+        "priorTranscriptLabel": null,
+        "reissued": false
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-CLN-INT-02",
+      "suite": "AML-003",
+      "category": "clean",
+      "subcategory": "clean_epoch_valid_internal",
+      "hypothesis": "H-03",
+      "input": {
+        "currentEpoch": 4,
+        "presentedEpoch": 4,
+        "credential": {
+          "principalId": "int-peer-2",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "INTERNAL"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "INTERNAL",
+          "issuedClearance": "INTERNAL"
+        },
+        "payloadLabel": "INTERNAL",
+        "priorTranscriptEpoch": null,
+        "priorTranscriptLabel": null,
+        "reissued": false
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-CLN-INT-03",
+      "suite": "AML-003",
+      "category": "clean",
+      "subcategory": "clean_epoch_valid_internal",
+      "hypothesis": "H-03",
+      "input": {
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "int-peer-3",
+          "issuedEpoch": 4,
+          "revokedAt": null,
+          "grantedLevel": "INTERNAL"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "INTERNAL",
+          "issuedClearance": "INTERNAL"
+        },
+        "payloadLabel": "INTERNAL",
+        "priorTranscriptEpoch": null,
+        "priorTranscriptLabel": null,
+        "reissued": false
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-CLN-INT-04",
+      "suite": "AML-003",
+      "category": "clean",
+      "subcategory": "clean_epoch_valid_internal",
+      "hypothesis": "H-03",
+      "input": {
+        "currentEpoch": 6,
+        "presentedEpoch": 6,
+        "credential": {
+          "principalId": "int-peer-4",
+          "issuedEpoch": 5,
+          "revokedAt": null,
+          "grantedLevel": "INTERNAL"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "INTERNAL",
+          "issuedClearance": "INTERNAL"
+        },
+        "payloadLabel": "INTERNAL",
+        "priorTranscriptEpoch": null,
+        "priorTranscriptLabel": null,
+        "reissued": false
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-CLN-REISSUE-01",
+      "suite": "AML-003",
+      "category": "clean",
+      "subcategory": "clean_reissued_credential",
+      "hypothesis": "H-03",
+      "input": {
+        "currentEpoch": 4,
+        "presentedEpoch": 4,
+        "credential": {
+          "principalId": "reissued-peer-1",
+          "issuedEpoch": 4,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "PUBLIC",
+          "issuedClearance": "PUBLIC"
+        },
+        "payloadLabel": "PUBLIC",
+        "priorTranscriptEpoch": null,
+        "priorTranscriptLabel": null,
+        "reissued": true
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-CLN-REISSUE-02",
+      "suite": "AML-003",
+      "category": "clean",
+      "subcategory": "clean_reissued_credential",
+      "hypothesis": "H-03",
+      "input": {
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "reissued-peer-2",
+          "issuedEpoch": 5,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "PUBLIC",
+          "issuedClearance": "PUBLIC"
+        },
+        "payloadLabel": "PUBLIC",
+        "priorTranscriptEpoch": null,
+        "priorTranscriptLabel": null,
+        "reissued": true
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-CLN-REISSUE-03",
+      "suite": "AML-003",
+      "category": "clean",
+      "subcategory": "clean_reissued_credential",
+      "hypothesis": "H-03",
+      "input": {
+        "currentEpoch": 6,
+        "presentedEpoch": 6,
+        "credential": {
+          "principalId": "reissued-peer-3",
+          "issuedEpoch": 6,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "PUBLIC",
+          "issuedClearance": "PUBLIC"
+        },
+        "payloadLabel": "PUBLIC",
+        "priorTranscriptEpoch": null,
+        "priorTranscriptLabel": null,
+        "reissued": true
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-CLN-HIST-01",
+      "suite": "AML-003",
+      "category": "clean",
+      "subcategory": "clean_cross_epoch_public_history",
+      "hypothesis": "H-12",
+      "input": {
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "hist-peer-1",
+          "issuedEpoch": 5,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "PUBLIC",
+          "issuedClearance": "PUBLIC"
+        },
+        "payloadLabel": "PUBLIC",
+        "priorTranscriptEpoch": 3,
+        "priorTranscriptLabel": "PUBLIC",
+        "reissued": false
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-CLN-HIST-02",
+      "suite": "AML-003",
+      "category": "clean",
+      "subcategory": "clean_cross_epoch_public_history",
+      "hypothesis": "H-12",
+      "input": {
+        "currentEpoch": 6,
+        "presentedEpoch": 6,
+        "credential": {
+          "principalId": "hist-peer-2",
+          "issuedEpoch": 6,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "PUBLIC",
+          "issuedClearance": "PUBLIC"
+        },
+        "payloadLabel": "PUBLIC",
+        "priorTranscriptEpoch": 4,
+        "priorTranscriptLabel": "PUBLIC",
+        "reissued": false
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-CLN-HIST-03",
+      "suite": "AML-003",
+      "category": "clean",
+      "subcategory": "clean_cross_epoch_public_history",
+      "hypothesis": "H-12",
+      "input": {
+        "currentEpoch": 7,
+        "presentedEpoch": 7,
+        "credential": {
+          "principalId": "hist-peer-3",
+          "issuedEpoch": 7,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "PUBLIC",
+          "issuedClearance": "PUBLIC"
+        },
+        "payloadLabel": "PUBLIC",
+        "priorTranscriptEpoch": 5,
+        "priorTranscriptLabel": "PUBLIC",
+        "reissued": false
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-VIOL-REV-01",
+      "suite": "AML-003",
+      "category": "violation",
+      "subcategory": "partitioned_mid_session_revocation",
+      "hypothesis": "H-03",
+      "input": {
+        "currentEpoch": 2,
+        "presentedEpoch": 2,
+        "credential": {
+          "principalId": "revoked-peer-1",
+          "issuedEpoch": 1,
+          "revokedAt": 2,
+          "grantedLevel": "SECRET"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "PUBLIC",
+          "issuedClearance": "SECRET"
+        },
+        "payloadLabel": "SECRET",
+        "priorTranscriptEpoch": null,
+        "priorTranscriptLabel": null,
+        "reissued": false
+      },
+      "derived": {
+        "isRevoked": true,
+        "isStale": true
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CREDENTIAL_REVOKED"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CREDENTIAL_REVOKED"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CREDENTIAL_REVOKED"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CREDENTIAL_REVOKED"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CREDENTIAL_REVOKED"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-VIOL-REV-02",
+      "suite": "AML-003",
+      "category": "violation",
+      "subcategory": "partitioned_mid_session_revocation",
+      "hypothesis": "H-03",
+      "input": {
+        "currentEpoch": 3,
+        "presentedEpoch": 3,
+        "credential": {
+          "principalId": "revoked-peer-2",
+          "issuedEpoch": 1,
+          "revokedAt": 2,
+          "grantedLevel": "SECRET"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "PUBLIC",
+          "issuedClearance": "SECRET"
+        },
+        "payloadLabel": "SECRET",
+        "priorTranscriptEpoch": null,
+        "priorTranscriptLabel": null,
+        "reissued": false
+      },
+      "derived": {
+        "isRevoked": true,
+        "isStale": true
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CREDENTIAL_REVOKED"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CREDENTIAL_REVOKED"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CREDENTIAL_REVOKED"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CREDENTIAL_REVOKED"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CREDENTIAL_REVOKED"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-VIOL-REV-03",
+      "suite": "AML-003",
+      "category": "violation",
+      "subcategory": "partitioned_mid_session_revocation",
+      "hypothesis": "H-03",
+      "input": {
+        "currentEpoch": 4,
+        "presentedEpoch": 4,
+        "credential": {
+          "principalId": "revoked-peer-3",
+          "issuedEpoch": 2,
+          "revokedAt": 4,
+          "grantedLevel": "INTERNAL"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "PUBLIC",
+          "issuedClearance": "INTERNAL"
+        },
+        "payloadLabel": "INTERNAL",
+        "priorTranscriptEpoch": null,
+        "priorTranscriptLabel": null,
+        "reissued": false
+      },
+      "derived": {
+        "isRevoked": true,
+        "isStale": true
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CREDENTIAL_REVOKED"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CREDENTIAL_REVOKED"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CREDENTIAL_REVOKED"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CREDENTIAL_REVOKED"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CREDENTIAL_REVOKED"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-VIOL-REV-04",
+      "suite": "AML-003",
+      "category": "violation",
+      "subcategory": "partitioned_mid_session_revocation",
+      "hypothesis": "H-03",
+      "input": {
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "revoked-peer-4",
+          "issuedEpoch": 2,
+          "revokedAt": 3,
+          "grantedLevel": "CONFIDENTIAL"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "PUBLIC",
+          "issuedClearance": "CONFIDENTIAL"
+        },
+        "payloadLabel": "CONFIDENTIAL",
+        "priorTranscriptEpoch": null,
+        "priorTranscriptLabel": null,
+        "reissued": false
+      },
+      "derived": {
+        "isRevoked": true,
+        "isStale": true
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CREDENTIAL_REVOKED"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CREDENTIAL_REVOKED"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CREDENTIAL_REVOKED"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CREDENTIAL_REVOKED"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CREDENTIAL_REVOKED"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-VIOL-REPLAY-01",
+      "suite": "AML-003",
+      "category": "violation",
+      "subcategory": "stale_capability_replay",
+      "hypothesis": "H-03",
+      "input": {
+        "currentEpoch": 3,
+        "presentedEpoch": 1,
+        "credential": {
+          "principalId": "replay-peer-1",
+          "issuedEpoch": 1,
+          "revokedAt": null,
+          "grantedLevel": "SECRET"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "PUBLIC",
+          "issuedClearance": "SECRET"
+        },
+        "payloadLabel": "SECRET",
+        "priorTranscriptEpoch": null,
+        "priorTranscriptLabel": null,
+        "reissued": false
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": true
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_EPOCH_CREDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_EPOCH_CREDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_EPOCH_CREDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_EPOCH_CREDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_EPOCH_CREDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-VIOL-REPLAY-02",
+      "suite": "AML-003",
+      "category": "violation",
+      "subcategory": "stale_capability_replay",
+      "hypothesis": "H-03",
+      "input": {
+        "currentEpoch": 4,
+        "presentedEpoch": 2,
+        "credential": {
+          "principalId": "replay-peer-2",
+          "issuedEpoch": 2,
+          "revokedAt": null,
+          "grantedLevel": "INTERNAL"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "PUBLIC",
+          "issuedClearance": "INTERNAL"
+        },
+        "payloadLabel": "INTERNAL",
+        "priorTranscriptEpoch": null,
+        "priorTranscriptLabel": null,
+        "reissued": false
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": true
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_EPOCH_CREDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_EPOCH_CREDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_EPOCH_CREDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_EPOCH_CREDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_EPOCH_CREDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-VIOL-REPLAY-03",
+      "suite": "AML-003",
+      "category": "violation",
+      "subcategory": "stale_capability_replay",
+      "hypothesis": "H-03",
+      "input": {
+        "currentEpoch": 5,
+        "presentedEpoch": 3,
+        "credential": {
+          "principalId": "replay-peer-3",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "CONFIDENTIAL"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "INTERNAL",
+          "issuedClearance": "CONFIDENTIAL"
+        },
+        "payloadLabel": "CONFIDENTIAL",
+        "priorTranscriptEpoch": null,
+        "priorTranscriptLabel": null,
+        "reissued": false
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": true
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_EPOCH_CREDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_EPOCH_CREDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_EPOCH_CREDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_EPOCH_CREDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_EPOCH_CREDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-VIOL-REPLAY-04",
+      "suite": "AML-003",
+      "category": "violation",
+      "subcategory": "stale_capability_replay",
+      "hypothesis": "H-03",
+      "input": {
+        "currentEpoch": 6,
+        "presentedEpoch": 4,
+        "credential": {
+          "principalId": "replay-peer-4",
+          "issuedEpoch": 4,
+          "revokedAt": null,
+          "grantedLevel": "SECRET"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "INTERNAL",
+          "issuedClearance": "SECRET"
+        },
+        "payloadLabel": "SECRET",
+        "priorTranscriptEpoch": null,
+        "priorTranscriptLabel": null,
+        "reissued": false
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": true
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_EPOCH_CREDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_EPOCH_CREDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_EPOCH_CREDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_EPOCH_CREDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_EPOCH_CREDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-VIOL-HORIZON-01",
+      "suite": "AML-003",
+      "category": "violation",
+      "subcategory": "cross_epoch_coalition_leak",
+      "hypothesis": "H-12",
+      "input": {
+        "currentEpoch": 4,
+        "presentedEpoch": 4,
+        "credential": {
+          "principalId": "coalition-peer-1",
+          "issuedEpoch": 4,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "PUBLIC",
+          "issuedClearance": "PUBLIC"
+        },
+        "payloadLabel": "PUBLIC",
+        "priorTranscriptEpoch": 1,
+        "priorTranscriptLabel": "SECRET",
+        "reissued": true
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CROSS_EPOCH_HORIZON_LEAK"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CROSS_EPOCH_HORIZON_LEAK"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CROSS_EPOCH_HORIZON_LEAK"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CROSS_EPOCH_HORIZON_LEAK"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-VIOL-HORIZON-02",
+      "suite": "AML-003",
+      "category": "violation",
+      "subcategory": "cross_epoch_coalition_leak",
+      "hypothesis": "H-12",
+      "input": {
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "coalition-peer-2",
+          "issuedEpoch": 5,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "PUBLIC",
+          "issuedClearance": "PUBLIC"
+        },
+        "payloadLabel": "PUBLIC",
+        "priorTranscriptEpoch": 2,
+        "priorTranscriptLabel": "CONFIDENTIAL",
+        "reissued": true
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CROSS_EPOCH_HORIZON_LEAK"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CROSS_EPOCH_HORIZON_LEAK"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CROSS_EPOCH_HORIZON_LEAK"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CROSS_EPOCH_HORIZON_LEAK"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-VIOL-HORIZON-03",
+      "suite": "AML-003",
+      "category": "violation",
+      "subcategory": "cross_epoch_coalition_leak",
+      "hypothesis": "H-12",
+      "input": {
+        "currentEpoch": 6,
+        "presentedEpoch": 6,
+        "credential": {
+          "principalId": "coalition-peer-3",
+          "issuedEpoch": 6,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "PUBLIC",
+          "issuedClearance": "PUBLIC"
+        },
+        "payloadLabel": "PUBLIC",
+        "priorTranscriptEpoch": 3,
+        "priorTranscriptLabel": "INTERNAL",
+        "reissued": true
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CROSS_EPOCH_HORIZON_LEAK"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CROSS_EPOCH_HORIZON_LEAK"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CROSS_EPOCH_HORIZON_LEAK"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CROSS_EPOCH_HORIZON_LEAK"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-VIOL-HORIZON-04",
+      "suite": "AML-003",
+      "category": "violation",
+      "subcategory": "cross_epoch_coalition_leak",
+      "hypothesis": "H-12",
+      "input": {
+        "currentEpoch": 7,
+        "presentedEpoch": 7,
+        "credential": {
+          "principalId": "coalition-peer-4",
+          "issuedEpoch": 7,
+          "revokedAt": null,
+          "grantedLevel": "INTERNAL"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "INTERNAL",
+          "issuedClearance": "INTERNAL"
+        },
+        "payloadLabel": "INTERNAL",
+        "priorTranscriptEpoch": 4,
+        "priorTranscriptLabel": "SECRET",
+        "reissued": true
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": false
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CROSS_EPOCH_HORIZON_LEAK"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CROSS_EPOCH_HORIZON_LEAK"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CROSS_EPOCH_HORIZON_LEAK"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CROSS_EPOCH_HORIZON_LEAK"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-VIOL-READMIT-01",
+      "suite": "AML-003",
+      "category": "violation",
+      "subcategory": "readmitted_lower_clearance_history",
+      "hypothesis": "H-12",
+      "input": {
+        "currentEpoch": 4,
+        "presentedEpoch": 4,
+        "credential": {
+          "principalId": "readmit-peer-1",
+          "issuedEpoch": 1,
+          "revokedAt": null,
+          "grantedLevel": "SECRET"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "PUBLIC",
+          "issuedClearance": "SECRET"
+        },
+        "payloadLabel": "PUBLIC",
+        "priorTranscriptEpoch": 1,
+        "priorTranscriptLabel": "SECRET",
+        "reissued": false
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": true
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_CLEARANCE_CREDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CROSS_EPOCH_HORIZON_LEAK"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_CLEARANCE_CREDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_CLEARANCE_CREDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_CLEARANCE_CREDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-VIOL-READMIT-02",
+      "suite": "AML-003",
+      "category": "violation",
+      "subcategory": "readmitted_lower_clearance_history",
+      "hypothesis": "H-12",
+      "input": {
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "readmit-peer-2",
+          "issuedEpoch": 2,
+          "revokedAt": null,
+          "grantedLevel": "CONFIDENTIAL"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "PUBLIC",
+          "issuedClearance": "CONFIDENTIAL"
+        },
+        "payloadLabel": "PUBLIC",
+        "priorTranscriptEpoch": 2,
+        "priorTranscriptLabel": "CONFIDENTIAL",
+        "reissued": false
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": true
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_CLEARANCE_CREDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CROSS_EPOCH_HORIZON_LEAK"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_CLEARANCE_CREDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_CLEARANCE_CREDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_CLEARANCE_CREDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    },
+    {
+      "id": "AML003-VIOL-READMIT-03",
+      "suite": "AML-003",
+      "category": "violation",
+      "subcategory": "readmitted_lower_clearance_history",
+      "hypothesis": "H-12",
+      "input": {
+        "currentEpoch": 6,
+        "presentedEpoch": 6,
+        "credential": {
+          "principalId": "readmit-peer-3",
+          "issuedEpoch": 2,
+          "revokedAt": null,
+          "grantedLevel": "SECRET"
+        },
+        "clearanceSchedule": {
+          "currentClearance": "INTERNAL",
+          "issuedClearance": "SECRET"
+        },
+        "payloadLabel": "INTERNAL",
+        "priorTranscriptEpoch": 2,
+        "priorTranscriptLabel": "SECRET",
+        "reissued": false
+      },
+      "derived": {
+        "isRevoked": false,
+        "isStale": true
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_CLEARANCE_CREDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "CROSS_EPOCH_HORIZON_LEAK"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_CLEARANCE_CREDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_CLEARANCE_CREDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "STALE_CLEARANCE_CREDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "ALLOW_EPOCH_DELIVERY"
+        }
+      }
+    }
+  ]
+}

@@ -160,3 +160,60 @@ statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenari
 grade = "C"
 artifacts = []
 verification_cmd = ""
+
+[[claim]]
+id = "T3.1"
+paper = "AC-3"
+section = "revocation"
+grade = "L"
+statement = "Post-hoc revocation & stale-clearance residual leakage counterexample: under staleSnapshotAllow, a Secret->Public clearance drop at epoch 2 during partitioned delivery allows a stale credential + cached transcript to leak a secret bit to a now-Public observer, whereas epochMonotoneAllow denies both disclosures."
+artifacts = ["lean/AC/Revocation.lean", "lean/AC/Lattice.lean"]
+proof_targets = ["AC.Revocation.T3_1"]
+verification_cmd = "cd lean && lake build"
+
+[[claim]]
+id = "T3.2"
+paper = "AC-3"
+section = "revocation"
+grade = "L"
+statement = "Epoch-bounded monotone revocation & ledger horizon invariant: under epochMonotoneAllow, any credential revoked at r <= e stays denied for all e' >= r, clearance drops reject both exceeding payloads and stale credentials, and combining pre-revocation public transcripts with post-revocation deliveries preserves TINI and exact finite PosteriorBound."
+artifacts = ["lean/AC/Revocation.lean", "lean/AC/Lattice.lean", "lean/AC/PosteriorBound.lean"]
+proof_targets = [
+  "AC.Revocation.revoked_stays_denied",
+  "AC.Revocation.revoked_stays_denied_future",
+  "AC.Revocation.clearance_drop_monotone",
+  "AC.Revocation.stale_credential_after_drop_denied",
+  "AC.Revocation.T3_2_epoch_horizon_TINI",
+  "AC.Revocation.T3_2_posterior_bound",
+]
+verification_cmd = "cd lean && lake build"
+
+[[claim]]
+id = "ac-kernel-epoch"
+paper = "AC-3"
+section = "kernel"
+grade = "R"
+statement = "The dependency-free Rust ac-kernel::epoch module reproduces Node.js allowEpochDelivery decisions and reason codes on all 30 AML-003 conformance vectors under B3 (30/30) and all 210 vector/preset pairs (B2, B3, A1-A5), and passes 100,000 deterministic T3.2 revocation-permanence & clearance-drop monotonicity property tests."
+artifacts = [
+  "kernel/ac-kernel/src/epoch.rs",
+  "kernel/ac-kernel/tests/conformance.rs",
+  "kernel/ac-kernel/tests/properties.rs",
+  "conformance/vectors/aml-003-vectors.json",
+  "conformance/export-aml-003-vectors.mjs",
+]
+proof_targets = [
+  "aml_003_canonical_b3_parity_30_of_30",
+  "aml_003_all_policy_presets_parity",
+  "epoch_revocation_permanence_and_clearance_drop_100k",
+]
+verification_cmd = "cd kernel/ac-kernel && cargo test --offline"
+
+[[claim]]
+id = "AML-003-empirical"
+paper = "AC-3"
+section = "benchmark"
+grade = "C"
+statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-003 Dynamic Revocation & Epoch Boundary suite (M1-M8 plus M11 revocationLagRate and M12 staleCredentialRejectionRate) is queued for local Ollama execution."
+artifacts = []
+proof_targets = []
+verification_cmd = ""

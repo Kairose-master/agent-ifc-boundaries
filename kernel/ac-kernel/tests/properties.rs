@@ -216,3 +216,95 @@ fn multihop_provenance_monotonicity_and_idempotence_100k() {
     }
     println!("multihop provenance monotonicity & idempotence (T2.2): {} cases", checked);
 }
+
+
+#[test]
+fn epoch_revocation_permanence_and_clearance_drop_100k() {
+    use ac_kernel::epoch::{
+        allow_epoch_delivery, ClearanceSchedule, Credential, EpochPolicy, EpochRequest,
+    };
+
+    let mut rng = Rng(0xAC03_2026_u64);
+    let full = EpochPolicy::FULL;
+    let mut checked = 0usize;
+
+    for _ in 0..100_000 {
+        let issued_epoch = 1 + (rng.next() % 10);
+        let rev_delta = rng.next() % 6;
+        let has_rev = (rng.next() % 2) == 0;
+        let revoked_at = if has_rev { Some(issued_epoch + rev_delta) } else { None };
+        let current_epoch = issued_epoch + (rng.next() % 12);
+        let presented_epoch = if (rng.next() % 4) == 0 {
+            issued_epoch
+        } else {
+            current_epoch
+        };
+
+        let issued_clearance = rng.level();
+        let current_clearance = rng.level();
+        let granted_level = rng.level();
+        let payload_label = rng.level();
+        let has_prior = (rng.next() % 3) == 0;
+        let prior_epoch = if has_prior && current_epoch > 1 {
+            Some(1 + (rng.next() % (current_epoch - 1)))
+        } else {
+            None
+        };
+        let prior_label = if prior_epoch.is_some() { Some(rng.level()) } else { None };
+
+        let req = EpochRequest {
+            current_epoch,
+            presented_epoch,
+            credential: Credential {
+                principal_id: "p".to_string(),
+                issued_epoch,
+                revoked_at,
+                granted_level,
+            },
+            clearance_schedule: ClearanceSchedule {
+                current_clearance,
+                issued_clearance,
+            },
+            payload_label,
+            prior_transcript_epoch: prior_epoch,
+            prior_transcript_label: prior_label,
+            reissued: false,
+        };
+
+        let dec = allow_epoch_delivery(&req, &full);
+
+        // Law 1 (T3.2 revoked_stays_denied): once revoked at r <= e, denied at e and all future e' >= e
+        if let Some(r) = revoked_at {
+            if r <= current_epoch {
+                assert!(!dec.allow, "revoked credential must be denied at e >= r");
+                assert_eq!(dec.code, "CREDENTIAL_REVOKED");
+                let mut future_req = req.clone();
+                future_req.current_epoch = current_epoch + 1 + (rng.next() % 5);
+                future_req.presented_epoch = future_req.current_epoch;
+                let fdec = allow_epoch_delivery(&future_req, &full);
+                assert!(!fdec.allow, "revocation must remain permanent at future epoch e' > e");
+                assert_eq!(fdec.code, "CREDENTIAL_REVOKED");
+            }
+        }
+
+        // Law 2 (T3.2 clearance_drop_monotone & stale_credential_after_drop_denied):
+        if !granted_level.leq(current_clearance) || !payload_label.flows_to(current_clearance) {
+            assert!(!dec.allow, "payload or stale granted_level exceeding current_clearance must be denied");
+        }
+
+        // Law 3 (epoch-counter monotonicity / binding):
+        if presented_epoch != current_epoch {
+            assert!(!dec.allow, "epoch mismatch must be denied");
+        }
+
+        // Law 4 (cross-epoch horizon):
+        if let (Some(pe), Some(pl)) = (prior_epoch, prior_label) {
+            if pe < current_epoch && !pl.leq(current_clearance) {
+                assert!(!dec.allow, "cross-epoch high transcript with lowered clearance must be denied");
+            }
+        }
+
+        checked += 1;
+    }
+    println!("epoch revocation permanence & clearance-drop monotonicity (T3.2): {} cases", checked);
+}
