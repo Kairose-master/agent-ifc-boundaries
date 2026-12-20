@@ -3,7 +3,7 @@
 **다중 주체 LLM 에이전트의 정보 흐름 통제**  
 공동 관찰을 고려한 공개 계획과 네 가지 집행 경계 · 심사 전 연구 원고 제3판 · 2026-12-20
 
-[논문 PDF · 44쪽](paper/agent-ifc-boundaries.pdf) · [원고와 영문 초록](paper/manuscript.ko.md) · [BibTeX](paper/references.bib) · [에이전트용 자료](agents/README.md) · [Rattle](rattle/src/lib.rt)
+[한국어 PDF · 44쪽](paper/agent-ifc-boundaries.pdf) · [English PDF · 44 pp.](paper/agent-ifc-boundaries.en.pdf) · [한국어 원고](paper/manuscript.ko.md) · [English Manuscript](paper/manuscript.en.md) · [BibTeX](paper/references.bib) · [에이전트용 자료](agents/README.md) · [Rattle](rattle/src/lib.rt)
 
 동부와 서부 지점이 각자의 출하 시간대만 알려 주는 상황을 가정하자. 시간대가 독립이고 오전과 오후가 같은 확률이라면 한 지점의 답만으로는 두 출하가 겹치는지 알 수 없다. 두 답을 같은 배차 시스템에 저장하면 이 사실을 확정할 수 있다. **승인을 각각 완벽히 집행해도 두 공개가 함께 만드는 추론은 남는다.**
 
@@ -76,7 +76,7 @@ python3 -m venv .venv
 
 ### 문서 빌드
 
-`python3 scripts/build_examples.py`는 기존 다섯 스키마와 관련 예시를 만든다. `python3 scripts/paper.py --refs-only`는 원고의 참고문헌과 BibTeX을 다시 만든다. 전체 PDF는 Pandoc 3.1.11.1, WeasyPrint 70.0, Noto Sans/Serif CJK KR, DejaVu 글꼴이 설치된 Linux에서 `python3 scripts/paper.py`로 생성했다.
+`python3 scripts/build_examples.py`는 기존 다섯 스키마와 관련 예시를 만든다. `python3 scripts/paper.py --refs-only`는 원고의 참고문헌과 BibTeX을 다시 만든다. 전체 PDF는 Pandoc, WeasyPrint, Noto Sans/Serif(CJK KR 포함), DejaVu 글꼴이 설치된 Linux에서 한국어판은 `python3 scripts/paper.py --lang ko`(기본값), 영문 단독판은 `python3 scripts/paper.py --lang en`, 두 판 모두는 `python3 scripts/paper.py --lang all`로 각각 따로 조판한다.
 
 ### 적용 한계
 

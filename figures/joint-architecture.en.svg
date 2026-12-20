@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="574" viewBox="0 0 1100 574" role="img">
+<title>Release Planning and Enforcement under Joint Observation</title>
+<desc>Plans over public task lists and possible-output tables, then reserves functions in a shared ledger. Actual rows are read only after reservation; the executor re-verifies signatures and ledger state. Audit stores event references only.</desc>
+<style>text{font-family:"Noto Sans",sans-serif;fill:#16384a;font-size:21px}.hd{font-size:21.5px;font-weight:700}.tag{font-size:19px;font-weight:700;letter-spacing:1px;fill:#17685f}.meta{font-size:18px;fill:#536c78}.sub{font-size:18px;fill:#425d69}.lines{fill:none;stroke:#26675f;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.inv{fill:#fff}</style>
+<rect width="1100" height="248" rx="14" fill="#eaf5f2"/>
+<rect y="262" width="1100" height="234" rx="14" fill="#eef3f7"/>
+<text class="tag" x="27" y="36">01  /  PRE-PLANNING</text>
+<text class="meta" x="1070" y="36" text-anchor="end">Path that never reads actual private values</text>
+<text class="tag" x="27" y="300">02  /  EXECUTION TIME</text>
+<text class="meta" x="1070" y="300" text-anchor="end">Actual row selected only inside trust boundary</text>
+<rect x="27" y="62" width="285" height="156" rx="10" fill="#ffffff" stroke="#a8c9c8" stroke-width="2"/>
+<text x="169.5" y="114" text-anchor="middle" class="hd">Owners &amp; Task Spec</text>
+<text x="169.5" y="147" text-anchor="middle" class="sub">Required answers · Priorities</text>
+<text x="169.5" y="180" text-anchor="middle" class="sub">Possible outputs · Coalitions</text>
+<rect x="385" y="62" width="322" height="156" rx="10" fill="#09675f" stroke="#09675f" stroke-width="2"/>
+<text x="546" y="114" text-anchor="middle" class="hd inv">Release Planner</text>
+<text x="546" y="147" text-anchor="middle" class="sub inv">Decodability · Joint risk</text>
+<text x="546" y="180" text-anchor="middle" class="sub inv">Selects admissible task bundle</text>
+<rect x="780" y="62" width="293" height="156" rx="10" fill="#ffffff" stroke="#a8c9c8" stroke-width="2"/>
+<text x="926.5" y="114" text-anchor="middle" class="hd">Shared Ledger</text>
+<text x="926.5" y="147" text-anchor="middle" class="sub">Cross-room prior observations</text>
+<text x="926.5" y="180" text-anchor="middle" class="sub">Version check · Reservations</text>
+<rect x="27" y="332" width="285" height="130" rx="10" fill="#fff" stroke="#a9bdcd" stroke-width="2"/>
+<text x="169.5" y="387.5" text-anchor="middle" class="hd">Isolated Data Source</text>
+<text x="169.5" y="420.5" text-anchor="middle" class="sub">Fixes input after reservation</text>
+<rect x="385" y="332" width="322" height="130" rx="10" fill="#fff" stroke="#a9bdcd" stroke-width="2"/>
+<text x="546" y="387.5" text-anchor="middle" class="hd">Result Generator</text>
+<text x="546" y="420.5" text-anchor="middle" class="sub">Fixes payload via approved view</text>
+<rect x="780" y="332" width="293" height="130" rx="10" fill="#183b50" stroke="#183b50" stroke-width="2"/>
+<text x="926.5" y="387.5" text-anchor="middle" class="hd inv">Final Executor</text>
+<text x="926.5" y="420.5" text-anchor="middle" class="sub inv">Signatures · Caps · Ledger</text>
+<g class="lines">
+<path d="M312 140H375 m-12 -8 l12 8 -12 8 M780 105H718 m12 -8 l-12 8 12 8 M707 176H770 m-12 -8 l12 8 -12 8"/>
+<path d="M821 219V245H546V322 m-8 -12 l8 12 8 -12 M1024 219V248H1085V311H970V324 m-8 -10 l8 10 8 -10"/>
+<path d="M312 397H375 m-12 -8 l12 8 -12 8 M707 397H770 m-12 -8 l12 8 -12 8"/>
+<path d="M927 462V512 m-8 -12 l8 12 8 -12"/>
+<path d="M828 462V480H170V512 m-8 -12 l8 12 8 -12" stroke-dasharray="6 7"/>
+</g>
+<rect x="27" y="520" width="285" height="51" rx="9" fill="#f7f0df"/>
+<text x="169.5" y="553" text-anchor="middle" class="hd">Private Audit Record</text>
+<rect x="780" y="520" width="293" height="51" rx="9" fill="#d9eee7"/>
+<text x="927" y="553" text-anchor="middle" class="hd">Allowed Recipients &amp; Tools</text>
+<text class="meta" x="546" y="553" text-anchor="middle">Dashed line: evidence reference stored separately</text>
+</svg>
