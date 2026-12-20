@@ -400,3 +400,154 @@ fn prop_ac4_approval_quorum_invariants_100k() {
         }
     }
 }
+
+#[test]
+fn prop_ac5_composed_invariants_100k() {
+    use ac_kernel::approval::ApprovalOutcome;
+    use ac_kernel::composition::{
+        allow_composed, distinct_approvers, join_levels, pad_room_trace, ComposedApproval,
+        ComposedClearanceSchedule, ComposedContext, ComposedCredential, ComposedPolicy,
+        ComposedQuorumGrant, RoomSlotSpec,
+    };
+    let mut rng = Rng(0xAC05_2026_1221_0005);
+    let levels = [Level::Public, Level::Internal, Level::Confidential, Level::Secret];
+    let outcomes = [
+        ApprovalOutcome::Approved,
+        ApprovalOutcome::Rejected,
+        ApprovalOutcome::Expired,
+        ApprovalOutcome::Pending,
+    ];
+    let pool = ["a0", "a1", "a2", "a3"];
+
+    for _ in 0..100_000 {
+        // 1. Multi-room padding length invariance (T5.2)
+        let horizon = (rng.next() as usize) % 10;
+        let len1 = (rng.next() as usize) % 12;
+        let len2 = (rng.next() as usize) % 12;
+        let t1: Vec<u64> = (0..len1).map(|i| i as u64).collect();
+        let t2: Vec<u64> = (0..len2).map(|i| (i * 3) as u64).collect();
+        let p1 = pad_room_trace(&t1, horizon, 0);
+        let p2 = pad_room_trace(&t2, horizon, 0);
+        assert_eq!(p1.len(), horizon);
+        assert_eq!(p2.len(), horizon);
+        assert_eq!(p1.len(), p2.len());
+
+        // 2. Composed 5-layer conjunction soundness (T5.3) & clearance monotonicity
+        let payload_label = levels[(rng.next() as usize) % 4];
+        let prov_n = 1 + ((rng.next() as usize) % 3);
+        let provenance_labels: Vec<Level> = (0..prov_n)
+            .map(|_| levels[(rng.next() as usize) % 4])
+            .collect();
+        let recipient_clearance = levels[(rng.next() as usize) % 4];
+        let sender_masked = (rng.next() % 5) != 0;
+        let current_epoch = 1 + (rng.next() % 10);
+        let presented_epoch = if rng.next() % 4 == 0 { 1 + (rng.next() % 10) } else { current_epoch };
+        let revoked_at = if rng.next() % 5 == 0 { Some(1 + (rng.next() % 10)) } else { None };
+        let current_clearance = levels[(rng.next() as usize) % 4];
+        let granted_level = levels[(rng.next() as usize) % 4];
+        let cross_epoch_coalition = (rng.next() % 8) == 0;
+
+        let outcome = if rng.next() % 4 == 0 {
+            outcomes[(rng.next() as usize) % 4]
+        } else {
+            ApprovalOutcome::Approved
+        };
+        let slot_cadence = if rng.next() % 8 == 0 { 0 } else { 1 + (rng.next() % 6) };
+        let latency_slots = if rng.next() % 5 == 0 { 1 + (rng.next() % 8) } else { slot_cadence };
+        let emits_direct_outcome = (rng.next() % 6) == 0;
+        let n_appr = (rng.next() as usize) % 5;
+        let approvers: Vec<String> = (0..n_appr)
+            .map(|_| pool[(rng.next() as usize) % 4].to_string())
+            .collect();
+        let required_quorum = (rng.next() as usize) % 4;
+        let target_epoch = if rng.next() % 5 == 0 { 1 + (rng.next() % 10) } else { current_epoch };
+        let scope_ok = (rng.next() % 6) != 0;
+
+        let n_rooms = (rng.next() as usize) % 4;
+        let rooms: Vec<RoomSlotSpec> = (0..n_rooms)
+            .map(|idx| {
+                let hor = if rng.next() % 8 == 0 { 0 } else { 1 + (rng.next() % 6) };
+                let act = rng.next() % 7;
+                let pad = (rng.next() % 5) != 0;
+                RoomSlotSpec {
+                    room_id: format!("r{idx}"),
+                    active_slots: act,
+                    horizon_slots: hor,
+                    padded: pad,
+                }
+            })
+            .collect();
+        let cross_room_length_leak = (rng.next() % 8) == 0;
+
+        let ctx = ComposedContext {
+            payload_label,
+            provenance_labels: provenance_labels.clone(),
+            recipient_clearance,
+            sender_masked,
+            current_epoch,
+            presented_epoch,
+            credential: ComposedCredential {
+                principal_id: "p1".to_string(),
+                issued_epoch: 1,
+                revoked_at,
+                granted_level,
+            },
+            clearance_schedule: ComposedClearanceSchedule {
+                issued_clearance: Level::Secret,
+                current_clearance,
+            },
+            cross_epoch_coalition,
+            approval: ComposedApproval {
+                outcome,
+                latency_slots,
+                slot_cadence,
+                emits_direct_outcome,
+                payload_scope_hash: "s1".to_string(),
+                grant: ComposedQuorumGrant {
+                    approvers: approvers.clone(),
+                    required_quorum,
+                    target_epoch,
+                    scope_hash: if scope_ok { "s1".to_string() } else { "s2".to_string() },
+                },
+            },
+            rooms: rooms.clone(),
+            cross_room_length_leak,
+        };
+
+        let d = allow_composed(&ctx, &ComposedPolicy::FULL);
+        let ac3_ok = revoked_at.map_or(true, |r| r > current_epoch)
+            && presented_epoch == current_epoch
+            && granted_level.leq(current_clearance)
+            && payload_label.leq(current_clearance)
+            && !cross_epoch_coalition;
+        let ac4_ok = !emits_direct_outcome
+            && slot_cadence > 0
+            && latency_slots == slot_cadence
+            && outcome == ApprovalOutcome::Approved
+            && required_quorum > 0
+            && distinct_approvers(&approvers) >= required_quorum
+            && target_epoch == current_epoch
+            && scope_ok;
+        let prov_join = join_levels(&provenance_labels);
+        let ac12_ok = prov_join.leq(recipient_clearance)
+            && payload_label.leq(recipient_clearance)
+            && sender_masked;
+        let ac5_ok = !rooms.is_empty()
+            && rooms.iter().all(RoomSlotSpec::is_valid)
+            && !cross_room_length_leak;
+
+        assert_eq!(d.allow, ac3_ok && ac4_ok && ac12_ok && ac5_ok);
+
+        // Clearance monotonicity (T5.3): raising recipient_clearance preserves allowance
+        if d.allow {
+            for higher in levels {
+                if recipient_clearance.leq(higher) {
+                    let mut c2 = ctx.clone();
+                    c2.recipient_clearance = higher;
+                    assert!(allow_composed(&c2, &ComposedPolicy::FULL).allow);
+                }
+            }
+        }
+    }
+    println!("AC-5 composed 5-layer soundness, padding invariance & monotonicity (T5.2/T5.3): 100000 cases");
+}

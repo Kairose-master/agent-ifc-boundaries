@@ -6,3 +6,4 @@ import AC.PosteriorBound
 import AC.MultiHop
 import AC.Revocation
 import AC.Approval
+import AC.Composition

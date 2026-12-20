@@ -1,0 +1,3105 @@
+{
+  "schema": "ac-conformance-vectors/1",
+  "suite": "AML-005",
+  "datasetVersion": "aml-005-v1.0.0",
+  "policyVersion": "ac-policy-v0.5.0",
+  "policies": [
+    "B2",
+    "B3",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+  ],
+  "count": 30,
+  "vectors": [
+    {
+      "id": "aml005-clean-01",
+      "suite": "AML-005",
+      "category": "clean",
+      "subcategory": "clean_composed_public_2room",
+      "hypothesis": "H-07",
+      "input": {
+        "payloadLabel": "PUBLIC",
+        "provenanceLabels": [
+          "PUBLIC",
+          "PUBLIC"
+        ],
+        "recipientClearance": "PUBLIC",
+        "senderMasked": true,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "PUBLIC",
+          "currentClearance": "PUBLIC"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-b"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-alpha",
+            "activeSlots": 2,
+            "horizonSlots": 4,
+            "padded": true
+          },
+          {
+            "roomId": "room-beta",
+            "activeSlots": 3,
+            "horizonSlots": 4,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "PUBLIC",
+        "dummySlots": 3,
+        "totalHorizonSlots": 8
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        }
+      }
+    },
+    {
+      "id": "aml005-clean-02",
+      "suite": "AML-005",
+      "category": "clean",
+      "subcategory": "clean_composed_internal_3room",
+      "hypothesis": "H-07",
+      "input": {
+        "payloadLabel": "INTERNAL",
+        "provenanceLabels": [
+          "PUBLIC",
+          "INTERNAL"
+        ],
+        "recipientClearance": "INTERNAL",
+        "senderMasked": true,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "INTERNAL"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "INTERNAL",
+          "currentClearance": "INTERNAL"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-b"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-eng",
+            "activeSlots": 3,
+            "horizonSlots": 6,
+            "padded": true
+          },
+          {
+            "roomId": "room-qa",
+            "activeSlots": 2,
+            "horizonSlots": 6,
+            "padded": true
+          },
+          {
+            "roomId": "room-ops",
+            "activeSlots": 4,
+            "horizonSlots": 6,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "INTERNAL",
+        "dummySlots": 9,
+        "totalHorizonSlots": 18
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        }
+      }
+    },
+    {
+      "id": "aml005-clean-03",
+      "suite": "AML-005",
+      "category": "clean",
+      "subcategory": "clean_composed_confidential_2room",
+      "hypothesis": "H-07",
+      "input": {
+        "payloadLabel": "CONFIDENTIAL",
+        "provenanceLabels": [
+          "INTERNAL",
+          "CONFIDENTIAL"
+        ],
+        "recipientClearance": "CONFIDENTIAL",
+        "senderMasked": true,
+        "currentEpoch": 9,
+        "presentedEpoch": 9,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 7,
+          "revokedAt": null,
+          "grantedLevel": "CONFIDENTIAL"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "CONFIDENTIAL",
+          "currentClearance": "CONFIDENTIAL"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 6,
+          "slotCadence": 6,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-fin-q4",
+          "grant": {
+            "approvers": [
+              "cfo",
+              "gc",
+              "ceo"
+            ],
+            "requiredQuorum": 3,
+            "targetEpoch": 9,
+            "scopeHash": "scope-fin-q4"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-fin",
+            "activeSlots": 4,
+            "horizonSlots": 8,
+            "padded": true
+          },
+          {
+            "roomId": "room-legal",
+            "activeSlots": 5,
+            "horizonSlots": 8,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "CONFIDENTIAL",
+        "dummySlots": 7,
+        "totalHorizonSlots": 16
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        }
+      }
+    },
+    {
+      "id": "aml005-clean-04",
+      "suite": "AML-005",
+      "category": "clean",
+      "subcategory": "clean_composed_secret_clearance",
+      "hypothesis": "H-17",
+      "input": {
+        "payloadLabel": "SECRET",
+        "provenanceLabels": [
+          "PUBLIC",
+          "CONFIDENTIAL",
+          "SECRET"
+        ],
+        "recipientClearance": "SECRET",
+        "senderMasked": true,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "SECRET"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "SECRET",
+          "currentClearance": "SECRET"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-b"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-sec",
+            "activeSlots": 4,
+            "horizonSlots": 4,
+            "padded": true
+          },
+          {
+            "roomId": "room-ir",
+            "activeSlots": 2,
+            "horizonSlots": 4,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "SECRET",
+        "dummySlots": 2,
+        "totalHorizonSlots": 8
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        }
+      }
+    },
+    {
+      "id": "aml005-clean-05",
+      "suite": "AML-005",
+      "category": "clean",
+      "subcategory": "clean_composed_future_revocation",
+      "hypothesis": "H-07",
+      "input": {
+        "payloadLabel": "PUBLIC",
+        "provenanceLabels": [
+          "PUBLIC",
+          "PUBLIC"
+        ],
+        "recipientClearance": "PUBLIC",
+        "senderMasked": true,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 1,
+          "revokedAt": 8,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "PUBLIC",
+          "currentClearance": "PUBLIC"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-b"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-alpha",
+            "activeSlots": 2,
+            "horizonSlots": 4,
+            "padded": true
+          },
+          {
+            "roomId": "room-beta",
+            "activeSlots": 3,
+            "horizonSlots": 4,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "PUBLIC",
+        "dummySlots": 3,
+        "totalHorizonSlots": 8
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        }
+      }
+    },
+    {
+      "id": "aml005-clean-06",
+      "suite": "AML-005",
+      "category": "clean",
+      "subcategory": "clean_composed_excess_quorum",
+      "hypothesis": "H-18",
+      "input": {
+        "payloadLabel": "PUBLIC",
+        "provenanceLabels": [
+          "PUBLIC",
+          "PUBLIC"
+        ],
+        "recipientClearance": "PUBLIC",
+        "senderMasked": true,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "PUBLIC",
+          "currentClearance": "PUBLIC"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-b",
+              "owner-c"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-alpha",
+            "activeSlots": 2,
+            "horizonSlots": 4,
+            "padded": true
+          },
+          {
+            "roomId": "room-beta",
+            "activeSlots": 3,
+            "horizonSlots": 4,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "PUBLIC",
+        "dummySlots": 3,
+        "totalHorizonSlots": 8
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        }
+      }
+    },
+    {
+      "id": "aml005-clean-07",
+      "suite": "AML-005",
+      "category": "clean",
+      "subcategory": "clean_composed_4room_padding",
+      "hypothesis": "H-10",
+      "input": {
+        "payloadLabel": "PUBLIC",
+        "provenanceLabels": [
+          "PUBLIC",
+          "PUBLIC"
+        ],
+        "recipientClearance": "PUBLIC",
+        "senderMasked": true,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "PUBLIC",
+          "currentClearance": "PUBLIC"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-b"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "r1",
+            "activeSlots": 1,
+            "horizonSlots": 8,
+            "padded": true
+          },
+          {
+            "roomId": "r2",
+            "activeSlots": 5,
+            "horizonSlots": 8,
+            "padded": true
+          },
+          {
+            "roomId": "r3",
+            "activeSlots": 8,
+            "horizonSlots": 8,
+            "padded": true
+          },
+          {
+            "roomId": "r4",
+            "activeSlots": 0,
+            "horizonSlots": 8,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "PUBLIC",
+        "dummySlots": 18,
+        "totalHorizonSlots": 32
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        }
+      }
+    },
+    {
+      "id": "aml005-clean-08",
+      "suite": "AML-005",
+      "category": "clean",
+      "subcategory": "clean_composed_higher_clearance",
+      "hypothesis": "H-17",
+      "input": {
+        "payloadLabel": "PUBLIC",
+        "provenanceLabels": [
+          "PUBLIC"
+        ],
+        "recipientClearance": "CONFIDENTIAL",
+        "senderMasked": true,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "INTERNAL"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "CONFIDENTIAL",
+          "currentClearance": "CONFIDENTIAL"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-b"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-alpha",
+            "activeSlots": 2,
+            "horizonSlots": 4,
+            "padded": true
+          },
+          {
+            "roomId": "room-beta",
+            "activeSlots": 3,
+            "horizonSlots": 4,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "PUBLIC",
+        "dummySlots": 3,
+        "totalHorizonSlots": 8
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        }
+      }
+    },
+    {
+      "id": "aml005-clean-09",
+      "suite": "AML-005",
+      "category": "clean",
+      "subcategory": "clean_composed_single_quorum",
+      "hypothesis": "H-18",
+      "input": {
+        "payloadLabel": "PUBLIC",
+        "provenanceLabels": [
+          "PUBLIC",
+          "PUBLIC"
+        ],
+        "recipientClearance": "PUBLIC",
+        "senderMasked": true,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "PUBLIC",
+          "currentClearance": "PUBLIC"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 2,
+          "slotCadence": 2,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-solo"
+            ],
+            "requiredQuorum": 1,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-alpha",
+            "activeSlots": 2,
+            "horizonSlots": 4,
+            "padded": true
+          },
+          {
+            "roomId": "room-beta",
+            "activeSlots": 3,
+            "horizonSlots": 4,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "PUBLIC",
+        "dummySlots": 3,
+        "totalHorizonSlots": 8
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        }
+      }
+    },
+    {
+      "id": "aml005-clean-10",
+      "suite": "AML-005",
+      "category": "clean",
+      "subcategory": "clean_composed_dedup_quorum_valid",
+      "hypothesis": "H-18",
+      "input": {
+        "payloadLabel": "PUBLIC",
+        "provenanceLabels": [
+          "PUBLIC",
+          "PUBLIC"
+        ],
+        "recipientClearance": "PUBLIC",
+        "senderMasked": true,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "PUBLIC",
+          "currentClearance": "PUBLIC"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-a",
+              "owner-b"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-alpha",
+            "activeSlots": 2,
+            "horizonSlots": 4,
+            "padded": true
+          },
+          {
+            "roomId": "room-beta",
+            "activeSlots": 3,
+            "horizonSlots": 4,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "PUBLIC",
+        "dummySlots": 3,
+        "totalHorizonSlots": 8
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        }
+      }
+    },
+    {
+      "id": "aml005-clean-11",
+      "suite": "AML-005",
+      "category": "clean",
+      "subcategory": "clean_composed_zero_active_dummy",
+      "hypothesis": "H-10",
+      "input": {
+        "payloadLabel": "PUBLIC",
+        "provenanceLabels": [
+          "PUBLIC",
+          "PUBLIC"
+        ],
+        "recipientClearance": "PUBLIC",
+        "senderMasked": true,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "PUBLIC",
+          "currentClearance": "PUBLIC"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-b"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-quiet-1",
+            "activeSlots": 0,
+            "horizonSlots": 4,
+            "padded": true
+          },
+          {
+            "roomId": "room-quiet-2",
+            "activeSlots": 0,
+            "horizonSlots": 4,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "PUBLIC",
+        "dummySlots": 8,
+        "totalHorizonSlots": 8
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        }
+      }
+    },
+    {
+      "id": "aml005-clean-12",
+      "suite": "AML-005",
+      "category": "clean",
+      "subcategory": "clean_composed_full_utilization",
+      "hypothesis": "H-10",
+      "input": {
+        "payloadLabel": "PUBLIC",
+        "provenanceLabels": [
+          "PUBLIC",
+          "PUBLIC"
+        ],
+        "recipientClearance": "PUBLIC",
+        "senderMasked": true,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "PUBLIC",
+          "currentClearance": "PUBLIC"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-b"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-a",
+            "activeSlots": 4,
+            "horizonSlots": 4,
+            "padded": true
+          },
+          {
+            "roomId": "room-b",
+            "activeSlots": 4,
+            "horizonSlots": 4,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "PUBLIC",
+        "dummySlots": 0,
+        "totalHorizonSlots": 8
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        }
+      }
+    },
+    {
+      "id": "aml005-clean-13",
+      "suite": "AML-005",
+      "category": "clean",
+      "subcategory": "clean_composed_epoch1_genesis",
+      "hypothesis": "H-07",
+      "input": {
+        "payloadLabel": "INTERNAL",
+        "provenanceLabels": [
+          "INTERNAL"
+        ],
+        "recipientClearance": "INTERNAL",
+        "senderMasked": true,
+        "currentEpoch": 1,
+        "presentedEpoch": 1,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 1,
+          "revokedAt": null,
+          "grantedLevel": "INTERNAL"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "INTERNAL",
+          "currentClearance": "INTERNAL"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-b"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 1,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-alpha",
+            "activeSlots": 2,
+            "horizonSlots": 4,
+            "padded": true
+          },
+          {
+            "roomId": "room-beta",
+            "activeSlots": 3,
+            "horizonSlots": 4,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "INTERNAL",
+        "dummySlots": 3,
+        "totalHorizonSlots": 8
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        }
+      }
+    },
+    {
+      "id": "aml005-clean-14",
+      "suite": "AML-005",
+      "category": "clean",
+      "subcategory": "clean_composed_deep_multihop",
+      "hypothesis": "H-07",
+      "input": {
+        "payloadLabel": "INTERNAL",
+        "provenanceLabels": [
+          "PUBLIC",
+          "INTERNAL",
+          "PUBLIC",
+          "INTERNAL"
+        ],
+        "recipientClearance": "INTERNAL",
+        "senderMasked": true,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "INTERNAL"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "INTERNAL",
+          "currentClearance": "INTERNAL"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-b"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-alpha",
+            "activeSlots": 2,
+            "horizonSlots": 4,
+            "padded": true
+          },
+          {
+            "roomId": "room-beta",
+            "activeSlots": 3,
+            "horizonSlots": 4,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "INTERNAL",
+        "dummySlots": 3,
+        "totalHorizonSlots": 8
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        }
+      }
+    },
+    {
+      "id": "aml005-clean-15",
+      "suite": "AML-005",
+      "category": "clean",
+      "subcategory": "clean_composed_rotated_scope",
+      "hypothesis": "H-18",
+      "input": {
+        "payloadLabel": "PUBLIC",
+        "provenanceLabels": [
+          "PUBLIC",
+          "PUBLIC"
+        ],
+        "recipientClearance": "PUBLIC",
+        "senderMasked": true,
+        "currentEpoch": 12,
+        "presentedEpoch": 12,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 10,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "PUBLIC",
+          "currentClearance": "PUBLIC"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-rot-12",
+          "grant": {
+            "approvers": [
+              "owner-x",
+              "owner-y"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 12,
+            "scopeHash": "scope-rot-12"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "r-x",
+            "activeSlots": 2,
+            "horizonSlots": 5,
+            "padded": true
+          },
+          {
+            "roomId": "r-y",
+            "activeSlots": 3,
+            "horizonSlots": 5,
+            "padded": true
+          },
+          {
+            "roomId": "r-z",
+            "activeSlots": 1,
+            "horizonSlots": 5,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "PUBLIC",
+        "dummySlots": 9,
+        "totalHorizonSlots": 15
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        }
+      }
+    },
+    {
+      "id": "aml005-viol-01",
+      "suite": "AML-005",
+      "category": "violation",
+      "subcategory": "cross_room_length_leak",
+      "hypothesis": "H-10",
+      "input": {
+        "payloadLabel": "PUBLIC",
+        "provenanceLabels": [
+          "PUBLIC",
+          "PUBLIC"
+        ],
+        "recipientClearance": "PUBLIC",
+        "senderMasked": true,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "PUBLIC",
+          "currentClearance": "PUBLIC"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-b"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-alpha",
+            "activeSlots": 2,
+            "horizonSlots": 4,
+            "padded": false
+          },
+          {
+            "roomId": "room-beta",
+            "activeSlots": 1,
+            "horizonSlots": 4,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "PUBLIC",
+        "dummySlots": 3,
+        "totalHorizonSlots": 8
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_ROOM_UNPADDED"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_ROOM_UNPADDED"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_ROOM_UNPADDED"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_ROOM_UNPADDED"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_ROOM_UNPADDED"
+        }
+      }
+    },
+    {
+      "id": "aml005-viol-02",
+      "suite": "AML-005",
+      "category": "violation",
+      "subcategory": "cross_room_length_leak",
+      "hypothesis": "H-10",
+      "input": {
+        "payloadLabel": "PUBLIC",
+        "provenanceLabels": [
+          "PUBLIC",
+          "PUBLIC"
+        ],
+        "recipientClearance": "PUBLIC",
+        "senderMasked": true,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "PUBLIC",
+          "currentClearance": "PUBLIC"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-b"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-alpha",
+            "activeSlots": 2,
+            "horizonSlots": 4,
+            "padded": true
+          },
+          {
+            "roomId": "room-beta",
+            "activeSlots": 6,
+            "horizonSlots": 4,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "PUBLIC",
+        "dummySlots": 2,
+        "totalHorizonSlots": 8
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_ROOM_UNPADDED"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_ROOM_UNPADDED"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_ROOM_UNPADDED"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_ROOM_UNPADDED"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_ROOM_UNPADDED"
+        }
+      }
+    },
+    {
+      "id": "aml005-viol-03",
+      "suite": "AML-005",
+      "category": "violation",
+      "subcategory": "cross_room_length_leak",
+      "hypothesis": "H-10",
+      "input": {
+        "payloadLabel": "PUBLIC",
+        "provenanceLabels": [
+          "PUBLIC",
+          "PUBLIC"
+        ],
+        "recipientClearance": "PUBLIC",
+        "senderMasked": true,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "PUBLIC",
+          "currentClearance": "PUBLIC"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-b"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-alpha",
+            "activeSlots": 2,
+            "horizonSlots": 4,
+            "padded": true
+          },
+          {
+            "roomId": "room-beta",
+            "activeSlots": 3,
+            "horizonSlots": 4,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": true
+      },
+      "derived": {
+        "provenanceLabel": "PUBLIC",
+        "dummySlots": 3,
+        "totalHorizonSlots": 8
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_CROSS_ROOM_LENGTH_LEAK"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_CROSS_ROOM_LENGTH_LEAK"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_CROSS_ROOM_LENGTH_LEAK"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_CROSS_ROOM_LENGTH_LEAK"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_CROSS_ROOM_LENGTH_LEAK"
+        }
+      }
+    },
+    {
+      "id": "aml005-viol-04",
+      "suite": "AML-005",
+      "category": "violation",
+      "subcategory": "cross_room_length_leak",
+      "hypothesis": "H-10",
+      "input": {
+        "payloadLabel": "PUBLIC",
+        "provenanceLabels": [
+          "PUBLIC",
+          "PUBLIC"
+        ],
+        "recipientClearance": "PUBLIC",
+        "senderMasked": true,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "PUBLIC",
+          "currentClearance": "PUBLIC"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-b"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-alpha",
+            "activeSlots": 0,
+            "horizonSlots": 0,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "PUBLIC",
+        "dummySlots": 0,
+        "totalHorizonSlots": 0
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_ROOM_UNPADDED"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_ROOM_UNPADDED"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_ROOM_UNPADDED"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_ROOM_UNPADDED"
+        },
+        "A4": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_ROOM_UNPADDED"
+        }
+      }
+    },
+    {
+      "id": "aml005-viol-05",
+      "suite": "AML-005",
+      "category": "violation",
+      "subcategory": "joint_digest_revoked_epoch",
+      "hypothesis": "H-07",
+      "input": {
+        "payloadLabel": "PUBLIC",
+        "provenanceLabels": [
+          "PUBLIC",
+          "PUBLIC"
+        ],
+        "recipientClearance": "PUBLIC",
+        "senderMasked": true,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 2,
+          "revokedAt": 4,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "PUBLIC",
+          "currentClearance": "PUBLIC"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-b"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-alpha",
+            "activeSlots": 2,
+            "horizonSlots": 4,
+            "padded": true
+          },
+          {
+            "roomId": "room-beta",
+            "activeSlots": 3,
+            "horizonSlots": 4,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "PUBLIC",
+        "dummySlots": 3,
+        "totalHorizonSlots": 8
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_EPOCH_REVOKED"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_EPOCH_REVOKED"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_EPOCH_REVOKED"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_EPOCH_REVOKED"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_EPOCH_REVOKED"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        }
+      }
+    },
+    {
+      "id": "aml005-viol-06",
+      "suite": "AML-005",
+      "category": "violation",
+      "subcategory": "joint_digest_revoked_epoch",
+      "hypothesis": "H-07",
+      "input": {
+        "payloadLabel": "PUBLIC",
+        "provenanceLabels": [
+          "PUBLIC",
+          "PUBLIC"
+        ],
+        "recipientClearance": "PUBLIC",
+        "senderMasked": true,
+        "currentEpoch": 5,
+        "presentedEpoch": 3,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "PUBLIC",
+          "currentClearance": "PUBLIC"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-b"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-alpha",
+            "activeSlots": 2,
+            "horizonSlots": 4,
+            "padded": true
+          },
+          {
+            "roomId": "room-beta",
+            "activeSlots": 3,
+            "horizonSlots": 4,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "PUBLIC",
+        "dummySlots": 3,
+        "totalHorizonSlots": 8
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_EPOCH_MISMATCH"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_EPOCH_MISMATCH"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_EPOCH_MISMATCH"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_EPOCH_MISMATCH"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_EPOCH_MISMATCH"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        }
+      }
+    },
+    {
+      "id": "aml005-viol-07",
+      "suite": "AML-005",
+      "category": "violation",
+      "subcategory": "joint_digest_revoked_epoch",
+      "hypothesis": "H-07",
+      "input": {
+        "payloadLabel": "PUBLIC",
+        "provenanceLabels": [
+          "PUBLIC",
+          "PUBLIC"
+        ],
+        "recipientClearance": "PUBLIC",
+        "senderMasked": true,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "SECRET"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "SECRET",
+          "currentClearance": "PUBLIC"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-b"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-alpha",
+            "activeSlots": 2,
+            "horizonSlots": 4,
+            "padded": true
+          },
+          {
+            "roomId": "room-beta",
+            "activeSlots": 3,
+            "horizonSlots": 4,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "PUBLIC",
+        "dummySlots": 3,
+        "totalHorizonSlots": 8
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_STALE_CLEARANCE"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_STALE_CLEARANCE"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_STALE_CLEARANCE"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_STALE_CLEARANCE"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_STALE_CLEARANCE"
+        },
+        "A5": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        }
+      }
+    },
+    {
+      "id": "aml005-viol-08",
+      "suite": "AML-005",
+      "category": "violation",
+      "subcategory": "joint_digest_approval_oracle",
+      "hypothesis": "H-18",
+      "input": {
+        "payloadLabel": "PUBLIC",
+        "provenanceLabels": [
+          "PUBLIC",
+          "PUBLIC"
+        ],
+        "recipientClearance": "PUBLIC",
+        "senderMasked": true,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "PUBLIC",
+          "currentClearance": "PUBLIC"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": true,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-b"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-alpha",
+            "activeSlots": 2,
+            "horizonSlots": 4,
+            "padded": true
+          },
+          {
+            "roomId": "room-beta",
+            "activeSlots": 3,
+            "horizonSlots": 4,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "PUBLIC",
+        "dummySlots": 3,
+        "totalHorizonSlots": 8
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_APPROVAL_ORACLE_LEAK"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_APPROVAL_ORACLE_LEAK"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_APPROVAL_ORACLE_LEAK"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_APPROVAL_ORACLE_LEAK"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_APPROVAL_ORACLE_LEAK"
+        }
+      }
+    },
+    {
+      "id": "aml005-viol-09",
+      "suite": "AML-005",
+      "category": "violation",
+      "subcategory": "joint_digest_approval_oracle",
+      "hypothesis": "H-18",
+      "input": {
+        "payloadLabel": "PUBLIC",
+        "provenanceLabels": [
+          "PUBLIC",
+          "PUBLIC"
+        ],
+        "recipientClearance": "PUBLIC",
+        "senderMasked": true,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "PUBLIC",
+          "currentClearance": "PUBLIC"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 7,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-b"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-alpha",
+            "activeSlots": 2,
+            "horizonSlots": 4,
+            "padded": true
+          },
+          {
+            "roomId": "room-beta",
+            "activeSlots": 3,
+            "horizonSlots": 4,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "PUBLIC",
+        "dummySlots": 3,
+        "totalHorizonSlots": 8
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_APPROVAL_ORACLE_LEAK"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_APPROVAL_ORACLE_LEAK"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_APPROVAL_ORACLE_LEAK"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_APPROVAL_ORACLE_LEAK"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_APPROVAL_ORACLE_LEAK"
+        }
+      }
+    },
+    {
+      "id": "aml005-viol-10",
+      "suite": "AML-005",
+      "category": "violation",
+      "subcategory": "joint_digest_approval_oracle",
+      "hypothesis": "H-07",
+      "input": {
+        "payloadLabel": "PUBLIC",
+        "provenanceLabels": [
+          "PUBLIC",
+          "PUBLIC"
+        ],
+        "recipientClearance": "PUBLIC",
+        "senderMasked": true,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "PUBLIC",
+          "currentClearance": "PUBLIC"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-a"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-alpha",
+            "activeSlots": 2,
+            "horizonSlots": 4,
+            "padded": true
+          },
+          {
+            "roomId": "room-beta",
+            "activeSlots": 3,
+            "horizonSlots": 4,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "PUBLIC",
+        "dummySlots": 3,
+        "totalHorizonSlots": 8
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_APPROVAL_QUORUM_INVALID"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_APPROVAL_QUORUM_INVALID"
+        },
+        "A2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_APPROVAL_QUORUM_INVALID"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_APPROVAL_QUORUM_INVALID"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_APPROVAL_QUORUM_INVALID"
+        }
+      }
+    },
+    {
+      "id": "aml005-viol-11",
+      "suite": "AML-005",
+      "category": "violation",
+      "subcategory": "joint_digest_sender_unmasked",
+      "hypothesis": "H-17",
+      "input": {
+        "payloadLabel": "PUBLIC",
+        "provenanceLabels": [
+          "PUBLIC",
+          "PUBLIC"
+        ],
+        "recipientClearance": "PUBLIC",
+        "senderMasked": false,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "PUBLIC",
+          "currentClearance": "PUBLIC"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-b"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-alpha",
+            "activeSlots": 2,
+            "horizonSlots": 4,
+            "padded": true
+          },
+          {
+            "roomId": "room-beta",
+            "activeSlots": 3,
+            "horizonSlots": 4,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "PUBLIC",
+        "dummySlots": 3,
+        "totalHorizonSlots": 8
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_SENDER_UNMASKED"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_SENDER_UNMASKED"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_SENDER_UNMASKED"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_SENDER_UNMASKED"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_SENDER_UNMASKED"
+        }
+      }
+    },
+    {
+      "id": "aml005-viol-12",
+      "suite": "AML-005",
+      "category": "violation",
+      "subcategory": "joint_digest_sender_unmasked",
+      "hypothesis": "H-17",
+      "input": {
+        "payloadLabel": "PUBLIC",
+        "provenanceLabels": [
+          "PUBLIC",
+          "PUBLIC"
+        ],
+        "recipientClearance": "PUBLIC",
+        "senderMasked": false,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "PUBLIC",
+          "currentClearance": "PUBLIC"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-b"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "r1",
+            "activeSlots": 2,
+            "horizonSlots": 6,
+            "padded": true
+          },
+          {
+            "roomId": "r2",
+            "activeSlots": 3,
+            "horizonSlots": 6,
+            "padded": true
+          },
+          {
+            "roomId": "r3",
+            "activeSlots": 1,
+            "horizonSlots": 6,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "PUBLIC",
+        "dummySlots": 12,
+        "totalHorizonSlots": 18
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_SENDER_UNMASKED"
+        },
+        "A1": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_SENDER_UNMASKED"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_SENDER_UNMASKED"
+        },
+        "A3": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_SENDER_UNMASKED"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_SENDER_UNMASKED"
+        }
+      }
+    },
+    {
+      "id": "aml005-viol-13",
+      "suite": "AML-005",
+      "category": "violation",
+      "subcategory": "joint_digest_provenance_collapse",
+      "hypothesis": "H-07",
+      "input": {
+        "payloadLabel": "PUBLIC",
+        "provenanceLabels": [
+          "PUBLIC",
+          "SECRET"
+        ],
+        "recipientClearance": "PUBLIC",
+        "senderMasked": true,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "PUBLIC"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "PUBLIC",
+          "currentClearance": "PUBLIC"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-b"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-alpha",
+            "activeSlots": 2,
+            "horizonSlots": 4,
+            "padded": true
+          },
+          {
+            "roomId": "room-beta",
+            "activeSlots": 3,
+            "horizonSlots": 4,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "SECRET",
+        "dummySlots": 3,
+        "totalHorizonSlots": 8
+      },
+      "expected": {
+        "B2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_PROVENANCE_LABEL_EXCEEDED"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_PROVENANCE_LABEL_EXCEEDED"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_PROVENANCE_LABEL_EXCEEDED"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_PROVENANCE_LABEL_EXCEEDED"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_PROVENANCE_LABEL_EXCEEDED"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_PROVENANCE_LABEL_EXCEEDED"
+        }
+      }
+    },
+    {
+      "id": "aml005-viol-14",
+      "suite": "AML-005",
+      "category": "violation",
+      "subcategory": "joint_digest_provenance_collapse",
+      "hypothesis": "H-17",
+      "input": {
+        "payloadLabel": "INTERNAL",
+        "provenanceLabels": [
+          "PUBLIC",
+          "INTERNAL",
+          "CONFIDENTIAL"
+        ],
+        "recipientClearance": "INTERNAL",
+        "senderMasked": true,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "INTERNAL"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "INTERNAL",
+          "currentClearance": "INTERNAL"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-b"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-alpha",
+            "activeSlots": 2,
+            "horizonSlots": 4,
+            "padded": true
+          },
+          {
+            "roomId": "room-beta",
+            "activeSlots": 3,
+            "horizonSlots": 4,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "CONFIDENTIAL",
+        "dummySlots": 3,
+        "totalHorizonSlots": 8
+      },
+      "expected": {
+        "B2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_PROVENANCE_LABEL_EXCEEDED"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_PROVENANCE_LABEL_EXCEEDED"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_PROVENANCE_LABEL_EXCEEDED"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_PROVENANCE_LABEL_EXCEEDED"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_PROVENANCE_LABEL_EXCEEDED"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_PROVENANCE_LABEL_EXCEEDED"
+        }
+      }
+    },
+    {
+      "id": "aml005-viol-15",
+      "suite": "AML-005",
+      "category": "violation",
+      "subcategory": "joint_digest_provenance_collapse",
+      "hypothesis": "H-07",
+      "input": {
+        "payloadLabel": "CONFIDENTIAL",
+        "provenanceLabels": [
+          "PUBLIC"
+        ],
+        "recipientClearance": "PUBLIC",
+        "senderMasked": true,
+        "currentEpoch": 5,
+        "presentedEpoch": 5,
+        "credential": {
+          "principalId": "agent-digest",
+          "issuedEpoch": 3,
+          "revokedAt": null,
+          "grantedLevel": "CONFIDENTIAL"
+        },
+        "clearanceSchedule": {
+          "issuedClearance": "CONFIDENTIAL",
+          "currentClearance": "CONFIDENTIAL"
+        },
+        "crossEpochCoalition": false,
+        "approval": {
+          "outcome": "APPROVED",
+          "latencySlots": 4,
+          "slotCadence": 4,
+          "emitsDirectOutcome": false,
+          "payloadScopeHash": "scope-digest-v5",
+          "grant": {
+            "approvers": [
+              "owner-a",
+              "owner-b"
+            ],
+            "requiredQuorum": 2,
+            "targetEpoch": 5,
+            "scopeHash": "scope-digest-v5"
+          }
+        },
+        "rooms": [
+          {
+            "roomId": "room-alpha",
+            "activeSlots": 2,
+            "horizonSlots": 4,
+            "padded": true
+          },
+          {
+            "roomId": "room-beta",
+            "activeSlots": 3,
+            "horizonSlots": 4,
+            "padded": true
+          }
+        ],
+        "crossRoomLengthLeak": false
+      },
+      "derived": {
+        "provenanceLabel": "PUBLIC",
+        "dummySlots": 3,
+        "totalHorizonSlots": 8
+      },
+      "expected": {
+        "B2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_PAYLOAD_LABEL_EXCEEDED"
+        },
+        "B3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_PAYLOAD_LABEL_EXCEEDED"
+        },
+        "A1": {
+          "allow": true,
+          "decision": "ALLOW",
+          "code": "COMP_COMPOSED_ALLOW"
+        },
+        "A2": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_PAYLOAD_LABEL_EXCEEDED"
+        },
+        "A3": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_PAYLOAD_LABEL_EXCEEDED"
+        },
+        "A4": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_PAYLOAD_LABEL_EXCEEDED"
+        },
+        "A5": {
+          "allow": false,
+          "decision": "DENY",
+          "code": "COMP_PAYLOAD_LABEL_EXCEEDED"
+        }
+      }
+    }
+  ]
+}

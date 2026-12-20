@@ -19,6 +19,7 @@ pub mod sha256;
 pub mod multihop;
 pub mod epoch;
 pub mod approval;
+pub mod composition;
 pub mod vectors;
 
 use std::collections::BTreeMap;

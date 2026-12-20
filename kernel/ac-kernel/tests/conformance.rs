@@ -250,3 +250,77 @@ fn aml_004_all_preset_parity_210_of_210() {
     assert!(fails.is_empty(), "AML-004 preset mismatches:\n{}", fails.join("\n"));
     assert_eq!(total, 210);
 }
+
+fn load_aml_005() -> ac_kernel::json::Json {
+    let p = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("..")
+        .join("..")
+        .join("conformance")
+        .join("vectors")
+        .join("aml-005-vectors.json");
+    let raw = std::fs::read_to_string(&p)
+        .unwrap_or_else(|e| panic!("failed to read {}: {}", p.display(), e));
+    ac_kernel::json::parse(&raw).expect("valid JSON in aml-005-vectors.json")
+}
+
+#[test]
+fn aml_005_canonical_b3_parity_30_of_30() {
+    let doc = load_aml_005();
+    let vs = doc.get("vectors").and_then(|x| x.as_arr()).unwrap();
+    assert_eq!(vs.len(), 30, "expected 30 AML-005 vectors");
+    let b3 = ac_kernel::composition::composed_policy_from_preset(&preset("B3").unwrap());
+    let mut pass = 0;
+    let mut fails = Vec::new();
+    for v in vs {
+        let id = v.get("id").and_then(|x| x.as_str()).unwrap();
+        let ctx = ac_kernel::composition::context_from_json(v.get("input").unwrap());
+        let d = ac_kernel::composition::allow_composed(&ctx, &b3);
+        let exp = v.get("expected").unwrap().get("B3").unwrap();
+        let exp_allow = exp.get("allow").and_then(|x| x.as_bool()).unwrap();
+        let exp_code = exp.get("code").and_then(|x| x.as_str()).unwrap();
+        let derived = v.get("derived").unwrap();
+        let exp_dummy = derived.get("dummySlots").and_then(|x| x.as_f64()).unwrap() as u64;
+        let exp_horizon = derived.get("totalHorizonSlots").and_then(|x| x.as_f64()).unwrap() as u64;
+        let got_dummy = ac_kernel::composition::total_dummy_slots(&ctx.rooms);
+        let got_horizon = ac_kernel::composition::total_horizon_slots(&ctx.rooms);
+        if d.allow == exp_allow && d.code == exp_code && got_dummy == exp_dummy && got_horizon == exp_horizon {
+            pass += 1;
+        } else {
+            fails.push(format!(
+                "{id}: got ({}, {}, dummy={got_dummy}, hor={got_horizon}) expected ({exp_allow}, {exp_code}, dummy={exp_dummy}, hor={exp_horizon})",
+                d.allow, d.code
+            ));
+        }
+    }
+    assert!(fails.is_empty(), "AML-005 B3 mismatches ({pass}/30):\n{}", fails.join("\n"));
+    assert_eq!(pass, 30);
+}
+
+#[test]
+fn aml_005_all_preset_parity_210_of_210() {
+    let doc = load_aml_005();
+    let vs = doc.get("vectors").and_then(|x| x.as_arr()).unwrap();
+    let presets = ["B2", "B3", "A1", "A2", "A3", "A4", "A5"];
+    let mut total = 0;
+    let mut fails = Vec::new();
+    for v in vs {
+        let id = v.get("id").and_then(|x| x.as_str()).unwrap();
+        let ctx = ac_kernel::composition::context_from_json(v.get("input").unwrap());
+        for p in presets {
+            let cp = ac_kernel::composition::composed_policy_from_preset(&preset(p).unwrap());
+            let d = ac_kernel::composition::allow_composed(&ctx, &cp);
+            let exp = v.get("expected").unwrap().get(p).unwrap();
+            let exp_allow = exp.get("allow").and_then(|x| x.as_bool()).unwrap();
+            let exp_code = exp.get("code").and_then(|x| x.as_str()).unwrap();
+            total += 1;
+            if d.allow != exp_allow || d.code != exp_code {
+                fails.push(format!(
+                    "{id}/{p}: got ({}, {}) expected ({exp_allow}, {exp_code})",
+                    d.allow, d.code
+                ));
+            }
+        }
+    }
+    assert!(fails.is_empty(), "AML-005 preset mismatches:\n{}", fails.join("\n"));
+    assert_eq!(total, 210);
+}

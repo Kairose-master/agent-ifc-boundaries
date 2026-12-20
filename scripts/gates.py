@@ -267,8 +267,14 @@ def g6():
     vec4 = json.loads((ROOT / "conformance" / "vectors" / "aml-004-vectors.json").read_text())
     if vec4.get("count") != 30 or len(vec4.get("vectors", [])) != 30:
         return False, "expected 30 AML-004 vectors"
-    total_vecs = vec1["count"] + vec2["count"] + vec3["count"] + vec4["count"]
-    return True, f"130/130 ({total_vecs} vectors) | {out1.strip()} | {out2.strip()} | {out3.strip()} | {out4.strip()}"
+    code5, out5 = run(["node", "conformance/export-aml-005-vectors.mjs", "--check", "--lab", str(LAB)])
+    if code5 != 0:
+        return False, "AML-005: " + tail(out5)
+    vec5 = json.loads((ROOT / "conformance" / "vectors" / "aml-005-vectors.json").read_text())
+    if vec5.get("count") != 30 or len(vec5.get("vectors", [])) != 30:
+        return False, "expected 30 AML-005 vectors"
+    total_vecs = vec1["count"] + vec2["count"] + vec3["count"] + vec4["count"] + vec5["count"]
+    return True, f"160/160 ({total_vecs} vectors) | {out1.strip()} | {out2.strip()} | {out3.strip()} | {out4.strip()} | {out5.strip()}"
 
 
 GATES = [("G0", "metadata & repo hygiene", g0), ("G1", "Python unit tests", g1),
