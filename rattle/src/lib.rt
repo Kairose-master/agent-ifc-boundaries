@@ -1,0 +1,22 @@
+#![targets("x86_64-linux")]
+// Research sketch. Boolean projection for ONE already-resolved observer.
+// Inputs are computed by a trusted monitor. No network, storage or FFI.
+// pc includes occurrence, the selected tool, routing and control metadata.
+#[total]
+pub fn model_gen(pc: bool, data: bool) -> bool
+    ensures { result ≡ (pc || data) }
+{
+    pc || data
+}
+
+// True means eligible for atomic redemption, never a bearer capability.
+// approved covers the entire observable effect and EVERY relaxing owner.
+// current includes session epoch, policy, grant lifetime and recipient ACL.
+#[total]
+pub fn eligible(high: bool, approved: bool, control_ok: bool,
+                cap_ok: bool, current: bool) -> bool
+    ensures { result ≡ ((control_ok && cap_ok && current) &&
+                         (not high || approved)) }
+{
+    control_ok && cap_ok && current && (!high || approved)
+}

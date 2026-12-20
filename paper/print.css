@@ -1,0 +1,54 @@
+@page { size:A4; margin:0 }
+* { box-sizing:border-box }
+html, body { margin:0; padding:0; color:#182838; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+body { font: 10.45pt/1.78 "Noto Serif CJK KR",serif; font-kerning:normal; word-break:keep-all; overflow-wrap:anywhere }
+article { width:210mm; height:296.8mm; position:relative; margin:0; padding:23mm 20mm 20mm; break-after:page }
+article:last-child { break-after:auto }
+header,footer { position:absolute; left:20mm;right:20mm; font:8pt/1.2 "Noto Sans CJK KR"; display:flex; justify-content:space-between; align-items:center; color:#455e70; letter-spacing:.2pt }
+header { top:10mm; border-bottom:1.6pt solid #153247; padding-bottom:2.8mm; letter-spacing:1.25pt }
+header b { color:#007768; font-weight:700 }
+footer { bottom:9.4mm; padding-top:2.6mm; border-top:.55pt solid #a2b4bc }
+footer b { font: bold 8.4pt "DejaVu Sans Mono"; color:#007768 }
+h1,h2,h3,table,strong,a {font-family:"Noto Sans CJK KR",sans-serif}
+h1 { font-size:18.5pt; line-height:1.4; color:#102e44; letter-spacing:-.55pt; margin:0 0 5.5mm }
+h2,h3 { font-size:12.2pt; line-height:1.5; margin:5.3mm 0 2.0mm; color:#006e64; letter-spacing:-.26pt }
+strong { font-weight:700; color:#132f45 }
+p,li { margin:0 0 2.65mm; letter-spacing:-.08pt; text-align:justify }
+ol { padding: 0 0 0 6mm; margin:3mm 0 }
+li { padding-left:1.4mm }
+li::marker { color:#007768; font-weight:bold }
+p a, li a, td a { color:#006f64; text-decoration:none; font-size:.81em; font-weight:700; white-space:nowrap }
+p a:before,li a:before,td a:before {content:"["} p a:after,li a:after,td a:after{content:"]"}
+table { width:100%; border-collapse:collapse; margin:3.4mm 0 4.1mm; font-size:9.38pt; line-height:1.58; letter-spacing:-.05pt; text-align:left }
+td,th { padding:2.15mm 2.55mm; vertical-align:top; border-bottom:.6pt solid #c2d0d5; text-align:left }
+td:first-child { width:22%; color:#10374a; font-weight:bold }
+td:nth-child(2) { width:37% }
+th { background:#163b4e; color:white; font-size:9.1pt }
+tr:nth-child(even) td { background:#f1f6f7 }
+pre { background:#f0f5f6; border-left:2.25pt solid #158477; font:9pt/1.56 "DejaVu Sans Mono","Noto Sans CJK KR"; padding:3mm 3.6mm; margin:3mm 0 4mm; white-space:pre-wrap; color:#112f45 }
+code {font:inherit}
+.p1 h1 {font-size:23pt; letter-spacing:-1pt; margin:3mm 0 1.2mm}
+.p1 h2 {margin:0 0 5mm; font-size:15.3pt; color:#087567}
+.p1 h2+p {font:10.3pt/1.55 "Noto Sans CJK KR"; color:#435e71; padding-bottom:4.4mm; border-bottom:0.5pt solid #94adaf; text-align:left }
+.p1 h3 {margin:4.6mm 0 1.8mm}
+.p1 h3:last-of-type+p { font:10.7pt/1.54 "DejaVu Serif" }
+.p1 p:nth-last-child(-n+2) { font:9pt/1.55 "Noto Sans CJK KR"; color:#47616e; margin:2.4mm 0 }
+.p1 p:nth-last-child(2) {border-top:.6pt solid #94adaf; padding-top:3.5mm; margin-top:5mm}
+.p4 td:first-child {width:14%} .p4 td:nth-child(2){width:39%}
+.p5 pre,.p11 pre,.p14 pre { font-size:8.7pt }
+.p8 table,.p9 table,.p13 table {font-size:9.1pt}
+.p8 td:first-child {width:18%}
+.p17 td:first-child {width:63%} .p17 td:nth-child(2) {width:18%}
+.p17 th:not(:first-child),.p17 td:not(:first-child) {text-align:right; font-variant-numeric:tabular-nums}
+.ref h1 {margin-bottom:2mm}
+.range {color:#007768; font:10pt "DejaVu Sans Mono"; margin-left:2mm}
+.refnote {font:9.2pt "Noto Sans CJK KR"; color:#4b6573; margin:0 0 3mm}
+.refs {display:flex; flex-direction:column; justify-content:space-between; height:228mm}
+.entry {display:flex; gap:2.6mm; color:#162e44; text-decoration:none; font:9.8pt/1.45 "DejaVu Serif",serif; word-break:normal; padding-top:1.85mm; border-top:.5pt solid #c0d1d3}
+.entry b {font: bold 9pt "DejaVu Sans Mono"; color:#007669; padding-top:.6mm; min-width:9mm}
+.entry strong {font: bold 9.6pt/1.4 "DejaVu Sans",sans-serif}
+.entry span {color:#48606c}
+article:not(.p1):not(.p18):not(.ref) { font-size:10.85pt; line-height:1.78 }
+.p10 table, .p13 table, .p15 table { font-size:9.6pt }
+.p5 pre, .p11 pre, .p14 pre { font-size:9.2pt }
+.p17 th:not(:first-child), .p17 td:not(:first-child) {text-align:right!important}

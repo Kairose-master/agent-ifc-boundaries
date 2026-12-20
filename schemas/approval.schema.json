@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "approval",
+  "type": "object",
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "kind": {
+      "const": "DECLASSIFY"
+    },
+    "iss": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "approver": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "kid": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "aud": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "represented": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "effect_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "decision": {
+      "const": "ALLOW"
+    }
+  },
+  "required": [
+    "v",
+    "kind",
+    "iss",
+    "approver",
+    "kid",
+    "aud",
+    "represented",
+    "effect_hash",
+    "decision"
+  ],
+  "additionalProperties": false
+}

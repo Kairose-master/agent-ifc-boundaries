@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "event",
+  "type": "object",
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "stream": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "prev": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32}$",
+      "minLength": 32,
+      "maxLength": 32
+    },
+    "parents": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{32}$",
+        "minLength": 32,
+        "maxLength": 32
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "kind": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "stage": {
+      "enum": [
+        "DENIED",
+        "RESERVED",
+        "DISPATCHED",
+        "CONFIRMED",
+        "UNKNOWN",
+        "CANCELLED"
+      ]
+    },
+    "policy": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "actor_ref": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32}$",
+      "minLength": 32,
+      "maxLength": 32
+    },
+    "effect_tag": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "evidence_ref": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32}$",
+      "minLength": 32,
+      "maxLength": 32
+    },
+    "emitter": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "bucket": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "v",
+    "stream",
+    "seq",
+    "prev",
+    "event_id",
+    "parents",
+    "kind",
+    "stage",
+    "policy",
+    "actor_ref",
+    "effect_tag",
+    "evidence_ref",
+    "emitter",
+    "bucket"
+  ],
+  "additionalProperties": false
+}

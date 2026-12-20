@@ -1,0 +1,38 @@
+{
+  "owners": 2,
+  "readers": 3,
+  "labels": 64,
+  "observer_sets": 7,
+  "signer_sets": 4,
+  "projections": 28672,
+  "cases": 114688,
+  "oracle_allow": 37297,
+  "oracle_deny": 77391,
+  "fixed_true": [
+    "control_ok",
+    "cap_ok",
+    "current"
+  ],
+  "variants": {
+    "complete": {
+      "false_accept": 0,
+      "false_reject": 0
+    },
+    "ignore_pc": {
+      "false_accept": 14735,
+      "false_reject": 0
+    },
+    "any_one_owner": {
+      "false_accept": 43362,
+      "false_reject": 0
+    },
+    "public_writer": {
+      "false_accept": 77391,
+      "false_reject": 0
+    },
+    "deny_all_high": {
+      "false_accept": 0,
+      "false_reject": 34029
+    }
+  }
+}

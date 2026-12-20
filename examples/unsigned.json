@@ -1,0 +1,185 @@
+{
+  "effect": {
+    "v": 1,
+    "auth": {
+      "tenant": "corp",
+      "sub": "user4",
+      "actor": "agent7",
+      "holder": "key3",
+      "sid": "sid8"
+    },
+    "ctx": {
+      "epoch": 8,
+      "policy": "f0b955da26c93d508fe17ceea491db7a5384dc7ae0b9639633866ea0d00d1169",
+      "confidentiality": "d41cb468a5653a5818f058f0f2e09fb55ae360e49282b73ffb4a525315f64c98",
+      "integrity": "2a0d5e566c38f5a1eb7d71dd391184dd8a95f48d3f2b99f7f78bfbf340d6bf25"
+    },
+    "executor": "mailbox.test",
+    "gate": "gate.test",
+    "tool": "notify",
+    "tool_version": "v1",
+    "account": "ops",
+    "operation": "send",
+    "resource": "box:17",
+    "purpose": "status",
+    "args_sha256": "e2767e25db83aabc7395eff94b5ae46a35064164225151332c42209338071634",
+    "payload": {
+      "mime": "text/plain",
+      "length": 6,
+      "sha256": "182e499256bea391f0891e85aa5d782074934150b986e530eb4a4170f073312e"
+    },
+    "destination": {
+      "provider": "test",
+      "tenant": "partner",
+      "resource": "box:17",
+      "readers": [
+        "partner17"
+      ],
+      "visibility": "private",
+      "acl_version": "34"
+    },
+    "occurrence": "one notification in slot 3",
+    "artifact_root": "1fc91f4eb0a5aee728b2c77721df6f4b054df53be369cfc58d4404b7f27b274b",
+    "release": {
+      "before": [
+        {
+          "owner": "Finance",
+          "readers": [
+            "inside"
+          ]
+        },
+        {
+          "owner": "Legal",
+          "readers": [
+            "inside"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "owner": "Finance",
+          "readers": [
+            "inside",
+            "partner17"
+          ]
+        },
+        {
+          "owner": "Legal",
+          "readers": [
+            "inside",
+            "partner17"
+          ]
+        }
+      ],
+      "weakened": [
+        "Finance",
+        "Legal"
+      ],
+      "rule": "status-v2"
+    },
+    "nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "iat": 100,
+    "nbf": 100,
+    "exp": 160,
+    "max_uses": 1
+  },
+  "arguments": {
+    "text": "REVIEW",
+    "target": "partner17",
+    "cc": [],
+    "bcc": [],
+    "attachments": []
+  },
+  "artifact": {
+    "v": 1,
+    "id": "sum9",
+    "op": "MODEL_GEN",
+    "parents": [
+      "memo2",
+      "web7"
+    ],
+    "pc": "d8463bd3ba4b10e5916f65fa7b0c1f9f91f67ca40cc25b48810fb2f5a3340488",
+    "confidentiality": "d41cb468a5653a5818f058f0f2e09fb55ae360e49282b73ffb4a525315f64c98",
+    "integrity": "2a0d5e566c38f5a1eb7d71dd391184dd8a95f48d3f2b99f7f78bfbf340d6bf25",
+    "origin": [
+      "web",
+      "finance",
+      "legal"
+    ],
+    "tenant": "corp",
+    "policy": "f0b955da26c93d508fe17ceea491db7a5384dc7ae0b9639633866ea0d00d1169",
+    "content_ref": "22222222222222222222222222222222",
+    "model_rev": "mock-1"
+  },
+  "approvals": [
+    {
+      "v": 1,
+      "kind": "DECLASSIFY",
+      "iss": "approval.test",
+      "approver": "reviewer-Finance",
+      "kid": "key-Finance",
+      "aud": "gate.test",
+      "represented": [
+        "Finance"
+      ],
+      "effect_hash": "f443704ef0e42122b1cf5e3ab62b312eb4dfba98b9c5881fa03677e80543aa6b",
+      "decision": "ALLOW"
+    },
+    {
+      "v": 1,
+      "kind": "DECLASSIFY",
+      "iss": "approval.test",
+      "approver": "reviewer-Legal",
+      "kid": "key-Legal",
+      "aud": "gate.test",
+      "represented": [
+        "Legal"
+      ],
+      "effect_hash": "f443704ef0e42122b1cf5e3ab62b312eb4dfba98b9c5881fa03677e80543aa6b",
+      "decision": "ALLOW"
+    }
+  ],
+  "capability": {
+    "v": 1,
+    "kind": "INVOKE",
+    "iss": "issuer.test",
+    "aud": "mailbox.test",
+    "auth": {
+      "tenant": "corp",
+      "sub": "user4",
+      "actor": "agent7",
+      "holder": "key3",
+      "sid": "sid8"
+    },
+    "ctx": {
+      "epoch": 8,
+      "policy": "f0b955da26c93d508fe17ceea491db7a5384dc7ae0b9639633866ea0d00d1169",
+      "confidentiality": "d41cb468a5653a5818f058f0f2e09fb55ae360e49282b73ffb4a525315f64c98",
+      "integrity": "2a0d5e566c38f5a1eb7d71dd391184dd8a95f48d3f2b99f7f78bfbf340d6bf25"
+    },
+    "effect_hash": "f443704ef0e42122b1cf5e3ab62b312eb4dfba98b9c5881fa03677e80543aa6b",
+    "approvals": [
+      "9087ddadc55d64d0436b1d059c2f5d6f487f817215ffba1ebbbd0e14a3609bd6",
+      "6898962915e6edc46c43c4a502b7d5d5b459c4968f0be8b7a961c88115fd8559"
+    ],
+    "jti": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "exp": 155,
+    "max_uses": 1
+  },
+  "event": {
+    "v": 1,
+    "stream": "restricted-log",
+    "seq": 1,
+    "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+    "event_id": "cccccccccccccccccccccccccccccccc",
+    "parents": [],
+    "kind": "DECLASSIFY",
+    "stage": "RESERVED",
+    "policy": "f0b955da26c93d508fe17ceea491db7a5384dc7ae0b9639633866ea0d00d1169",
+    "actor_ref": "dddddddddddddddddddddddddddddddd",
+    "effect_tag": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "evidence_ref": "ffffffffffffffffffffffffffffffff",
+    "emitter": "gate.test",
+    "bucket": 10
+  }
+}
