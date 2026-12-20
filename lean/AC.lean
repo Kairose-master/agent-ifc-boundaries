@@ -10,3 +10,4 @@ import AC.Composition
 import AC.Stochastic
 import AC.CrossHopRevocation
 import AC.FederatedEpoch
+import AC.GossipEclipse

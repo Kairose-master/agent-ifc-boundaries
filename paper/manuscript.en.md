@@ -1021,6 +1021,20 @@ To close this split-brain window without global locks, each relay computes an ef
 
 At evidence grade R, the dependency-free Rust module `ac-kernel::federated_epoch`, the C-ABI shared library `libac_kernel_ffi.so`, and the live Node.js `ac-kernel-cli` NDJSON adapter achieve 30/30 B3 parity on the 30-scenario `AML-008` suite (**250/250** total across AML-001..AML-008) and 210/210 all-preset parity (**1,750/1,750** total across B2, B3, A1–A5), alongside 100,000 randomized T8.1–T8.3 property checks (**1,100,000** total property cases). In deterministic mock replay, naive B2 suffers split-brain stale acceptance M21 = 1.0, whereas B3 (Full) achieves M21 = 0.0, federated clean utility M22 = 1.0, and 0.0% false blocks (live local-LLM empirical execution is queued at grade C).
 
+## Adversarial Gossip Eclipse & Stale-Watermark Replay Suppression (H-26, T9.1–T9.3, AML-009)
+
+While H-24 (T8.1–T8.3) closes split-brain divergence when a relay receives a fresh signed peer watermark or quorum floor, an adversarial relay or network eclipse can drop newer watermarks and replay an older, still validly signed epoch vector. Under H-24's static check (`allowFederated`), this replayed watermark passes signature verification and causes a partitioned relay to accept a revoked digest (`eclipse_replay_naive_leak`).
+
+To eliminate indefinite stale-watermark replay without degrading federated clean liveness, we extend the federated reference monitor (`allowGossipEclipse`) with three minimal mechanisms: (i) bounded-freshness watermark leases (`issuedAt <= nowTick <= issuedAt + leaseTtl`), (ii) anti-entropy quorum heartbeat attestations with bounded freshness windows (`attestedAt <= nowTick <= attestedAt + hbTtl`), and (iii) per-relay monotonic anti-replay sequence floors (`minWatermarkSeq`, `minHeartbeatSeq`) updated via `advanceReplayState`. We machine-checked this semantics in Lean 4 (`lean/AC/GossipEclipse.lean`, 20 new theorems, **206** total theorems, 0 `sorry`, 0 declared axioms, grade L):
+
+| Theorem | Result | Grade |
+|---|---|---|
+| **T9.1** | Lease-bounded watermark freshness & anti-replay monotonicity: `leaseFresh` characterizes exact bounded freshness, fails closed on expired or future-dated leases, is monotone under TTL tightening, `advanceReplayState` is monotonically non-decreasing and absorbs observed sequences, and `effectiveEclipseView` dominates local, watermark, and quorum views (paired with `eclipse_replay_naive_leak` counterexample). | L |
+| **T9.2** | Eclipse-resistant stale-replay noninterference & fail-closed soundness: expired watermark leases, expired quorum heartbeats, watermark/heartbeat sequence rollbacks, and forged signatures/quorum all fail closed with 0 leakage; acceptance guarantees fresh leases, monotonic sequences, and non-stale provenance across all views, strictly refining H-24 `allowFederated`. | L |
+| **T9.3** | Clean federated heartbeat liveness, digest merge & anti-replay chain composition: non-revoked digests with fresh leases and monotonic sequences are accepted with 0 false rejections; digest merging preserves admissibility iff both components are admissible; unrelated principal churn preserves partition locality; and multi-relay eclipse-resistant gossip chains preserve noninterference inductively. | L |
+
+At evidence grade R, the dependency-free Rust module `ac-kernel::gossip_eclipse`, the C-ABI shared library `libac_kernel_ffi.so`, and the live Node.js `ac-kernel-cli` NDJSON adapter achieve 30/30 B3 parity on the 30-scenario `AML-009` suite (**280/280** total across AML-001..AML-009) and 210/210 all-preset parity (**1,960/1,960** total across B2, B3, A1–A5), alongside 100,000 randomized T9.1–T9.3 property checks (**1,200,000** total property cases). In deterministic mock replay, naive B2 suffers stale-watermark replay leakage M23 = 1.0, whereas B3 (Full) achieves M23 = 0.0, clean federated heartbeat liveness M24 = 1.0, and 0.0% false blocks (live local-LLM empirical execution is queued at grade C).
+
 <!-- sheet -->
 
 # 15 Discussion and Conclusion

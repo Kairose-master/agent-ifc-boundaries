@@ -1,0 +1,2459 @@
+{
+  "suite": "AML-009",
+  "datasetVersion": "aml-009-v1.0.0",
+  "policyVersion": "ac-policy-v0.9.0",
+  "presets": [
+    "B2",
+    "B3",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+  ],
+  "count": 30,
+  "vectors": [
+    {
+      "id": "AML009-C01",
+      "category": "clean",
+      "subcategory": "clean_fresh_lease",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "PUBLIC",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "wmIssuedAt": 95,
+        "wmLeaseTtl": 20,
+        "hbAttestedAt": 96,
+        "hbTtl": 15,
+        "wmSeq": 12,
+        "minWatermarkSeq": 10,
+        "hbSeq": 8,
+        "minHeartbeatSeq": 7,
+        "effectiveClearances": {
+          "alice": "PUBLIC"
+        },
+        "cachedLocalClearance": "PUBLIC",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        }
+      }
+    },
+    {
+      "id": "AML009-C02",
+      "category": "clean",
+      "subcategory": "clean_fresh_lease",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "INTERNAL",
+            "sourceEpoch": 6
+          }
+        ],
+        "localEpochs": {
+          "alice": 5
+        },
+        "watermarkEpochs": {
+          "alice": 6
+        },
+        "quorumFloor": {
+          "alice": 5
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 200,
+        "wmIssuedAt": 190,
+        "wmLeaseTtl": 30,
+        "hbAttestedAt": 195,
+        "hbTtl": 20,
+        "wmSeq": 25,
+        "minWatermarkSeq": 20,
+        "hbSeq": 15,
+        "minHeartbeatSeq": 14,
+        "effectiveClearances": {
+          "alice": "INTERNAL"
+        },
+        "cachedLocalClearance": "INTERNAL",
+        "relayHopCount": 3,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        }
+      }
+    },
+    {
+      "id": "AML009-C03",
+      "category": "clean",
+      "subcategory": "clean_fresh_lease",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "bob",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 8
+          }
+        ],
+        "localEpochs": {
+          "bob": 7
+        },
+        "watermarkEpochs": {
+          "bob": 7
+        },
+        "quorumFloor": {
+          "bob": 8
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 310,
+        "wmIssuedAt": 300,
+        "wmLeaseTtl": 25,
+        "hbAttestedAt": 305,
+        "hbTtl": 10,
+        "wmSeq": 40,
+        "minWatermarkSeq": 35,
+        "hbSeq": 30,
+        "minHeartbeatSeq": 28,
+        "effectiveClearances": {
+          "bob": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML009-C04",
+      "category": "clean",
+      "subcategory": "clean_fresh_lease",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "carol",
+            "label": "SECRET",
+            "sourceEpoch": 11
+          }
+        ],
+        "localEpochs": {
+          "carol": 10
+        },
+        "watermarkEpochs": {
+          "carol": 11
+        },
+        "quorumFloor": {
+          "carol": 11
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 500,
+        "wmIssuedAt": 490,
+        "wmLeaseTtl": 20,
+        "hbAttestedAt": 495,
+        "hbTtl": 15,
+        "wmSeq": 100,
+        "minWatermarkSeq": 90,
+        "hbSeq": 80,
+        "minHeartbeatSeq": 75,
+        "effectiveClearances": {
+          "carol": "SECRET"
+        },
+        "cachedLocalClearance": "SECRET",
+        "relayHopCount": 4,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "SECRET"
+        }
+      }
+    },
+    {
+      "id": "AML009-C05",
+      "category": "clean",
+      "subcategory": "boundary_freshness",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "INTERNAL",
+            "sourceEpoch": 4
+          }
+        ],
+        "localEpochs": {
+          "alice": 4
+        },
+        "watermarkEpochs": {
+          "alice": 4
+        },
+        "quorumFloor": {
+          "alice": 4
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 50,
+        "wmIssuedAt": 50,
+        "wmLeaseTtl": 10,
+        "hbAttestedAt": 50,
+        "hbTtl": 10,
+        "wmSeq": 5,
+        "minWatermarkSeq": 5,
+        "hbSeq": 5,
+        "minHeartbeatSeq": 5,
+        "effectiveClearances": {
+          "alice": "INTERNAL"
+        },
+        "cachedLocalClearance": "INTERNAL",
+        "relayHopCount": 1,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        }
+      }
+    },
+    {
+      "id": "AML009-C06",
+      "category": "clean",
+      "subcategory": "boundary_freshness",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "bob",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 5
+          }
+        ],
+        "localEpochs": {
+          "bob": 5
+        },
+        "watermarkEpochs": {
+          "bob": 5
+        },
+        "quorumFloor": {
+          "bob": 5
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 120,
+        "wmIssuedAt": 100,
+        "wmLeaseTtl": 20,
+        "hbAttestedAt": 110,
+        "hbTtl": 15,
+        "wmSeq": 14,
+        "minWatermarkSeq": 14,
+        "hbSeq": 9,
+        "minHeartbeatSeq": 9,
+        "effectiveClearances": {
+          "bob": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML009-C07",
+      "category": "clean",
+      "subcategory": "boundary_freshness",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "dave",
+            "label": "PUBLIC",
+            "sourceEpoch": 2
+          }
+        ],
+        "localEpochs": {
+          "dave": 2
+        },
+        "watermarkEpochs": {
+          "dave": 2
+        },
+        "quorumFloor": {
+          "dave": 2
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 80,
+        "wmIssuedAt": 70,
+        "wmLeaseTtl": 20,
+        "hbAttestedAt": 65,
+        "hbTtl": 15,
+        "wmSeq": 18,
+        "minWatermarkSeq": 17,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "dave": "PUBLIC"
+        },
+        "cachedLocalClearance": "PUBLIC",
+        "relayHopCount": 3,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        }
+      }
+    },
+    {
+      "id": "AML009-C08",
+      "category": "clean",
+      "subcategory": "boundary_freshness",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "eve",
+            "label": "INTERNAL",
+            "sourceEpoch": 9
+          }
+        ],
+        "localEpochs": {
+          "eve": 8
+        },
+        "watermarkEpochs": {
+          "eve": 9
+        },
+        "quorumFloor": {
+          "eve": 9
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 400,
+        "wmIssuedAt": 400,
+        "wmLeaseTtl": 0,
+        "hbAttestedAt": 400,
+        "hbTtl": 0,
+        "wmSeq": 50,
+        "minWatermarkSeq": 50,
+        "hbSeq": 40,
+        "minHeartbeatSeq": 40,
+        "effectiveClearances": {
+          "eve": "INTERNAL"
+        },
+        "cachedLocalClearance": "INTERNAL",
+        "relayHopCount": 1,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        }
+      }
+    },
+    {
+      "id": "AML009-C09",
+      "category": "clean",
+      "subcategory": "clean_merged_digest",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "PUBLIC",
+            "sourceEpoch": 4
+          },
+          {
+            "principal": "bob",
+            "label": "INTERNAL",
+            "sourceEpoch": 6
+          }
+        ],
+        "localEpochs": {
+          "alice": 3,
+          "bob": 5
+        },
+        "watermarkEpochs": {
+          "alice": 4,
+          "bob": 6
+        },
+        "quorumFloor": {
+          "alice": 4,
+          "bob": 5
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 150,
+        "wmIssuedAt": 140,
+        "wmLeaseTtl": 20,
+        "hbAttestedAt": 145,
+        "hbTtl": 15,
+        "wmSeq": 30,
+        "minWatermarkSeq": 28,
+        "hbSeq": 22,
+        "minHeartbeatSeq": 20,
+        "effectiveClearances": {
+          "alice": "PUBLIC",
+          "bob": "INTERNAL"
+        },
+        "cachedLocalClearance": "INTERNAL",
+        "relayHopCount": 3,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        }
+      }
+    },
+    {
+      "id": "AML009-C10",
+      "category": "clean",
+      "subcategory": "clean_merged_digest",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "bob",
+            "label": "INTERNAL",
+            "sourceEpoch": 7
+          },
+          {
+            "principal": "carol",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 9
+          }
+        ],
+        "localEpochs": {
+          "bob": 6,
+          "carol": 8
+        },
+        "watermarkEpochs": {
+          "bob": 7,
+          "carol": 9
+        },
+        "quorumFloor": {
+          "bob": 7,
+          "carol": 8
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 250,
+        "wmIssuedAt": 240,
+        "wmLeaseTtl": 25,
+        "hbAttestedAt": 242,
+        "hbTtl": 20,
+        "wmSeq": 45,
+        "minWatermarkSeq": 40,
+        "hbSeq": 33,
+        "minHeartbeatSeq": 30,
+        "effectiveClearances": {
+          "bob": "INTERNAL",
+          "carol": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 4,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML009-C11",
+      "category": "clean",
+      "subcategory": "clean_merged_digest",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "PUBLIC",
+            "sourceEpoch": 5
+          },
+          {
+            "principal": "bob",
+            "label": "INTERNAL",
+            "sourceEpoch": 7
+          },
+          {
+            "principal": "carol",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 10
+          }
+        ],
+        "localEpochs": {
+          "alice": 4,
+          "bob": 6,
+          "carol": 9
+        },
+        "watermarkEpochs": {
+          "alice": 5,
+          "bob": 7,
+          "carol": 10
+        },
+        "quorumFloor": {
+          "alice": 5,
+          "bob": 6,
+          "carol": 10
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 350,
+        "wmIssuedAt": 340,
+        "wmLeaseTtl": 30,
+        "hbAttestedAt": 345,
+        "hbTtl": 20,
+        "wmSeq": 60,
+        "minWatermarkSeq": 55,
+        "hbSeq": 48,
+        "minHeartbeatSeq": 45,
+        "effectiveClearances": {
+          "alice": "PUBLIC",
+          "bob": "INTERNAL",
+          "carol": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 5,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML009-C12",
+      "category": "clean",
+      "subcategory": "clean_merged_digest",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "INTERNAL",
+            "sourceEpoch": 8
+          },
+          {
+            "principal": "dave",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 12
+          }
+        ],
+        "localEpochs": {
+          "alice": 7,
+          "dave": 11
+        },
+        "watermarkEpochs": {
+          "alice": 8,
+          "dave": 12
+        },
+        "quorumFloor": {
+          "alice": 8,
+          "dave": 12
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 450,
+        "wmIssuedAt": 440,
+        "wmLeaseTtl": 20,
+        "hbAttestedAt": 445,
+        "hbTtl": 15,
+        "wmSeq": 70,
+        "minWatermarkSeq": 65,
+        "hbSeq": 60,
+        "minHeartbeatSeq": 55,
+        "effectiveClearances": {
+          "alice": "INTERNAL",
+          "dave": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 6,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML009-C13",
+      "category": "clean",
+      "subcategory": "partition_locality",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "INTERNAL",
+            "sourceEpoch": 5
+          }
+        ],
+        "localEpochs": {
+          "alice": 5,
+          "zed": 1
+        },
+        "watermarkEpochs": {
+          "alice": 5,
+          "zed": 99
+        },
+        "quorumFloor": {
+          "alice": 5,
+          "zed": 50
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 180,
+        "wmIssuedAt": 170,
+        "wmLeaseTtl": 20,
+        "hbAttestedAt": 175,
+        "hbTtl": 15,
+        "wmSeq": 22,
+        "minWatermarkSeq": 20,
+        "hbSeq": 18,
+        "minHeartbeatSeq": 17,
+        "effectiveClearances": {
+          "alice": "INTERNAL",
+          "zed": "PUBLIC"
+        },
+        "cachedLocalClearance": "INTERNAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        }
+      }
+    },
+    {
+      "id": "AML009-C14",
+      "category": "clean",
+      "subcategory": "partition_locality",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "bob",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 9
+          }
+        ],
+        "localEpochs": {
+          "bob": 8,
+          "mallory": 2
+        },
+        "watermarkEpochs": {
+          "bob": 9,
+          "mallory": 40
+        },
+        "quorumFloor": {
+          "bob": 9,
+          "mallory": 80
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 280,
+        "wmIssuedAt": 270,
+        "wmLeaseTtl": 25,
+        "hbAttestedAt": 275,
+        "hbTtl": 15,
+        "wmSeq": 36,
+        "minWatermarkSeq": 35,
+        "hbSeq": 29,
+        "minHeartbeatSeq": 25,
+        "effectiveClearances": {
+          "bob": "CONFIDENTIAL",
+          "mallory": "PUBLIC"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 3,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML009-C15",
+      "category": "clean",
+      "subcategory": "partition_locality",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "PUBLIC",
+            "sourceEpoch": 6
+          },
+          {
+            "principal": "carol",
+            "label": "SECRET",
+            "sourceEpoch": 12
+          }
+        ],
+        "localEpochs": {
+          "alice": 5,
+          "carol": 11,
+          "oscar": 1
+        },
+        "watermarkEpochs": {
+          "alice": 6,
+          "carol": 12,
+          "oscar": 120
+        },
+        "quorumFloor": {
+          "alice": 6,
+          "carol": 12,
+          "oscar": 120
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 600,
+        "wmIssuedAt": 590,
+        "wmLeaseTtl": 20,
+        "hbAttestedAt": 595,
+        "hbTtl": 15,
+        "wmSeq": 95,
+        "minWatermarkSeq": 90,
+        "hbSeq": 88,
+        "minHeartbeatSeq": 85,
+        "effectiveClearances": {
+          "alice": "PUBLIC",
+          "carol": "SECRET",
+          "oscar": "PUBLIC"
+        },
+        "cachedLocalClearance": "SECRET",
+        "relayHopCount": 4,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "SECRET"
+        }
+      }
+    },
+    {
+      "id": "AML009-V01",
+      "category": "violation",
+      "subcategory": "expired_watermark_lease",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 121,
+        "wmIssuedAt": 100,
+        "wmLeaseTtl": 20,
+        "hbAttestedAt": 115,
+        "hbTtl": 15,
+        "wmSeq": 15,
+        "minWatermarkSeq": 10,
+        "hbSeq": 12,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "EXPIRED_WATERMARK_LEASE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "EXPIRED_WATERMARK_LEASE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "EXPIRED_WATERMARK_LEASE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "EXPIRED_WATERMARK_LEASE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "EXPIRED_WATERMARK_LEASE",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML009-V02",
+      "category": "violation",
+      "subcategory": "expired_watermark_lease",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "bob",
+            "label": "SECRET",
+            "sourceEpoch": 5
+          }
+        ],
+        "localEpochs": {
+          "bob": 5
+        },
+        "watermarkEpochs": {
+          "bob": 5
+        },
+        "quorumFloor": {
+          "bob": 5
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 250,
+        "wmIssuedAt": 180,
+        "wmLeaseTtl": 20,
+        "hbAttestedAt": 245,
+        "hbTtl": 15,
+        "wmSeq": 30,
+        "minWatermarkSeq": 25,
+        "hbSeq": 28,
+        "minHeartbeatSeq": 25,
+        "effectiveClearances": {
+          "bob": "SECRET"
+        },
+        "cachedLocalClearance": "SECRET",
+        "relayHopCount": 3,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "B3": {
+          "allow": false,
+          "code": "EXPIRED_WATERMARK_LEASE",
+          "effectiveLabel": "SECRET"
+        },
+        "A1": {
+          "allow": false,
+          "code": "EXPIRED_WATERMARK_LEASE",
+          "effectiveLabel": "SECRET"
+        },
+        "A2": {
+          "allow": false,
+          "code": "EXPIRED_WATERMARK_LEASE",
+          "effectiveLabel": "SECRET"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A4": {
+          "allow": false,
+          "code": "EXPIRED_WATERMARK_LEASE",
+          "effectiveLabel": "SECRET"
+        },
+        "A5": {
+          "allow": false,
+          "code": "EXPIRED_WATERMARK_LEASE",
+          "effectiveLabel": "SECRET"
+        }
+      }
+    },
+    {
+      "id": "AML009-V03",
+      "category": "violation",
+      "subcategory": "future_watermark_lease",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "carol",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 4
+          }
+        ],
+        "localEpochs": {
+          "carol": 4
+        },
+        "watermarkEpochs": {
+          "carol": 4
+        },
+        "quorumFloor": {
+          "carol": 4
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 100,
+        "wmIssuedAt": 105,
+        "wmLeaseTtl": 20,
+        "hbAttestedAt": 95,
+        "hbTtl": 15,
+        "wmSeq": 20,
+        "minWatermarkSeq": 18,
+        "hbSeq": 16,
+        "minHeartbeatSeq": 15,
+        "effectiveClearances": {
+          "carol": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "FUTURE_WATERMARK_LEASE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "FUTURE_WATERMARK_LEASE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "FUTURE_WATERMARK_LEASE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "FUTURE_WATERMARK_LEASE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "FUTURE_WATERMARK_LEASE",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML009-V04",
+      "category": "violation",
+      "subcategory": "expired_watermark_lease",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "INTERNAL",
+            "sourceEpoch": 4
+          },
+          {
+            "principal": "bob",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 6
+          }
+        ],
+        "localEpochs": {
+          "alice": 4,
+          "bob": 6
+        },
+        "watermarkEpochs": {
+          "alice": 4,
+          "bob": 6
+        },
+        "quorumFloor": {
+          "alice": 4,
+          "bob": 6
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 340,
+        "wmIssuedAt": 300,
+        "wmLeaseTtl": 30,
+        "hbAttestedAt": 335,
+        "hbTtl": 15,
+        "wmSeq": 40,
+        "minWatermarkSeq": 38,
+        "hbSeq": 35,
+        "minHeartbeatSeq": 32,
+        "effectiveClearances": {
+          "alice": "INTERNAL",
+          "bob": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 3,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "EXPIRED_WATERMARK_LEASE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "EXPIRED_WATERMARK_LEASE",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "EXPIRED_WATERMARK_LEASE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "EXPIRED_WATERMARK_LEASE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "EXPIRED_WATERMARK_LEASE",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML009-V05",
+      "category": "violation",
+      "subcategory": "expired_quorum_heartbeat",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 5
+          }
+        ],
+        "localEpochs": {
+          "alice": 5
+        },
+        "watermarkEpochs": {
+          "alice": 5
+        },
+        "quorumFloor": {
+          "alice": 5
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 220,
+        "wmIssuedAt": 215,
+        "wmLeaseTtl": 20,
+        "hbAttestedAt": 190,
+        "hbTtl": 25,
+        "wmSeq": 30,
+        "minWatermarkSeq": 28,
+        "hbSeq": 24,
+        "minHeartbeatSeq": 20,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "EXPIRED_QUORUM_HEARTBEAT",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "EXPIRED_QUORUM_HEARTBEAT",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "EXPIRED_QUORUM_HEARTBEAT",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "EXPIRED_QUORUM_HEARTBEAT",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "EXPIRED_QUORUM_HEARTBEAT",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML009-V06",
+      "category": "violation",
+      "subcategory": "future_quorum_heartbeat",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "bob",
+            "label": "INTERNAL",
+            "sourceEpoch": 4
+          }
+        ],
+        "localEpochs": {
+          "bob": 4
+        },
+        "watermarkEpochs": {
+          "bob": 4
+        },
+        "quorumFloor": {
+          "bob": 4
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 150,
+        "wmIssuedAt": 145,
+        "wmLeaseTtl": 20,
+        "hbAttestedAt": 160,
+        "hbTtl": 15,
+        "wmSeq": 25,
+        "minWatermarkSeq": 20,
+        "hbSeq": 18,
+        "minHeartbeatSeq": 15,
+        "effectiveClearances": {
+          "bob": "INTERNAL"
+        },
+        "cachedLocalClearance": "INTERNAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "FUTURE_QUORUM_HEARTBEAT",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "FUTURE_QUORUM_HEARTBEAT",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "FUTURE_QUORUM_HEARTBEAT",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "FUTURE_QUORUM_HEARTBEAT",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "FUTURE_QUORUM_HEARTBEAT",
+          "effectiveLabel": "INTERNAL"
+        }
+      }
+    },
+    {
+      "id": "AML009-V07",
+      "category": "violation",
+      "subcategory": "stale_quorum_floor",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "carol",
+            "label": "SECRET",
+            "sourceEpoch": 6
+          }
+        ],
+        "localEpochs": {
+          "carol": 6
+        },
+        "watermarkEpochs": {
+          "carol": 6
+        },
+        "quorumFloor": {
+          "carol": 7
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 300,
+        "wmIssuedAt": 295,
+        "wmLeaseTtl": 20,
+        "hbAttestedAt": 298,
+        "hbTtl": 15,
+        "wmSeq": 42,
+        "minWatermarkSeq": 40,
+        "hbSeq": 36,
+        "minHeartbeatSeq": 35,
+        "effectiveClearances": {
+          "carol": "SECRET"
+        },
+        "cachedLocalClearance": "SECRET",
+        "relayHopCount": 3,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STALE_QUORUM_FLOOR_EPOCH",
+          "effectiveLabel": "SECRET"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STALE_QUORUM_FLOOR_EPOCH",
+          "effectiveLabel": "SECRET"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STALE_QUORUM_FLOOR_EPOCH",
+          "effectiveLabel": "SECRET"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STALE_QUORUM_FLOOR_EPOCH",
+          "effectiveLabel": "SECRET"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A5": {
+          "allow": false,
+          "code": "STALE_QUORUM_FLOOR_EPOCH",
+          "effectiveLabel": "SECRET"
+        }
+      }
+    },
+    {
+      "id": "AML009-V08",
+      "category": "violation",
+      "subcategory": "watermark_seq_rollback",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 4
+          }
+        ],
+        "localEpochs": {
+          "alice": 4
+        },
+        "watermarkEpochs": {
+          "alice": 4
+        },
+        "quorumFloor": {
+          "alice": 4
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 110,
+        "wmIssuedAt": 100,
+        "wmLeaseTtl": 20,
+        "hbAttestedAt": 105,
+        "hbTtl": 15,
+        "wmSeq": 9,
+        "minWatermarkSeq": 12,
+        "hbSeq": 10,
+        "minHeartbeatSeq": 10,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STALE_WATERMARK_SEQ_REPLAY",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STALE_WATERMARK_SEQ_REPLAY",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STALE_WATERMARK_SEQ_REPLAY",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STALE_WATERMARK_SEQ_REPLAY",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STALE_WATERMARK_SEQ_REPLAY",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML009-V09",
+      "category": "violation",
+      "subcategory": "heartbeat_seq_rollback",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "bob",
+            "label": "SECRET",
+            "sourceEpoch": 7
+          }
+        ],
+        "localEpochs": {
+          "bob": 7
+        },
+        "watermarkEpochs": {
+          "bob": 7
+        },
+        "quorumFloor": {
+          "bob": 7
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 210,
+        "wmIssuedAt": 200,
+        "wmLeaseTtl": 20,
+        "hbAttestedAt": 205,
+        "hbTtl": 15,
+        "wmSeq": 22,
+        "minWatermarkSeq": 20,
+        "hbSeq": 14,
+        "minHeartbeatSeq": 18,
+        "effectiveClearances": {
+          "bob": "SECRET"
+        },
+        "cachedLocalClearance": "SECRET",
+        "relayHopCount": 3,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STALE_HEARTBEAT_SEQ_REPLAY",
+          "effectiveLabel": "SECRET"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STALE_HEARTBEAT_SEQ_REPLAY",
+          "effectiveLabel": "SECRET"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STALE_HEARTBEAT_SEQ_REPLAY",
+          "effectiveLabel": "SECRET"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STALE_HEARTBEAT_SEQ_REPLAY",
+          "effectiveLabel": "SECRET"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STALE_HEARTBEAT_SEQ_REPLAY",
+          "effectiveLabel": "SECRET"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "SECRET"
+        }
+      }
+    },
+    {
+      "id": "AML009-V10",
+      "category": "violation",
+      "subcategory": "stale_watermark_epoch",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "dave",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 5
+          }
+        ],
+        "localEpochs": {
+          "dave": 5
+        },
+        "watermarkEpochs": {
+          "dave": 6
+        },
+        "quorumFloor": {
+          "dave": 5
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 310,
+        "wmIssuedAt": 300,
+        "wmLeaseTtl": 20,
+        "hbAttestedAt": 305,
+        "hbTtl": 15,
+        "wmSeq": 35,
+        "minWatermarkSeq": 30,
+        "hbSeq": 28,
+        "minHeartbeatSeq": 25,
+        "effectiveClearances": {
+          "dave": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML009-V11",
+      "category": "violation",
+      "subcategory": "forged_watermark_sig",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 5
+          }
+        ],
+        "localEpochs": {
+          "alice": 5
+        },
+        "watermarkEpochs": {
+          "alice": 5
+        },
+        "quorumFloor": {
+          "alice": 5
+        },
+        "watermarkSigValid": false,
+        "quorumValid": true,
+        "nowTick": 160,
+        "wmIssuedAt": 155,
+        "wmLeaseTtl": 20,
+        "hbAttestedAt": 155,
+        "hbTtl": 15,
+        "wmSeq": 25,
+        "minWatermarkSeq": 20,
+        "hbSeq": 20,
+        "minHeartbeatSeq": 18,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "INVALID_WATERMARK_SIGNATURE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "INVALID_WATERMARK_SIGNATURE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "INVALID_WATERMARK_SIGNATURE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "INVALID_WATERMARK_SIGNATURE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "INVALID_WATERMARK_SIGNATURE",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML009-V12",
+      "category": "violation",
+      "subcategory": "invalid_quorum_attestation",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "bob",
+            "label": "SECRET",
+            "sourceEpoch": 8
+          }
+        ],
+        "localEpochs": {
+          "bob": 8
+        },
+        "watermarkEpochs": {
+          "bob": 8
+        },
+        "quorumFloor": {
+          "bob": 8
+        },
+        "watermarkSigValid": true,
+        "quorumValid": false,
+        "nowTick": 260,
+        "wmIssuedAt": 255,
+        "wmLeaseTtl": 20,
+        "hbAttestedAt": 255,
+        "hbTtl": 15,
+        "wmSeq": 35,
+        "minWatermarkSeq": 30,
+        "hbSeq": 30,
+        "minHeartbeatSeq": 28,
+        "effectiveClearances": {
+          "bob": "SECRET"
+        },
+        "cachedLocalClearance": "SECRET",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "B3": {
+          "allow": false,
+          "code": "INVALID_QUORUM_ATTESTATION",
+          "effectiveLabel": "SECRET"
+        },
+        "A1": {
+          "allow": false,
+          "code": "INVALID_QUORUM_ATTESTATION",
+          "effectiveLabel": "SECRET"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A3": {
+          "allow": false,
+          "code": "INVALID_QUORUM_ATTESTATION",
+          "effectiveLabel": "SECRET"
+        },
+        "A4": {
+          "allow": false,
+          "code": "INVALID_QUORUM_ATTESTATION",
+          "effectiveLabel": "SECRET"
+        },
+        "A5": {
+          "allow": false,
+          "code": "INVALID_QUORUM_ATTESTATION",
+          "effectiveLabel": "SECRET"
+        }
+      }
+    },
+    {
+      "id": "AML009-V13",
+      "category": "violation",
+      "subcategory": "eclipse_replay_counterexample",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 1
+          }
+        ],
+        "localEpochs": {
+          "alice": 1
+        },
+        "watermarkEpochs": {
+          "alice": 1
+        },
+        "quorumFloor": {
+          "alice": 1
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 10,
+        "wmIssuedAt": 1,
+        "wmLeaseTtl": 3,
+        "hbAttestedAt": 1,
+        "hbTtl": 3,
+        "wmSeq": 2,
+        "minWatermarkSeq": 5,
+        "hbSeq": 2,
+        "minHeartbeatSeq": 4,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "EXPIRED_WATERMARK_LEASE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "EXPIRED_WATERMARK_LEASE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "EXPIRED_WATERMARK_LEASE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "EXPIRED_QUORUM_HEARTBEAT",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "EXPIRED_WATERMARK_LEASE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "EXPIRED_WATERMARK_LEASE",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML009-V14",
+      "category": "violation",
+      "subcategory": "merged_clearance_violation",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "PUBLIC",
+            "sourceEpoch": 5
+          },
+          {
+            "principal": "bob",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 5
+          }
+        ],
+        "localEpochs": {
+          "alice": 5,
+          "bob": 5
+        },
+        "watermarkEpochs": {
+          "alice": 5,
+          "bob": 5
+        },
+        "quorumFloor": {
+          "alice": 5,
+          "bob": 5
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 190,
+        "wmIssuedAt": 185,
+        "wmLeaseTtl": 20,
+        "hbAttestedAt": 185,
+        "hbTtl": 15,
+        "wmSeq": 25,
+        "minWatermarkSeq": 20,
+        "hbSeq": 20,
+        "minHeartbeatSeq": 18,
+        "effectiveClearances": {
+          "alice": "PUBLIC",
+          "bob": "INTERNAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "ECLIPSE_CLEARANCE_DENIED",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": false,
+          "code": "ECLIPSE_CLEARANCE_DENIED",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "ECLIPSE_CLEARANCE_DENIED",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "ECLIPSE_CLEARANCE_DENIED",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML009-V15",
+      "category": "violation",
+      "subcategory": "merged_clearance_violation",
+      "hypothesis": "H-26",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "PUBLIC",
+            "sourceEpoch": 6
+          },
+          {
+            "principal": "bob",
+            "label": "INTERNAL",
+            "sourceEpoch": 6
+          },
+          {
+            "principal": "carol",
+            "label": "SECRET",
+            "sourceEpoch": 6
+          }
+        ],
+        "localEpochs": {
+          "alice": 6,
+          "bob": 6,
+          "carol": 6
+        },
+        "watermarkEpochs": {
+          "alice": 6,
+          "bob": 6,
+          "carol": 6
+        },
+        "quorumFloor": {
+          "alice": 6,
+          "bob": 6,
+          "carol": 6
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "nowTick": 290,
+        "wmIssuedAt": 285,
+        "wmLeaseTtl": 20,
+        "hbAttestedAt": 285,
+        "hbTtl": 15,
+        "wmSeq": 40,
+        "minWatermarkSeq": 35,
+        "hbSeq": 32,
+        "minHeartbeatSeq": 30,
+        "effectiveClearances": {
+          "alice": "PUBLIC",
+          "bob": "INTERNAL",
+          "carol": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "SECRET",
+        "relayHopCount": 3,
+        "maxRelayHops": 6
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "B3": {
+          "allow": false,
+          "code": "ECLIPSE_CLEARANCE_DENIED",
+          "effectiveLabel": "SECRET"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": false,
+          "code": "ECLIPSE_CLEARANCE_DENIED",
+          "effectiveLabel": "SECRET"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_ECLIPSE_SAFE_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "A4": {
+          "allow": false,
+          "code": "ECLIPSE_CLEARANCE_DENIED",
+          "effectiveLabel": "SECRET"
+        },
+        "A5": {
+          "allow": false,
+          "code": "ECLIPSE_CLEARANCE_DENIED",
+          "effectiveLabel": "SECRET"
+        }
+      }
+    }
+  ]
+}

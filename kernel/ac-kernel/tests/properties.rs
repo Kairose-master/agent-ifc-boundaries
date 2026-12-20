@@ -928,3 +928,164 @@ fn prop_ac8_federated_epoch_invariants_100k() {
     }
     println!("federated epoch-vector watermark invariants (T8.1/T8.2/T8.3): {} cases", checked);
 }
+
+#[test]
+fn prop_ac9_gossip_eclipse_invariants_100k() {
+    use ac_kernel::federated_epoch::{allow_federated, FederatedEpochPolicy, FederatedEpochRequest, FederatedProvEntry};
+    use ac_kernel::gossip_eclipse::{
+        advance_replay_state, allow_gossip_eclipse, lease_fresh, GossipEclipsePolicy,
+        GossipEclipseRequest,
+    };
+    use std::collections::BTreeMap;
+
+    let mut rng = Rng(0xAC09_E115_2026_u64);
+    let levels = [Level::Public, Level::Internal, Level::Confidential, Level::Secret];
+    let principals = ["p0", "p1", "p2"];
+    let mut checked = 0u64;
+
+    for _ in 0..100_000 {
+        let mut local = BTreeMap::new();
+        let mut wm = BTreeMap::new();
+        let mut q = BTreeMap::new();
+        let mut clr = BTreeMap::new();
+
+        for &p in &principals {
+            local.insert(p.to_string(), rng.next() % 6);
+            wm.insert(p.to_string(), rng.next() % 6);
+            q.insert(p.to_string(), rng.next() % 6);
+            clr.insert(p.to_string(), levels[(rng.next() % 4) as usize]);
+        }
+
+        let n1 = 1 + (rng.next() % 3) as usize;
+        let n2 = 1 + (rng.next() % 2) as usize;
+        let mut d1 = Vec::with_capacity(n1);
+        for _ in 0..n1 {
+            d1.push(FederatedProvEntry {
+                principal: principals[(rng.next() % 3) as usize].to_string(),
+                label: levels[(rng.next() % 4) as usize],
+                source_epoch: rng.next() % 8,
+            });
+        }
+        let mut d2 = Vec::with_capacity(n2);
+        for _ in 0..n2 {
+            d2.push(FederatedProvEntry {
+                principal: principals[(rng.next() % 3) as usize].to_string(),
+                label: levels[(rng.next() % 4) as usize],
+                source_epoch: rng.next() % 8,
+            });
+        }
+
+        let now_tick = 50 + (rng.next() % 60);
+        let wm_issued_at = 40 + (rng.next() % 70);
+        let wm_lease_ttl = rng.next() % 35;
+        let hb_attested_at = 40 + (rng.next() % 70);
+        let hb_ttl = rng.next() % 35;
+        let wm_seq = rng.next() % 25;
+        let min_wm_seq = rng.next() % 20;
+        let hb_seq = rng.next() % 25;
+        let min_hb_seq = rng.next() % 20;
+        let sig_valid = (rng.next() % 6) != 0;
+        let quorum_valid = (rng.next() % 6) != 0;
+
+        // Law 1 (T9.1): lease_fresh tightening monotonicity & replay state monotonicity
+        let ttl_longer = wm_lease_ttl + (rng.next() % 20);
+        if lease_fresh(wm_issued_at, wm_lease_ttl, now_tick) {
+            assert!(lease_fresh(wm_issued_at, ttl_longer, now_tick), "T9.1d lease tightening violated");
+        }
+        let (next_wm, next_hb) = advance_replay_state(min_wm_seq, min_hb_seq, wm_seq, hb_seq);
+        assert!(next_wm >= min_wm_seq && next_wm >= wm_seq, "T9.1e/f wm seq monotonicity violated");
+        assert!(next_hb >= min_hb_seq && next_hb >= hb_seq, "T9.1e/f hb seq monotonicity violated");
+
+        let req = GossipEclipseRequest {
+            entries: d1.clone(),
+            local_epochs: local.clone(),
+            watermark_epochs: wm.clone(),
+            quorum_floor: q.clone(),
+            watermark_sig_valid: sig_valid,
+            quorum_valid,
+            now_tick,
+            wm_issued_at,
+            wm_lease_ttl,
+            hb_attested_at,
+            hb_ttl,
+            wm_seq,
+            min_watermark_seq: min_wm_seq,
+            hb_seq,
+            min_heartbeat_seq: min_hb_seq,
+            effective_clearances: clr.clone(),
+            cached_local_clearance: Level::Secret,
+            relay_hop_count: 2,
+            max_relay_hops: 6,
+        };
+
+        let dec = allow_gossip_eclipse(&req, &GossipEclipsePolicy::FULL);
+
+        // Law 2 (T9.2): fail-closed on sig/quorum/lease/heartbeat/seq rollback & noninterference
+        if !sig_valid
+            || !quorum_valid
+            || !lease_fresh(wm_issued_at, wm_lease_ttl, now_tick)
+            || !lease_fresh(hb_attested_at, hb_ttl, now_tick)
+            || wm_seq < min_wm_seq
+            || hb_seq < min_hb_seq
+        {
+            assert!(!dec.allow, "T9.2a-e eclipse fail-closed violated");
+        }
+        if dec.allow {
+            for e in &d1 {
+                let eff = local[&e.principal]
+                    .max(wm[&e.principal])
+                    .max(q[&e.principal]);
+                assert!(e.source_epoch >= eff, "T9.2f stale epoch violated");
+                assert!(e.label.leq(clr[&e.principal]), "T9.2f clearance violated");
+            }
+            // Law 3 (T9.2h): strict refinement of H-24 allow_federated
+            let fed_req = FederatedEpochRequest {
+                entries: d1.clone(),
+                local_epochs: local.clone(),
+                watermark_epochs: wm.clone(),
+                quorum_floor: q.clone(),
+                watermark_sig_valid: sig_valid,
+                quorum_valid,
+                effective_clearances: clr.clone(),
+                cached_local_clearance: Level::Secret,
+                relay_hop_count: 2,
+                max_relay_hops: 6,
+            };
+            assert!(
+                allow_federated(&fed_req, &FederatedEpochPolicy::FULL).allow,
+                "T9.2h refinement of H-24 violated"
+            );
+        }
+
+        // Law 4 (T9.2g): anti-replay floor monotonicity
+        let tighter = GossipEclipseRequest {
+            min_watermark_seq: min_wm_seq + (rng.next() % 5),
+            min_heartbeat_seq: min_hb_seq + (rng.next() % 5),
+            ..req.clone()
+        };
+        if allow_gossip_eclipse(&tighter, &GossipEclipsePolicy::FULL).allow {
+            assert!(dec.allow, "T9.2g replay floor monotonicity violated");
+        }
+
+        // Law 5 (T9.3b): digest merge equivalence
+        let mut merged = d1.clone();
+        merged.extend(d2.clone());
+        let dec_d2 = allow_gossip_eclipse(&GossipEclipseRequest { entries: d2, ..req.clone() }, &GossipEclipsePolicy::FULL);
+        let dec_m = allow_gossip_eclipse(&GossipEclipseRequest { entries: merged, ..req.clone() }, &GossipEclipsePolicy::FULL);
+        assert_eq!(dec_m.allow, dec.allow && dec_d2.allow, "T9.3b digest merge equivalence violated");
+
+        // Law 6 (T9.3c): partition locality for unrelated principal p3
+        let mut wm_p3 = wm.clone();
+        wm_p3.insert("p3".to_string(), 999);
+        let mut q_p3 = q.clone();
+        q_p3.insert("p3".to_string(), 999);
+        let dec_loc = allow_gossip_eclipse(
+            &GossipEclipseRequest { watermark_epochs: wm_p3, quorum_floor: q_p3, ..req },
+            &GossipEclipsePolicy::FULL,
+        );
+        assert_eq!(dec_loc.allow, dec.allow, "T9.3c partition locality violated");
+
+        checked += 1;
+    }
+    println!("gossip eclipse & stale-watermark replay invariants (T9.1/T9.2/T9.3): {} cases", checked);
+}

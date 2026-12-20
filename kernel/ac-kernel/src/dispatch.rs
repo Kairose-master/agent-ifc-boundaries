@@ -129,6 +129,12 @@ pub fn eval_json_value(obj: &Json) -> Result<DispatchDecision, String> {
             let d = crate::federated_epoch::allow_federated(&req, &p);
             (d.allow, d.code)
         }
+        "AML-009" | "AC-9" => {
+            let req = crate::gossip_eclipse::request_from_json(input);
+            let p = crate::gossip_eclipse::gossip_eclipse_policy_from_preset(&policy);
+            let d = crate::gossip_eclipse::allow_gossip_eclipse(&req, &p);
+            (d.allow, d.code)
+        }
         _ => return Err(format!("unsupported suite '{}'", suite_raw)),
     };
     let latency_ns = t0.elapsed().as_nanos();

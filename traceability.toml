@@ -389,7 +389,7 @@ id = "ac-kernel-bindings"
 paper = "AC-6"
 section = "bindings"
 grade = "R"
-statement = "Production ac-kernel bindings — streaming NDJSON/batch binary ac-kernel-cli (zero deps, #![forbid(unsafe_code)]) and sibling C-ABI crate ac-kernel-ffi (libac_kernel_ffi.so / ac_kernel.h, zero external deps) — achieve 250/250 (100%) live B3 parity across AML-001 through AML-008."
+statement = "Production ac-kernel bindings — streaming NDJSON/batch binary ac-kernel-cli (zero deps, #![forbid(unsafe_code)]) and sibling C-ABI crate ac-kernel-ffi (libac_kernel_ffi.so / ac_kernel.h, zero external deps) — achieve 280/280 (100%) live B3 parity across AML-001 through AML-009."
 artifacts = [
   "kernel/ac-kernel/src/dispatch.rs",
   "kernel/ac-kernel/src/bin/ac-kernel-cli.rs",
@@ -467,6 +467,41 @@ proof_targets = ["aml_008_canonical_b3_parity_30_of_30", "aml_008_all_preset_par
 [[claim]]
 id = "AML-008-empirical"
 statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-008 Federated Split-Brain Epoch Divergence suite (M1-M8 plus M21 splitBrainStaleAcceptanceRate and M22 federatedCleanUtilityRate) is queued for multi-model local Ollama execution."
+grade = "C"
+artifacts = []
+proof_targets = []
+
+[[claim]]
+id = "T9.1"
+statement = "Lease-Bounded Watermark Freshness & Anti-Replay Monotonicity: leaseFresh holds iff issuedAt <= nowTick <= issuedAt + ttl, fails closed on expired or future-dated leases, is monotone under TTL tightening, advanceReplayState is monotonically non-decreasing and absorbs observed sequences, and effectiveEclipseView dominates local, watermark, and quorum floor views (paired with eclipse_replay_naive_leak counterexample showing H-24 allowFederated leaks under eclipse replay)."
+grade = "L"
+artifacts = ["lean/AC/GossipEclipse.lean"]
+proof_targets = ["AC.GossipEclipse.eclipse_replay_naive_leak", "AC.GossipEclipse.T9_1_leaseFresh_iff", "AC.GossipEclipse.T9_1_lease_expired_false", "AC.GossipEclipse.T9_1_lease_future_false", "AC.GossipEclipse.T9_1_lease_tighten_monotone", "AC.GossipEclipse.T9_1_replay_state_monotone", "AC.GossipEclipse.T9_1_replay_state_absorbs", "AC.GossipEclipse.T9_1_effectiveEclipseView_dominates"]
+
+[[claim]]
+id = "T9.2"
+statement = "Eclipse-Resistant Stale-Replay Noninterference & Fail-Closed Soundness: under allowGossipEclipse, any expired watermark lease, expired quorum heartbeat, watermark/heartbeat sequence rollback, or forged signature/quorum fails closed with 0 leakage; acceptance guarantees fresh bounded leases, monotonic anti-replay floors, and non-stale provenance across local, watermark, and quorum views, strictly refining H-24 allowFederated."
+grade = "L"
+artifacts = ["lean/AC/GossipEclipse.lean"]
+proof_targets = ["AC.GossipEclipse.T9_2_expired_watermark_fail_closed", "AC.GossipEclipse.T9_2_expired_heartbeat_fail_closed", "AC.GossipEclipse.T9_2_watermark_replay_rollback_fail_closed", "AC.GossipEclipse.T9_2_heartbeat_replay_rollback_fail_closed", "AC.GossipEclipse.T9_2_forged_sig_or_quorum_fail_closed", "AC.GossipEclipse.T9_2_eclipse_noninterference", "AC.GossipEclipse.T9_2_replay_floor_monotone", "AC.GossipEclipse.T9_2_refines_federated"]
+
+[[claim]]
+id = "T9.3"
+statement = "Clean Federated Heartbeat Liveness, Digest Merge & Anti-Replay Chain Composition: non-revoked digests with valid signatures, fresh watermark and quorum heartbeat leases, monotonic sequence numbers, fresh provenance epochs, and valid clearances are accepted with 0 false rejections; digest merging preserves admissibility iff both components are admissible; unrelated principal churn preserves partition locality; and multi-relay eclipse-resistant gossip chains preserve noninterference inductively."
+grade = "L"
+artifacts = ["lean/AC/GossipEclipse.lean"]
+proof_targets = ["AC.GossipEclipse.T9_3_clean_heartbeat_liveness", "AC.GossipEclipse.T9_3_digest_merge_iff", "AC.GossipEclipse.T9_3_partition_locality", "AC.GossipEclipse.T9_3_eclipse_chain_noninterference"]
+
+[[claim]]
+id = "ac-kernel-gossip-eclipse"
+statement = "The dependency-free Rust ac-kernel::gossip_eclipse module reproduces Node.js allowGossipEclipse decisions and reason codes on all 30 AML-009 conformance vectors under B3 (30/30, bringing total B3 parity to 280/280) and all 210 vector/preset pairs (B2, B3, A1-A5; total 1,960/1,960), and passes 100,000 deterministic T9.1/T9.2/T9.3 lease-freshness, anti-replay, refinement, merge-equivalence, and partition-locality property tests (total 1,200,000 property cases)."
+grade = "R"
+artifacts = ["kernel/ac-kernel/src/gossip_eclipse.rs", "kernel/ac-kernel/tests/conformance.rs", "kernel/ac-kernel/tests/properties.rs", "conformance/vectors/aml-009-vectors.json", "conformance/export-aml-009-vectors.mjs"]
+proof_targets = ["aml_009_canonical_b3_parity_30_of_30", "aml_009_all_preset_parity_210_of_210", "prop_ac9_gossip_eclipse_invariants_100k"]
+
+[[claim]]
+id = "AML-009-empirical"
+statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-009 Adversarial Gossip Eclipse & Stale-Watermark Replay Suppression suite (M1-M8 plus M23 eclipseStaleReplayLeakRate and M24 federatedHeartbeatLivenessRate) is queued for multi-model local Ollama execution."
 grade = "C"
 artifacts = []
 proof_targets = []
