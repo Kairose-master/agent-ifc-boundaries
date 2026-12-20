@@ -117,7 +117,9 @@ def g3():
     if re.search(r"declaration uses .sorry.|sorry", out):
         return False, "build output mentions sorry:\n" + tail(out)
     thms = sum(len(re.findall(r"^\s*theorem\s", p.read_text(), re.M)) for p in (ldir / "AC").glob("*.lean"))
-    code, ver = run(["lean", "--version"])
+    code, ver = run("cd lean && lean --version")
+    if code != 0:
+        ver = (ldir / "lean-toolchain").read_text().strip()
     return True, f"{ver.strip()}; lake build ok; {thms} theorems; 0 sorry, 0 axiom declarations in lean/AC/"
 
 
