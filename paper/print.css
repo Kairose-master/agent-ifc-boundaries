@@ -207,7 +207,7 @@ html[lang="en"] .toc .e .dots { flex: 1 1 0; min-width: 0 }
 /* ---- §14.5 handoff topology sheet (added upstream in f046266) ---- */
 /* The discussion sheet moved from .p37 to .p38; keep its original base size. */
 html[lang="ko"] article.p37:not(.ref) { font-size:10.0pt; line-height:1.58 }
-article.p42:not(.ref) { font-size:10.45pt }
+article.p43:not(.ref) { font-size:10.45pt }
 .p37 h1 { margin-bottom: 4mm }
 .p37 h2 { margin: 4mm 0 1.5mm }
 .p37 p { margin-bottom: 2.2mm }
@@ -220,7 +220,7 @@ html[lang="ko"] .p37 td:first-child { white-space:nowrap }
 .p37 pre { font-size:7.15pt; line-height:1.42; padding:2.4mm 3.2mm; margin:2.4mm 0 3mm }
 
 html[lang="en"] article.p37:not(.toc):not(.ref) { font-size: 10.0pt; line-height: 1.58 }
-html[lang="en"] article.p42:not(.ref) { font-size: 10.0pt; line-height: 1.60 }
+html[lang="en"] article.p43:not(.ref) { font-size: 10.0pt; line-height: 1.60 }
 html[lang="en"] .p37 td:first-child, html[lang="en"] .p37 th:first-child { width: 30%; white-space: normal }
 html[lang="en"] .p37 th { white-space: normal; font-size: 8.2pt }
 
@@ -248,7 +248,8 @@ html[lang="en"] .p37 p { hyphens: manual }
 /* §14.6 spans two sheets, .p38 and .p39 (split before the ablation subsection in
    scripts/paper.py); the discussion sheet moved from .p38 to .p40 (rules above). Later, H-13 took
    its own sheet .p40 and the discussion sheet moved from .p40 to .p41. Later, H-24 took
-   its own sheet .p41 and the discussion sheet moved from .p41 to .p42. */
+   its own sheet .p41 and the discussion sheet moved from .p41 to .p42. Later, H-26 took
+   its own sheet .p42 and the discussion sheet moved from .p42 to .p43. */
 article.p38:not(.ref), article.p39:not(.ref) { font-size: 9.9pt; line-height: 1.58 }
 .p38 h1 { margin-bottom: 4mm }
 .p38 h2, .p39 h2 { margin: 4mm 0 1.6mm }
@@ -318,3 +319,27 @@ article.p41:not(.ref) { font-size: 10.45pt; line-height: 1.72 }
 html[lang="en"] article.p41:not(.toc):not(.ref) { font-size: 10.15pt; line-height: 1.62 }
 html[lang="en"] .p41 table { font-size: 8.8pt; line-height: 1.46 }
 html[lang="en"] .p41 p { hyphens: manual }
+
+/* H-26 gossip eclipse sheet (.p42, split off after H-24 in scripts/paper.py).
+   Same short-sheet treatment as H-13/H-24: normal reading size, three-column theorem
+   table with a narrow ID column and a narrow grade column. */
+article.p42:not(.ref) { font-size: 10.45pt; line-height: 1.72 }
+.p42 h2:first-child { margin-top: 0; margin-bottom: 3.2mm }
+.p42 p { margin-bottom: 3mm }
+.p42 table { font-size: 8.9pt; line-height: 1.5; margin: 3.4mm 0 3.8mm }
+.p42 td, .p42 th { padding: 1.9mm 2.2mm; vertical-align: top }
+.p42 td:first-child, .p42 th:first-child { width: 9%; white-space: nowrap }
+.p42 td:nth-child(2), .p42 th:nth-child(2) { width: auto }
+.p42 td:nth-child(3), .p42 th:nth-child(3) { width: 7%; text-align: center; white-space: nowrap }
+.p42 th { vertical-align: bottom }
+html[lang="en"] article.p42:not(.toc):not(.ref) { font-size: 10.15pt; line-height: 1.62 }
+html[lang="en"] .p42 table { font-size: 8.8pt; line-height: 1.46 }
+html[lang="en"] .p42 p { hyphens: manual }
+
+/* H-26 adds one more TOC entry; tighten KO contents spacing a little further so
+   the contents sheet stays comfortably within the layout height limit. */
+html[lang="ko"] .toc .chap { margin-bottom: 1.5mm }
+html[lang="ko"] .toc .e.sub { line-height: 1.36 }
+html[lang="ko"] article.toc h1 { margin-bottom: 5mm }
+html[lang="ko"] .toc .chap { margin-bottom: 1.2mm }
+html[lang="ko"] .toc .e.sub { line-height: 1.33 }
