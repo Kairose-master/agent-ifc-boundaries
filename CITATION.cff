@@ -6,12 +6,12 @@ authors:
   - family-names: "Jang"
     given-names: "Jinu"
     alias: "Kairose_master"
-version: "0.1.0"
+version: "0.2.0"
 date-released: "2026-12-21"
 license: MIT
 repository-code: "https://github.com/Kairose-master/agent-ifc-boundaries"
 url: "https://github.com/Kairose-master/agent-ifc-boundaries"
-abstract: "Formal models, Rattle specifications, Lean 4 machine-checked theorems, a Rust reference-monitor kernel (ac-kernel), and the research manuscript on information-flow control boundaries for multi-principal LLM agent messaging."
+abstract: "Formal models, Rattle specifications, Lean 4 machine-checked theorems, a Rust reference-monitor kernel (ac-kernel) with NDJSON CLI and C-ABI FFI bindings, and the research manuscript on information-flow control boundaries for multi-principal LLM agent messaging. Version 0.2.0 covers the six Agent Communication pillars AC-1 to AC-6: 147 Lean 4.37.1 theorems with 0 sorry and 0 declared axioms; Rust ac-kernel (#![forbid(unsafe_code)], 0 dependencies) plus ac-kernel-cli and ac-kernel-ffi with 190/190 B3 and 1,330/1,330 all-preset differential parity against Node enforcement and 900,000 property-test cases; the committed E-grade AML-001 paired-replay run on local Ollama qwen2.5:3b; and the 47-page Korean and English paper PDFs with the collaboration-review-revised §14.6 statistical wording (scenario-level cluster bootstrap)."
 keywords:
   - "agent communication"
   - "information flow control"
