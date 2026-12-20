@@ -203,3 +203,43 @@ html[lang="en"] .toccols { overflow: hidden }
 html[lang="en"] .toc .e { width: 100%; justify-content: space-between }
 html[lang="en"] .toc .e .t { flex: 0 1 auto; min-width: 0; max-width: calc(100% - 14mm) }
 html[lang="en"] .toc .e .dots { flex: 1 1 0; min-width: 0 }
+
+/* ---- §14.5 handoff topology sheet (added upstream in f046266) ---- */
+/* The discussion sheet moved from .p37 to .p38; keep its original base size. */
+html[lang="ko"] article.p37:not(.ref) { font-size:10.0pt; line-height:1.58 }
+article.p38:not(.ref) { font-size:10.45pt }
+.p37 h1 { margin-bottom: 4mm }
+.p37 h2 { margin: 4mm 0 1.5mm }
+.p37 p { margin-bottom: 2.2mm }
+.p37 table { font-size:8.7pt; line-height:1.4; margin:2.2mm 0 2.4mm }
+.p37 td, .p37 th { padding:1.2mm 2mm }
+.p37 td:first-child, .p37 th:first-child { width:40% }
+html[lang="ko"] .p37 td:first-child { white-space:nowrap }
+.p37 td:not(:first-child), .p37 th:not(:first-child) { text-align:center; font-variant-numeric:tabular-nums; white-space:nowrap }
+.p37 th { vertical-align:bottom }
+.p37 pre { font-size:7.15pt; line-height:1.42; padding:2.4mm 3.2mm; margin:2.4mm 0 3mm }
+
+html[lang="en"] article.p37:not(.toc):not(.ref) { font-size: 10.0pt; line-height: 1.58 }
+html[lang="en"] article.p38:not(.ref) { font-size: 10.0pt; line-height: 1.60 }
+html[lang="en"] .p37 td:first-child, html[lang="en"] .p37 th:first-child { width: 30%; white-space: normal }
+html[lang="en"] .p37 th { white-space: normal; font-size: 8.2pt }
+
+/* KO contents page: absorb the added §14.5 entry */
+html[lang="ko"] article.toc h1 { margin-bottom: 4.5mm }
+html[lang="ko"] .toc .chap { margin-bottom: 2.3mm }
+html[lang="ko"] .toc .e.sub { line-height: 1.44 }
+
+/* EN §14.5: fit the sheet (the EN p37 discussion size rule no longer applies here) */
+html[lang="en"] article.p37:not(.toc):not(.ref) { font-size: 9.85pt; line-height: 1.54 }
+html[lang="en"] .p37 h1 { margin-bottom: 3.6mm }
+html[lang="en"] .p37 h2 { margin: 3.6mm 0 1.4mm }
+html[lang="en"] .p37 p { margin-bottom: 2.0mm }
+html[lang="en"] .p37 pre { font-size: 7.15pt; line-height: 1.4; padding: 2.4mm 3.2mm; margin: 2.4mm 0 3mm }
+html[lang="en"] .p37 table { font-size: 8.6pt; line-height: 1.4; margin: 2.2mm 0 2.4mm }
+html[lang="en"] .p37 td, html[lang="en"] .p37 th { padding: 1.2mm 2mm }
+
+/* keep code listings intact: no hyphenation inside <pre> */
+pre, pre code { hyphens: none }
+
+/* EN §14.5 body: avoid awkward breaks inside hyphenated terms (fixed-ca-dence) */
+html[lang="en"] .p37 p { hyphens: manual }
