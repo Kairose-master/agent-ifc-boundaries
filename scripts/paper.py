@@ -52,7 +52,7 @@ def wrap(i,content):
               "ARCHITECTURE","OBSERVATION MODEL","DECODABILITY","PLANNING","PROTOCOL",
               "CONCURRENCY","ANALYSIS","JOINT EVALUATION","COUNTING ARGUMENT","RATTLE",
               "PARTITION SAFETY","OFFLINE ALLOCATION","PLACEMENT CENSUS",
-              "PROTOCOL MODEL","COUNTEREXAMPLES","PROCESS FAILURES","DISCUSSION"]
+              "PROTOCOL MODEL","COUNTEREXAMPLES","PROCESS FAILURES","TIMING SIDE-CHANNEL","DISCUSSION"]
     assert len(labels)==nbody
     label = labels[i] if i<len(labels) else 'REFERENCES'
     return (f'<article class="p{i+1} {"ref" if i>=nbody else ""}">'

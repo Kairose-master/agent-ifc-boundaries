@@ -31,3 +31,17 @@ pub fn balanced4(eq00_01: bool, eq11_10: bool,
 {
     (eq00_01 && eq11_10) || (eq00_10 && eq11_01)
 }
+
+// Equalities of complete (content, timing) views on four uniform worlds.
+// Constant-slot timing sets all eq_t* to true and collapses to balanced4.
+#[total]
+pub fn timed_balanced4(eq_c00_01: bool, eq_c11_10: bool,
+                       eq_c00_10: bool, eq_c11_01: bool,
+                       eq_t00_01: bool, eq_t11_10: bool,
+                       eq_t00_10: bool, eq_t11_01: bool) -> bool
+    ensures { result ≡ (((eq_c00_01 && eq_t00_01) && (eq_c11_10 && eq_t11_10)) ||
+                        ((eq_c00_10 && eq_t00_10) && (eq_c11_01 && eq_t11_01))) }
+{
+    ((eq_c00_01 && eq_t00_01) && (eq_c11_10 && eq_t11_10)) ||
+    ((eq_c00_10 && eq_t00_10) && (eq_c11_01 && eq_t11_01))
+}

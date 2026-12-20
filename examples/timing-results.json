@@ -1,0 +1,92 @@
+{
+  "counterexample_4world": {
+    "worlds": 4,
+    "bound": [
+      1,
+      2
+    ],
+    "content_only_safe": true,
+    "content_only_posterior": [
+      1,
+      2
+    ],
+    "timing_only_safe": true,
+    "timing_only_posterior": [
+      1,
+      2
+    ],
+    "per_peer_east_safe": true,
+    "per_peer_west_safe": true,
+    "adaptive_timed_safe": false,
+    "adaptive_joint_posterior": [
+      1,
+      1
+    ],
+    "fixed_cadence_timed_safe": true,
+    "fixed_cadence_joint_posterior": [
+      1,
+      2
+    ]
+  },
+  "census_4world": {
+    "total_timing_functions": 16,
+    "constant_timing_functions": 2,
+    "timing_only_safe": 6,
+    "per_peer_safe": 6,
+    "joint_safe": 4,
+    "cross_channel_leaks": 2,
+    "all_safe_pairs": 36,
+    "pair_cross_leaks": 8,
+    "fixed_cadence_pairs": 12,
+    "fixed_cadence_leaks": 0
+  },
+  "census_8world": {
+    "balanced_functions": 70,
+    "non_constant_functions": 68,
+    "constant_functions": 2,
+    "pairwise_safe_content_timing_triples": 29784,
+    "three_way_timing_leaks": 576,
+    "fixed_cadence_checked": 2646,
+    "fixed_cadence_leaks": 0
+  },
+  "protocol_graphs": {
+    "adaptive_timeout": {
+      "reachable_states": 9,
+      "transitions": 12,
+      "both_sites_delivered": true,
+      "violating_states": {
+        "cross_channel_timing_leak": 1
+      },
+      "shortest_witness": {
+        "cross_channel_timing_leak": [
+          "east.reserve_content",
+          "east.send_slot0",
+          "west.reserve_heartbeat",
+          "west.send_adaptive_retry"
+        ]
+      }
+    },
+    "timed_gate": {
+      "reachable_states": 9,
+      "transitions": 10,
+      "both_sites_delivered": false,
+      "violating_states": {
+        "cross_channel_timing_leak": 0
+      },
+      "shortest_witness": {
+        "cross_channel_timing_leak": null
+      }
+    },
+    "fixed_cadence": {
+      "reachable_states": 9,
+      "transitions": 12,
+      "both_sites_delivered": true,
+      "violating_states": {
+        "cross_channel_timing_leak": 0
+      },
+      "shortest_witness": {
+        "cross_channel_timing_leak": null
+      }
+    }
+  }
+}
