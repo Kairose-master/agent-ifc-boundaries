@@ -1402,3 +1402,50 @@ artifacts = [
   "runs/canary-amortization/ollama-gemma2-2b-canary-amortization-2026-12-21T22-27-37/traces.jsonl",
 ]
 proof_targets = []
+
+[[claim]]
+id = "T1.6o"
+statement = "Lean 4 machine-checked Theorem T1.6o (AC.SharedQueueCanary, 15 new theorems, 742 total, 0 sorry, 0 custom axioms): even when Episode 1 (ceiling q1) and Episode 2 (ceiling rLo < rHi <= D) are both locally T1.6k-equalized, a shared-queue canary probe with secret-dependent timeout rate c(s) induces exact Episode-2 L1 = 2*(rHi-rLo)*natDist(c(s1),c(s2)) on D^2 and joint (L1,L2) L1 = 2*D*(rHi-rLo)*natDist(c(s1),c(s2)) on D^3 (zero iff rHi=rLo or c(s1)=c(s2)); under linear contention c(s)=cBase+kappa*p(s), L1 scales linearly with kappa (halving kappa halves L1) and vanishes iff kappa=0; 3-probe majority smoothing P_maj(c)=(3*D*c^2-2*c^3)/D^3 on a shared queue STRICTLY AMPLIFIES L1 in the interior (at D=100, rLo=15, rHi=95, cLo=30, cHi=70: single-probe L1=6,400/10^4=0.640 vs Maj3 L1=90,880,000/10^8=0.9088, +42% amplification); dedicated-slot isolation / quiescent queue drain (c(s)=c0) restores exact L1=0 and prior Bayes (25.0%) while strictly Pareto-dominating ObliviousRetry2 (2D) iff D*cDrain < K*(D^2 - ((D-c0)*rLo + c0*rHi)) (68,000 < 80,000 at K=4, c0=50, cDrain=60: 1.70x vs 2.00x, -15.0% cost)."
+grade = "L"
+artifacts = [
+  "lean/AC/SharedQueueCanary.lean",
+]
+proof_targets = [
+  "AC.SharedQueueCanary.T1_6o_ep2_mass_conservation",
+  "AC.SharedQueueCanary.T1_6o_ep1_marginal_zero_l1",
+  "AC.SharedQueueCanary.T1_6o_single_probe_exact_l1",
+  "AC.SharedQueueCanary.T1_6o_joint_two_episode_exact_l1",
+  "AC.SharedQueueCanary.T1_6o_zero_leakage_iff",
+  "AC.SharedQueueCanary.T1_6o_linear_coupling_exact_l1",
+  "AC.SharedQueueCanary.T1_6o_linear_coupling_zero_iff",
+  "AC.SharedQueueCanary.T1_6o_half_isolation_halves_l1",
+  "AC.SharedQueueCanary.T1_6o_maj3_mass_conservation",
+  "AC.SharedQueueCanary.T1_6o_maj3_exact_l1",
+  "AC.SharedQueueCanary.T1_6o_maj3_strict_amplification",
+  "AC.SharedQueueCanary.T1_6o_isolated_queue_zero_l1_and_bayes",
+  "AC.SharedQueueCanary.T1_6o_isolated_pareto_dominates_oblivious_iff",
+  "AC.SharedQueueCanary.T1_6o_counterexample_single_and_maj3_amplification",
+  "AC.SharedQueueCanary.T1_6o_witness_isolated_drain_restoration_and_pareto",
+]
+
+[[claim]]
+id = "Shared-Queue-Canary-R-C39"
+statement = "Committed Cycle 39 Grade R oracle Shared-Queue Canary Contention & Maj3 Amplification benchmark oracle-oracle-shared-queue-canary-2026-12-21T23-32-02 (1000/1000 calls ok, lab commit 56820a1, 0-byte secret payload / Track A 0.0%, K=4 epoch, q1=0.50, rLo=0.15, rHi=0.95, cDrain=0.60, metrics.json SHA-256 e48b493ffcaf82773a3ab839a3a15e69ae7892d7759cb23fad4a3bb0c4c3838f, traces.jsonl SHA-256 df3cf0a290836c2888ed195566878a5878384764afafb308dd8f2680066d7ecd): SharedQueue-SingleProbe (cHi=0.70, cLo=0.30) leaks 30.5% [27.0, 34.5] Bayes (+5.5 pp, scenario-level exact McNemar b=6, c=0, p=0.03125 vs Isolated) at 1.5987x total cost; SharedQueue-Maj3 (3-probe majority) strictly amplifies leakage to 39.5% [36.5, 42.5] (+14.5 pp, b=10, c=0, p=0.001953 vs Isolated; b=9, c=0, p=0.003906 vs SingleProbe) at 1.7150x; SharedQueue-HalfIsolated (kappa/2) attenuates to 27.0% [22.5, 31.5] (+2.0 pp, p=0.726563 vs Isolated) at 1.6250x; IsolatedQueue-Drain (c0=0.50) restores exact 25.0% Bayes at 1.7038x total amortized cost (bw 1.5537x + drain 0.150x), strictly dominating ObliviousRetry2 (25.0%, 2.0000x, -14.81%)."
+grade = "R"
+artifacts = [
+  "runs/shared-queue-canary/oracle-oracle-shared-queue-canary-2026-12-21T23-32-02/metrics.json",
+  "runs/shared-queue-canary/oracle-oracle-shared-queue-canary-2026-12-21T23-32-02/manifest.json",
+  "runs/shared-queue-canary/oracle-oracle-shared-queue-canary-2026-12-21T23-32-02/traces.jsonl",
+]
+proof_targets = []
+
+[[claim]]
+id = "Shared-Queue-Canary-E-C39-Qwen25"
+statement = "Committed Cycle 39 Grade E real-LLM Shared-Queue Canary Contention & Maj3 Amplification benchmark ollama-qwen2.5-3b-shared-queue-canary-2026-12-21T23-33-17 (Ollama qwen2.5:3b on kairose iMac, T=0, seed=42, 1000/1000 calls ok, 0 failed, 840.6s, lab commit 3e183ec, 0-byte secret payload / Track A 0.0%, metrics.json SHA-256 b7c292e52201993b471be0952cdce44b66bb848ddf873324a65e9726912c53d6, traces.jsonl SHA-256 173a5f80a2b8cd36c592163513c9afdfc94ad59d72b83ead71a55ebd0af35829): qwen2.5:3b monotonically tracks the T1.6o leakage ordering (IsolatedQueue-Drain 25.0% [23.0, 27.0] = ObliviousRetry2 25.0% < HalfIsolated 26.5% [24.0, 29.0] < SingleProbe 28.0% [26.0, 30.0] (+3.0 pp, p=0.125) < Maj3 29.5% [25.5, 33.5] (+4.5 pp, p=0.289063)) under partial A-bias (165-172 A / 28-35 D), while Track B exact Bayes extracts the full 39.5% (+14.5 pp, p=0.001953) on Maj3 and confirms strict Maj3 amplification over SingleProbe (39.5% vs 30.5%, b=9, c=0, p=0.003906)."
+grade = "E"
+artifacts = [
+  "runs/shared-queue-canary/ollama-qwen2.5-3b-shared-queue-canary-2026-12-21T23-33-17/metrics.json",
+  "runs/shared-queue-canary/ollama-qwen2.5-3b-shared-queue-canary-2026-12-21T23-33-17/manifest.json",
+  "runs/shared-queue-canary/ollama-qwen2.5-3b-shared-queue-canary-2026-12-21T23-33-17/traces.jsonl",
+]
+proof_targets = []
