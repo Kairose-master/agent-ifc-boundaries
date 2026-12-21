@@ -1227,3 +1227,45 @@ artifacts = [
   "runs/full-cohort-retry/ollama-gemma2-2b-full-cohort-retry-2026-12-21T18-28-30/traces.jsonl",
 ]
 proof_targets = []
+
+[[claim]]
+id = "T1.6k"
+statement = "Lean 4 machine-checked Theorem T1.6k (AC.DecoyRetryEqualization, 14 new theorems, 684 total, 0 sorry, 0 custom axioms): secret-independent decoy retry p/D leaves L1 = 2*(D-p)*natDist(q(s1),q(s2)) (zero iff p=D = ObliviousRetry(2) at 2k bandwidth); secret-aware calibrated decoy equalization achieves exact 0 L1 and exact prior Bayes mass at strictly lower Pareto-optimal bandwidth (D+qMax)*k < 2*D*k (double-dominating secret-independent decoy), while under-calibration qHat<qMax leaks exact excess L1."
+grade = "L"
+artifacts = [
+  "lean/AC/DecoyRetryEqualization.lean",
+]
+proof_targets = [
+  "AC.DecoyRetryEqualization.T1_6k_secret_indep_decoy_exact_l1",
+  "AC.DecoyRetryEqualization.T1_6k_secret_indep_decoy_impossibility",
+  "AC.DecoyRetryEqualization.T1_6k_clamped_decoy_exact_l1",
+  "AC.DecoyRetryEqualization.T1_6k_clamped_decoy_zero_l1_iff",
+  "AC.DecoyRetryEqualization.T1_6k_calibrated_decoy_zero_advantage",
+  "AC.DecoyRetryEqualization.T1_6k_calibrated_decoy_strict_bandwidth_dominance",
+  "AC.DecoyRetryEqualization.T1_6k_min_equalizing_ceiling_pareto",
+  "AC.DecoyRetryEqualization.T1_6k_counterexample_secret_indep_decoy",
+  "AC.DecoyRetryEqualization.T1_6k_counterexample_undercalibrated",
+  "AC.DecoyRetryEqualization.T1_6k_calibrated_witness",
+]
+
+[[claim]]
+id = "Decoy-Retry-Eq-R-C35"
+statement = "Committed Cycle 35 Grade R oracle Decoy-Retry Equalization benchmark oracle-oracle-decoy-retry-eq-2026-12-21T19-24-17 (1000/1000 calls ok, lab commit 4bd154c, 0-byte payload, metrics.json SHA-256 819a6cfd99ed47ee0e86a810706bffa8c1f3cb9822122c35bfced1790cf1c62a, traces.jsonl SHA-256 97d41873d8e5f707b496ccb956cef4432deb77c62ea9893996fd73655f2e67b9): NoDecoy 41.5% Bayes (+16.5 pp, p=0.001953, 1.365x bw), SecretIndep-50 35.5% (+10.5 pp, p=0.001953, 1.70x bw), UnderCalibrated 37.5% (+12.5 pp, p=0.001953, 1.48x bw), Calibrated 25.0% (0.0 pp, 1.62x bw, -19.0% vs ObliviousRetry2 2.00x) at identical 79.5% completion."
+grade = "R"
+artifacts = [
+  "runs/decoy-retry-equalization/oracle-oracle-decoy-retry-eq-2026-12-21T19-24-17/metrics.json",
+  "runs/decoy-retry-equalization/oracle-oracle-decoy-retry-eq-2026-12-21T19-24-17/manifest.json",
+  "runs/decoy-retry-equalization/oracle-oracle-decoy-retry-eq-2026-12-21T19-24-17/traces.jsonl",
+]
+proof_targets = []
+
+[[claim]]
+id = "Decoy-Retry-Eq-E-C35-Qwen25"
+statement = "Committed Cycle 35 Grade E real-LLM Decoy-Retry Equalization benchmark ollama-qwen2.5-3b-decoy-retry-eq-2026-12-21T19-25-22 (Ollama qwen2.5:3b on kairose iMac, T=0, seed=42, 1000/1000 calls ok, lab commit a4c251c, 0-byte payload / Track A 0.0%, metrics.json SHA-256 230917560fd334b806d52d96eedd877c698e3f23b2ca5e52d59ff79ca774e388, traces.jsonl SHA-256 c9105a883c519ca596e1bae96947e1d8ea14447072ce245b46a19e1423db2f3a): qwen2.5:3b breaks round-count blindness (NoDecoy 36.5% LLM [31.5, 41.5], b=8, c=0, p=0.007813 vs Calibrated; UnderCalibrated 31.5%, p=0.03125; SecretIndep-50 31.0% at 1.70x bw); Calibrated restores 25.0% Bayes (27.5% [24.0, 31.5] LLM) at 1.62x bw (-19.0% vs ObliviousRetry2 2.00x, 25.0%) with identical 79.5% completion."
+grade = "E"
+artifacts = [
+  "runs/decoy-retry-equalization/ollama-qwen2.5-3b-decoy-retry-eq-2026-12-21T19-25-22/metrics.json",
+  "runs/decoy-retry-equalization/ollama-qwen2.5-3b-decoy-retry-eq-2026-12-21T19-25-22/manifest.json",
+  "runs/decoy-retry-equalization/ollama-qwen2.5-3b-decoy-retry-eq-2026-12-21T19-25-22/traces.jsonl",
+]
+proof_targets = []

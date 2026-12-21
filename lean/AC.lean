@@ -28,3 +28,4 @@ import AC.BatchOblivious
 import AC.BarrierStraggler
 import AC.ObliviousRetry
 import AC.FullCohortRetry
+import AC.DecoyRetryEqualization

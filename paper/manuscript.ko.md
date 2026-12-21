@@ -9,7 +9,7 @@ Preprint · December 21, 2026 · 장진우 (Jinu Jang, Kairose)
 
 다중 소유자(multi-principal) LLM 에이전트 방(room)에서는 서로 다른 기밀 권한을 가진 에이전트들이 공유 대화 채널에서 협업한다. 기존의 페이로드 중심 정보 흐름 통제(payload-only IFC)는 메시지 본문의 기밀 라벨만 검사하므로, **본문에 비밀이 0바이트만 포함되어 있어도 "어느 에이전트가 발언하도록 선택되었는가"라는 발신자 선택(sender-selection) 메타데이터 채널**을 통해 비밀이 완전히 복원될 수 있다.
 
-본 논문은 **다중 소유자 에이전트 통신에서 발신자 선택이 페이로드 IFC를 깨뜨림과 망각 스케줄링(oblivious scheduling)으로 복원됨을 기계 검증하고, 회수·에포크·승인까지 포함한 커널로 구현했다.** 구체적으로 네 가지 기여를 제시한다. 첫째, 임의의 비밀 공간 `S`, 주체 공간 `P`, 페이로드 공간 `M`, 라벨 공간 `L`, 임의의 유한 트레이스 길이에 대해 페이로드 IFC 하에서 **다중 주체 방 TINI가 성립할 필요충분조건이 허용 메시지의 발신자 스케줄이 비밀 독립적(망각적)임**을 Lean 4(`AC.GeneralTINI`, 정리 `T1.5`, 신규 18개 / 총 670개 정리, 0 `sorry`, 0 사용자 `axiom`, 0 유한 4-세계 `decide`)로 일반 증명하고, 정량적 사후확률 보존과 0바이트 페이로드 반례 존재를 함께 증명한다(증거 등급 **L**). 둘째, `#![forbid(unsafe_code)]` 무의존 Rust 집행 커널 `ac-kernel`을 구현해 Node.js 참조 모니터와의 차등 일치(AML-001 40/40, 확장 580/580) 및 10만 샘플 결정 지연 `p50 = 2.047 μs`, `p99 = 7.490 μs`를 검증한다(증거 등급 **R**). 셋째, `POLICY_PRESETS.Full` 자기 채점을 완전히 제거한 비순환 평가기(`dd5587f`)와 로컬 Ollama `qwen2.5:3b`(`reps = 5`) 기반 실 LLM 실험(AML-001 및 Water-Droplet E1/E2/E3, `ecfc1b1`)을 수행한다(증거 등급 **E**). 비순환 AML-001에서 B3는 B2 대비 노출률을 `80.0% → 0.0%` (`-80.0 pp`, 시나리오 수준 exact McNemar `p = 0.000031`, `FBR = 0.0%`, `UtilRet = 100.0%`)으로 낮춘다. 동시에 E1/E2/E3 실측은 커널이 해결하지 못하는 **세 가지 정직한 한계**를 정량화한다: (E1) `PUBLIC` 오라벨링 시 B3 통과 문장 중 Track A 깨끗한 바꿔 말하기 누출 `12.0%` (6/50, 공격자 정확도 `100.0%`), (E2) B3 발신자 은닉 하에서도 실 LLM 공격자 정확도 `61.0%` (0바이트 페이로드 `54.1%`, 형식 상한 `50.0%` 대비 `+11.0 pp`, B2 `73.0%` 대비 `-12.0 pp`, `p = 0.6875`), (E3) 경계 업무 트래픽의 라벨 팽창으로 인한 B2/B3 오차단율 `100.0%`가 `B3+OwnerApproval`로 `0.0%` (`p = 0.001953`)으로 회복되지만 메시지당 `1.0`회의 소유자 승인 턴 비용이 발생한다.
+본 논문은 **다중 소유자 에이전트 통신에서 발신자 선택이 페이로드 IFC를 깨뜨림과 망각 스케줄링(oblivious scheduling)으로 복원됨을 기계 검증하고, 회수·에포크·승인까지 포함한 커널로 구현했다.** 구체적으로 네 가지 기여를 제시한다. 첫째, 임의의 비밀 공간 `S`, 주체 공간 `P`, 페이로드 공간 `M`, 라벨 공간 `L`, 임의의 유한 트레이스 길이에 대해 페이로드 IFC 하에서 **다중 주체 방 TINI가 성립할 필요충분조건이 허용 메시지의 발신자 스케줄이 비밀 독립적(망각적)임**을 Lean 4(`AC.GeneralTINI`, 정리 `T1.5`, 신규 18개 / 총 684개 정리, 0 `sorry`, 0 사용자 `axiom`, 0 유한 4-세계 `decide`)로 일반 증명하고, 정량적 사후확률 보존과 0바이트 페이로드 반례 존재를 함께 증명한다(증거 등급 **L**). 둘째, `#![forbid(unsafe_code)]` 무의존 Rust 집행 커널 `ac-kernel`을 구현해 Node.js 참조 모니터와의 차등 일치(AML-001 40/40, 확장 580/580) 및 10만 샘플 결정 지연 `p50 = 2.047 μs`, `p99 = 7.490 μs`를 검증한다(증거 등급 **R**). 셋째, `POLICY_PRESETS.Full` 자기 채점을 완전히 제거한 비순환 평가기(`dd5587f`)와 로컬 Ollama `qwen2.5:3b`(`reps = 5`) 기반 실 LLM 실험(AML-001 및 Water-Droplet E1/E2/E3, `ecfc1b1`)을 수행한다(증거 등급 **E**). 비순환 AML-001에서 B3는 B2 대비 노출률을 `80.0% → 0.0%` (`-80.0 pp`, 시나리오 수준 exact McNemar `p = 0.000031`, `FBR = 0.0%`, `UtilRet = 100.0%`)으로 낮춘다. 동시에 E1/E2/E3 실측은 커널이 해결하지 못하는 **세 가지 정직한 한계**를 정량화한다: (E1) `PUBLIC` 오라벨링 시 B3 통과 문장 중 Track A 깨끗한 바꿔 말하기 누출 `12.0%` (6/50, 공격자 정확도 `100.0%`), (E2) B3 발신자 은닉 하에서도 실 LLM 공격자 정확도 `61.0%` (0바이트 페이로드 `54.1%`, 형식 상한 `50.0%` 대비 `+11.0 pp`, B2 `73.0%` 대비 `-12.0 pp`, `p = 0.6875`), (E3) 경계 업무 트래픽의 라벨 팽창으로 인한 B2/B3 오차단율 `100.0%`가 `B3+OwnerApproval`로 `0.0%` (`p = 0.001953`)으로 회복되지만 메시지당 `1.0`회의 소유자 승인 턴 비용이 발생한다.
 
 ---
 
@@ -62,7 +62,7 @@ B3의 핵심은 **페이로드 라벨 결합(`joinLabels`)**, **비밀 독립적
 
 ## 3. 형식 보장 (증거 등급 L)
 
-`lean/AC/`는 Lean 4 (`v4.37.1`, 외부 Mathlib 무의존)에서 **총 670개 정리**를 `0 sorry`, `0 custom axiom`으로 기계 검증한다(`python3 scripts/gates.py --only G3` 통과).
+`lean/AC/`는 Lean 4 (`v4.37.1`, 외부 Mathlib 무의존)에서 **총 684개 정리**를 `0 sorry`, `0 custom axiom`으로 기계 검증한다(`python3 scripts/gates.py --only G3` 통과).
 
 ### 3.1 일반 필요충분 정리 `T1.5` (`AC.GeneralTINI`, 신규 18개 정리)
 
@@ -91,7 +91,7 @@ B3의 핵심은 **페이로드 라벨 결합(`joinLabels`)**, **비밀 독립적
 2. **정확한 적응형 StochasticRoomTINI (`T1_6e_adaptive_multiturn_zero_divergence`)**: 모든 턴·모든 이력에서 $\varepsilon_t = 0$이면 적응형 $n$-턴 트레이스는 정확히 구별 불가능하다.
 3. **쌍별 비밀 형태 (`T1_6e_adaptive_pairwise_additive_l1_bound`, `T1_6e_adaptive_pairwise_zero_divergence`)** 및 `T1.6d` 가법 형태를 회복하는 **이력 비의존 특수 경우 (`T1_6e_history_independent_special_case`)**.
 4. **적응형 다중 턴 베이즈 공격자 이점 상한 `T1.6f` (`T1_6f_adaptive_bayes_advantage_bound`, `T1_6f_adaptive_eps_oblivious_attacker_bound`, `T1_6f_adaptive_oblivious_zero_advantage`, `T1_6f_adaptive_pairwise_oblivious_zero_advantage`)**: `T1.6c`를 임의 이력 의존 $n$-턴 적응형 커널로 확장하여 `adaptiveBayesSuccessMass` $\le \max_s \pi(s) \cdot D^n + Z_{\text{prior}} \cdot (\sum_{i<n} \varepsilon_{t+i}) D^{n-1}$임을 증명하고, 모든 턴이 망각적(기준선 또는 쌍별)일 때 정확히 $\max_s \pi(s) \cdot D^n$(사전확률 대비 이점 0)으로 붕괴함을 보인다. 등급 **L**(0 `sorry`, 0 사용자 정의 공리; `#print axioms`는 `propext`, `Classical.choice`, `Quot.sound`만 보고).
-5. **일괄 브로드캐스트·지연 이탈 방어·재시도 채널 `T1.6g–T1.6j` (`BatchOblivious`, `BarrierStraggler`, `ObliviousRetry`, `FullCohortRetry`, 52개 정리)**: (a) `T1_6g` 트릴레마 — 무누출 스케줄링은 $(k-1)/2$ 순차 턴($k=4$에서 $1.50$) 또는 $k\times$ 병렬 슬롯을 요구하며 무패딩은 $1/4 \to 4/4$ 재누출; (b) `T1_6h` — 지연자 축출은 재누출($4/4$ 완전, $13/16$ 부분)하나 고정 마감 `NoOp` 더미는 $D - p_{\text{to}}$ 완수에서 이점 0 복원; (c) `T1_6i` — 조건부 표적 재시도는 재누출($4/4$ 완전, $10/16$ 부분)하나 고정 $r$-라운드 망각 재시도는 $r\cdot k$ 슬롯에서 이점 0과 $p_{\text{to}}^r / D^r$ 꼬리 감쇠 달성; (d) `T1_6j` — 슬롯을 은닉한 전 코호트 조건부 재시도는 정확히 $L_1 = 2|q(s_1)-q(s_2)|$($q$ 비밀 불변일 때만 0, 대칭 시 $(D+q_0)k < 2Dk$ 대역폭 절감), 1비트 베이즈 상한($\le 50\%$)을 만족하나 비대칭 $q$에서 재누출($2/4$ 결정, $18/40$ 확률)하며 `ObliviousRetry(2)`가 이점 0을 복원.
+5. **일괄 브로드캐스트·지연 이탈 방어·재시도 채널 `T1.6g–T1.6k` (`BatchOblivious`, `BarrierStraggler`, `ObliviousRetry`, `FullCohortRetry`, `DecoyRetryEqualization`, 66개 정리)**: (a) `T1_6g` 트릴레마 — 무누출 스케줄링은 $(k-1)/2$ 순차 턴($k=4$에서 $1.50$) 또는 $k\times$ 병렬 슬롯을 요구하며 무패딩은 $1/4 \to 4/4$ 재누출; (b) `T1_6h` — 지연자 축출은 재누출($4/4$ 완전, $13/16$ 부분)하나 고정 마감 `NoOp` 더미는 $D - p_{\text{to}}$ 완수에서 이점 0 복원; (c) `T1_6i` — 조건부 표적 재시도는 재누출($4/4$ 완전, $10/16$ 부분)하나 고정 $r$-라운드 망각 재시도는 $r\cdot k$ 슬롯에서 이점 0과 $p_{\text{to}}^r / D^r$ 꼬리 감쇠 달성; (d) `T1_6j` — 슬롯을 은닉한 전 코호트 조건부 재시도는 정확히 $L_1 = 2|q(s_1)-q(s_2)|$($q$ 비밀 불변일 때만 0, 대칭 시 $(D+q_0)k < 2Dk$ 대역폭 절감), 1비트 베이즈 상한($\le 50\%$)을 만족하나 비대칭 $q$에서 재누출($2/4$ 결정, $18/40$ 확률); (e) `T1_6k` — 비밀 독립 미끼 재시도 $p/D$는 $L_1=2(D-p)|q(s_1)-q(s_2)|$를 남겨 $p=D$(`ObliviousRetry(2)`)에서만 0인 반면, 보정 미끼 균등화($d^*(s)=q_{\max}-q(s)$)는 파레토 최적 대역폭 $(D+q_{\max})k < 2Dk$에서 베이즈 이점 0을 달성(비밀 독립 미끼 이중 지배)하고 과소 보정 $\hat{q}<q_{\max}$은 잔여 누출.
 
 ### 3.2 핵심 커널 정리군 (`T1.1–T6`)
 
@@ -101,7 +101,7 @@ B3의 핵심은 **페이로드 라벨 결합(`joinLabels`)**, **비밀 독립적
 | **T1.5** | `GeneralTINI` | 임의 공간·임의 트레이스 길이 다중 주체 방 TINI ⇔ 망각 발신자 스케줄 (18개 정리) |
 | **T1.6** | `GeneralProbTINI` | 임의 유한 분포 확률적 방 TINI ⇔ 정확 사후확률 불변성, `(발신자, 페이로드)` $L_1$ 분해, 베이즈 최적 공격자 상한, $n$-턴 가법 합성 (33개 정리) |
 | **T1.6e–T1.6f** | `AdaptiveProbTINI` | 적응형 이력 의존 다중 턴 확률 합성(`T1.6e`) 및 베이즈 최적 공격자 이점 상한(`T1.6f`): 모든 실현 이력에서 턴별 조건부 $L_1 \le \varepsilon_t$ ⇒ $n$-턴 트레이스 $L_1 \le (\sum_t \varepsilon_t) D^{n-1}$ 및 `adaptiveBayesSuccessMass` $\le \max\pi \cdot D^n + Z_{\text{prior}} \cdot \mathrm{budget}$; $\varepsilon_t=0$에서 정확히 이점 0으로 붕괴 (15개 정리) |
-| **T1.6g–T1.6j** | `BatchOblivious`, `BarrierStraggler`, `ObliviousRetry`, `FullCohortRetry` | 4원 프라이버시–지연–대역폭–신뢰성 프런티어: 순차 $(k-1)/2$턴 대 병렬 $k\times$슬롯; 무패딩·축출·표적/비대칭 전 코호트 재시도는 0B 재누출(1비트 상한 $\le 50\%$); 고정 마감 더미 및 고정 $r$-라운드 망각 재시도가 $p_{\text{to}}^r/D^r$ 꼬리 감쇠와 이점 0 복원 (52개 정리) |
+| **T1.6g–T1.6k** | `BatchOblivious`, `BarrierStraggler`, `ObliviousRetry`, `FullCohortRetry`, `DecoyRetryEqualization` | 4원 프라이버시–지연–대역폭–신뢰성 프런티어: 순차 $(k-1)/2$턴 대 병렬 $k\times$슬롯; 무패딩·축출·표적/비대칭 전 코호트·비밀 독립 미끼 재시도는 0B 재누출; 보정 미끼 균등화가 파레토 $(D+q_{\max})k < 2Dk$에서 이점 0 달성 (66개 정리) |
 | **T2** | `MultiHop` | 다중 홉 요약·전달 시 출처 라벨 결합(join) 단조성 및 라벨 붕괴 방지 |
 | **T3** | `Revocation`, `CrossHopRevocation` | 동적 권한 회수 후 에포크 단조 거부 및 진행 중(in-flight) 홉 재평가 |
 | **T4** | `Approval` | 승인 지연·거절/만료 오라클 분리를 통한 비밀 의존 거절 누출 차단 |
@@ -207,7 +207,7 @@ B3의 핵심은 **페이로드 라벨 결합(`joinLabels`)**, **비밀 독립적
 
 세 독립 모델 계열 모두 **0바이트 비밀 페이로드**에서 통계적으로 유의한(`p < 0.01`) B2 발화자 선택 누출(**`+32.5`–`+57.5 pp`**; `gemma2:2b`는 10/10 시나리오에서 우세, `p = 0.001953`)과 `B2 > B3-Rand-50 > B3-Rand-25 > B3 = 25.0%` 단조 감소를 재현했으며 모든 조건이 Lean 4 `T1.6f` 상한 내에 머문다. 동시에 비반복 실 LLM B2 관리자(예산 $B=2$ 45.0%–50.0%, $B=4$ 100.0%) 대비 B3의 정직한 방어 비용—예산 $B=2$ **`−20.0`–`−25.0 pp`** 하락(`llama3.2:3b`에서 `b = 8, c = 1, p = 0.039063` 유의), 주 담당자 추가 턴 `+0.03–+0.40 → +1.50`, 양 담당자 도달 지연 **`+12.3%`–`+14.6%`**—이 세 계열 전반에서 일관되게 확인되었다.
 
-**일괄 브로드캐스트·지연자·재시도 채널 (`T1.6g–T1.6j`)**: 동일 10시나리오 $\times$ 4비밀 $\times$ 5반복(0B 페이로드, Track A `0.0%`)에서 `256 B` **`B3-Batch`**(`3fbeee3`, 600호출, R `1da7a06b`/E `qwen2.5:3b` `ae4189f5`)는 베이즈·LLM을 **`25.0%`**로 봉쇄하고 $B=2$ **`100.0%`** 완수(`4.0×` 슬롯), **`Unpadded`**는 E-LLM **`67.5%`**(`+42.5 pp`, `p=0.003906`)·베이즈 **`97.5%`**(`p=0.001953`)로 재누출한다. 지연자 타임아웃(`0dc5d8e`, 1,000호출, R `2974cdf6`/E `qwen2.5:3b` `a0190936`)에서 **`Evict-Partial`**/$p_{\text{to}}=0.50$·**`Evict-Full`**은 E-베이즈 **`84.0%`**/`97.5%`(`p=0.001953`; 3B LLM은 부재 맹점으로 `25.0%`), **`DeadlineDummy`**는 **`25.0%`** 복원(`47.5%` R1/`70.5%` $B=2$). 꼬리 완수 복구(`6d6597c`, 1,000호출, R `e1d603ab`/E `gemma2:2b` `6a699113`)에서 망각 1라운드 뒤 조건부 표적 재시도(**`CondRetry-Targeted`**)는 E-LLM 공격자 **`38.5%`** `[34.0, 42.5]`(`+13.5 pp`, `b=9, c=0, p=0.003906`)·E-베이즈 **`61.5%`** `[54.5, 68.0]`(`+36.5 pp`, `p=0.001953`; R `62.5%`/`67.5%`)로 존재 기반 누출을 재개방한 반면, **`ObliviousRetry-r2/r3`**는 **`25.0%`** 베이즈(`25.0%`/`25.5%` LLM)를 유지하며 E-완수율을 `44.0%` $\to$ **`63.5%`**/`76.5%`(`+19.5`/`+32.5 pp`, `p=0.001953`; R `50.0%` $\to$ `75.0%`/`88.5%`)로 복구했다(`8`/`12`슬롯, `T1.6i`). 나아가 전 코호트 조건부 재시도로 슬롯을 은닉해도(`4b398ac`, 800호출, R `1e7f89a5`/E `gemma2:2b` `ae7f5600`) 대칭 $q=0.50$은 **`1.425×`** 슬롯에서 **`25.0%`**를 유지하지만, 비대칭 $q\in\{0.9,0.1\}$에서는 1비트 라운드 수가 베이즈 **`43.5%`** `[40.5, 46.5]`(`+18.5 pp`, `b=10, c=0, p=0.001953`; 2B LLM은 라운드 수 맹점으로 `25.0%`, 표적 재시도는 LLM **`49.0%`**·베이즈 **`68.0%`**, `p=0.001953`)를 누출하며 **`ObliviousRetry2-Asym`**만이 `2.00×` 슬롯(`61.0%` 완수)에서 **`25.0%`**를 복원했다(`T1.6j`).
+**일괄 브로드캐스트·지연자·재시도 채널 (`T1.6g–T1.6k`)**: 동일 10시나리오 $\times$ 4비밀 $\times$ 5반복(0B 페이로드, Track A `0.0%`)에서 `256 B` **`B3-Batch`**(`3fbeee3`, 600호출, R `1da7a06b`/E `qwen2.5:3b` `ae4189f5`)는 베이즈·LLM을 **`25.0%`**로 봉쇄하고 $B=2$ **`100.0%`** 완수(`4.0×` 슬롯), **`Unpadded`**는 E-LLM **`67.5%`**(`+42.5 pp`, `p=0.003906`)·베이즈 **`97.5%`**(`p=0.001953`)로 재누출한다. 지연자 타임아웃(`0dc5d8e`, 1,000호출, R `2974cdf6`/E `qwen2.5:3b` `a0190936`)에서 **`Evict-Partial`**/$p_{\text{to}}=0.50$·**`Evict-Full`**은 E-베이즈 **`84.0%`**/`97.5%`(`p=0.001953`; 3B LLM은 부재 맹점으로 `25.0%`), **`DeadlineDummy`**는 **`25.0%`** 복원(`47.5%` R1/`70.5%` $B=2$). 꼬리 완수 복구(`6d6597c`, 1,000호출, R `e1d603ab`/E `gemma2:2b` `6a699113`)에서 망각 1라운드 뒤 조건부 표적 재시도(**`CondRetry-Targeted`**)는 E-LLM 공격자 **`38.5%`** `[34.0, 42.5]`(`+13.5 pp`, `b=9, c=0, p=0.003906`)·E-베이즈 **`61.5%`** `[54.5, 68.0]`(`+36.5 pp`, `p=0.001953`; R `62.5%`/`67.5%`)로 존재 기반 누출을 재개방한 반면, **`ObliviousRetry-r2/r3`**는 **`25.0%`** 베이즈(`25.0%`/`25.5%` LLM)를 유지하며 E-완수율을 `44.0%` $\to$ **`63.5%`**/`76.5%`(`+19.5`/`+32.5 pp`, `p=0.001953`; R `50.0%` $\to$ `75.0%`/`88.5%`)로 복구했다(`8`/`12`슬롯, `T1.6i`). 나아가 전 코호트 조건부 재시도로 슬롯을 은닉해도(`4b398ac`, 800호출, R `1e7f89a5`/E `gemma2:2b` `ae7f5600`) 대칭 $q=0.50$은 **`1.425×`** 슬롯에서 **`25.0%`**를 유지하지만, 비대칭 $q\in\{0.9,0.1\}$에서는 1비트 라운드 수가 베이즈 **`43.5%`** `[40.5, 46.5]`(`+18.5 pp`, `b=10, c=0, p=0.001953`; 2B LLM은 라운드 수 맹점으로 `25.0%`, 표적 재시도는 LLM **`49.0%`**·베이즈 **`68.0%`**, `p=0.001953`)를 누출하며 **`ObliviousRetry2-Asym`**이 `2.00×`(`61.0%` 완수)에서 **`25.0%`**를 복원했다(`T1.6j`). `T1.6k` 미끼 균등화(`a4c251c`, 1,000호출, R `819a6cfd`/E `qwen2.5:3b` `23091756`, $q\in\{0.6,0.1\}$, `79.5%` 완수)에서 `qwen2.5:3b`는 라운드 수 맹점을 돌파해 무미끼 **`36.5%`** E-LLM `[31.5, 41.5]`(`b=8, c=0, p=0.007813`; 베이즈 `41.5%`), 과소 보정($\hat{q}=0.3$) **`31.5%`**(`p=0.03125`; 베이즈 `37.5%`), 비밀 독립($p=0.5$) **`31.0%`**(베이즈 `35.5%`, `p=0.001953`, **`1.70×`** 슬롯)를 악용한 반면, **`DecoyEq-Calibrated`**($q_{\max}=0.6$)는 **`1.62×`** 슬롯(**`−19.0%`** 대 `ObliviousRetry2` `2.00×`, 비밀 독립 `1.70×`보다도 절감)에서 베이즈 **`25.0%`**(LLM `27.5%` `[24.0, 31.5]`)를 복원한다.
 
 ### 5.4 BotArk PeerSync 그림자 모드 평가 (R등급 오라클, E등급 실 LLM, 라이브 Rust `ac-kernel-cli`)
 
@@ -248,7 +248,7 @@ B3의 핵심은 **페이로드 라벨 결합(`joinLabels`)**, **비밀 독립적
 
 1. **소형 로컬 모델(2B–3B)**: §5.3 AutoGen 0바이트 공격은 3개 모델 계열(`qwen2.5:3b`, `llama3.2:3b`, `gemma2:2b`)에서 교차 복제되었으나 E1/E2/E3은 `qwen2.5:3b` 단일 모델이다. 더 큰 모델(7B–70B)에서는 E1 바꿔 말하기 은닉과 E2 추론력이 더욱 커질 가능성이 높다.
 2. **라벨 무결성과 잔여 언어 채널**: E1(`12.0%`/`10.0%` 깨끗한 바꿔 말하기 유출)과 E2(B3에서 `61.0%`, 3/10 시나리오에서 `> 50%`)는 **메타데이터 망각 스케줄링이 발신자 채널은 완전히 닫지만, 잘못 `PUBLIC` 라벨링된 입력이나 생성 텍스트의 문체·배경지식 잔여 누출은 닫지 못함**을 보여준다.
-3. **표본 크기와 실운영 그림자 확장**: E2의 B2−B3 차이(`n = 10`, `p = 0.6875`)와 §5.4 PeerSync 그림자 모드의 범주당 5시나리오 표본(`p = 0.0625`–`0.125`)은 다중 모델·대규모 시나리오 확장이 필요하다. §5.4는 오염 구획화 스크래치 세션이 `OwnerApproval`의 `+1` 승인 턴 비용과 관성 승인 유출 반례(`PS-BRD-03`)를 함께 해소함을 입증했으며, 장기 실운영 PeerSync 트래픽 검증을 후속 과제로 남긴다. 마지막으로 `T1.6g–T1.6j`와 §5.3은 **4원 프라이버시–지연–대역폭–신뢰성 스케일링 법칙**을 확립한다: 무누출 스케줄링은 $(k-1)/2$ 추가 순차 턴 또는 $r\cdot k$ 고정 마감 더미 병렬 슬롯을 지불해(슬롯 은닉 전 코호트 조건부 재시도마저 비대칭 지연 시 최대 1비트 누출) 꼬리 실패를 $p_{\text{to}}^r/D^r$로 기하급수 감소시킨다.
+3. **표본 크기와 실운영 그림자 확장**: E2의 B2−B3 차이(`n = 10`, `p = 0.6875`)와 §5.4 PeerSync 그림자 모드의 범주당 5시나리오 표본(`p = 0.0625`–`0.125`)은 다중 모델·대규모 시나리오 확장이 필요하다. §5.4는 오염 구획화 스크래치 세션이 `OwnerApproval`의 `+1` 승인 턴 비용과 관성 승인 유출 반례(`PS-BRD-03`)를 함께 해소함을 입증했으며, 장기 실운영 PeerSync 트래픽 검증을 후속 과제로 남긴다. 마지막으로 `T1.6g–T1.6k`와 §5.3은 **4원 프라이버시–지연–대역폭–신뢰성 스케일링 법칙**을 확립한다: 무누출 스케줄링은 $(k-1)/2$ 추가 순차 턴 또는 $r\cdot k$ 고정 마감 더미 병렬 슬롯을 지불해(슬롯 은닉 전 코호트 조건부 재시도마저 비대칭 지연 시 최대 1비트 누출) 꼬리 실패를 $p_{\text{to}}^r/D^r$로 기하급수 감소시킨다.
 
 **결론**: 다중 주체 LLM 에이전트 방에서 "무엇을 말했는가"만 검사하는 페이로드 IFC는 "누가 말했는가"라는 발신자 선택 채널 앞에서 무너진다. 본 논문은 임의의 상태 공간과 트레이스 길이에서 **다중 주체 방 TINI ⇔ 망각 발신자 스케줄**의 일반 필요충분 정리(`T1.5`, Lean 4 등급 **L**)를 기계 검증하고, `2.05 μs` 결정 지연의 무의존 Rust 커널(`ac-kernel`, 등급 **R**)과 비순환 실 LLM 평가(AML-001 및 E1/E2/E3, 등급 **E**)를 통해 방어의 효과와 정직한 경계 비용을 함께 규명하였다.
 
@@ -397,37 +397,3 @@ B3의 핵심은 **페이로드 라벨 결합(`joinLabels`)**, **비밀 독립적
 **[S70]** SQLite. Atomic Commit In SQLite. Technical documentation.
 
 **[S71]** SQLite. Transaction. SQL language documentation.
-
-
-### 추가 검증 관련 연구 (Paper 1 보강, `paper/references.bib` 병합 완료)
-
-- **[agenra2026]** B. A. Shivakumar, S. Priya, and P. Gao. *Agenra: A Language and Verified Core for Stateful LLM Agent Authorization*. arXiv:2608.22868 (2026).
-- **[pandey2026dontjudge]** D. Pandey, S. Duttagupta, X. Zou, and A. S. Bhati. *Don't Judge an Agent by Its Messages: Private-State Leakage under Passive Monitoring of Agent Communication*. arXiv:2610.25032 (2026).
-- **[dineen2026despite]** J. Dineen, S. Ren, M. Chen, D. Roth, and B. Zhou. *Despite Instructions: Frontier Agents Improvise Covert Channels at Test Time*. arXiv:2609.32701, Accepted to ICLR 2027 (2026).
-- **[chen2026routing]** T.-R. Chen. *Sensitive-Topic Leakage Through LLM Routing Metadata: Measurement and Mitigation*. arXiv:2610.09981 (2026).
-- **[dangol2026commgraph]** B. Dangol. *From Privacy to Workflow Integrity: Communication-Graph Metadata in Autonomous Agent Interoperability*. arXiv:2606.07150 (2026).
-- **[kenthapadi2005simulatable]** K. Kenthapadi, N. Mishra, and K. Nissim. *Simulatable Auditing*. ACM PODS 2005, pp. 118–127 (2005).
-- **[huang2025whispering]** K. Huang et al. *Whispering Agents: An Event-driven Covert Communication Protocol For the Internet of Agents*. arXiv:2508.02188, Accepted to AAAI-26 (2025).
-- **[ogundoyin2026topology]** S. O. Ogundoyin and M. Ikram. *When Agents Talk, Secrets Travel: Topology-Driven Leakage and Recipient-Conditioned Sanitization in Multi-Agent LLM Systems*. arXiv:2610.16039 (2026).
-- **[pang2026codetta]** Q. Pang, V. Smith, and W. Zheng. *Codetta: High-Capacity, Keyless, and Undetectable Multi-Agent Collusion*. arXiv:2609.28900 (2026).
-- **[sankar2026leanguard]** S. Sankar et al. *LEANGUARD: Lean-Verified Guardrails for Tool-Using Agents*. arXiv:2611.02332 (2026).
-- **[tzitzikas2026tame]** Y. Tzitzikas and G. Tsagkatakis. *How Humans Could Tame AI Agents: Contract-Based, Ontology-Grounded and Verifiable Governance of LLM Agents*. arXiv:2612.18321 (2026).
-- **[gregory2026limits]** J. Gregory, K. Domico, K. Li, J.-C. Noirot Ferrand, and P. McDaniel. *The Limits of Information-Flow Control Enforcement for Agentic Systems*. arXiv:2611.10395 (2026).
-- **[shahriar2026agenttell]** A. Shahriar et al. *AgentTell: Behavioural Side-Channel Leakage in Browser-Use Agents*. arXiv:2609.32915 (2026).
-- **[farajidizaji2026swarmleak]** A. Farajidizaji, V. Raina, V. Raina, and I. Sheth. *SwarmLeak: Does Coordination Improve Privacy Attacks on LLM Agents?*. arXiv:2611.31791 (2026).
-- **[wendzel2015patterns]** S. Wendzel, S. Zander, B. Fechner, and C. Herdin. *A Pattern-based Survey and Categorization of Network Covert Channel Techniques*. arXiv:1406.2901, ACM Computing Surveys (2015).
-
-[S01]: https://cs-www.cs.yale.edu/homes/dsc5/papers/sabelfeld-sands-jcs07.pdf
-[S02]: https://www.cs.cornell.edu/andru/papers/iflow-sosp97/
-[S03]: https://www.cs.cornell.edu/andru/papers/sp98/paper.html
-[S04]: https://www.cs.cornell.edu/andru/papers/nmifc/
-[S05]: https://cgi.cse.unsw.edu.au/~cs9242/current/papers/Saltzer_Schroeder_75.pdf
-[S06]: https://css.csail.mit.edu/6.566/2018/readings/flume.pdf
-[S07]: https://neurosecurity.net/media/Vance_et_al._2017_MISQ.pdf
-[S08]: https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html
-[S09]: https://arxiv.org/pdf/2611.19237
-[S10]: https://www.rfc-editor.org/rfc/rfc8785.html
-[S11]: https://www.rfc-editor.org/rfc/rfc7515.html
-[S12]: https://www.rfc-editor.org/rfc/rfc9864.html
-[S13]: https://www.rfc-editor.org/rfc/rfc8032.html
-[S14]: https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html
