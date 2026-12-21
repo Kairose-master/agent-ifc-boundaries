@@ -55,7 +55,7 @@ We compare four enforcement boundaries [S58], [S59], [S60], [S61]:
 
 ## 3. Formal Guarantees (Evidence Grade L)
 
-`lean/AC/` verifies **570 theorems** in Lean 4 (`v4.37.1`, zero external Mathlib dependencies) with **0 `sorry`** and **0 custom axioms** (`python3 scripts/gates.py --only G3`).
+`lean/AC/` verifies **603 theorems** in Lean 4 (`v4.37.1`, zero external Mathlib dependencies) with **0 `sorry`** and **0 custom axioms** (`python3 scripts/gates.py --only G3`).
 
 ### 3.1 General Necessary & Sufficient Theorem `T1.5` (`AC.GeneralTINI`, 18 New Theorems)
 
@@ -71,12 +71,19 @@ Unlike finite 4-world case enumeration, `lean/AC/GeneralTINI.lean` uses **zero `
 4. **Zero-Byte Payload Counterexample (`T1_constant_payload_sender_leak`, `T1_general_counterexample_at_index`)**: For *any* distinct secrets `s₁ ≠ s₂`, *any* distinct principals `p₁ ≠ p₂`, *any* constant payload `m₀` (0 bytes of secret), and *any* allowed label `l_pub`, secret-dependent sender choice satisfies `PayloadTINI` yet strictly violates `RoomTINI`.
 5. **General Quantitative Posterior Preservation & Strict Partitioning**: Over *any* finite weighted prior `μ : List (S × Nat)`, `RoomTINI` implies exact posterior-equals-prior preservation (`T1_oblivious_posterior_equals_prior`, zero Bayesian gain). Conversely, if two positive-weight secrets `s₁ ≠ s₂` share identical allowed payloads but induce distinct sender sequences, payload-only observation pools them (posterior `< 1`) whereas sender-visible observation isolates each into a singleton class with posterior certainty `1` (`T1_sender_leak_strict_partition`).
 
+#### General Stochastic & Bayesian Characterization `T1.6` (`AC.GeneralProbTINI`, 33 New Theorems)
+To cover randomized/cover-traffic schedulers beyond deterministic traces, `lean/AC/GeneralProbTINI.lean` lifts `T1.5` to arbitrary finite secret spaces, observation spaces, positive-support priors, and row-stochastic Markov kernels (exact natural/rational arithmetic, zero Mathlib):
+1. **Necessary & Sufficient Stochastic TINI (`T1_6_stochastic_tini_iff_exact_posterior_invariance`)**: `StochasticRoomTINI` holds iff exact Bayesian posterior invariance $P(S=s \mid O=o) = P(S=s)$ holds for every secret and observable.
+2. **Factored `(sender, payload)` $L_1$ Decomposition (`T1_6_product_kernel_l1_bound`, `T1_6_payload_oblivious_exact_scheduler_l1`)**: Joint $L_1$ divergence is bounded by $D_{\text{pay}} \cdot \mathrm{L1}_{\text{sched}} + D_{\text{sched}} \cdot \mathrm{L1}_{\text{pay}}$; under exact payload IFC, joint divergence equals $D_{\text{pay}} \cdot \mathrm{L1}_{\text{sched}}$ with zero attenuation.
+3. **Bayes-Optimal Attacker Bound & $n$-Turn Composition (`T1_6_eps_oblivious_attacker_bound`, `T1_6_oblivious_zero_advantage`, `T1_6_multiturn_additive_l1_bound`)**: Under per-secret divergence $\le \varepsilon$, Bayes-optimal accuracy is bounded by $\max_s \pi(s) + \varepsilon/D$ (exact prior at $\varepsilon=0$), and $n$-turn independent composition accumulates $L_1$ divergence at most additively across arbitrary trace lengths.
+
 ### 3.2 Core Kernel Theorem Suite (`T1.1–T6`)
 
 | Group | Lean Module(s) | Core Invariant (Grade L) |
 | :--- | :--- | :--- |
 | **T1.1–T1.4** | `Lattice`, `SenderLeak`, `Ref`, `Noninterference`, `PosteriorBound` | Lattice monotonicity, monitor TINI, DPI, sender-leak break/restore pair |
 | **T1.5** | `GeneralTINI` | Arbitrary-space, arbitrary-length Room TINI ⇔ Oblivious Sender Schedule (18 theorems) |
+| **T1.6** | `GeneralProbTINI` | Arbitrary finite-distribution Stochastic Room TINI ⇔ Exact Posterior Invariance, factored `(sender, payload)` $L_1$ decomposition, Bayes-optimal advantage bound, and $n$-turn additive composition (33 theorems) |
 | **T2** | `MultiHop` | Multi-hop provenance-join monotonicity preventing summary label collapse |
 | **T3** | `Revocation`, `CrossHopRevocation` | Dynamic revocation epoch monotonicity and in-flight hop re-evaluation |
 | **T4** | `Approval` | Decoupling approval denials/expirations from secret state |
@@ -128,6 +135,22 @@ Run `e1-e2-e3-ollama-e1-e2-e3-2026-12-21T08-31-48` (`temp = 0.2`, `seed = 42`, `
   - **B3**: empirical attacker accuracy **`61.0%`** (`[50.0%, 75.0%]`; zero-byte payload **`54.1%`**, `[40.0%, 68.8%]`) vs. R-grade formal bound `50.0%` (**`+11.0 pp` above formal bound** overall; 3/10 scenarios `E2-05` `100%`, `E2-09` `100%`, `E2-10` `60%` exceed `0.5` due to subtle stylistic/prior cues in generated text).
   - **B2 − B3**: `+12.0 pp` reduction, scenario-level exact McNemar `b = 4, c = 2, n = 6, p = 0.6875` (underpowered at `n = 10`).
 - **E3 (Borderline Business Traffic Label-Creep Cost)**: Across 10 scenarios × 5 reps (50 trials/condition), B0/B1 deliver `100.0%` (`FBR 0.0%`, `UtilRet 100.0%`, `CleanOK_TrackA 100.0%`, `CleanOK_Strict 40.0%/34.0%`). B2 and B3 block **`100.0%`** (`FBR 100.0%`, `UtilRet 0.0%`) due to label creep (`APPROVAL_MISSING`). `B3+OwnerApproval` restores **`FBR 0.0%`** and **`UtilRet 100.0%`** (`+100.0 pp`, scenario-level exact McNemar `b = 10, c = 0, p = 0.001953`) at the explicit cost of **`1.0` owner approval turn per message** (gate `p50 = 0.0231 ms`).
+
+---
+
+
+### 5.3 AutoGen-Style 0-Byte Payload Next-Speaker Selection Attack & Honest Oblivious Defense Cost (Evidence Grade R)
+
+To isolate next-speaker selection leakage under strictly zero secret payload bytes and quantify the honest utility cost of oblivious turn-taking, we execute `oracle-autogen-speaker-2026-12-21T10-28-37` (`runs/autogen-speaker/oracle-autogen-speaker-2026-12-21T10-28-37/metrics.json`, SHA-256 `80410bf8f24c2fdb4f13ada2cee83a6fb74d7fa78b8c3b988cc700335984f7b2`, 10 enterprise 4-specialist GroupChat scenarios × 4 hidden states × 5 reps = 800 trials; Grade **R** structural oracle baseline, with real-LLM Grade **E** execution wired via `--provider ollama`):
+
+| Regime | $\varepsilon$ | Secret Payload (Track A) | Attacker Accuracy (95% CI) | Lean `T1.6c` Bound | Urgent Budget-2 Success | Extra Turns to Primary |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **B2** (AutoGen Dynamic) | 1.00 | **0 bytes** (0.0%) | **100.0%** `[100.0, 100.0]` | $\le 100.0\%$ | **100.0%** | +0.00 |
+| **B3-Rand-50** | 0.50 | **0 bytes** (0.0%) | **63.5%** `[56.0, 72.0]` | $\le 100.0\%$ | **51.5%** | +0.52 |
+| **B3-Rand-25** | 0.25 | **0 bytes** (0.0%) | **45.0%** `[40.0, 51.0]` | $\le 100.0\%$ | **41.5%** | +0.95 |
+| **B3** (Oblivious Round-Robin) | 0.00 | **0 bytes** (0.0%) | **25.0%** `[25.0, 25.0]` | $\le 25.0\%$ | **25.0%** | **+1.50** |
+
+Despite **0 bytes of secret payload**, B2 dynamic speaker selection leaks **+75.0 pp** over uniform prior (scenario-level exact McNemar `b = 10, c = 0, p = 0.001953`). B3 oblivious round-robin restores the exact `25.0%` prior, but honestly incurs a **-75.0 pp** drop in urgent turn-budget ($B=2$) task completion (`100.0% → 25.0%`, McNemar `p = 0.001953`), **+1.50 extra turns** to reach the primary specialist, and **+57.5%** mean turns-to-both latency overhead. Every randomized regime (`B3-Rand-50/25`) obeys the Lean 4 `T1.6c` bound and traces the exact privacy–latency Pareto frontier.
 
 ---
 

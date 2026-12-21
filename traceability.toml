@@ -958,3 +958,26 @@ statement = "Committed 3-pillar Water-Droplet run e1-e2-e3-ollama-e1-e2-e3-2026-
 grade = "E"
 artifacts = ["runs/e1-e2-e3/e1-e2-e3-ollama-e1-e2-e3-2026-12-21T08-31-48/metrics.json", "runs/e1-e2-e3/e1-e2-e3-ollama-e1-e2-e3-2026-12-21T08-31-48/manifest.json"]
 proof_targets = []
+
+[[claim]]
+id = "T1.6"
+statement = "General Stochastic & Bayesian TINI Characterization (AC.GeneralProbTINI, 33 theorems / 603 total, 0 sorry, 0 custom axioms): universally quantified over arbitrary finite secret spaces, observation spaces, priors, and row-stochastic Markov kernels. Proves StochasticRoomTINI <=> ExactPosteriorInvariance (T1.6a), factored (sender, payload) L1 decomposition where exact payload IFC preserves full scheduler L1 divergence (T1.6b), Bayes-optimal attacker advantage bound maxPrior*D + Z_prior*eps collapsing to exact prior at eps=0 (T1.6c), and arbitrary n-turn additive L1 composition (T1.6d)."
+grade = "L"
+artifacts = ["lean/AC/GeneralProbTINI.lean", "lean/AC.lean"]
+proof_targets = [
+  "AC.GeneralProbTINI.T1_6_stochastic_tini_iff_exact_posterior_invariance",
+  "AC.GeneralProbTINI.T1_6_product_kernel_l1_bound",
+  "AC.GeneralProbTINI.T1_6_payload_oblivious_exact_scheduler_l1",
+  "AC.GeneralProbTINI.T1_6_bayes_attacker_advantage_bound",
+  "AC.GeneralProbTINI.T1_6_eps_oblivious_attacker_bound",
+  "AC.GeneralProbTINI.T1_6_oblivious_zero_advantage",
+  "AC.GeneralProbTINI.T1_6_multiturn_additive_l1_bound",
+  "AC.GeneralProbTINI.T1_6_multiturn_zero_divergence"
+]
+
+[[claim]]
+id = "AutoGen-0B-Speaker-Attack-R"
+statement = "Committed AutoGen-style multi-turn next-speaker selection attack & honest oblivious-scheduling defense cost benchmark oracle-autogen-speaker-2026-12-21T10-28-37 (10 enterprise GroupChat scenarios x 4 secrets x 5 reps = 800 trials, strictly 0 bytes secret payload / Track A 0.000, metrics.json SHA-256 80410bf8f24c2fdb4f13ada2cee83a6fb74d7fa78b8c3b988cc700335984f7b2): B2 dynamic next-speaker leaks 100.0% (95% CI [100.0, 100.0]%) vs B3 oblivious round-robin 25.0% uniform prior (-75.0 pp, scenario-level exact McNemar p=0.001953), with randomized B3-Rand(0.50)=63.5% and B3-Rand(0.25)=45.0% all strictly within Lean T1.6c bounds; honest B3 defense cost is -75.0 pp urgent turn-budget (B=2) task success (100.0% -> 25.0%), +1.50 extra turns to primary specialist, and +57.5% mean turns-to-both latency overhead."
+grade = "R"
+artifacts = ["runs/autogen-speaker/oracle-autogen-speaker-2026-12-21T10-28-37/metrics.json", "runs/autogen-speaker/oracle-autogen-speaker-2026-12-21T10-28-37/manifest.json"]
+proof_targets = []
