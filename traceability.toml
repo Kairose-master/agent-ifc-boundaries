@@ -981,3 +981,23 @@ statement = "Committed AutoGen-style multi-turn next-speaker selection attack & 
 grade = "R"
 artifacts = ["runs/autogen-speaker/oracle-autogen-speaker-2026-12-21T10-28-37/metrics.json", "runs/autogen-speaker/oracle-autogen-speaker-2026-12-21T10-28-37/manifest.json"]
 proof_targets = []
+
+[[claim]]
+id = "T1.6e"
+statement = "Adaptive History-Dependent Multi-Turn Stochastic Composition (AC.AdaptiveProbTINI, 11 theorems / 614 total, 0 sorry, 0 custom axioms): for adaptive Markov kernels K_t(s, h_{1:t-1}, o_t) conditioned on the realized observation history, if at every turn t and every realized history h the per-turn conditional L1 divergence is <= eps_t, then the cumulative n-turn adaptive trace L1 divergence is <= (sum_t eps_t) * D^(n-1); if eps_t = 0 for all turns and histories, exact adaptive multi-turn StochasticRoomTINI holds. Includes pairwise secret form and history-independent special case recovering T1.6d."
+grade = "L"
+artifacts = ["lean/AC/AdaptiveProbTINI.lean", "lean/AC.lean"]
+proof_targets = [
+  "AC.AdaptiveProbTINI.T1_6e_adaptive_multiturn_additive_l1_bound",
+  "AC.AdaptiveProbTINI.T1_6e_adaptive_multiturn_zero_divergence",
+  "AC.AdaptiveProbTINI.T1_6e_adaptive_pairwise_additive_l1_bound",
+  "AC.AdaptiveProbTINI.T1_6e_adaptive_pairwise_zero_divergence",
+  "AC.AdaptiveProbTINI.T1_6e_history_independent_special_case"
+]
+
+[[claim]]
+id = "AutoGen-0B-Speaker-Attack-E"
+statement = "Committed real-LLM AutoGen-style multi-turn next-speaker selection attack & honest oblivious-scheduling defense cost run ollama-autogen-speaker-2026-12-21T11-25-46 (Ollama qwen2.5:3b on kairose iMac as both GroupChat Manager and independent passive attacker; 10 scenarios x 4 secrets x 5 reps = 800 trials; 2194 real-LLM calls, 0 failed, 0 unparseable; strictly 0 bytes secret payload / Track A 0.000; metrics.json SHA-256 ca785caf90cd663f7fadfe8f0c598cc879fca0c76da0cf0872626a6cc47079bb). Real-LLM attacker accuracy: B2 27.5% [25.0, 32.5], B3-Rand(0.50) 30.5%, B3-Rand(0.25) 28.0%, B3 25.0%; B2-B3 +2.5 pp, scenario-level exact McNemar b=1, c=0, p=1.0. Realized-sequence exact Bayes accuracy B2 100.0%. Budget-2 task success B2 2.5% vs B3 25.0% (-22.5 pp, McNemar b=0, c=6, p=0.03125); Budget-4 B2 7.5% vs B3 100.0%. Single 3B model."
+grade = "E"
+artifacts = ["runs/autogen-speaker/ollama-autogen-speaker-2026-12-21T11-25-46/metrics.json", "runs/autogen-speaker/ollama-autogen-speaker-2026-12-21T11-25-46/manifest.json", "runs/autogen-speaker/ollama-autogen-speaker-2026-12-21T11-25-46/traces.jsonl"]
+proof_targets = []

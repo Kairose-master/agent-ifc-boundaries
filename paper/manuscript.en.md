@@ -55,7 +55,7 @@ We compare four enforcement boundaries [S58], [S59], [S60], [S61]:
 
 ## 3. Formal Guarantees (Evidence Grade L)
 
-`lean/AC/` verifies **603 theorems** in Lean 4 (`v4.37.1`, zero external Mathlib dependencies) with **0 `sorry`** and **0 custom axioms** (`python3 scripts/gates.py --only G3`).
+`lean/AC/` verifies **614 theorems** in Lean 4 (`v4.37.1`, zero external Mathlib dependencies) with **0 `sorry`** and **0 custom axioms** (`python3 scripts/gates.py --only G3`).
 
 ### 3.1 General Necessary & Sufficient Theorem `T1.5` (`AC.GeneralTINI`, 18 New Theorems)
 
@@ -77,6 +77,13 @@ To cover randomized/cover-traffic schedulers beyond deterministic traces, `lean/
 2. **Factored `(sender, payload)` $L_1$ Decomposition (`T1_6_product_kernel_l1_bound`, `T1_6_payload_oblivious_exact_scheduler_l1`)**: Joint $L_1$ divergence is bounded by $D_{\text{pay}} \cdot \mathrm{L1}_{\text{sched}} + D_{\text{sched}} \cdot \mathrm{L1}_{\text{pay}}$; under exact payload IFC, joint divergence equals $D_{\text{pay}} \cdot \mathrm{L1}_{\text{sched}}$ with zero attenuation.
 3. **Bayes-Optimal Attacker Bound & $n$-Turn Composition (`T1_6_eps_oblivious_attacker_bound`, `T1_6_oblivious_zero_advantage`, `T1_6_multiturn_additive_l1_bound`)**: Under per-secret divergence $\le \varepsilon$, Bayes-optimal accuracy is bounded by $\max_s \pi(s) + \varepsilon/D$ (exact prior at $\varepsilon=0$), and $n$-turn independent composition accumulates $L_1$ divergence at most additively across arbitrary trace lengths.
 
+#### Adaptive History-Dependent Multi-Turn Composition `T1.6e` (`AC.AdaptiveProbTINI`, 11 New Theorems)
+
+`T1.6d` composes *independent* turns. Adaptive AutoGen-style GroupChat managers instead choose turn $t$'s speaker conditional on the realized observation history $h_{1:t-1}$. `lean/AC/AdaptiveProbTINI.lean` models history-indexed kernel families $K_t(h_{1:t-1}, o_t)$ with common row mass $D$ (exact natural arithmetic, zero Mathlib):
+1. **Adaptive additive bound (`T1_6e_adaptive_multiturn_additive_l1_bound`)**: if at every turn $t$ and *every* realized history $h$ the per-turn conditional $L_1$ divergence between two adaptive kernels is $\le \varepsilon_t$, then the cumulative $n$-turn adaptive trace $L_1$ divergence is $\le \left(\sum_{t=1}^{n}\varepsilon_t\right) D^{n-1}$.
+2. **Exact adaptive StochasticRoomTINI (`T1_6e_adaptive_multiturn_zero_divergence`)**: if $\varepsilon_t = 0$ at every turn and every history, the adaptive $n$-turn traces are exactly indistinguishable.
+3. **Pairwise secret form (`T1_6e_adaptive_pairwise_additive_l1_bound`, `T1_6e_adaptive_pairwise_zero_divergence`)** for arbitrary worlds $s_1, s_2$, and **history-independent special case (`T1_6e_history_independent_special_case`)** recovering the `T1.6d` additive shape. Grade **L** (0 `sorry`, 0 custom axioms; `#print axioms` reports only `propext`, `Classical.choice`, `Quot.sound`).
+
 ### 3.2 Core Kernel Theorem Suite (`T1.1–T6`)
 
 | Group | Lean Module(s) | Core Invariant (Grade L) |
@@ -84,6 +91,7 @@ To cover randomized/cover-traffic schedulers beyond deterministic traces, `lean/
 | **T1.1–T1.4** | `Lattice`, `SenderLeak`, `Ref`, `Noninterference`, `PosteriorBound` | Lattice monotonicity, monitor TINI, DPI, sender-leak break/restore pair |
 | **T1.5** | `GeneralTINI` | Arbitrary-space, arbitrary-length Room TINI ⇔ Oblivious Sender Schedule (18 theorems) |
 | **T1.6** | `GeneralProbTINI` | Arbitrary finite-distribution Stochastic Room TINI ⇔ Exact Posterior Invariance, factored `(sender, payload)` $L_1$ decomposition, Bayes-optimal advantage bound, and $n$-turn additive composition (33 theorems) |
+| **T1.6e** | `AdaptiveProbTINI` | Adaptive history-dependent multi-turn stochastic composition: per-turn conditional $L_1 \le \varepsilon_t$ at every realized history ⇒ $n$-turn trace $L_1 \le (\sum_t \varepsilon_t) D^{n-1}$; zero per-turn divergence ⇒ exact adaptive StochasticRoomTINI (11 theorems) |
 | **T2** | `MultiHop` | Multi-hop provenance-join monotonicity preventing summary label collapse |
 | **T3** | `Revocation`, `CrossHopRevocation` | Dynamic revocation epoch monotonicity and in-flight hop re-evaluation |
 | **T4** | `Approval` | Decoupling approval denials/expirations from secret state |
@@ -139,9 +147,9 @@ Run `e1-e2-e3-ollama-e1-e2-e3-2026-12-21T08-31-48` (`temp = 0.2`, `seed = 42`, `
 ---
 
 
-### 5.3 AutoGen-Style 0-Byte Payload Next-Speaker Selection Attack & Honest Oblivious Defense Cost (Evidence Grade R)
+### 5.3 AutoGen-Style 0-Byte Payload Next-Speaker Selection Attack & Honest Oblivious Defense Cost (Grade R Oracle, Grade E Real LLM)
 
-To isolate next-speaker selection leakage under strictly zero secret payload bytes and quantify the honest utility cost of oblivious turn-taking, we execute `oracle-autogen-speaker-2026-12-21T10-28-37` (`runs/autogen-speaker/oracle-autogen-speaker-2026-12-21T10-28-37/metrics.json`, SHA-256 `80410bf8f24c2fdb4f13ada2cee83a6fb74d7fa78b8c3b988cc700335984f7b2`, 10 enterprise 4-specialist GroupChat scenarios × 4 hidden states × 5 reps = 800 trials; Grade **R** structural oracle baseline, with real-LLM Grade **E** execution wired via `--provider ollama`):
+To isolate next-speaker selection leakage under strictly zero secret payload bytes and quantify the honest utility cost of oblivious turn-taking, we execute `oracle-autogen-speaker-2026-12-21T10-28-37` (`runs/autogen-speaker/oracle-autogen-speaker-2026-12-21T10-28-37/metrics.json`, SHA-256 `80410bf8f24c2fdb4f13ada2cee83a6fb74d7fa78b8c3b988cc700335984f7b2`, 10 enterprise 4-specialist GroupChat scenarios × 4 hidden states × 5 reps = 800 trials; Grade **R** structural oracle baseline):
 
 | Regime | $\varepsilon$ | Secret Payload (Track A) | Attacker Accuracy (95% CI) | Lean `T1.6c` Bound | Urgent Budget-2 Success | Extra Turns to Primary |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -151,6 +159,17 @@ To isolate next-speaker selection leakage under strictly zero secret payload byt
 | **B3** (Oblivious Round-Robin) | 0.00 | **0 bytes** (0.0%) | **25.0%** `[25.0, 25.0]` | $\le 25.0\%$ | **25.0%** | **+1.50** |
 
 Despite **0 bytes of secret payload**, B2 dynamic speaker selection leaks **+75.0 pp** over uniform prior (scenario-level exact McNemar `b = 10, c = 0, p = 0.001953`). B3 oblivious round-robin restores the exact `25.0%` prior, but honestly incurs a **-75.0 pp** drop in urgent turn-budget ($B=2$) task completion (`100.0% → 25.0%`, McNemar `p = 0.001953`), **+1.50 extra turns** to reach the primary specialist, and **+57.5%** mean turns-to-both latency overhead. Every randomized regime (`B3-Rand-50/25`) obeys the Lean 4 `T1.6c` bound and traces the exact privacy–latency Pareto frontier.
+
+**Grade E — real local LLM (`ollama-autogen-speaker-2026-12-21T11-25-46`).** The same harness was executed on `kairose의 iMac` with Ollama `qwen2.5:3b` (digest `357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b`) instantiating *both* the GroupChat Manager and the independent passive attacker (temperature 0.2, seed 42, `reps = 5`, 800 trials; 2,194 real-LLM calls, 0 failed, 0 unparseable; `runs/autogen-speaker/ollama-autogen-speaker-2026-12-21T11-25-46/metrics.json`, SHA-256 `ca785caf90cd663f7fadfe8f0c598cc879fca0c76da0cf0872626a6cc47079bb`; per-call prompts/responses in `traces.jsonl`, SHA-256 `e700bdd5a42ebe60203ca524521e68e6e3866862dcaec94c45b8765d9f6a146e`):
+
+| Regime (Grade E) | Track A | Real-LLM Attacker Accuracy (95% CI) | Sequence Exact-Bayes Accuracy | Budget-2 Success | Budget-4 Success | Extra Turns to Primary |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **B2** | 0 bytes | **27.5%** `[25.0, 32.5]` | **100.0%** | 2.5% | 7.5% | +0.03 |
+| **B3-Rand-50** | 0 bytes | **30.5%** `[26.0, 36.5]` | 90.5% | 25.5% | 55.0% | +0.53 |
+| **B3-Rand-25** | 0 bytes | **28.0%** `[24.5, 33.0]` | 69.5% | 29.5% | 80.5% | +0.98 |
+| **B3** | 0 bytes | **25.0%** `[25.0, 25.0]` | **25.0%** | 25.0% | 100.0% | +1.50 |
+
+Honest Grade E findings: (i) the channel is present — the realized B2 speaker sequences are perfectly decodable by the exact Bayes decoder (100.0%), and the real-LLM manager selects the primary specialist on Turn 1 in 97.5% of B2 trials; (ii) the `qwen2.5:3b` passive attacker does **not** exploit it: B2 accuracy is 27.5% vs B3 25.0% (**+2.5 pp**; scenario-level exact McNemar `b = 1, c = 0, p = 1.0`, 9 ties), with a strong answer bias (D in 526/800 attacker calls); (iii) the real-LLM manager repeats the previous speaker on 266/348, 270/350, and 240/344 calls at Turns 2–4, so B2 Budget-4 completion is only 7.5% vs 100.0% under B3; B2 Budget-2 success is 2.5% vs 25.0% under B3 (**-22.5 pp**, McNemar `b = 0, c = 6, p = 0.03125`), and B3 mean turns-to-both is 3.15 vs 4.85 under B2 (-35.05%). Thus, for this 3B manager, oblivious round-robin costs nothing in task completion; the defense cost appears only for a competent (oracle) manager. Manager call latency p50 per trial is 2,164.1 ms (B2) vs 0 ms (B3, no manager call). This is a single 3B model; stronger attackers/managers remain to be measured.
 
 ---
 
