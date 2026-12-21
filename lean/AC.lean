@@ -19,3 +19,4 @@ import AC.ChainedHandoffLightClient
 import AC.WeakSubjectivity
 import AC.AdaptiveHorizon
 import AC.CheckpointAdvance
+import AC.MultiShardCompaction

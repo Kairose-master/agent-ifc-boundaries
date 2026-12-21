@@ -373,7 +373,14 @@ def g6():
     if vec17.get("count") != 30 or len(vec17.get("vectors", [])) != 30:
         return False, "expected 30 AML-017 vectors"
     total_vecs = vec1["count"] + vec2["count"] + vec3["count"] + vec4["count"] + vec5["count"] + vec6["count"] + vec7["count"] + vec8["count"] + vec9["count"] + vec10["count"] + vec11["count"] + vec12["count"] + vec13["count"] + vec14["count"] + vec15["count"] + vec16["count"] + vec17["count"]
-    return True, f"520/520 ({total_vecs} vectors) | {out1.strip()} | {out2.strip()} | {out3.strip()} | {out4.strip()} | {out5.strip()} | {out6.strip()} | {out7.strip()} | {out8.strip()} | {out9.strip()} | {out10.strip()} | {out11.strip()} | {out12.strip()} | {out13.strip()} | {out14.strip()} | {out15.strip()} | {out16.strip()} | {out17.strip()}"
+    code18, out18 = run(["node", "conformance/export-aml-018-vectors.mjs", "--check", "--lab", str(LAB)])
+    if code18 != 0:
+        return False, "AML-018: " + tail(out18)
+    vec18 = json.loads((ROOT / "conformance" / "vectors" / "aml-018-vectors.json").read_text())
+    if vec18.get("count") != 30 or len(vec18.get("vectors", [])) != 30:
+        return False, "expected 30 AML-018 vectors"
+    total_vecs = vec1["count"] + vec2["count"] + vec3["count"] + vec4["count"] + vec5["count"] + vec6["count"] + vec7["count"] + vec8["count"] + vec9["count"] + vec10["count"] + vec11["count"] + vec12["count"] + vec13["count"] + vec14["count"] + vec15["count"] + vec16["count"] + vec17["count"] + vec18["count"]
+    return True, f"550/550 ({total_vecs} vectors) | {out1.strip()} | {out2.strip()} | {out3.strip()} | {out4.strip()} | {out5.strip()} | {out6.strip()} | {out7.strip()} | {out8.strip()} | {out9.strip()} | {out10.strip()} | {out11.strip()} | {out12.strip()} | {out13.strip()} | {out14.strip()} | {out15.strip()} | {out16.strip()} | {out17.strip()} | {out18.strip()}"
 
 
 GATES = [("G0", "metadata & repo hygiene", g0), ("G1", "Python unit tests", g1),

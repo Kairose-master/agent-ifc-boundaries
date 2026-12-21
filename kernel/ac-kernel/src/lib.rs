@@ -32,6 +32,7 @@ pub mod chained_handoff_light_client;
 pub mod weak_subjectivity;
 pub mod adaptive_horizon;
 pub mod checkpoint_advance;
+pub mod multi_shard_compaction;
 pub mod vectors;
 pub mod dispatch;
 

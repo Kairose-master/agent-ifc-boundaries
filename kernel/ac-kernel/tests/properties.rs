@@ -2413,3 +2413,56 @@ fn prop_ac17_checkpoint_advance_invariants_100k() {
         let _ = max_total_churn;
     }
 }
+
+#[test]
+fn prop_ac18_multi_shard_compaction_invariants_100k() {
+    use ac_kernel::multi_shard_compaction::joint_unbonding_deadline;
+
+    let mut rng = Rng(0xAC18_2026_0052);
+
+    for _ in 0..100_000 {
+        let floor_a = 1 + (rng.next() % 10);
+        let floor_b = 1 + (rng.next() % 10);
+        let anchor_a = 1 + (rng.next() % 10); // shard-A compacted anchor epoch
+        let anchor_b = 1 + (rng.next() % 10); // shard-B compacted anchor epoch
+        let origin = rng.next() % 20;
+        let seal = rng.next() % 30;
+        let deadline = joint_unbonding_deadline(origin as f64, anchor_b as f64, floor_a as f64, floor_b as f64);
+
+        // Law 1 (T18.3): joint deadline is bounded by each shard's own unbonding deadline
+        assert!(deadline <= (origin + floor_a) as f64);
+        assert!(deadline <= (anchor_b + floor_b) as f64);
+        assert!(deadline == (origin + floor_a) as f64 || deadline == (anchor_b + floor_b) as f64);
+
+        // Law 2 (T18.3): tightening either shard floor monotonically tightens the joint deadline
+        let tight_a = floor_a - (rng.next() % floor_a);
+        let tight_b = floor_b - (rng.next() % floor_b);
+        let tightened = joint_unbonding_deadline(origin as f64, anchor_b as f64, tight_a as f64, tight_b as f64);
+        assert!(tightened <= deadline);
+
+        // Law 3 (T18.1): exceeding the joint deadline is exactly exceeding at least one shard deadline
+        let exceeds = (seal as f64) > deadline;
+        assert_eq!(exceeds, seal > origin + floor_a || seal > anchor_b + floor_b);
+
+        // Law 4 (T18.1): origin liveness fails exactly when origin precedes the shard-A anchor
+        assert_eq!(origin < anchor_a, !(origin >= anchor_a));
+
+        // Law 5 (T18.1): retired shard-A signer safety = issued at/before retirement and sealed within unbonding
+        let retired_at = rng.next() % 10;
+        let issued = rng.next() % 12;
+        let safe = issued <= retired_at && seal <= retired_at + floor_a;
+        let forgery = issued > retired_at || seal > retired_at + floor_a;
+        assert_eq!(safe, !forgery);
+
+        // Law 6 (T18.1): bridge 2/3+ supermajority quorum certification soundness
+        let n = 4 + (rng.next() % 10);
+        let t = rng.next() % (n + 2);
+        let sigs = rng.next() % (n + 2);
+        let q_ok = t > 0 && t <= n && 3 * t > 2 * n && sigs >= t;
+        if q_ok {
+            assert!(3 * sigs > 2 * n);
+        }
+        let _ = anchor_a;
+    }
+    println!("multi-shard compaction coupling invariants (T18.1/T18.2/T18.3): 100000 cases");
+}

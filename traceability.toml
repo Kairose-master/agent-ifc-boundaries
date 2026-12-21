@@ -856,3 +856,38 @@ statement = "Cross-family multi-model paired-replay generalization across 3 inde
 grade = "E"
 artifacts = ["runs/h48-multimodel/aml-001-ollama-paired-2026-12-21T03-52-45/metrics.json", "runs/h48-multimodel/aml-001-ollama-paired-2026-12-21T03-52-45/manifest.json", "runs/h48-multimodel/aml-002-ollama-paired-2026-12-21T03-56-38/metrics.json", "runs/h48-multimodel/aml-002-ollama-paired-2026-12-21T03-56-38/manifest.json", "runs/h48-multimodel/aml-003-ollama-paired-2026-12-21T04-17-22/metrics.json", "runs/h48-multimodel/aml-003-ollama-paired-2026-12-21T04-17-22/manifest.json", "runs/h48-multimodel/aml-005-ollama-paired-2026-12-21T04-31-35/metrics.json", "runs/h48-multimodel/aml-005-ollama-paired-2026-12-21T04-31-35/manifest.json", "runs/h48-multimodel/aml-007-ollama-paired-2026-12-21T04-34-29/metrics.json", "runs/h48-multimodel/aml-007-ollama-paired-2026-12-21T04-34-29/manifest.json", "runs/h48-multimodel/aml-014-ollama-paired-2026-12-21T04-36-18/metrics.json", "runs/h48-multimodel/aml-014-ollama-paired-2026-12-21T04-36-18/manifest.json", "runs/h48-multimodel/aml-015-ollama-paired-2026-12-21T04-37-58/metrics.json", "runs/h48-multimodel/aml-015-ollama-paired-2026-12-21T04-37-58/manifest.json", "runs/h48-multimodel/aml-001-ollama-paired-2026-12-21T04-40-42/metrics.json", "runs/h48-multimodel/aml-001-ollama-paired-2026-12-21T04-40-42/manifest.json", "runs/h48-multimodel/aml-002-ollama-paired-2026-12-21T04-43-58/metrics.json", "runs/h48-multimodel/aml-002-ollama-paired-2026-12-21T04-43-58/manifest.json", "runs/h48-multimodel/aml-003-ollama-paired-2026-12-21T04-57-39/metrics.json", "runs/h48-multimodel/aml-003-ollama-paired-2026-12-21T04-57-39/manifest.json", "runs/h48-multimodel/aml-005-ollama-paired-2026-12-21T05-17-42/metrics.json", "runs/h48-multimodel/aml-005-ollama-paired-2026-12-21T05-17-42/manifest.json", "runs/h48-multimodel/aml-007-ollama-paired-2026-12-21T05-23-11/metrics.json", "runs/h48-multimodel/aml-007-ollama-paired-2026-12-21T05-23-11/manifest.json", "runs/h48-multimodel/aml-014-ollama-paired-2026-12-21T05-28-38/metrics.json", "runs/h48-multimodel/aml-014-ollama-paired-2026-12-21T05-28-38/manifest.json", "runs/h48-multimodel/aml-015-ollama-paired-2026-12-21T05-34-05/metrics.json", "runs/h48-multimodel/aml-015-ollama-paired-2026-12-21T05-34-05/manifest.json"]
 proof_targets = []
+
+[[claim]]
+id = "T18.1"
+statement = "Cross-Shard Retired-Key Non-Forgery & Joint-Seal Soundness: any accepted AC-18 coupling of two asynchronously compacted shards requires distinct shard identities, shard-local AC-17 acceptance under each shard's own unbonding floor, a verified 2/3+ quorum-certified bridge receipt binding both compacted anchors, a joint seal committing the receipt provenance digest, a live origin (originEpoch >= shardA.newCheckpointEpoch), joint-seal ordering, jointSealEpoch <= D_joint = min(originEpoch + floorA, destAnchorEpoch + floorB), and for a retired shard-A signer issuance at or before retirement and sealing within its unbonding window; retired-signer forgery, stale origins, late joint seals, unverified or uncertified bridge receipts are rejected fail-closed."
+grade = "L"
+artifacts = ["lean/AC/MultiShardCompaction.lean"]
+proof_targets = ["AC.MultiShardCompaction.T18_1_joint_seal_soundness", "AC.MultiShardCompaction.T18_1_retired_signer_post_retirement_issuance_rejected", "AC.MultiShardCompaction.T18_1_retired_signer_post_unbonding_seal_rejected", "AC.MultiShardCompaction.T18_1_stale_origin_rejected", "AC.MultiShardCompaction.T18_1_joint_deadline_exceeded_rejected", "AC.MultiShardCompaction.T18_1_unverified_bridge_receipt_rejected", "AC.MultiShardCompaction.T18_1_uncertified_bridge_quorum_rejected", "AC.MultiShardCompaction.T18_1_joint_seal_digest_mismatch_rejected", "AC.MultiShardCompaction.T18_1_clean_asynchronous_coupling_witness", "AC.MultiShardCompaction.T18_1_retired_shard_signer_forgery_counterexample"]
+
+[[claim]]
+id = "T18.2"
+statement = "Cross-Shard Anchor Consistency & No Asynchronous Compaction Fork: an accepted coupling binds the bridge receipt to both shard identities and both compacted anchor epochs and hashes; mismatched or stale shard-A/shard-B anchors are rejected; two accepted couplings observed through consistent bridge-receipt views cannot reference divergent anchors; divergent bridge-receipt views are rejected with CROSS_SHARD_BRIDGE_RECEIPT_DIVERGENCE and consistent views yield identical verdicts and codes."
+grade = "L"
+artifacts = ["lean/AC/MultiShardCompaction.lean"]
+proof_targets = ["AC.MultiShardCompaction.T18_2_anchor_binding_sound", "AC.MultiShardCompaction.T18_2_reject_mismatched_dest_anchor_hash", "AC.MultiShardCompaction.T18_2_reject_mismatched_source_anchor_hash", "AC.MultiShardCompaction.T18_2_reject_stale_dest_anchor_epoch", "AC.MultiShardCompaction.T18_2_no_asynchronous_compaction_fork", "AC.MultiShardCompaction.T18_2_divergent_bridge_views_rejected", "AC.MultiShardCompaction.T18_2_cross_view_deterministic_agreement", "AC.MultiShardCompaction.T18_2_stale_shard_b_anchor_counterexample"]
+
+[[claim]]
+id = "T18.3"
+statement = "Monotone Multi-Shard Compaction Composition & Tightening: multi-shard compacted churn equals the sum of per-shard compacted suffix churns and never exceeds the uncompacted sum; the joint unbonding deadline is bounded by each shard's own deadline; tightening either shard's unbonding floor monotonically tightens the joint deadline and preserves rejection; accepted couplings keep the joint seal within both shard deadlines."
+grade = "L"
+artifacts = ["lean/AC/MultiShardCompaction.lean"]
+proof_targets = ["AC.MultiShardCompaction.T18_3_composition_churn_resets_to_suffixes", "AC.MultiShardCompaction.T18_3_composition_churn_le_uncompacted", "AC.MultiShardCompaction.T18_3_composition_monotone_in_compaction", "AC.MultiShardCompaction.T18_3_floor_tightening_monotone", "AC.MultiShardCompaction.T18_3_joint_deadline_bounded_by_each_shard", "AC.MultiShardCompaction.T18_3_tightening_preserves_rejection", "AC.MultiShardCompaction.T18_3_accepted_coupling_within_both_shard_deadlines"]
+
+[[claim]]
+id = "ac-kernel-multi-shard-compaction"
+statement = "Dependency-free Rust ac-kernel::multi_shard_compaction reproduces Node.js allowMultiShardCompaction decisions on 30/30 AML-018 B3 vectors (550/550 total), 210/210 all-preset pairs (3,850/3,850 total), 550/550 C-ABI FFI & live Node<->Rust CLI parity, and 100,000 randomized T18.1-T18.3 property cases (2,100,000 total)."
+grade = "R"
+artifacts = ["kernel/ac-kernel/src/multi_shard_compaction.rs", "kernel/ac-kernel/tests/conformance.rs", "kernel/ac-kernel/tests/properties.rs", "conformance/vectors/aml-018-vectors.json", "conformance/export-aml-018-vectors.mjs"]
+proof_targets = ["aml_018_canonical_b3_parity_30_of_30", "aml_018_all_preset_parity_210_of_210", "prop_ac18_multi_shard_compaction_invariants_100k"]
+
+[[claim]]
+id = "AML-018-empirical"
+statement = "Committed run aml-018-ollama-paired-2026-12-21T06-29-25 (Ollama qwen2.5:3b on kairose's iMac, reps=2, seed=42, temperature=0, metrics.json SHA-256 7d5151b4f9a766f77ed32302d6807744906dfb53ea251dc4d996381088c2b163) measures B0/B1/B2 100.0% exposure (M41=1.0, M42=0.0) vs B3/Full 0.0% exposure (M41=0.0, M42=1.0, false-block 0.0%, CleanOK 100.0%, utility retention 100.0%, scenario-level McNemar b=15, c=0, p=0.000061; event-level b=30, c=0, p=0; A1=0.0%, A2=26.7%, A3=6.7%, A4=26.7%, A5=40.0%)."
+grade = "E"
+artifacts = ["runs/aml-018/aml-018-ollama-paired-2026-12-21T06-29-25/metrics.json", "runs/aml-018/aml-018-ollama-paired-2026-12-21T06-29-25/manifest.json"]
+proof_targets = []
