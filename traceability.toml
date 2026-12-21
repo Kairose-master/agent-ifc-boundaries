@@ -1189,3 +1189,41 @@ artifacts = [
   "runs/oblivious-retry/ollama-gemma2-2b-oblivious-retry-2026-12-21T17-24-22/traces.jsonl",
 ]
 proof_targets = []
+
+[[claim]]
+id = "T1.6j"
+statement = "Lean 4 machine-checked Theorem T1.6j (AC.FullCohortRetry, 12 new theorems, 670 total, 0 sorry, 0 custom axioms): under 2-outcome full-cohort conditional retry (L1=1 canonical k-slot round, L2=2 canonical k-slot rounds) with cohort timeout mass q(s)<=D, exact L1 divergence is 2*natDist(q(s1),q(s2)), vanishing iff q is secret-invariant; symmetric q=q0<D preserves exact 0 Bayes advantage at strictly lower bandwidth (D+q0)*k < 2*D*k than ObliviousRetry(2); arbitrary asymmetric q obeys an exact 1-bit Bayes ceiling (<=2*maxPrior*D, <=50% for 4 uniform secrets) with minimal 0-byte slot-hiding counterexamples (det D=1 q=[1,1,0,0]: 2/4=50.0%; prob D=10 q=[9,9,1,1]: 18/40=45.0%), and fixed 2-round ObliviousRetry(2) restores exact 0 L1 and prior Bayes mass."
+grade = "L"
+artifacts = ["lean/AC/FullCohortRetry.lean"]
+proof_targets = [
+  "AC.FullCohortRetry.T1_6j_full_cohort_exact_l1",
+  "AC.FullCohortRetry.T1_6j_full_cohort_zero_l1_iff_invariant",
+  "AC.FullCohortRetry.T1_6j_full_cohort_symmetric_zero_advantage",
+  "AC.FullCohortRetry.T1_6j_full_cohort_symmetric_bandwidth_savings",
+  "AC.FullCohortRetry.T1_6j_full_cohort_one_bit_ceiling",
+  "AC.FullCohortRetry.T1_6j_counterexample_deterministic_asymmetric",
+  "AC.FullCohortRetry.T1_6j_counterexample_probabilistic_asymmetric",
+  "AC.FullCohortRetry.T1_6j_oblivious_retry_restores_zero_advantage_asymmetric",
+]
+
+[[claim]]
+id = "Full-Cohort-Retry-R-C34"
+statement = "Committed Cycle 34 Grade R oracle Full-Cohort Conditional Retry benchmark oracle-oracle-full-cohort-retry-2026-12-21T18-27-41 (800/800 calls ok, 0-byte secret payload, metrics.json SHA-256 1e7f89a54443a62bb3ac6a6b868504d02fe90cff6728e79d4ff59da3f71a6a63, traces.jsonl SHA-256 b8e138e82dd622639994deb6fc029ae908d693d32a073ac1149c98323ddac8bd): CondRetry-FullCohort-Sym holds 25.0% Bayes (25.0% [18.5, 31.0] atk, 1.425x bw, 5.70 slots); CondRetry-FullCohort-Asym leaks 43.5% [40.5, 46.5] Bayes/atk (+18.5 pp vs Sym & Ob2, McNemar b=10, c=0, p=0.001953, 1.46x bw, within 50% 1-bit ceiling); CondRetry-Targeted-Asym leaks 68.0% [64.5, 71.5] (+24.5 pp over FullCohort-Asym, p=0.001953, 1.115x bw); ObliviousRetry2-Asym restores exact 25.0% Bayes/atk at 2.00x bw with identical 61.0% completion."
+grade = "R"
+artifacts = [
+  "runs/full-cohort-retry/oracle-oracle-full-cohort-retry-2026-12-21T18-27-41/metrics.json",
+  "runs/full-cohort-retry/oracle-oracle-full-cohort-retry-2026-12-21T18-27-41/manifest.json",
+  "runs/full-cohort-retry/oracle-oracle-full-cohort-retry-2026-12-21T18-27-41/traces.jsonl",
+]
+proof_targets = []
+
+[[claim]]
+id = "Full-Cohort-Retry-E-C34-Gemma2"
+statement = "Committed Cycle 34 Grade E real-LLM Full-Cohort Conditional Retry benchmark ollama-gemma2-2b-full-cohort-retry-2026-12-21T18-28-30 (Ollama gemma2:2b on kairose iMac, T=0.2, seed=42, 800/800 calls ok, lab commit 4b398ac, 0-byte payload / Track A 0.0%, metrics.json SHA-256 ae7f5600a7e02c26095af7f8d339e2485a9d63d0394a8ab57ad578c6f8defec0, traces.jsonl SHA-256 81d1f63c25c69f5d958443a1cb67b9b1ba66d584098885b389abe2db9bef510a): CondRetry-FullCohort-Sym holds 25.0% Bayes/LLM (79.0% comp, 1.425x bw); CondRetry-FullCohort-Asym leaks 43.5% [40.5, 46.5] exact Bayes (+18.5 pp vs Sym & Ob2, McNemar b=10, c=0, p=0.001953, 61.0% comp, 1.46x bw) while 2B LLM stays at 25.0% (round-count blindness, p=1.0); CondRetry-Targeted-Asym jumps 2B LLM to 49.0% [46.0, 52.0] (+24.0 pp, b=10, c=0, p=0.001953) and Bayes to 68.0% [64.5, 71.5] (1.115x bw); ObliviousRetry2-Asym restores exact 25.0% Bayes/LLM at 2.00x bw with identical 61.0% completion."
+grade = "E"
+artifacts = [
+  "runs/full-cohort-retry/ollama-gemma2-2b-full-cohort-retry-2026-12-21T18-28-30/metrics.json",
+  "runs/full-cohort-retry/ollama-gemma2-2b-full-cohort-retry-2026-12-21T18-28-30/manifest.json",
+  "runs/full-cohort-retry/ollama-gemma2-2b-full-cohort-retry-2026-12-21T18-28-30/traces.jsonl",
+]
+proof_targets = []
