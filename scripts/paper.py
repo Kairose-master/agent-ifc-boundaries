@@ -111,7 +111,7 @@ LABELS = [
     "ARCHITECTURE", "OBSERVATION MODEL", "DECODABILITY", "PLANNING", "PROTOCOL",
     "CONCURRENCY", "ANALYSIS", "JOINT EVALUATION", "COUNTING ARGUMENT", "RATTLE",
     "PARTITION SAFETY", "OFFLINE ALLOCATION", "PLACEMENT CENSUS",
-    "PROTOCOL MODEL", "COUNTEREXAMPLES", "PROCESS FAILURES", "TIMING SIDE-CHANNEL", "HANDOFF TOPOLOGY", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "CROSS-HOP REVOCATION", "FEDERATED EPOCH", "GOSSIP ECLIPSE", "CLOCK-SKEW LEASE", "BYZANTINE QUORUM CLOCK", "EQUIVOCATION QUORUM CLOCK", "RECONFIGURABLE QUORUM CLOCK", "CHAINED HANDOFF LIGHT CLIENT", "WEAK-SUBJECTIVITY CHECKPOINT", "ADAPTIVE CHECKPOINT HORIZON", "CHECKPOINT ADVANCE", "CROSS-MODEL GENERALIZATION", "CROSS-MODEL GENERALIZATION", "DISCUSSION",
+    "PROTOCOL MODEL", "COUNTEREXAMPLES", "PROCESS FAILURES", "TIMING SIDE-CHANNEL", "HANDOFF TOPOLOGY", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "CROSS-HOP REVOCATION", "FEDERATED EPOCH", "GOSSIP ECLIPSE", "CLOCK-SKEW LEASE", "BYZANTINE QUORUM CLOCK", "EQUIVOCATION QUORUM CLOCK", "RECONFIGURABLE QUORUM CLOCK", "CHAINED HANDOFF LIGHT CLIENT", "WEAK-SUBJECTIVITY CHECKPOINT", "ADAPTIVE CHECKPOINT HORIZON", "CHECKPOINT ADVANCE", "MULTI-SHARD COMPACTION", "CROSS-MODEL GENERALIZATION", "CROSS-MODEL GENERALIZATION", "DISCUSSION",
 ]
 
 LANG_CONFIG = {
@@ -394,6 +394,22 @@ def build_lang(lang, refs_only=False, html_only=False):
         else:
             split_src.append(part[:h46].strip())
             split_src.append(part[h46:].strip())
+    sheets_src = split_src
+    # H-52 multi-shard checkpoint advance (added upstream in f9f7add, section 14.13)
+    # follows H-49 on the same manuscript sheet, before H-48; it gets its own
+    # layout sheet, without touching the manuscript.
+    split_src = []
+    for part in sheets_src:
+        h52 = None
+        for marker in ("\n## 14.13 ", "\n## 14.13\u3000"):
+            if marker in part:
+                h52 = part.index(marker)
+                break
+        if h52 is None:
+            split_src.append(part)
+        else:
+            split_src.append(part[:h52].strip())
+            split_src.append(part[h52:].strip())
     sheets_src = split_src
     # H-48 cross-family multi-model generalization (added upstream in 6b0cd94)
     # follows H-49 (added upstream in 6fa7966, its own manuscript sheet) without a
