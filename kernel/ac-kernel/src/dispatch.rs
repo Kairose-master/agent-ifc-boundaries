@@ -159,6 +159,12 @@ pub fn eval_json_value(obj: &Json) -> Result<DispatchDecision, String> {
             let d = crate::chained_handoff_light_client::allow_chained_handoff_light_client(&req, &p);
             (d.allow, d.code)
         }
+        "AML-015" | "AC-15" => {
+            let req = crate::weak_subjectivity::request_from_json(input);
+            let p = crate::weak_subjectivity::weak_subjectivity_policy_from_preset(&policy);
+            let d = crate::weak_subjectivity::allow_weak_subjectivity(&req, &p);
+            (d.allow, d.code)
+        }
         "AML-010" | "AC-10" => {
             let req = crate::clock_skew_lease::request_from_json(input);
             let p = crate::clock_skew_lease::clock_skew_lease_policy_from_preset(&policy);

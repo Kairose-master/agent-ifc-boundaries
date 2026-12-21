@@ -354,6 +354,12 @@ def g6():
     vec14 = json.loads((ROOT / "conformance" / "vectors" / "aml-014-vectors.json").read_text())
     if vec14.get("count") != 30 or len(vec14.get("vectors", [])) != 30:
         return False, "expected 30 AML-014 vectors"
+    code15, out15 = run(["node", "conformance/export-aml-015-vectors.mjs", "--check", "--lab", str(LAB)])
+    if code15 != 0:
+        return False, "AML-015: " + tail(out15)
+    vec15 = json.loads((ROOT / "conformance" / "vectors" / "aml-015-vectors.json").read_text())
+    if vec15.get("count") != 30 or len(vec15.get("vectors", [])) != 30:
+        return False, "expected 30 AML-015 vectors"
     total_vecs = vec1["count"] + vec2["count"] + vec3["count"] + vec4["count"] + vec5["count"] + vec6["count"] + vec7["count"] + vec8["count"] + vec9["count"] + vec10["count"] + vec11["count"] + vec12["count"] + vec13["count"] + vec14["count"]
     return True, f"430/430 ({total_vecs} vectors) | {out1.strip()} | {out2.strip()} | {out3.strip()} | {out4.strip()} | {out5.strip()} | {out6.strip()} | {out7.strip()} | {out8.strip()} | {out9.strip()} | {out10.strip()} | {out11.strip()} | {out12.strip()} | {out13.strip()} | {out14.strip()}"
 

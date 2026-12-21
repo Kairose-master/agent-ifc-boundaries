@@ -41,7 +41,7 @@ finally:
     lib.ac_kernel_free_string(null_ptr)
 assert null_resp["ok"] is False
 
-# Verify 100% parity across all 430 canonical B3 vectors via C-ABI cdylib
+# Verify 100% parity across all 460 canonical B3 vectors via C-ABI cdylib
 suites = [
     ("AML-001", "aml-001-vectors.json"),
     ("AML-002", "aml-002-vectors.json"),
@@ -57,6 +57,7 @@ suites = [
     ("AML-012", "aml-012-vectors.json"),
     ("AML-013", "aml-013-vectors.json"),
     ("AML-014", "aml-014-vectors.json"),
+    ("AML-015", "aml-015-vectors.json"),
 ]
 
 total = 0

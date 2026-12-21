@@ -2101,3 +2101,156 @@ fn prop_ac14_chained_handoff_light_client_invariants_100k() {
     }
     println!("chained handoff light-client invariants (T14.1/T14.2/T14.3): 100000 cases");
 }
+
+#[test]
+fn prop_ac15_weak_subjectivity_invariants_100k() {
+    use ac_kernel::chained_handoff_light_client::{revoked_digest, roster_digest, HandoffLink};
+    use ac_kernel::equivocation_quorum_clock::{EquivocationQuorumClockRequest, SignedSample};
+    use ac_kernel::federated_epoch::FederatedProvEntry;
+    use ac_kernel::weak_subjectivity::{
+        allow_weak_subjectivity, checkpoint_age, checkpoints_consistent, retired_key_corruptible,
+        CheckpointAnchor, WeakSubjectivityPolicy, WeakSubjectivityRequest,
+    };
+    use ac_kernel::Level;
+    use std::collections::BTreeMap;
+
+    let mut rng = Rng(0xAC15_F044_2026);
+    let full = WeakSubjectivityPolicy::FULL;
+    let r0: Vec<String> = (1..=4).map(|i| format!("signer-{i}")).collect();
+    let r1: Vec<String> = vec!["signer-1".into(), "signer-2".into(), "signer-3".into(), "signer-5".into()];
+
+    for _ in 0..100_000 {
+        let e_c = 1 + (rng.next() % 40);
+        let e_t = e_c + 1;
+        let k_unbond = 1 + (rng.next() % 12);
+        let k_max = rng.next() % (k_unbond + 4); // sometimes 0 or > k_unbond
+        let age_offset = rng.next() % (k_unbond + 6);
+        let e_cur = e_c + age_offset;
+        let cp_a_trusted = (rng.next() % 10) != 0;
+        let cp_b_inv = (rng.next() % 10) == 0;
+        let diverge = (rng.next() % 8) == 0;
+
+        let link = HandoffLink {
+            from_epoch: e_c,
+            to_epoch: e_t,
+            from_roster_digest: roster_digest(&r0),
+            to_roster_digest: roster_digest(&r1),
+            from_roster_size: 4,
+            to_roster_size: 4,
+            f_old: 1,
+            f_new: 1,
+            old_endorser_count: 3,
+            new_endorser_count: 3,
+            old_agg_sig_valid: true,
+            new_agg_sig_valid: true,
+            link_revoked: vec!["signer-4".into()],
+            link_revocation_justified: true,
+            from_revoked_digest: revoked_digest(&[]),
+            to_revoked_digest: revoked_digest(&["signer-4".into()]),
+            revoked_signer_included: false,
+            equivocating_link: false,
+        };
+
+        let samples: Vec<SignedSample> = [1, 2, 3, 5]
+            .iter()
+            .map(|i| SignedSample {
+                signer_id: format!("signer-{i}"),
+                seq: 20,
+                epoch: e_t,
+                timestamp: 96,
+                sig_valid: true,
+            })
+            .collect();
+
+        let mut ep_map = BTreeMap::new();
+        ep_map.insert("alice".to_string(), e_c);
+        let mut clr_map = BTreeMap::new();
+        clr_map.insert("alice".to_string(), Level::Confidential);
+
+        let inner = EquivocationQuorumClockRequest {
+            entries: vec![FederatedProvEntry {
+                principal: "alice".to_string(),
+                label: Level::Confidential,
+                source_epoch: e_c,
+            }],
+            local_epochs: ep_map.clone(),
+            watermark_epochs: ep_map.clone(),
+            quorum_floor: ep_map,
+            watermark_sig_valid: true,
+            quorum_valid: true,
+            verifier_a_samples: samples.clone(),
+            verifier_b_samples: samples,
+            echo_samples: Vec::new(),
+            expected_seq: 20,
+            expected_epoch: e_t,
+            byzantine_f: 1,
+            now_tick: 100,
+            delta_max: 5,
+            max_skew: 5,
+            wm_lease_ttl: 10,
+            hb_ttl: 10,
+            wm_seq: 20,
+            min_watermark_seq: 18,
+            hb_seq: 20,
+            min_heartbeat_seq: 18,
+            effective_clearances: clr_map,
+            cached_local_clearance: Level::Confidential,
+            relay_hop_count: 2,
+            max_relay_hops: 6,
+        };
+
+        let cp_a = CheckpointAnchor {
+            epoch: e_c,
+            roster_digest: roster_digest(&r0),
+            roster_size: 4,
+            f: 1,
+            revoked: Vec::new(),
+            source_trusted: cp_a_trusted,
+            invalidated: false,
+        };
+        let mut cp_b = cp_a.clone();
+        cp_b.source_trusted = true;
+        cp_b.invalidated = cp_b_inv;
+        if diverge {
+            cp_b.roster_digest = roster_digest(&r1);
+        }
+
+        let req = WeakSubjectivityRequest {
+            inner,
+            current_epoch: e_cur,
+            max_checkpoint_age: k_max,
+            unbonding_horizon: k_unbond,
+            checkpoint_a: cp_a.clone(),
+            checkpoint_b: cp_b.clone(),
+            target_epoch: e_t,
+            target_roster: r1.clone(),
+            target_f: 1,
+            chain_a: vec![link.clone()],
+            chain_b: vec![link],
+        };
+
+        let dec = allow_weak_subjectivity(&req, &full);
+        if dec.allow {
+            // T15.1 posterior-corruption impossibility
+            assert!(!retired_key_corruptible(e_cur, e_c, k_unbond));
+            assert!(k_max > 0 && k_max <= k_unbond);
+            assert!(checkpoint_age(e_cur, e_c) <= k_max);
+            assert!(e_t >= e_c && e_t <= e_cur);
+            assert!(cp_a.source_trusted && !cp_b.invalidated);
+            // T15.2 cross-verifier anchor consistency
+            assert!(checkpoints_consistent(&cp_a, &cp_b));
+        } else {
+            // If all preconditions hold, it must have been allowed (completeness)
+            let all_ok = cp_a_trusted
+                && !cp_b_inv
+                && !diverge
+                && k_max > 0
+                && k_max <= k_unbond
+                && e_c <= e_cur
+                && (e_cur - e_c) <= k_max
+                && e_t <= e_cur;
+            assert!(!all_ok, "T15.3 clean liveness violated for valid weak-subjectivity input");
+        }
+    }
+    println!("weak-subjectivity checkpoint horizon & posterior-corruption invariants (T15.1/T15.2/T15.3): 100000 cases");
+}
