@@ -1,708 +1,391 @@
-@page { size:A4; margin:0 }
-* { box-sizing:border-box }
-html, body { margin:0; padding:0; color:#182838; print-color-adjust:exact; -webkit-print-color-adjust:exact }
-body { font: 10.45pt/1.78 "Noto Serif CJK KR",serif; font-kerning:normal; word-break:keep-all; overflow-wrap:anywhere }
-article { width:210mm; height:296.8mm; position:relative; margin:0; padding:23mm 20mm 20mm; break-after:page }
-article:last-child { break-after:auto }
-header,footer { position:absolute; left:20mm;right:20mm; font:8pt/1.2 "Noto Sans CJK KR"; display:flex; justify-content:space-between; align-items:center; color:#455e70; letter-spacing:.2pt }
-header { top:10mm; border-bottom:1.6pt solid #153247; padding-bottom:2.8mm; letter-spacing:1.25pt }
-header b { color:#007768; font-weight:700 }
-footer { bottom:9.4mm; padding-top:2.6mm; border-top:.55pt solid #a2b4bc }
-footer b { font: bold 8.4pt "DejaVu Sans Mono"; color:#007768 }
-h1,h2,h3,table,strong,a {font-family:"Noto Sans CJK KR",sans-serif}
-h1 { font-size:18.5pt; line-height:1.4; color:#102e44; letter-spacing:-.55pt; margin:0 0 5.5mm }
-h2,h3 { font-size:12.2pt; line-height:1.5; margin:5.3mm 0 2.0mm; color:#006e64; letter-spacing:-.26pt }
-strong { font-weight:700; color:#132f45 }
-p,li { margin:0 0 2.65mm; letter-spacing:-.08pt; text-align:justify }
-ol { padding: 0 0 0 6mm; margin:3mm 0 }
-li { padding-left:1.4mm }
-li::marker { color:#007768; font-weight:bold }
-p a, li a, td a { color:#006f64; text-decoration:none; font-size:.81em; font-weight:700; white-space:nowrap }
-p a:before,li a:before,td a:before {content:"["} p a:after,li a:after,td a:after{content:"]"}
-table { width:100%; border-collapse:collapse; margin:3.4mm 0 4.1mm; font-size:9.38pt; line-height:1.58; letter-spacing:-.05pt; text-align:left }
-td,th { padding:2.15mm 2.55mm; vertical-align:top; border-bottom:.6pt solid #c2d0d5; text-align:left }
-td:first-child { width:22%; color:#10374a; font-weight:bold }
-td:nth-child(2) { width:37% }
-th { background:#163b4e; color:white; font-size:9.1pt }
-tr:nth-child(even) td { background:#f1f6f7 }
-pre { background:#f0f5f6; border-left:2.25pt solid #158477; font:9pt/1.56 "DejaVu Sans Mono","Noto Sans CJK KR"; padding:3mm 3.6mm; margin:3mm 0 4mm; white-space:pre-wrap; color:#112f45 }
-code {font:inherit}
-.p1 h1 {font-size:23pt; letter-spacing:-1pt; margin:3mm 0 1.2mm}
-.p1 h2 {margin:0 0 5mm; font-size:15.3pt; color:#087567}
-.p1 h2+p {font:10.3pt/1.55 "Noto Sans CJK KR"; color:#435e71; padding-bottom:4.4mm; border-bottom:0.5pt solid #94adaf; text-align:left }
-.p1 h3 {margin:4.6mm 0 1.8mm}
-.p1 h3:last-of-type+p { font:10.7pt/1.54 "DejaVu Serif" }
-.p1 p:nth-last-child(-n+2) { font:9pt/1.55 "Noto Sans CJK KR"; color:#47616e; margin:2.4mm 0 }
-.p1 p:nth-last-child(2) {border-top:.6pt solid #94adaf; padding-top:3.5mm; margin-top:5mm}
-.p4 td:first-child {width:14%} .p4 td:nth-child(2){width:39%}
-.p5 pre,.p11 pre,.p14 pre { font-size:8.7pt }
-.p8 table,.p9 table,.p13 table {font-size:9.1pt}
-.p8 td:first-child {width:18%}
-.p17 td:first-child {width:63%} .p17 td:nth-child(2) {width:18%}
-.p17 th:not(:first-child),.p17 td:not(:first-child) {text-align:right; font-variant-numeric:tabular-nums}
-.ref h1 {margin-bottom:2mm}
-.range {color:#007768; font:10pt "DejaVu Sans Mono"; margin-left:2mm}
-.refnote {font:9.2pt "Noto Sans CJK KR"; color:#4b6573; margin:0 0 3mm}
-.refs {display:flex; flex-direction:column; justify-content:space-between; height:228mm}
-.entry {display:flex; gap:2.6mm; color:#162e44; text-decoration:none; font:9.8pt/1.45 "DejaVu Serif",serif; word-break:normal; padding-top:1.85mm; border-top:.5pt solid #c0d1d3}
-.entry b {font: bold 9pt "DejaVu Sans Mono"; color:#007669; padding-top:.6mm; min-width:9mm}
-.entry strong {font: bold 9.6pt/1.4 "DejaVu Sans",sans-serif}
-.entry span {color:#48606c}
-article:not(.p1):not(.p36):not(.ref) { font-size:10.85pt; line-height:1.78 }
-.p10 table, .p13 table, .p15 table { font-size:9.6pt }
-.p5 pre, .p11 pre, .p14 pre { font-size:9.2pt }
-.p17 th:not(:first-child), .p17 td:not(:first-child) {text-align:right!important}
+/* Paper 1: Focused Top-4 Security Venue Layout (A4, flowing pagination) */
+@page {
+  size: A4;
+  margin: 22.5mm 21mm 21mm 21mm;
+  @top-left {
+    font: 700 7.8pt/1 "Noto Sans CJK KR", "Noto Sans", sans-serif;
+    color: #007768;
+    letter-spacing: 1.1pt;
+    border-bottom: 1.3pt solid #153247;
+    padding-bottom: 2.3mm;
+    margin-bottom: 4.0mm;
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+  @top-right {
+    content: string(section, first);
+    font: 600 7.6pt/1 "Noto Sans CJK KR", "Noto Sans", sans-serif;
+    color: #455e70;
+    letter-spacing: 0.4pt;
+    border-bottom: 1.3pt solid #153247;
+    padding-bottom: 2.3mm;
+    margin-bottom: 4.0mm;
+    vertical-align: bottom;
+    text-align: right;
+    white-space: nowrap;
+  }
+  @bottom-left {
+    font: 400 7.7pt/1 "Noto Sans CJK KR", "Noto Sans", sans-serif;
+    color: #4b6573;
+    border-top: 0.55pt solid #a2b4bc;
+    padding-top: 2.3mm;
+    margin-top: 3.5mm;
+    vertical-align: top;
+    white-space: nowrap;
+  }
+  @bottom-right {
+    content: counter(page, decimal-leading-zero) " / " counter(pages, decimal-leading-zero);
+    font: 700 8.0pt/1 "DejaVu Sans Mono", monospace;
+    color: #007768;
+    border-top: 0.55pt solid #a2b4bc;
+    padding-top: 2.3mm;
+    margin-top: 3.5mm;
+    vertical-align: top;
+    text-align: right;
+    white-space: nowrap;
+  }
+}
 
-main img { width:100%; height:auto; display:block }
-.p20 img {margin:4mm 0 2mm}
-.p20 p:has(img)+p {font:9.1pt/1.6 "Noto Sans CJK KR";color:#40586a}
-.p19 table {font-size:9.1pt}
-.p19 td:first-child {width:18%}
-.p27 td:first-child {width:62%}
-.p27 td:nth-child(2) {width:19%}
-.p27 th:not(:first-child),.p27 td:not(:first-child) {text-align:right!important;font-variant-numeric:tabular-nums}
-.p21 pre,.p23 pre,.p24 pre {font-size:8.8pt}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #182838;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
 
-.p31 td:first-child {width:36%} .p31 td:nth-child(2) {width:47%}
-.p32 td:first-child {width:48%} .p32 td:nth-child(2) {width:25%}
-.p32 td:not(:first-child),.p32 th:not(:first-child){text-align:right!important}
-.p33 td:first-child {width:23%} .p33 td:nth-child(2) {width:30%}
-.p34 td:first-child {width:35%} .p34 td:nth-child(2) {width:23%}
-.p35 td:first-child {width:24%}
+body {
+  font: 10.18pt/1.69 "Noto Serif CJK KR", "Noto Serif", serif;
+  font-kerning: normal;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  line-break: strict;
+}
 
-/* ---- 2026-12 re-typeset refinements ---- */
-/* Korean line breaking: keep words intact (overflow-wrap:anywhere broke
-   words such as 포함/승인 in the middle); only truly overlong tokens may break. */
-body { word-break: keep-all; overflow-wrap: break-word; line-break: strict }
-td, th, li, p { word-break: keep-all; overflow-wrap: break-word }
-h1, h2, h3 { break-after: avoid; page-break-after: avoid }
-table, pre, figure, blockquote, img { break-inside: avoid; page-break-inside: avoid }
-tr { break-inside: avoid }
-
-/* Mathematical scripts inside formula blocks */
-pre sub.m, pre sup.m { font-size: .72em; line-height: 0; font-family: inherit }
-pre sub.m { vertical-align: -.28em }
-pre sup.m { vertical-align: .48em }
-pre.formula { font-family: "DejaVu Sans Mono", "Noto Sans Mono CJK KR", "Noto Sans CJK KR" }
-
-/* Contents page */
-article.toc h1 { margin-bottom: 6mm }
-.toc ol.toclist { list-style: none; padding: 0; margin: 0 }
-.toc ol.toclist > li { margin: 0; padding: 0 }
-.toc ol.toclist > li > a { display: flex; align-items: baseline; gap: 2.4mm; text-decoration: none; color: #102e44;
-  font: 700 10.6pt/1.5 "Noto Sans CJK KR"; padding: 1.55mm 0 .9mm; border-bottom: .4pt solid #d3dee2 }
-.toc ol.toclist > li > a .num { color: #007768; min-width: 7mm; font-variant-numeric: tabular-nums }
-.toc ol.toclist > li > a .dots, .toc ol.sub a .dots { flex: 1; border-bottom: .6pt dotted #9fb3bb; margin: 0 1mm 1.1mm }
-.toc ol.toclist > li > a .pg, .toc ol.sub a .pg { font: 700 9.4pt "DejaVu Sans Mono"; color: #006f64; min-width: 7mm; text-align: right }
-.toc ol.sub { list-style: none; padding: 0 0 .6mm 9.4mm; margin: 0 }
-.toc ol.sub li { margin: 0; padding: 0 }
-.toc ol.sub a { display: flex; align-items: baseline; gap: 2mm; text-decoration: none; color: #3b5364;
-  font: 9.3pt/1.5 "Noto Sans CJK KR"; padding: .35mm 0 }
-.toc ol.sub a .num { color: #5b7484; min-width: 8mm; font-variant-numeric: tabular-nums }
-.toc ol.sub a .pg { font-weight: 400; color: #4b6573 }
-.toc a .num, .toc a .dots, .toc a .pg, .toc a .t { font-size: inherit }
-.toc p.tocnote { font: 9pt/1.55 "Noto Sans CJK KR"; color: #4b6573; margin-top: 5mm }
-
-/* Reference pages: consistent rhythm instead of stretching sparse pages */
-.refs { justify-content: flex-start; gap: 3.2mm }
-
-/* Contents: two balanced columns */
-.toccols { columns: 2; column-gap: 10mm; column-fill: balance }
-.toc .chap { break-inside: avoid; page-break-inside: avoid; margin: 0 0 2.8mm }
-.toc .e { display: flex; align-items: baseline; gap: 1.8mm }
-.toc .e .t { flex: 0 1 auto; min-width: 0 }
-.toc .e .num, .toc .e .pg { flex: none }
-.toc .e .dots { flex: 1 1 auto; min-width: 3mm; border-bottom: .6pt dotted #9fb3bb; margin: 0 .4mm 1mm }
-.toc .e.top { color: #102e44; font: 700 10.2pt/1.45 "Noto Sans CJK KR"; padding: 0 0 .7mm; border-bottom: .5pt solid #c9d6db; margin-bottom: .5mm }
-.toc .e.top .num { color: #007768; min-width: 6mm; font-variant-numeric: tabular-nums }
-.toc .e.top .pg { font: 700 9pt "DejaVu Sans Mono"; color: #006f64; min-width: 6mm; text-align: right }
-.toc .e.sub { color: #3b5364; font: 8.9pt/1.5 "Noto Sans CJK KR"; padding: .25mm 0 .25mm 6mm }
-.toc .e.sub .num { color: #5b7484; min-width: 8.5mm; font-variant-numeric: tabular-nums }
-.toc .e.sub .pg { font: 8.6pt "DejaVu Sans Mono"; color: #4b6573; min-width: 6mm; text-align: right }
-.toc .refs-entry { margin-top: 1mm }
-
-/* ---- §14.4 timing side-channel sheet (added upstream in 76a242e) ---- */
-/* The discussion sheet moved from .p36 to .p37, so keep its original base size. */
-article:not(.p1):not(.p36):not(.ref) { font-size:10.85pt; line-height:1.78 }
-article.p36:not(.toc) { font-size:10.85pt; line-height:1.78 }
-article.p37:not(.ref) { font-size:10.45pt }
-.p36 td:first-child, .p36 th:first-child { width:34% }
-.p36 td:first-child { white-space:nowrap }
-.p36 th { white-space:nowrap; vertical-align:bottom }
-.p36 th:not(:first-child), .p36 td:not(:first-child) { text-align:center; font-variant-numeric:tabular-nums; white-space:nowrap }
-
-/* ---- Standalone English edition overrides (scoped strictly to html[lang="en"]) ---- */
 html[lang="en"] body {
-  font: 10.15pt/1.64 "Noto Serif", "DejaVu Serif", serif;
+  font: 10.6pt/1.74 "Noto Serif", serif;
+  hyphens: none;
   word-break: normal;
   overflow-wrap: break-word;
-  hyphens: auto;
-  line-break: auto;
 }
-html[lang="en"] header,
-html[lang="en"] footer,
-html[lang="en"] h1,
-html[lang="en"] h2,
-html[lang="en"] h3,
-html[lang="en"] table,
-html[lang="en"] strong,
-html[lang="en"] a {
-  font-family: "Noto Sans", "DejaVu Sans", sans-serif;
+
+/* Title Block */
+.title-block {
+  margin: 0 0 4.4mm 0;
+  padding-bottom: 3.4mm;
+  border-bottom: 1.1pt solid #153247;
 }
-html[lang="en"] p,
-html[lang="en"] li {
-  letter-spacing: 0;
+.title-block h1 {
+  font: 700 17.4pt/1.3 "Noto Sans CJK KR", "Noto Sans", sans-serif;
+  color: #102e44;
+  letter-spacing: -0.5pt;
+  margin: 0 0 1.8mm 0;
+  string-set: section "PAPER 1 · RESEARCH ARTICLE";
+}
+html[lang="en"] .title-block h1 {
+  font: 700 17.2pt/1.28 "Noto Sans", sans-serif;
+  letter-spacing: -0.35pt;
+  margin: 0 0 2.2mm 0;
+}
+.title-block h2 {
+  font: 600 11.0pt/1.38 "Noto Sans", sans-serif;
+  color: #007768;
+  letter-spacing: -0.15pt;
+  margin: 0 0 2.6mm 0;
+  padding: 0;
+  border: none;
+  string-set: none;
+}
+.title-block p {
+  font: 400 8.9pt/1.48 "Noto Sans CJK KR", "Noto Sans", sans-serif;
+  color: #435e71;
+  margin: 0;
+  text-align: left;
+}
+.title-block strong {
+  color: #102e44;
+}
+
+/* Abstract Box */
+.abstract-box {
+  background: #f3f7f8;
+  border-left: 2.6pt solid #007768;
+  padding: 3.5mm 4.4mm 3.1mm 4.4mm;
+  margin: 0 0 5.0mm 0;
+  break-inside: avoid;
+}
+.abstract-box h3 {
+  font: 700 9.6pt/1.2 "Noto Sans CJK KR", "Noto Sans", sans-serif;
+  color: #006e64;
+  text-transform: uppercase;
+  letter-spacing: 0.7pt;
+  margin: 0 0 2.0mm 0;
+}
+.abstract-box p {
+  font-size: 9.3pt;
+  line-height: 1.58;
+  margin: 0 0 2.0mm 0;
+  text-align: justify;
+}
+html[lang="en"] .abstract-box p {
+  font-size: 9.45pt;
+  line-height: 1.54;
+}
+.abstract-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* Headings */
+.paper-body h2 {
+  font: 700 12.6pt/1.36 "Noto Sans CJK KR", "Noto Sans", sans-serif;
+  color: #102e44;
+  letter-spacing: -0.3pt;
+  margin: 5.8mm 0 2.4mm 0;
+  padding-bottom: 1.2mm;
+  border-bottom: 0.8pt solid #c2d2d8;
+  break-after: avoid;
+  page-break-after: avoid;
+  string-set: section content(text);
+}
+.paper-body h3 {
+  font: 700 10.6pt/1.38 "Noto Sans CJK KR", "Noto Sans", sans-serif;
+  color: #006e64;
+  letter-spacing: -0.18pt;
+  margin: 4.1mm 0 1.6mm 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.paper-body h4 {
+  font: 700 9.8pt/1.38 "Noto Sans CJK KR", "Noto Sans", sans-serif;
+  color: #163b4e;
+  margin: 3.0mm 0 1.1mm 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+html[lang="en"] .paper-body h2 { font-family: "Noto Sans", sans-serif; letter-spacing: -0.18pt; }
+html[lang="en"] .paper-body h3,
+html[lang="en"] .paper-body h4 { font-family: "Noto Sans", sans-serif; letter-spacing: 0; }
+
+/* Body Text, Lists, Blockquotes */
+p, li {
+  margin: 0 0 2.75mm 0;
+  text-align: justify;
+  orphans: 2;
+  widows: 2;
+}
+ul, ol {
+  margin: 1.7mm 0 2.6mm 0;
+  padding-left: 5.6mm;
+}
+li {
+  margin-bottom: 1.65mm;
+  padding-left: 0.7mm;
+}
+li::marker {
+  color: #007768;
+  font-weight: 700;
+}
+strong {
+  font-family: "Noto Sans CJK KR", "Noto Sans", sans-serif;
+  font-weight: 700;
+  color: #102e44;
+}
+html[lang="en"] strong {
+  font-family: "Noto Serif", serif;
+  font-weight: 700;
+}
+
+blockquote {
+  margin: 2.8mm 0 3.2mm 0;
+  padding: 2.6mm 3.8mm;
+  background: #f0f6f7;
+  border-left: 2.5pt solid #007768;
+  color: #102e44;
+  break-inside: avoid;
+}
+blockquote p {
+  margin: 0;
+  font-size: 9.6pt;
+  line-height: 1.58;
+}
+
+/* Inline Code & Formula Blocks */
+code {
+  font-family: "DejaVu Sans Mono", "Noto Sans Mono CJK KR", monospace;
+  font-size: 0.85em;
+  background: #eef4f5;
+  padding: 0.15mm 0.85mm;
+  border-radius: 1.5pt;
+  color: #103549;
+}
+.has-hash { text-align: left; }
+code.hash {
+  font-size: 0.77em;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+pre {
+  background: #f0f5f6;
+  border-left: 2.3pt solid #158477;
+  font: 8.6pt/1.52 "DejaVu Sans Mono", "Noto Sans Mono CJK KR", "Noto Sans CJK KR", monospace;
+  padding: 2.5mm 3.4mm;
+  margin: 2.3mm 0 3.0mm 0;
+  white-space: pre-wrap;
+  color: #112f45;
+  break-inside: avoid;
+}
+pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+pre sub.m, pre sup.m { font-size: 0.72em; line-height: 0; font-family: inherit; }
+pre sub.m { vertical-align: -0.26em; }
+pre sup.m { vertical-align: 0.46em; }
+
+/* Citations */
+a.cite {
+  font-family: "Noto Sans", sans-serif;
+  color: #006f64;
+  text-decoration: none;
+  font-size: 0.81em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+a.cite::before { content: "["; }
+a.cite::after { content: "]"; }
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2.8mm 0 3.5mm 0;
+  font-family: "Noto Sans CJK KR", "Noto Sans", sans-serif;
+  text-align: left;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+html[lang="en"] table {
+  font-family: "Noto Sans", sans-serif;
+}
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th {
+  background: #163b4e;
+  color: #ffffff;
+  font-weight: 700;
+  text-align: left;
+  vertical-align: bottom;
+}
+td {
+  vertical-align: top;
+  border-bottom: 0.55pt solid #c4d2d7;
+}
+tbody tr:nth-child(even) td {
+  background: #f2f7f8;
+}
+
+/* Standard 3–4 column tables */
+table.std-table {
+  font-size: 8.55pt;
+  line-height: 1.48;
+}
+table.std-table th,
+table.std-table td {
+  padding: 1.75mm 2.1mm;
+}
+table.std-table td:first-child {
+  font-weight: 700;
+  color: #10374a;
+  white-space: nowrap;
+}
+table.std-table.cols-3 { break-inside: auto; page-break-inside: auto; }
+table.std-table.cols-3 td:first-child { width: 17%; white-space: normal; }
+table.std-table.cols-3 td:nth-child(2) { width: 28%; }
+table.std-table.cols-4 td:first-child { width: 9%; }
+table.std-table.cols-4 td:nth-child(2) { width: 24%; }
+table.std-table.cols-4 td:nth-child(3) { width: 28%; }
+
+/* Wide 8–9 column empirical tables */
+table.wide-table {
+  font-size: 7.1pt;
+  line-height: 1.36;
+  table-layout: auto;
+  font-variant-numeric: tabular-nums;
+}
+table.wide-table th,
+table.wide-table td {
+  padding: 1.4mm 1.05mm;
+}
+table.wide-table th {
+  font-size: 6.85pt;
+  line-height: 1.28;
+}
+table.wide-table th:not(:first-child),
+table.wide-table td:not(:first-child) {
+  text-align: center;
+}
+table.wide-table td:first-child {
+  font-weight: 700;
+  color: #10374a;
+  text-align: left;
+  width: 17%;
+}
+table.wide-table code {
+  font-size: 0.88em;
+  padding: 0 0.45mm;
+}
+
+/* References (Readable single-column academic bibliography — 4 balanced pages) */
+section.references {
+  break-before: page;
+  page-break-before: always;
+}
+h2.refs-title {
+  font: 700 12.8pt/1.36 "Noto Sans CJK KR", "Noto Sans", sans-serif;
+  color: #102e44;
+  margin: 0 0 1.6mm 0;
+  padding-bottom: 1.2mm;
+  border-bottom: 0.8pt solid #c2d2d8;
+  break-after: avoid;
+  string-set: section content(text);
+}
+p.refnote {
+  font: 400 8.3pt/1.45 "Noto Sans CJK KR", "Noto Sans", sans-serif;
+  color: #4b6573;
+  margin: 0 0 3.0mm 0;
+  text-align: left;
+  break-after: avoid;
+}
+.ref-list {
+  display: block;
+}
+.ref-item {
+  font: 400 8.85pt/1.5 "Noto Serif", "Noto Serif CJK KR", serif;
+  color: #1a2d3d;
+  margin: 0 0 1.7mm 0;
+  padding-left: 9.5mm;
+  text-indent: -9.5mm;
+  text-align: left;
   word-break: normal;
-  hyphens: auto;
-  margin: 0 0 2.5mm;
+  overflow-wrap: break-word;
+  break-inside: avoid;
 }
-html[lang="en"] td { word-break: normal; hyphens: auto }
-html[lang="en"] th { word-break: normal; hyphens: none }
-html[lang="en"] h1 { font-size: 17.5pt; line-height: 1.3; letter-spacing: -.3pt; margin: 0 0 4.8mm; hyphens: none }
-html[lang="en"] h2,
-html[lang="en"] h3 { font-size: 11.6pt; line-height: 1.4; letter-spacing: -.1pt; margin: 4.8mm 0 1.8mm; hyphens: none }
-html[lang="en"] article:not(.p1):not(.ref):not(.toc) { font-size: 10.15pt; line-height: 1.64 }
-html[lang="en"] article.p36:not(.toc) { font-size: 10.0pt; line-height: 1.58 }
-html[lang="en"] article.p37:not(.ref) { font-size: 10.0pt; line-height: 1.60 }
-html[lang="en"] table { font-size: 8.9pt; line-height: 1.48; letter-spacing: 0; margin: 3.0mm 0 3.6mm }
-html[lang="en"] td,
-html[lang="en"] th { padding: 1.9mm 2.3mm }
-html[lang="en"] pre { font: 8.6pt/1.50 "DejaVu Sans Mono", monospace; padding: 2.7mm 3.3mm; margin: 2.7mm 0 3.4mm }
-html[lang="en"] pre.formula { font-family: "DejaVu Sans Mono", "Noto Sans Mono", monospace }
-html[lang="en"] .p1 h1 { font-size: 21pt; line-height: 1.25; letter-spacing: -.5pt; margin: 2.5mm 0 1.5mm }
-html[lang="en"] .p1 h2 { font-size: 13.5pt; line-height: 1.35; margin: 0 0 4mm }
-html[lang="en"] .p1 h2+p { font: 9.8pt/1.5 "Noto Sans", sans-serif; padding-bottom: 3.8mm }
-html[lang="en"] .p1 h3:last-of-type+p { font: 10pt/1.56 "Noto Serif", serif }
-html[lang="en"] .p1 p:nth-last-child(-n+2) { font: 8.8pt/1.5 "Noto Sans", sans-serif }
-html[lang="en"] .p20 p:has(img)+p { font: 8.9pt/1.55 "Noto Sans", sans-serif }
-html[lang="en"] .refnote { font: 8.9pt "Noto Sans", sans-serif }
-html[lang="en"] article.toc { hyphens: none }
-html[lang="en"] article.toc h1 { margin-bottom: 4.5mm }
-html[lang="en"] .toccols { column-gap: 7.5mm }
-html[lang="en"] .toc .chap { margin: 0 0 2.0mm }
-html[lang="en"] .toc .e { gap: 1.3mm }
-html[lang="en"] .toc .e.top { font: 700 8.75pt/1.32 "Noto Sans", sans-serif; padding: 0 0 .5mm; margin-bottom: .4mm }
-html[lang="en"] .toc .e.top .num { min-width: 5.2mm }
-html[lang="en"] .toc .e.top .pg { font-size: 8.4pt; min-width: 5.2mm }
-html[lang="en"] .toc .e.sub { font: 7.8pt/1.34 "Noto Sans", sans-serif; padding: .18mm 0 .18mm 4.6mm }
-html[lang="en"] .toc .e.sub .num { min-width: 7.0mm }
-html[lang="en"] .toc .e.sub .pg { font-size: 7.8pt; min-width: 5.2mm }
-html[lang="en"] .p36 td:first-child,
-html[lang="en"] .p36 th:first-child { width: 32%; white-space: normal }
-html[lang="en"] .p36 td:nth-child(2),
-html[lang="en"] .p36 th:nth-child(2) { width: 18%; text-align: center }
-html[lang="en"] .p36 td:nth-child(3),
-html[lang="en"] .p36 th:nth-child(3) { width: 16%; text-align: center }
-html[lang="en"] .p36 td:nth-child(4),
-html[lang="en"] .p36 th:nth-child(4) { width: 16%; text-align: center }
-html[lang="en"] .p36 td:nth-child(5),
-html[lang="en"] .p36 th:nth-child(5) { width: 18%; text-align: center }
-html[lang="en"] .p36 th { white-space: normal; font-size: 8.4pt; vertical-align: bottom }
-
-html[lang="en"] .toccols { overflow: hidden }
-html[lang="en"] .toc .e { width: 100%; justify-content: space-between }
-html[lang="en"] .toc .e .t { flex: 0 1 auto; min-width: 0; max-width: calc(100% - 14mm) }
-html[lang="en"] .toc .e .dots { flex: 1 1 0; min-width: 0 }
-
-/* ---- §14.5 handoff topology sheet (added upstream in f046266) ---- */
-/* The discussion sheet moved from .p37 to .p38; keep its original base size. */
-html[lang="ko"] article.p37:not(.ref) { font-size:10.0pt; line-height:1.58 }
-article.p56:not(.ref) { font-size:10.45pt }
-.p37 h1 { margin-bottom: 4mm }
-.p37 h2 { margin: 4mm 0 1.5mm }
-.p37 p { margin-bottom: 2.2mm }
-.p37 table { font-size:8.7pt; line-height:1.4; margin:2.2mm 0 2.4mm }
-.p37 td, .p37 th { padding:1.2mm 2mm }
-.p37 td:first-child, .p37 th:first-child { width:40% }
-html[lang="ko"] .p37 td:first-child { white-space:nowrap }
-.p37 td:not(:first-child), .p37 th:not(:first-child) { text-align:center; font-variant-numeric:tabular-nums; white-space:nowrap }
-.p37 th { vertical-align:bottom }
-.p37 pre { font-size:7.15pt; line-height:1.42; padding:2.4mm 3.2mm; margin:2.4mm 0 3mm }
-
-html[lang="en"] article.p37:not(.toc):not(.ref) { font-size: 10.0pt; line-height: 1.58 }
-html[lang="en"] article.p56:not(.ref) { font-size: 10.0pt; line-height: 1.60 }
-html[lang="en"] .p37 td:first-child, html[lang="en"] .p37 th:first-child { width: 30%; white-space: normal }
-html[lang="en"] .p37 th { white-space: normal; font-size: 8.2pt }
-
-/* KO contents page: absorb the added §14.5 entry */
-html[lang="ko"] article.toc h1 { margin-bottom: 4.5mm }
-html[lang="ko"] .toc .chap { margin-bottom: 2.3mm }
-html[lang="ko"] .toc .e.sub { line-height: 1.44 }
-
-/* EN §14.5: fit the sheet (the EN p37 discussion size rule no longer applies here) */
-html[lang="en"] article.p37:not(.toc):not(.ref) { font-size: 9.85pt; line-height: 1.54 }
-html[lang="en"] .p37 h1 { margin-bottom: 3.6mm }
-html[lang="en"] .p37 h2 { margin: 3.6mm 0 1.4mm }
-html[lang="en"] .p37 p { margin-bottom: 2.0mm }
-html[lang="en"] .p37 pre { font-size: 7.15pt; line-height: 1.4; padding: 2.4mm 3.2mm; margin: 2.4mm 0 3mm }
-html[lang="en"] .p37 table { font-size: 8.6pt; line-height: 1.4; margin: 2.2mm 0 2.4mm }
-html[lang="en"] .p37 td, html[lang="en"] .p37 th { padding: 1.2mm 2mm }
-
-/* keep code listings intact: no hyphenation inside <pre> */
-pre, pre code { hyphens: none }
-
-/* EN §14.5 body: avoid awkward breaks inside hyphenated terms (fixed-ca-dence) */
-html[lang="en"] .p37 p { hyphens: manual }
-
-/* ---- §14.6 AML-001 real-LLM results sheets (added upstream in 037db23) ---- */
-/* §14.6 spans two sheets, .p38 and .p39 (split before the ablation subsection in
-   scripts/paper.py); the discussion sheet moved from .p38 to .p42 (rules above). Later, H-13 took
-   its own sheet .p42 and the discussion sheet moved from .p42 to .p43. Later, H-24 took
-   its own sheet .p43 and the discussion sheet moved from .p43 to .p44. Later, H-26 took
-   its own sheet .p44 and the discussion sheet moved from .p44 to .p45. Later, H-28 took
-   its own sheet .p45 and the discussion sheet moved from .p45 to .p46. Later, H-32 took
-   its own sheet .p46 and the discussion sheet moved from .p46 to .p47. Later, H-34 took
-   its own sheet .p47 and the discussion sheet moved from .p47 to .p48. Later, H-39 took
-   its own sheet .p48 and the discussion sheet moved from .p48 to .p49. */
-article.p38:not(.ref), article.p39:not(.ref) { font-size: 9.9pt; line-height: 1.58 }
-.p38 h1 { margin-bottom: 4mm }
-.p38 h2, .p39 h2 { margin: 4mm 0 1.6mm }
-.p39 h2:first-child { margin-top: 0 }
-.p38 p, .p39 p { margin-bottom: 2.3mm }
-.p38 table, .p39 table { font-size: 8.1pt; line-height: 1.38; margin: 2.4mm 0 2.8mm }
-.p38 td, .p38 th, .p39 td, .p39 th { padding: 1.3mm 1.5mm }
-.p38 td:first-child, .p38 th:first-child, .p39 td:first-child, .p39 th:first-child { width: auto; white-space: nowrap }
-.p38 td:nth-child(2), .p38 th:nth-child(2), .p39 td:nth-child(2), .p39 th:nth-child(2) { width: auto }
-.p38 th, .p39 th { vertical-align: bottom; font-size: 7.7pt; line-height: 1.32 }
-.p38 td:nth-child(n+3), .p39 td:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
-.p38 th:nth-child(n+3), .p39 th:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-nums }
-.p38 td:nth-child(3), .p39 td:nth-child(3) { white-space: nowrap }
-html[lang="en"] article.p38:not(.toc):not(.ref), html[lang="en"] article.p39:not(.toc):not(.ref) { font-size: 9.7pt; line-height: 1.52 }
-html[lang="en"] .p38 p, html[lang="en"] .p39 p { hyphens: manual }
-html[lang="en"] .p38 table, html[lang="en"] .p39 table { font-size: 7.8pt; line-height: 1.34 }
-html[lang="en"] .p38 th, html[lang="en"] .p39 th { font-size: 7.4pt }
-
-/* §14.6 tables: keep every column inside the text block; no mid-word breaks.
-   Last column wraps as "p50 / p95 /" + "p99 (ms)" via <wbr> inserted at build time. */
-.p38 table, .p39 table { width: 100% }
-.p38 td, .p38 th, .p39 td, .p39 th { padding: 1.2mm 1.0mm; overflow-wrap: normal; word-break: keep-all; hyphens: none }
-.p38 td:nth-child(2), .p39 td:nth-child(2) { hyphens: manual }
-.p38 th:nth-child(n+3), .p39 th:nth-child(n+3) { white-space: normal }
-.p38 td:nth-child(9), .p39 td:nth-child(9) { white-space: nowrap }
-.p38 th:nth-child(9), .p39 th:nth-child(9) { white-space: normal }
-html[lang="en"] .p38 :is(td, th), html[lang="en"] .p39 :is(td, th) { padding-left: 0.8mm; padding-right: 0.8mm }
-.p38 :is(td, th):nth-child(1), .p39 :is(td, th):nth-child(1) { width: 1% }
-html[lang="en"] .p38 :is(td, th):nth-child(2), html[lang="en"] .p39 :is(td, th):nth-child(2) { width: 17% }
-html[lang="en"] .p38 h1, html[lang="en"] .p39 h1 { font-size: 16.2pt }
-/* §14.6 prose: long unbreakable run IDs and digests left large gaps under justification */
-.p38 p, .p39 p { text-align: left }
-
-/* H-13 cross-hop revocation sheet (.p42, split off the end of §14.6 in
-   scripts/paper.py). Short sheet: normal reading size, three-column theorem table
-   with a narrow ID column and a narrow grade column. */
-article.p42:not(.ref) { font-size: 10.45pt; line-height: 1.72 }
-.p42 h2:first-child { margin-top: 0; margin-bottom: 3.2mm }
-.p42 p { margin-bottom: 3mm }
-.p42 table { font-size: 8.9pt; line-height: 1.5; margin: 3.4mm 0 3.8mm }
-.p42 td, .p42 th { padding: 1.9mm 2.2mm; vertical-align: top }
-.p42 td:first-child, .p42 th:first-child { width: 9%; white-space: nowrap }
-.p42 td:nth-child(2), .p42 th:nth-child(2) { width: auto }
-.p42 td:nth-child(3), .p42 th:nth-child(3) { width: 7%; text-align: center; white-space: nowrap }
-.p42 th { vertical-align: bottom }
-html[lang="en"] article.p42:not(.toc):not(.ref) { font-size: 10.15pt; line-height: 1.62 }
-html[lang="en"] .p42 table { font-size: 8.8pt; line-height: 1.46 }
-html[lang="en"] .p42 p { hyphens: manual }
-
-/* H-13 added one TOC entry (three wrapped lines); tighten KO contents spacing so
-   the contents sheet stays within the layout height limit. */
-html[lang="ko"] .toc .chap { margin-bottom: 1.9mm }
-html[lang="ko"] .toc .e.sub { line-height: 1.4 }
-
-/* H-24 federated epoch sheet (.p43, split off after H-13 in scripts/paper.py).
-   Same short-sheet treatment as H-13: normal reading size, three-column theorem
-   table with a narrow ID column and a narrow grade column. */
-article.p43:not(.ref) { font-size: 10.45pt; line-height: 1.72 }
-.p43 h2:first-child { margin-top: 0; margin-bottom: 3.2mm }
-.p43 p { margin-bottom: 3mm }
-.p43 table { font-size: 8.9pt; line-height: 1.5; margin: 3.4mm 0 3.8mm }
-.p43 td, .p43 th { padding: 1.9mm 2.2mm; vertical-align: top }
-.p43 td:first-child, .p43 th:first-child { width: 9%; white-space: nowrap }
-.p43 td:nth-child(2), .p43 th:nth-child(2) { width: auto }
-.p43 td:nth-child(3), .p43 th:nth-child(3) { width: 7%; text-align: center; white-space: nowrap }
-.p43 th { vertical-align: bottom }
-html[lang="en"] article.p43:not(.toc):not(.ref) { font-size: 10.15pt; line-height: 1.62 }
-html[lang="en"] .p43 table { font-size: 8.8pt; line-height: 1.46 }
-html[lang="en"] .p43 p { hyphens: manual }
-
-/* H-26 gossip eclipse sheet (.p44, split off after H-24 in scripts/paper.py).
-   Same short-sheet treatment as H-13/H-24: normal reading size, three-column theorem
-   table with a narrow ID column and a narrow grade column. */
-article.p44:not(.ref) { font-size: 10.45pt; line-height: 1.72 }
-.p44 h2:first-child { margin-top: 0; margin-bottom: 3.2mm }
-.p44 p { margin-bottom: 3mm }
-.p44 table { font-size: 8.9pt; line-height: 1.5; margin: 3.4mm 0 3.8mm }
-.p44 td, .p44 th { padding: 1.9mm 2.2mm; vertical-align: top }
-.p44 td:first-child, .p44 th:first-child { width: 9%; white-space: nowrap }
-.p44 td:nth-child(2), .p44 th:nth-child(2) { width: auto }
-.p44 td:nth-child(3), .p44 th:nth-child(3) { width: 7%; text-align: center; white-space: nowrap }
-.p44 th { vertical-align: bottom }
-html[lang="en"] article.p44:not(.toc):not(.ref) { font-size: 10.15pt; line-height: 1.62 }
-html[lang="en"] .p44 table { font-size: 8.8pt; line-height: 1.46 }
-html[lang="en"] .p44 p { hyphens: manual }
-
-/* H-26 adds one more TOC entry; tighten KO contents spacing a little further so
-   the contents sheet stays comfortably within the layout height limit. */
-html[lang="ko"] .toc .chap { margin-bottom: 1.5mm }
-html[lang="ko"] .toc .e.sub { line-height: 1.36 }
-html[lang="ko"] article.toc h1 { margin-bottom: 5mm }
-html[lang="ko"] .toc .chap { margin-bottom: 1.2mm }
-html[lang="ko"] .toc .e.sub { line-height: 1.33 }
-
-/* H-28 clock-skew lease sheet (.p45, split off after H-26 in scripts/paper.py).
-   Same short-sheet treatment as H-13/H-24/H-26: normal reading size, three-column theorem
-   table with a narrow ID column and a narrow grade column. */
-article.p45:not(.ref) { font-size: 10.45pt; line-height: 1.72 }
-.p45 h2:first-child { margin-top: 0; margin-bottom: 3.2mm }
-.p45 p { margin-bottom: 3mm }
-.p45 table { font-size: 8.9pt; line-height: 1.5; margin: 3.4mm 0 3.8mm }
-.p45 td, .p45 th { padding: 1.9mm 2.2mm; vertical-align: top }
-.p45 td:first-child, .p45 th:first-child { width: 9%; white-space: nowrap }
-.p45 td:nth-child(2), .p45 th:nth-child(2) { width: auto }
-.p45 td:nth-child(3), .p45 th:nth-child(3) { width: 7%; text-align: center; white-space: nowrap }
-.p45 th { vertical-align: bottom }
-html[lang="en"] article.p45:not(.toc):not(.ref) { font-size: 10.15pt; line-height: 1.62 }
-html[lang="en"] .p45 table { font-size: 8.8pt; line-height: 1.46 }
-html[lang="en"] .p45 p { hyphens: manual }
-
-/* H-28 EN sheet runs longer than H-13/H-24/H-26: tighten it slightly so the
-   closing paragraph clears the footer. Table cells keep identifiers unhyphenated. */
-html[lang="en"] article.p45:not(.toc):not(.ref) { font-size: 10.0pt; line-height: 1.55 }
-html[lang="en"] .p45 h2:first-child { margin-bottom: 2.6mm }
-html[lang="en"] .p45 p { margin-bottom: 2.8mm; text-align: left }
-html[lang="en"] .p45 table { font-size: 8.8pt; line-height: 1.44; margin: 3.2mm 0 3.4mm }
-html[lang="en"] .p45 td, html[lang="en"] .p45 th { padding: 1.7mm 2.2mm }
-html[lang="en"] .p45 td { hyphens: none }
-
-/* H-32 byzantine quorum clock sheet (.p46, split off after H-28 in scripts/paper.py).
-   Same short-sheet treatment as H-13/H-24/H-26/H-28: normal reading size, three-column
-   theorem table with a narrow ID column and a narrow grade column. */
-article.p46:not(.ref) { font-size: 10.45pt; line-height: 1.72 }
-.p46 h2:first-child { margin-top: 0; margin-bottom: 3.2mm }
-.p46 p { margin-bottom: 3mm }
-.p46 table { font-size: 8.9pt; line-height: 1.5; margin: 3.4mm 0 3.8mm }
-.p46 td, .p46 th { padding: 1.9mm 2.2mm; vertical-align: top }
-.p46 td:first-child, .p46 th:first-child { width: 9%; white-space: nowrap }
-.p46 td:nth-child(2), .p46 th:nth-child(2) { width: auto }
-.p46 td:nth-child(3), .p46 th:nth-child(3) { width: 7%; text-align: center; white-space: nowrap }
-.p46 th { vertical-align: bottom }
-html[lang="en"] article.p46:not(.toc):not(.ref) { font-size: 10.0pt; line-height: 1.55 }
-html[lang="en"] .p46 h2:first-child { margin-bottom: 2.6mm }
-html[lang="en"] .p46 p { margin-bottom: 2.8mm; text-align: left; hyphens: manual }
-html[lang="en"] .p46 table { font-size: 8.8pt; line-height: 1.44; margin: 3.2mm 0 3.4mm }
-html[lang="en"] .p46 td, html[lang="en"] .p46 th { padding: 1.7mm 2.2mm }
-html[lang="en"] .p46 td { hyphens: none }
-
-/* H-34 equivocation quorum clock sheet (.p47, split off after H-32 in scripts/paper.py).
-   Same short-sheet treatment as H-13/H-24/H-26/H-28/H-32: normal reading size, three-column
-   theorem table with a narrow ID column and a narrow grade column. */
-article.p47:not(.ref) { font-size: 10.45pt; line-height: 1.72 }
-.p47 h2:first-child { margin-top: 0; margin-bottom: 3.2mm }
-.p47 p { margin-bottom: 3mm }
-.p47 table { font-size: 8.9pt; line-height: 1.5; margin: 3.4mm 0 3.8mm }
-.p47 td, .p47 th { padding: 1.9mm 2.2mm; vertical-align: top }
-.p47 td:first-child, .p47 th:first-child { width: 9%; white-space: nowrap }
-.p47 td:nth-child(2), .p47 th:nth-child(2) { width: auto }
-.p47 td:nth-child(3), .p47 th:nth-child(3) { width: 7%; text-align: center; white-space: nowrap }
-.p47 th { vertical-align: bottom }
-html[lang="en"] article.p47:not(.toc):not(.ref) { font-size: 10.0pt; line-height: 1.55 }
-html[lang="en"] .p47 h2:first-child { margin-bottom: 2.6mm }
-html[lang="en"] .p47 p { margin-bottom: 2.8mm; text-align: left; hyphens: manual }
-html[lang="en"] .p47 table { font-size: 8.8pt; line-height: 1.44; margin: 3.2mm 0 3.4mm }
-html[lang="en"] .p47 td, html[lang="en"] .p47 th { padding: 1.7mm 2.2mm }
-html[lang="en"] .p47 td { hyphens: none }
-
-/* H-34 adds one more TOC entry; tighten KO contents spacing slightly so the
-   contents sheet stays comfortably within the layout height limit. */
-html[lang="ko"] .toc .chap { margin-bottom: 0.9mm }
-html[lang="ko"] .toc .e.sub { line-height: 1.30 }
-html[lang="ko"] article.toc h1 { margin-bottom: 4.5mm }
-
-/* KO H-34: long unbreakable identifiers stretch justified lines; set ragged-right. */
-html[lang="ko"] .p47 p { text-align: left }
-
-/* H-39 reconfigurable quorum clock sheet (.p48, split off after H-34 in scripts/paper.py).
-   Same short-sheet treatment as H-13..H-34: normal reading size, three-column
-   theorem table with a narrow ID column and a narrow grade column. */
-article.p48:not(.ref) { font-size: 10.45pt; line-height: 1.72 }
-.p48 h2:first-child { margin-top: 0; margin-bottom: 3.2mm }
-.p48 p { margin-bottom: 3mm }
-.p48 table { font-size: 8.9pt; line-height: 1.5; margin: 3.4mm 0 3.8mm }
-.p48 td, .p48 th { padding: 1.9mm 2.2mm; vertical-align: top }
-.p48 td:first-child, .p48 th:first-child { width: 9%; white-space: nowrap }
-.p48 td:nth-child(2), .p48 th:nth-child(2) { width: auto }
-.p48 td:nth-child(3), .p48 th:nth-child(3) { width: 7%; text-align: center; white-space: nowrap }
-.p48 th { vertical-align: bottom }
-html[lang="en"] article.p48:not(.toc):not(.ref) { font-size: 10.0pt; line-height: 1.55 }
-html[lang="en"] .p48 h2:first-child { margin-bottom: 2.6mm }
-html[lang="en"] .p48 p { margin-bottom: 2.8mm; text-align: left; hyphens: manual }
-html[lang="en"] .p48 table { font-size: 8.8pt; line-height: 1.44; margin: 3.2mm 0 3.4mm }
-html[lang="en"] .p48 td, html[lang="en"] .p48 th { padding: 1.7mm 2.2mm }
-html[lang="en"] .p48 td { hyphens: none }
-
-/* H-39 adds one more TOC entry; tighten KO contents spacing slightly so the
-   contents sheet stays comfortably within the layout height limit. */
-html[lang="ko"] .toc .chap { margin-bottom: 0.5mm }
-html[lang="ko"] .toc .e.sub { line-height: 1.26 }
-html[lang="ko"] article.toc h1 { margin-bottom: 4mm }
-
-/* KO H-39: long unbreakable identifiers stretch justified lines; set ragged-right. */
-html[lang="ko"] .p48 p { text-align: left }
-
-/* KO H-39 runs longer than H-34: tighten slightly so the closing paragraph
-   clears the footer (layout limit 276mm). */
-html[lang="ko"] article.p48:not(.ref) { font-size: 10.1pt; line-height: 1.60 }
-html[lang="ko"] .p48 h2:first-child { margin-bottom: 2.6mm }
-html[lang="ko"] .p48 p { margin-bottom: 2.4mm }
-html[lang="ko"] .p48 table { font-size: 8.7pt; line-height: 1.44; margin: 2.8mm 0 3mm }
-html[lang="ko"] .p48 td, html[lang="ko"] .p48 th { padding: 1.5mm 2.2mm }
-
-/* EN H-39 adds one more TOC entry to the right column; tighten EN contents
-   spacing slightly so the contents sheet stays within the layout height limit. */
-html[lang="en"] article.toc h1 { margin-bottom: 3.8mm }
-html[lang="en"] .toc .chap { margin: 0 0 1.6mm }
-html[lang="en"] .toc .e.sub { line-height: 1.30 }
-
-/* EN H-39 runs longer than H-34: tighten slightly so the closing paragraph
-   clears the footer. */
-html[lang="en"] article.p48:not(.toc):not(.ref) { font-size: 9.7pt; line-height: 1.46 }
-html[lang="en"] .p48 h2:first-child { margin-bottom: 2.2mm }
-html[lang="en"] .p48 p { margin-bottom: 2.2mm }
-html[lang="en"] .p48 table { font-size: 8.5pt; line-height: 1.38; margin: 2.6mm 0 2.8mm }
-html[lang="en"] .p48 td, html[lang="en"] .p48 th { padding: 1.3mm 2.2mm }
-
-/* Third §14.6 sheet (.p40): multi-suite AML-001–AML-006 empirical summary
-   (added upstream in 0eb9496, split off the end of the second §14.6 sheet in
-   scripts/paper.py). Ten-column table with fixed column widths, headers
-   wrapping at spaces, numeric cells tabular. */
-article.p40:not(.ref) { font-size: 10.0pt; line-height: 1.62 }
-.p40 h2:first-child { margin-top: 0; margin-bottom: 3.2mm }
-.p40 p { margin-bottom: 2.8mm; text-align: left }
-.p40 table { width: 100%; table-layout: fixed; font-size: 7.6pt; line-height: 1.38; margin: 3.4mm 0 3.8mm }
-.p40 td, .p40 th { padding: 1.8mm 1.0mm; vertical-align: middle; overflow-wrap: normal; word-break: keep-all; hyphens: none }
-.p40 th { font-size: 7.1pt; line-height: 1.3; vertical-align: bottom; text-align: center; white-space: normal }
-.p40 td { text-align: center; font-variant-numeric: tabular-nums }
-.p40 :is(td, th):nth-child(1) { width: 11.5%; text-align: left; white-space: normal }
-.p40 :is(td, th):nth-child(2) { width: 12.5% }
-.p40 :is(td, th):nth-child(3) { width: 7.5% }
-.p40 :is(td, th):nth-child(4) { width: 7.5% }
-.p40 :is(td, th):nth-child(5) { width: 14% }
-.p40 :is(td, th):nth-child(6) { width: 16.5% }
-.p40 :is(td, th):nth-child(7) { width: 8% }
-.p40 :is(td, th):nth-child(8) { width: 7.5% }
-.p40 :is(td, th):nth-child(9) { width: 6.5% }
-.p40 :is(td, th):nth-child(10) { width: 8.5% }
-.p40 td:nth-child(1) { font-weight: 700 }
-html[lang="ko"] .p40 td:nth-child(2) { white-space: nowrap }
-html[lang="en"] article.p40:not(.toc):not(.ref) { font-size: 9.8pt; line-height: 1.56 }
-html[lang="en"] .p40 table { font-size: 7.5pt; line-height: 1.36 }
-html[lang="en"] .p40 th { font-size: 7.0pt }
-/* No automatic hyphenation on the multi-suite sheet ("Ol-lama", "boot-strap"). */
-html[lang="en"] .p40 p, html[lang="en"] .p40 :is(td, th) { hyphens: none }
-
-/* ---- H-40 chained handoff light-client sheet (.p49, split off after H-39 in
-   scripts/paper.py). Later, H-40 took its own sheet .p49 and the discussion
-   sheet moved from .p49 to .p50 (rules above retargeted). ---- */
-article.p49:not(.ref) { font-size: 10.1pt; line-height: 1.60 }
-.p49 h2:first-child { margin-top: 0; margin-bottom: 2.6mm }
-.p49 p, .p49 li { margin-bottom: 2.4mm; text-align: left }
-.p49 ul { margin: 2.4mm 0 }
-/* KO H-40 runs long: tighten slightly so the closing paragraph keeps
-   clearance above the footer (layout limit 276mm). */
-html[lang="ko"] article.p49:not(.ref) { font-size: 10.0pt; line-height: 1.56 }
-html[lang="ko"] .p49 p, html[lang="ko"] .p49 li { margin-bottom: 2.2mm }
-html[lang="en"] article.p49:not(.toc):not(.ref) { font-size: 9.7pt; line-height: 1.48 }
-html[lang="en"] .p49 p, html[lang="en"] .p49 li { hyphens: manual; text-align: left }
-
-/* H-40 adds one more (two-line) TOC entry; tighten contents spacing so both
-   contents sheets stay comfortably within the layout height limit. */
-html[lang="ko"] article.toc h1 { margin-bottom: 3.2mm }
-html[lang="ko"] .toc .chap { margin-bottom: 0.2mm }
-html[lang="ko"] .toc .e.sub { font-size: 8.6pt; line-height: 1.22; padding: .15mm 0 .15mm 6mm }
-html[lang="ko"] .toc .e.top { line-height: 1.38; padding-bottom: .5mm }
-html[lang="en"] article.toc h1 { margin-bottom: 3.2mm }
-html[lang="en"] .toc .chap { margin: 0 0 1.2mm }
-html[lang="en"] .toc .e.sub { line-height: 1.26 }
-
-/* ---- Fourth §14.6 sheet (.p41): closing discussion of the multi-suite
-   AML-001–AML-014 summary (expanded upstream in 7ab78ba). The 14-row
-   ten-column table plus the longer closing paragraph no longer fit on one
-   sheet in EN without cramped rows, so the closing paragraph moves to its
-   own sheet .p41 at build time (scripts/paper.py). H-13..H-40 and the
-   discussion sheet moved from .p41-.p49 to .p42-.p50. The continuation
-   sheet reuses the .p40 text styling. ---- */
-article.p41:not(.ref) { font-size: 10.0pt; line-height: 1.62 }
-.p41 p { margin-bottom: 2.8mm; text-align: left }
-html[lang="en"] article.p41:not(.toc):not(.ref) { font-size: 9.8pt; line-height: 1.56 }
-html[lang="en"] .p41 p { hyphens: none }
-/* Multi-suite table header "UtilRet (B3/B0)": keep "(B3/B0)" on one line. */
-.p40 th .nb { white-space: nowrap }
-/* Continuation sheet .p41 repeats the ten-column multi-suite table (AML-008-AML-014): same table styling as .p40. */
-article.p41:not(.ref) { font-size: 10.0pt; line-height: 1.62 }
-.p41 h2:first-child { margin-top: 0; margin-bottom: 3.2mm }
-.p41 p { margin-bottom: 2.8mm; text-align: left }
-.p41 table { width: 100%; margin-top: 0; table-layout: fixed; font-size: 7.6pt; line-height: 1.38; margin: 3.4mm 0 3.8mm }
-.p41 td, .p41 th { padding: 1.8mm 1.0mm; vertical-align: middle; overflow-wrap: normal; word-break: keep-all; hyphens: none }
-.p41 th { font-size: 7.1pt; line-height: 1.3; vertical-align: bottom; text-align: center; white-space: normal }
-.p41 td { text-align: center; font-variant-numeric: tabular-nums }
-.p41 :is(td, th):nth-child(1) { width: 11.5%; text-align: left; white-space: normal }
-.p41 :is(td, th):nth-child(2) { width: 12.5% }
-.p41 :is(td, th):nth-child(3) { width: 7.5% }
-.p41 :is(td, th):nth-child(4) { width: 7.5% }
-.p41 :is(td, th):nth-child(5) { width: 14% }
-.p41 :is(td, th):nth-child(6) { width: 16.5% }
-.p41 :is(td, th):nth-child(7) { width: 8% }
-.p41 :is(td, th):nth-child(8) { width: 7.5% }
-.p41 :is(td, th):nth-child(9) { width: 6.5% }
-.p41 :is(td, th):nth-child(10) { width: 8.5% }
-.p41 td:nth-child(1) { font-weight: 700 }
-html[lang="ko"] .p41 td:nth-child(2) { white-space: nowrap }
-html[lang="en"] article.p41:not(.toc):not(.ref) { font-size: 9.8pt; line-height: 1.56 }
-html[lang="en"] .p41 table { font-size: 7.5pt; line-height: 1.36 }
-html[lang="en"] .p41 th { font-size: 7.0pt }
-html[lang="en"] .p41 p, html[lang="en"] .p41 :is(td, th) { hyphens: none }
-.p41 th .nb { white-space: nowrap }
-
-/* ---- H-44 weak-subjectivity checkpoint sheet (.p50, split off after H-40 in
-   scripts/paper.py). The discussion sheet moved from .p50 to .p51 (rules above
-   retargeted). Same treatment as H-40: ragged-right, no auto-hyphenation. ---- */
-article.p50:not(.ref) { font-size: 10.1pt; line-height: 1.60 }
-.p50 h2:first-child { margin-top: 0; margin-bottom: 2.6mm }
-.p50 p, .p50 li { margin-bottom: 2.4mm; text-align: left }
-.p50 ul { margin: 2.4mm 0 }
-html[lang="ko"] article.p50:not(.ref) { font-size: 10.0pt; line-height: 1.56 }
-html[lang="ko"] .p50 p, html[lang="ko"] .p50 li { margin-bottom: 2.2mm }
-html[lang="en"] article.p50:not(.toc):not(.ref) { font-size: 9.7pt; line-height: 1.48 }
-html[lang="en"] .p50 p, html[lang="en"] .p50 li { hyphens: manual; text-align: left }
-
-/* H-44 adds one more (two-line) TOC entry; tighten EN contents spacing so the
-   EN contents sheet stays comfortably within the layout height limit. */
-html[lang="en"] article.toc h1 { margin-bottom: 2.6mm }
-html[lang="en"] .toc .chap { margin: 0 0 1.0mm }
-html[lang="en"] .toc .e.sub { line-height: 1.23 }
-
-/* ---- H-46 adaptive weak-subjectivity horizon sheet (.p51, split off after
-   H-44 in scripts/paper.py). The discussion sheet moved from .p51 to .p52
-   (rules above retargeted). Same treatment as H-44: ragged-right, no
-   auto-hyphenation. The H-46 heading is ### in the manuscript; style it like
-   the preceding H-xx h2 headings. ---- */
-article.p51:not(.ref) { font-size: 10.1pt; line-height: 1.60 }
-.p51 h3:first-child { margin-top: 0; margin-bottom: 2.6mm; font-size: 12.2pt; line-height: 1.5; letter-spacing: -.26pt }
-.p51 p, .p51 li { margin-bottom: 2.4mm; text-align: left }
-.p51 ul { margin: 2.4mm 0 }
-html[lang="ko"] article.p51:not(.ref) { font-size: 10.0pt; line-height: 1.56 }
-html[lang="ko"] .p51 h3:first-child { font-size: 11.4pt; letter-spacing: -.3pt }
-html[lang="ko"] .p51 p, html[lang="ko"] .p51 li { margin-bottom: 2.2mm }
-html[lang="en"] article.p51:not(.toc):not(.ref) { font-size: 9.7pt; line-height: 1.48 }
-html[lang="en"] .p51 h3:first-child { font-size: 11.6pt; line-height: 1.4; letter-spacing: -.1pt }
-html[lang="en"] .p51 p, html[lang="en"] .p51 li { hyphens: manual; text-align: left }
-
-/* H-46 adds one more (multi-line) TOC entry; tighten EN contents spacing a
-   touch further so the EN contents sheet keeps comfortable headroom. */
-html[lang="en"] .toc .chap { margin: 0 0 0.7mm }
-html[lang="en"] article.toc h1 { margin-bottom: 2.2mm }
-
-/* ---- H-49 verified checkpoint-advance sheet (.p52, its own manuscript sheet
-   added upstream in 6fa7966) and H-48 cross-family multi-model generalization
-   sheet (.p53, follows H-49 on the same manuscript sheet; split off at build
-   time in scripts/paper.py). The discussion sheet moved from .p52 to .p54
-   (rules above retargeted). H-49: same treatment as H-44/H-46 (ragged-right,
-   no auto-hyphenation). H-48: eleven-column, 21-row table with fixed column
-   widths, headers wrapping at spaces, numeric cells tabular. ---- */
-article.p52:not(.ref) { font-size: 10.1pt; line-height: 1.60 }
-.p52 h2:first-child { margin-top: 0; margin-bottom: 2.6mm }
-.p52 p, .p52 li { margin-bottom: 2.4mm; text-align: left }
-.p52 ul { margin: 2.4mm 0 }
-html[lang="ko"] article.p52:not(.ref) { font-size: 10.0pt; line-height: 1.56 }
-html[lang="ko"] .p52 p, html[lang="ko"] .p52 li { margin-bottom: 2.2mm }
-html[lang="en"] article.p52:not(.toc):not(.ref) { font-size: 9.7pt; line-height: 1.48 }
-html[lang="en"] .p52 p, html[lang="en"] .p52 li { hyphens: manual; text-align: left }
-
-article.p54:not(.ref) { font-size: 9.6pt; line-height: 1.56 }
-.p54 h2:first-child { margin-top: 0; margin-bottom: 2.6mm }
-.p54 p { margin-bottom: 2.4mm; text-align: left }
-.p54 table { width: 100%; table-layout: fixed; font-size: 7.3pt; line-height: 1.34; margin: 3mm 0 3.2mm }
-.p54 td, .p54 th { padding: 1.25mm 0.8mm; vertical-align: middle; overflow-wrap: normal; word-break: keep-all; hyphens: none }
-.p54 th { font-size: 6.8pt; line-height: 1.28; vertical-align: bottom; text-align: center; white-space: normal }
-.p54 td { text-align: center; font-variant-numeric: tabular-nums }
-.p54 :is(td, th):nth-child(1) { width: 13%; text-align: left; white-space: nowrap; font-weight: 700 }
-.p54 :is(td, th):nth-child(2) { width: 9.5%; white-space: nowrap }
-.p54 :is(td, th):nth-child(3) { width: 7% }
-.p54 :is(td, th):nth-child(4) { width: 7% }
-.p54 :is(td, th):nth-child(5) { width: 13% }
-.p54 :is(td, th):nth-child(6) { width: 14.5% }
-.p54 :is(td, th):nth-child(7) { width: 8% }
-.p54 :is(td, th):nth-child(8) { width: 7% }
-.p54 :is(td, th):nth-child(9) { width: 6.5% }
-.p54 :is(td, th):nth-child(10) { width: 8% }
-.p54 :is(td, th):nth-child(11) { width: 9% }
-.p54 th .nb { white-space: nowrap }
-/* Group the three model rows of each suite with a subtle separator. */
-.p54 tbody tr:nth-child(3n+1) td { border-top: 0.25mm solid #c9c4b8 }
-html[lang="en"] article.p54:not(.toc):not(.ref) { font-size: 9.4pt; line-height: 1.5 }
-html[lang="en"] .p54 p, html[lang="en"] .p54 :is(td, th) { hyphens: none }
-.p54 table { break-inside: auto; page-break-inside: auto }
-
-/* H-48 continuation sheet (.p55): repeated table header + AML-007 llama/gemma ..
-   AML-015 rows + closing paragraph. Discussion moved from .p55 to .p56. */
-article.p55:not(.ref) { font-size: 9.6pt; line-height: 1.56 }
-.p55 p { margin-bottom: 2.4mm; text-align: left }
-.p55 table { width: 100%; table-layout: fixed; font-size: 7.3pt; line-height: 1.34; margin: 0 0 3.2mm }
-.p55 td, .p55 th { padding: 1.25mm 0.8mm; vertical-align: middle; overflow-wrap: normal; word-break: keep-all; hyphens: none }
-.p55 th { font-size: 6.8pt; line-height: 1.28; vertical-align: bottom; text-align: center; white-space: normal }
-.p55 td { text-align: center; font-variant-numeric: tabular-nums }
-.p55 :is(td, th):nth-child(1) { width: 13%; text-align: left; white-space: nowrap; font-weight: 700 }
-.p55 :is(td, th):nth-child(2) { width: 9.5%; white-space: nowrap }
-.p55 :is(td, th):nth-child(3) { width: 7% }
-.p55 :is(td, th):nth-child(4) { width: 7% }
-.p55 :is(td, th):nth-child(5) { width: 13% }
-.p55 :is(td, th):nth-child(6) { width: 14% }
-.p55 :is(td, th):nth-child(7) { width: 7.5% }
-.p55 :is(td, th):nth-child(8) { width: 7% }
-.p55 :is(td, th):nth-child(9) { width: 6% }
-.p55 :is(td, th):nth-child(10) { width: 7.5% }
-.p55 :is(td, th):nth-child(11) { width: 8.5% }
-.p55 th .nb { white-space: nowrap }
-.p55 table { break-inside: auto; page-break-inside: auto }
-html[lang="en"] article.p55:not(.toc):not(.ref) { font-size: 9.4pt; line-height: 1.5 }
-html[lang="en"] .p55 p, html[lang="en"] .p55 :is(td, th) { hyphens: none }
-
-/* EN H-48 tables: the wider EN glyphs made the nowrap suite/model columns run
-   into the next column; widen them and let the suite label wrap at its space. */
-html[lang="en"] .p54 :is(td, th):nth-child(1), html[lang="en"] .p55 :is(td, th):nth-child(1) { width: 13.5%; white-space: normal }
-html[lang="en"] .p54 :is(td, th):nth-child(2), html[lang="en"] .p55 :is(td, th):nth-child(2) { width: 11% }
-html[lang="en"] .p54 :is(td, th):nth-child(5), html[lang="en"] .p55 :is(td, th):nth-child(5) { width: 11.5% }
-html[lang="en"] .p54 :is(td, th):nth-child(6), html[lang="en"] .p55 :is(td, th):nth-child(6) { width: 13.5% }
-html[lang="en"] .p54 td:nth-child(2) code, html[lang="en"] .p55 td:nth-child(2) code { font-size: 6.6pt }
-html[lang="en"] .p54 td, html[lang="en"] .p54 th, html[lang="en"] .p55 td, html[lang="en"] .p55 th { padding-left: 0.6mm; padding-right: 0.6mm }
-/* EN H-48: rows were 4 lines tall (CI bracket and latency column wrapping),
-   which pushed the last rows of the first H-48 sheet past the footer. Keep
-   "p50/p95/" together and fit rows in 3 lines. */
-html[lang="en"] .p54 table, html[lang="en"] .p55 table { font-size: 7.0pt; line-height: 1.3 }
-html[lang="en"] .p54 td, html[lang="en"] .p55 td { padding-top: 1.0mm; padding-bottom: 1.0mm }
-html[lang="en"] .p54 :is(td, th):nth-child(1), html[lang="en"] .p55 :is(td, th):nth-child(1) { width: 12.5% }
-html[lang="en"] .p54 :is(td, th):nth-child(5), html[lang="en"] .p55 :is(td, th):nth-child(5) { width: 12.5% }
-html[lang="en"] .p54 :is(td, th):nth-child(10), html[lang="en"] .p55 :is(td, th):nth-child(10) { width: 8% }
-html[lang="en"] .p54 :is(td, th):nth-child(11), html[lang="en"] .p55 :is(td, th):nth-child(11) { width: 9.5% }
-
-/* ---- H-52 multi-shard checkpoint-advance & cross-federation compaction
-   sheet (.p53, section 14.13, follows H-49 on the same manuscript sheet;
-   split off at build time in scripts/paper.py). H-48 moved from .p53/.p54 to
-   .p54/.p55 and the discussion sheet from .p55 to .p56 (rules above
-   retargeted). Same treatment as H-49: ragged-right, no auto-hyphenation. ---- */
-article.p53:not(.ref) { font-size: 10.1pt; line-height: 1.60 }
-.p53 h2:first-child { margin-top: 0; margin-bottom: 2.6mm }
-.p53 p, .p53 li { margin-bottom: 2.4mm; text-align: left }
-.p53 ul { margin: 2.4mm 0 }
-html[lang="ko"] article.p53:not(.ref) { font-size: 10.0pt; line-height: 1.56 }
-html[lang="ko"] .p53 p, html[lang="ko"] .p53 li { margin-bottom: 2.2mm }
-html[lang="en"] article.p53:not(.toc):not(.ref) { font-size: 9.7pt; line-height: 1.48 }
-html[lang="en"] .p53 p, html[lang="en"] .p53 li { hyphens: manual; text-align: left }
-
-/* H-52 (section 14.13) adds one more (multi-line) TOC entry, which pushed the
-   contents main box past the layout height limit (KO 278.9 / EN 283.5 mm).
-   Tighten contents spacing/size gently so both contents sheets keep headroom. */
-html[lang="ko"] .toc .e.sub { line-height: 1.14; padding-top: 0.08mm; padding-bottom: 0.08mm }
-html[lang="ko"] .toc .e.top { line-height: 1.32; padding-bottom: 0.4mm }
-html[lang="en"] .toc .e.sub { line-height: 1.17; padding-top: 0.1mm; padding-bottom: 0.1mm }
-html[lang="en"] .toc .chap { margin: 0 0 0.45mm }
-html[lang="en"] .toc .e.top { line-height: 1.26 }
+.ref-key {
+  font: 700 7.9pt/1 "DejaVu Sans Mono", monospace;
+  color: #006f64;
+  text-decoration: none;
+}
+.ref-body em {
+  font-style: italic;
+}
+.ref-subhead {
+  font: 700 9.6pt/1.4 "Noto Sans CJK KR", "Noto Sans", sans-serif;
+  color: #006e64;
+  margin: 3.4mm 0 2.0mm 0;
+  padding-top: 2.0mm;
+  border-top: 0.6pt solid #b8cbd2;
+  break-after: avoid;
+}
