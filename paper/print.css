@@ -448,3 +448,9 @@ html[lang="ko"] body { line-height: 1.49; }
 html[lang="ko"] body { line-height: 1.50; } html[lang="en"] body { line-height: 1.37; }
 /* c34: T1.6j FullCohortRetry additions pushed both PDFs to 14 pp; tighten line-height KO 1.50 -> 1.48, EN 1.37 -> 1.32 (both 13 pp; KO 1.50 / EN 1.33 spill to 14) */
 html[lang="ko"] body { line-height: 1.48; } html[lang="en"] body { line-height: 1.32; }
+
+/* c35: T1.6k DecoyRetryEqualization additions pushed both PDFs to 14 pp (body 11 + refs 3) at unchanged body spacing.
+   Body line-height kept (KO 1.48 / EN 1.32); references switched to a 2-column list (8.0pt/1.4) so refs take 2 pp -> 13 pp total. */
+.ref-list { column-count: 2; column-gap: 7mm; }
+.ref-item { font-size: 8.0pt; line-height: 1.4; }
+.ref-subhead { column-span: all; }
