@@ -111,7 +111,7 @@ LABELS = [
     "ARCHITECTURE", "OBSERVATION MODEL", "DECODABILITY", "PLANNING", "PROTOCOL",
     "CONCURRENCY", "ANALYSIS", "JOINT EVALUATION", "COUNTING ARGUMENT", "RATTLE",
     "PARTITION SAFETY", "OFFLINE ALLOCATION", "PLACEMENT CENSUS",
-    "PROTOCOL MODEL", "COUNTEREXAMPLES", "PROCESS FAILURES", "TIMING SIDE-CHANNEL", "HANDOFF TOPOLOGY", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "CROSS-HOP REVOCATION", "FEDERATED EPOCH", "GOSSIP ECLIPSE", "CLOCK-SKEW LEASE", "BYZANTINE QUORUM CLOCK", "EQUIVOCATION QUORUM CLOCK", "DISCUSSION",
+    "PROTOCOL MODEL", "COUNTEREXAMPLES", "PROCESS FAILURES", "TIMING SIDE-CHANNEL", "HANDOFF TOPOLOGY", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "CROSS-HOP REVOCATION", "FEDERATED EPOCH", "GOSSIP ECLIPSE", "CLOCK-SKEW LEASE", "BYZANTINE QUORUM CLOCK", "EQUIVOCATION QUORUM CLOCK", "RECONFIGURABLE QUORUM CLOCK", "DISCUSSION",
 ]
 
 LANG_CONFIG = {
@@ -290,6 +290,21 @@ def build_lang(lang, refs_only=False, html_only=False):
             split_src.append(part[:h34].strip())
             split_src.append(part[h34:].strip())
     sheets_src = split_src
+    # H-39 (added upstream in 758373d) follows H-34 on the same manuscript sheet;
+    # it gets its own layout sheet, without touching the manuscript.
+    split_src = []
+    for part in sheets_src:
+        h39 = None
+        for marker in ("\n## 동적 서명자 집합 재구성", "\n## Dynamic Signer-Set Reconfiguration"):
+            if marker in part:
+                h39 = part.index(marker)
+                break
+        if h39 is None:
+            split_src.append(part)
+        else:
+            split_src.append(part[:h39].strip())
+            split_src.append(part[h39:].strip())
+    sheets_src = split_src
     pages = [typeset_blocks(section(part)) for part in sheets_src]
 
     def wrap_latency_header(fragment):
@@ -361,6 +376,10 @@ def build_lang(lang, refs_only=False, html_only=False):
                     # Unnumbered H-34 subsection: listed under chapter 14 with its tag.
                     h34_title = re.sub(r"\s*\(H-34,[^)]*\)\s*$", "", line[3:].strip())
                     chapters[-1][1].append(("H-34", h34_title, pageno))
+                elif line.startswith(("## 동적 서명자 집합 재구성", "## Dynamic Signer-Set Reconfiguration")):
+                    # Unnumbered H-39 subsection: listed under chapter 14 with its tag.
+                    h39_title = re.sub(r"\s*\(H-39,[^)]*\)\s*$", "", line[3:].strip())
+                    chapters[-1][1].append(("H-39", h39_title, pageno))
 
         def entry(num, title, pageno, cls):
             return (
