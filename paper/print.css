@@ -64,7 +64,7 @@ body {
 }
 
 html[lang="en"] body {
-  font: 10.6pt/1.74 "Noto Serif", serif;
+  font: 10.45pt/1.66 "Noto Serif", serif;
   hyphens: none;
   word-break: normal;
   overflow-wrap: break-word;
@@ -393,3 +393,25 @@ p.refnote {
 /* Allow wide empirical tables to split across pages (repeated header) to avoid large blank areas */
 table.wide-table { break-inside: auto; page-break-inside: auto; }
 html[lang="ko"] table.wide-table { break-inside: avoid; page-break-inside: avoid; }
+
+/* Stacked limits for \sum_{a}^{b} that Pandoc's HTML writer leaves as raw TeX */
+.sumop {
+  display: inline-block;
+  position: relative;
+  padding: 0 1.05em;
+  vertical-align: -0.42em;
+  line-height: 1;
+}
+.sumop .sg { font-size: 1.12em; }
+.sumop .sp, .sumop .sb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.6em;
+  white-space: nowrap;
+}
+.sumop .sp { top: -0.6em; }
+.sumop .sb { bottom: -0.7em; }
+/* Keep a re-typeset summation formula together instead of breaking inside it */
+span.math.inline:has(.sumop) { white-space: nowrap; }

@@ -186,6 +186,37 @@ def _preprocess_md(md, lang="ko"):
     return "\n".join(lines_out)
 
 
+def _fix_unconverted_math(html):
+    def _tex_inline(tex):
+        t = html_unescape(tex).strip()
+        t = t.replace(r"\left", "").replace(r"\right", "")
+        t = re.sub(r"\\(sum|prod)_\{([^{}]*)\}\^\{([^{}]*)\}",
+                   lambda m: ('<span class="sumop"><span class="sp">' + _tex_inline(m.group(3)) +
+                              '</span><span class="sg">' + ("∑" if m.group(1) == "sum" else "∏") +
+                              '</span><span class="sb">' + _tex_inline(m.group(2)) + "</span></span>"), t)
+        t = re.sub(r"(?<=[\w}])\s*-\s*(?=\w)", "−", t)
+        syms = {r"\leq": "≤", r"\le": "≤", r"\geq": "≥", r"\ge": "≥", r"\varepsilon": "ε",
+                r"\epsilon": "ε", r"\sum": "∑", r"\cdot": "·", r"\Rightarrow": "⇒", r"\to": "→",
+                r"\pi": "π", r"\in": "∈", r"\times": "×", r"\neq": "≠", r"\mid": "∣"}
+        for k in sorted(syms, key=len, reverse=True):
+            t = t.replace(k, syms[k])
+        # protect generated spans while italicising bare letters
+        def _outside_tags(txt, fn):
+            chunks = re.split(r"(<[^>]+>)", txt)
+            return "".join(c if c.startswith("<") else fn(c) for c in chunks)
+
+        t = _outside_tags(t, lambda c: re.sub(r"_\{([^{}]*)\}|_(\w)", lambda m: "<sub>" + _tex_inline(m.group(1) or m.group(2)) + "</sub>", c))
+        t = _outside_tags(t, lambda c: re.sub(r"\^\{([^{}]*)\}|\^(\w)", lambda m: "<sup>" + _tex_inline(m.group(1) or m.group(2)) + "</sup>", c))
+        t = _outside_tags(t, lambda c: re.sub(r"([A-Za-zε])", r"<em>\1</em>", c))
+        return t
+
+    def repl(m):
+        return '<span class="math inline">' + _tex_inline(m.group(1)) + "</span>"
+
+    return re.sub(r'<span class="math inline">\$(.*?)\$</span>', repl, html, flags=re.S)
+
+
+
 def md_to_html(md, lang="ko"):
     pre = _preprocess_md(md, lang=lang)
     html = subprocess.check_output(
@@ -194,6 +225,10 @@ def md_to_html(md, lang="ko"):
         text=True,
     )
     html = typeset_blocks(html)
+    # Pandoc's HTML writer cannot render \sum/\prod with both lower and upper
+    # limits (\sum_{t=1}^{n}) and leaves raw TeX. Re-typeset such unconverted
+    # inline math spans as HTML (presentation only; source text unchanged).
+    html = _fix_unconverted_math(html)
     # Tag wide tables (>= 6 columns) for tailored compact typography
     def _tag_table(m):
         tbl = m.group(0)
