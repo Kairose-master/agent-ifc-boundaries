@@ -438,3 +438,7 @@ table.wide-table.model-col td:first-child { white-space: nowrap; }
 html[lang="ko"] body { line-height: 1.5; } html[lang="en"] body { line-height: 1.46; }
 /* c30: short parenthetical table annotations stay on one line */
 .nowrap { white-space: nowrap; }
+/* c31: T1.6g / B3-Batch / trilemma additions pushed both PDFs to 14 pp; tighter spacing + slightly smaller margins to keep 13 pp */
+html[lang="ko"] body { line-height: 1.40; } html[lang="en"] body { line-height: 1.33; }
+p, li { margin-bottom: 2.1mm; } li { margin-bottom: 1.25mm; } .paper-body h2 { margin-top: 4.2mm; } .paper-body h3 { margin-top: 3.0mm; } ul, ol { margin: 1.2mm 0 1.8mm 0; }
+@page { margin: 16mm 16.5mm 15mm 16.5mm; }
