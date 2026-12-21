@@ -430,3 +430,6 @@ html[lang="ko"] .paper-body h4 { margin-top: 1.8mm; }
 /* t16f: break long inline-code identifiers only at <wbr> (after "_"), not mid-token */
 code { word-break: keep-all; overflow-wrap: normal; }
 code.hash { word-break: break-all; overflow-wrap: anywhere; }
+
+/* c29: §5.3 3-model comparison table — keep "model (N calls)" on one line */
+table.wide-table.model-col td:first-child { white-space: nowrap; }

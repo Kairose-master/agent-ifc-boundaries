@@ -235,7 +235,10 @@ def md_to_html(md, lang="ko"):
         thead = re.search(r"<thead[\s\S]*?</thead>", tbl)
         cols = len(re.findall(r"<th\b", thead.group(0))) if thead else 0
         if cols >= 6:
-            return tbl.replace("<table", f'<table class="wide-table cols-{cols}"', 1)
+            # Cross-model comparison tables (first column "model (N calls)") get a
+            # wider first column so the model label stays on one line.
+            extra = " model-col" if re.search(r"<td[^>]*>\s*<code>[^<]*:\d+b</code>", tbl) else ""
+            return tbl.replace("<table", f'<table class="wide-table cols-{cols}{extra}"', 1)
         return tbl.replace("<table", f'<table class="std-table cols-{cols}"', 1)
 
     html = re.sub(r"<table\b[\s\S]*?</table>", _tag_table, html)
