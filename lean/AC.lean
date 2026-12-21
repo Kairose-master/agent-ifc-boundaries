@@ -20,3 +20,4 @@ import AC.WeakSubjectivity
 import AC.AdaptiveHorizon
 import AC.CheckpointAdvance
 import AC.MultiShardCompaction
+import AC.TransitiveShardBridge

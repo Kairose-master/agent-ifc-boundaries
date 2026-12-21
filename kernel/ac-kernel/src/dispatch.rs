@@ -177,6 +177,12 @@ pub fn eval_json_value(obj: &Json) -> Result<DispatchDecision, String> {
             let d = crate::checkpoint_advance::allow_checkpoint_advance(&req, &p);
             (d.allow, d.code)
         }
+        "AML-019" | "AC-19" => {
+            let req = crate::transitive_shard_bridge::request_from_json(input);
+            let p = crate::transitive_shard_bridge::transitive_bridge_policy_from_preset(&policy);
+            let d = crate::transitive_shard_bridge::allow_transitive_shard_bridge(&req, &p);
+            (d.allow, d.code)
+        }
         "AML-018" | "AC-18" => {
             let req = crate::multi_shard_compaction::request_from_json(input);
             let p = crate::multi_shard_compaction::multi_shard_compaction_policy_from_preset(&policy);

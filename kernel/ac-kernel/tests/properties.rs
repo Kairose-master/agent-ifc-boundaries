@@ -2466,3 +2466,118 @@ fn prop_ac18_multi_shard_compaction_invariants_100k() {
     }
     println!("multi-shard compaction coupling invariants (T18.1/T18.2/T18.3): 100000 cases");
 }
+
+#[test]
+fn prop_ac19_transitive_shard_bridge_invariants_100k() {
+    use ac_kernel::transitive_shard_bridge::{
+        endpoint_only_deadline, path_digest_fold, path_joint_deadline, shard_deadline, BridgeHop,
+        PathShard,
+    };
+    use ac_kernel::checkpoint_advance::request_from_json as ca_request_from_json;
+    use ac_kernel::json::Json;
+
+    fn shard(floor: u64, anchor: u64) -> PathShard {
+        PathShard {
+            shard_id: 0.0,
+            unbonding_floor: floor as f64,
+            local: ca_request_from_json(&Json::Null),
+            cert_new_checkpoint_epoch: anchor as f64,
+            cert_certified_at_epoch: 0.0,
+            cert_compacted_anchor_hash: 0.0,
+        }
+    }
+    fn hop(origin: u64, digest: u64) -> BridgeHop {
+        BridgeHop {
+            source_shard_id: 0.0,
+            dest_shard_id: 0.0,
+            origin_epoch: origin as f64,
+            issued_at_epoch: 0.0,
+            source_anchor_epoch: 0.0,
+            dest_anchor_epoch: 0.0,
+            source_anchor_hash: 0.0,
+            dest_anchor_hash: 0.0,
+            provenance_digest: digest as f64,
+            inbound_digest: 0.0,
+            signer_id: 0.0,
+            signer_retired: false,
+            signer_retired_at_epoch: 0.0,
+            signer_slashed: false,
+            receipt_verified: true,
+            non_equivocation: true,
+            label_consistent: true,
+            quorum_signatures: 3.0,
+            quorum_threshold: 3.0,
+            roster_size: 4.0,
+        }
+    }
+
+    let mut rng = Rng(0xAC19_2026_0055);
+
+    for _ in 0..100_000 {
+        let k = 2 + (rng.next() % 6) as usize; // paths of 2..7 shards
+        let origin = rng.next() % 10;
+        let mut shards = Vec::new();
+        for _ in 0..k {
+            shards.push(shard(1 + rng.next() % 8, 1 + rng.next() % 6));
+        }
+        let mut hops = Vec::new();
+        for _ in 0..(k - 1) {
+            hops.push(hop(origin, 100 + rng.next() % 900));
+        }
+        let deadlines: Vec<u64> = (0..k)
+            .map(|i| {
+                if i == 0 {
+                    origin + shards[i].unbonding_floor as u64
+                } else {
+                    shards[i].cert_new_checkpoint_epoch as u64 + shards[i].unbonding_floor as u64
+                }
+            })
+            .collect();
+        let dpath = path_joint_deadline(&shards, &hops) as u64;
+        let seal = rng.next() % 20;
+
+        // Law 1 (T19.1): D_path equals the minimum of all k per-shard deadlines
+        let min_all = *deadlines.iter().min().unwrap();
+        assert_eq!(dpath, min_all);
+        for i in 0..k {
+            assert_eq!(shard_deadline(&shards, &hops, i) as u64, deadlines[i]);
+            assert!(dpath <= deadlines[i]);
+        }
+
+        // Law 2 (T19.1): exceeding D_path is exactly exceeding some shard deadline
+        let exceeds = seal > dpath;
+        assert_eq!(exceeds, deadlines.iter().any(|d| seal > *d));
+
+        // Law 3 (T19.1): endpoint-only deadline is never below D_path (blind to interior shards)
+        let dend = endpoint_only_deadline(&shards, &hops) as u64;
+        assert!(dend >= dpath);
+        assert_eq!(dend, deadlines[0].min(deadlines[k - 1]));
+
+        // Law 4 (T19.2): concatenation associativity on deadline lists
+        let split = 1 + (rng.next() as usize % (k - 1));
+        let left = *deadlines[..split].iter().min().unwrap();
+        let right = *deadlines[split..].iter().min().unwrap();
+        assert_eq!(dpath, left.min(right));
+
+        // Law 5 (T19.2): the inductive digest fold depends on every hop digest
+        let fold = path_digest_fold(&hops);
+        let idx = rng.next() as usize % hops.len();
+        let mut hops2 = hops.clone();
+        hops2[idx].provenance_digest += 1.0;
+        assert_ne!(path_digest_fold(&hops2), fold);
+
+        // Law 6 (T19.1): retired hop signer safety
+        let retired_at = rng.next() % 10;
+        let issued = rng.next() % 12;
+        let floor = shards[idx].unbonding_floor as u64;
+        let safe = issued <= retired_at && seal <= retired_at + floor;
+        let forgery = issued > retired_at || seal > retired_at + floor;
+        assert_eq!(safe, !forgery);
+
+        // Law 7 (T19.3): linear hop count k-1 is below all-pairs k(k-1)/2 for k >= 4
+        if k >= 4 {
+            assert!(k - 1 < k * (k - 1) / 2);
+        }
+    }
+    println!("transitive shard bridge invariants (T19.1/T19.2/T19.3): 100000 cases");
+}

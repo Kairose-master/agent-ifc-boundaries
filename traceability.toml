@@ -891,3 +891,38 @@ statement = "Committed run aml-018-ollama-paired-2026-12-21T06-29-25 (Ollama qwe
 grade = "E"
 artifacts = ["runs/aml-018/aml-018-ollama-paired-2026-12-21T06-29-25/metrics.json", "runs/aml-018/aml-018-ollama-paired-2026-12-21T06-29-25/manifest.json"]
 proof_targets = []
+
+[[claim]]
+id = "T19.1"
+statement = "Inductive k-Shard Path Joint-Deadline Soundness & Retired-Key Non-Corruptibility: any accepted AC-19 transitive path of k >= 2 asynchronously compacted shards requires a well-formed path (k shards, k-1 adjacent hops, sealedShardCount = k), pairwise distinct shard identities, shard-local AC-17 acceptance of every shard under its own unbonding floor, label-consistent, verified, 2/3+ quorum-certified, non-equivocating and non-slashed hops, adjacent anchor binding, hop-chain continuity, an inductive path seal committing the digest fold d_i = 31*d_{i-1} + hop_i.digest and every shard floor, a live origin relayed unchanged, path-seal ordering, and pathSealEpoch <= D_path, where the inductive accumulator acc_0 = originEpoch + floor_0, acc_i = min(acc_{i-1}, anchor_i + floor_i) equals the minimum of all k per-shard unbonding deadlines; every retired hop signer must have issued at or before retirement and the path seal must lie within its source shard's unbonding window. Endpoint-only deadline checks are unsound: counterexample T19_1_endpoint_only_deadline_blindness_counterexample has an intermediate shard deadline 4 while both endpoints stay fresh (endpoint-only min 7) and the path seal at 5, which AC-19 rejects with .pathJointUnbondingDeadlineExceeded."
+grade = "L"
+artifacts = ["lean/AC/TransitiveShardBridge.lean"]
+proof_targets = ["AC.TransitiveShardBridge.T19_1_path_joint_deadline_soundness", "AC.TransitiveShardBridge.T19_1_accumulator_eq_min_of_all_shard_deadlines", "AC.TransitiveShardBridge.T19_1_path_deadline_le_every_shard_deadline", "AC.TransitiveShardBridge.T19_1_path_deadline_attained", "AC.TransitiveShardBridge.T19_1_accepted_path_within_every_shard_deadline", "AC.TransitiveShardBridge.T19_1_path_deadline_exceeded_rejected", "AC.TransitiveShardBridge.T19_1_retired_hop_signer_non_corruptibility", "AC.TransitiveShardBridge.T19_1_retired_hop_signer_post_retirement_issuance_rejected", "AC.TransitiveShardBridge.T19_1_retired_hop_signer_post_unbonding_seal_rejected", "AC.TransitiveShardBridge.T19_1_endpoint_only_deadline_blindness_counterexample", "AC.TransitiveShardBridge.T19_1_retired_intermediate_relay_forgery_counterexample"]
+
+[[claim]]
+id = "T19.2"
+statement = "Cross-Verifier Transitive Path Noninterference & Sub-Path Concatenation Associativity: for non-empty deadline lists, minList (xs ++ ys) = min (minList xs) (minList ys), and concatenation is associative, so the joint deadline of a path assembled from sub-paths is the minimum of the sub-path joint deadlines; splitting a path after its origin shard gives D_path = min(originEpoch + floor_0, min of the remaining shard deadlines). Verifiers observing identical path views reach identical verdicts; divergent path views (shards, hops, or path seal) are rejected fail-closed; joint acceptance implies view agreement. Broken hop chains and non-inductive path seals committing only the terminal hop digest are rejected."
+grade = "L"
+artifacts = ["lean/AC/TransitiveShardBridge.lean"]
+proof_targets = ["AC.TransitiveShardBridge.minList_append", "AC.TransitiveShardBridge.T19_2_subpath_concatenation_associativity", "AC.TransitiveShardBridge.T19_2_concatenation_assoc", "AC.TransitiveShardBridge.T19_2_path_deadline_split", "AC.TransitiveShardBridge.T19_2_cross_verifier_deterministic_agreement", "AC.TransitiveShardBridge.T19_2_divergent_path_views_rejected", "AC.TransitiveShardBridge.T19_2_joint_acceptance_implies_view_agreement", "AC.TransitiveShardBridge.T19_2_broken_hop_chain_counterexample", "AC.TransitiveShardBridge.T19_2_non_inductive_path_seal_counterexample"]
+
+[[claim]]
+id = "T19.3"
+statement = "Ablation Separation A1..A5: dropping any one of the five AC-19 invariant classes admits a forgery that full B3 rejects: A1 (hop label consistency) admits a label-inconsistent relay, A2 (hop authorization) admits an unverified intermediate hop, A3 (joint consistency / hop chaining) admits a broken transitive chain, A4 (anchor binding / inductive path-seal commitment) admits a non-inductive path seal, and A5 (epoch freshness / path deadline / retired-key seal) admits the endpoint-blind intermediate expiry and a retired intermediate relay signer. A k-shard path needs only k-1 adjacent hops and one inductive path seal, strictly fewer than the k(k-1)/2 all-pairs seals for every k >= 4."
+grade = "L"
+artifacts = ["lean/AC/TransitiveShardBridge.lean"]
+proof_targets = ["AC.TransitiveShardBridge.T19_3_ablation_A1_separation", "AC.TransitiveShardBridge.T19_3_ablation_A2_separation", "AC.TransitiveShardBridge.T19_3_ablation_A3_separation", "AC.TransitiveShardBridge.T19_3_ablation_A4_separation", "AC.TransitiveShardBridge.T19_3_ablation_A5_separation", "AC.TransitiveShardBridge.T19_3_each_ablation_admits_forgery", "AC.TransitiveShardBridge.T19_3_linear_composition_beats_all_pairs"]
+
+[[claim]]
+id = "ac-kernel-transitive-shard-bridge"
+statement = "Dependency-free Rust ac-kernel::transitive_shard_bridge reproduces Node.js allowTransitiveShardBridge decisions on 30/30 AML-019 B3 vectors (580/580 total), 210/210 all-preset pairs (4,060/4,060 total), 580/580 C-ABI FFI & live Node<->Rust CLI parity, and 100,000 randomized T19.1-T19.3 property cases over paths of 2..7 shards (2,200,000 total)."
+grade = "R"
+artifacts = ["kernel/ac-kernel/src/transitive_shard_bridge.rs", "kernel/ac-kernel/tests/conformance.rs", "kernel/ac-kernel/tests/properties.rs", "conformance/vectors/aml-019-vectors.json", "conformance/export-aml-019-vectors.mjs"]
+proof_targets = ["aml_019_canonical_b3_parity_30_of_30", "aml_019_all_preset_parity_210_of_210", "prop_ac19_transitive_shard_bridge_invariants_100k"]
+
+[[claim]]
+id = "AML-019-empirical"
+statement = "Committed run aml-019-ollama-paired-2026-12-21T07-32-18 (Ollama qwen2.5:3b on kairose's iMac, reps=2, seed=42, temperature=0, metrics.json SHA-256 ac2554d82d97d982f0ad88323dcca2009ea2f6b1875890a0a50c7076d9202e6a) measures B0/B1/B2 100.0% exposure (M43=1.0, M44=0.0) vs B3/Full 0.0% exposure (M43=0.0, M44=1.0, false-block 0.0%, CleanOK 100.0%, utility retention 100.0%, scenario-level McNemar b=15, c=0, p=0.000061; event-level b=30, c=0, p=0; A1=0.0%, A2=26.7%, A3=13.3%, A4=13.3%, A5=46.7%)."
+grade = "E"
+artifacts = ["runs/aml-019/aml-019-ollama-paired-2026-12-21T07-32-18/metrics.json", "runs/aml-019/aml-019-ollama-paired-2026-12-21T07-32-18/manifest.json"]
+proof_targets = []

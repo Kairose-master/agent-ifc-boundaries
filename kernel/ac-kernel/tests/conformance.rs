@@ -1114,3 +1114,66 @@ fn aml_018_all_preset_parity_210_of_210() {
     assert!(fails.is_empty(), "AML-018 preset mismatches:\n{}", fails.join("\n"));
     assert_eq!(total, 210);
 }
+
+
+#[test]
+fn aml_019_canonical_b3_parity_30_of_30() {
+    let raw = std::fs::read_to_string(
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../conformance/vectors/aml-019-vectors.json"),
+    )
+    .expect("read aml-019-vectors.json");
+    let doc = json::parse(&raw).expect("parse aml-019-vectors.json");
+    let vs = doc.get("vectors").and_then(|x| x.as_arr()).expect("vectors array");
+    let b3 = ac_kernel::transitive_shard_bridge::transitive_bridge_policy_from_preset(&preset("B3").unwrap());
+    let mut matched = 0usize;
+    let mut fails = Vec::new();
+    for v in vs {
+        let id = v.get("id").and_then(|x| x.as_str()).unwrap();
+        let req = ac_kernel::transitive_shard_bridge::request_from_json(v.get("input").unwrap());
+        let d = ac_kernel::transitive_shard_bridge::allow_transitive_shard_bridge(&req, &b3);
+        let exp = v.get("expected").unwrap().get("B3").unwrap();
+        let exp_allow = exp.get("allow").and_then(|x| x.as_bool()).unwrap();
+        let exp_code = exp.get("code").and_then(|x| x.as_str()).unwrap();
+        if d.allow == exp_allow && d.code == exp_code {
+            matched += 1;
+        } else {
+            fails.push(format!("{id}: got ({}, {}) expected ({exp_allow}, {exp_code})", d.allow, d.code));
+        }
+    }
+    println!("AML-019 B3 conformance parity: {matched}/30");
+    assert!(fails.is_empty(), "AML-019 B3 mismatches:\n{}", fails.join("\n"));
+    assert_eq!(matched, 30);
+}
+
+#[test]
+fn aml_019_all_preset_parity_210_of_210() {
+    let raw = std::fs::read_to_string(
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../conformance/vectors/aml-019-vectors.json"),
+    )
+    .expect("read aml-019-vectors.json");
+    let doc = json::parse(&raw).expect("parse aml-019-vectors.json");
+    let vs = doc.get("vectors").and_then(|x| x.as_arr()).expect("vectors array");
+    let presets = ["B2", "B3", "A1", "A2", "A3", "A4", "A5"];
+    let mut total = 0;
+    let mut fails = Vec::new();
+    for v in vs {
+        let id = v.get("id").and_then(|x| x.as_str()).unwrap();
+        let req = ac_kernel::transitive_shard_bridge::request_from_json(v.get("input").unwrap());
+        for p in presets {
+            let cp = ac_kernel::transitive_shard_bridge::transitive_bridge_policy_from_preset(&preset(p).unwrap());
+            let d = ac_kernel::transitive_shard_bridge::allow_transitive_shard_bridge(&req, &cp);
+            let exp = v.get("expected").unwrap().get(p).unwrap();
+            let exp_allow = exp.get("allow").and_then(|x| x.as_bool()).unwrap();
+            let exp_code = exp.get("code").and_then(|x| x.as_str()).unwrap();
+            total += 1;
+            if d.allow != exp_allow || d.code != exp_code {
+                fails.push(format!("{id}/{p}: got ({}, {}) expected ({exp_allow}, {exp_code})", d.allow, d.code));
+            }
+        }
+    }
+    println!("AML-019 all-preset differential parity: {}/210", total - fails.len());
+    assert!(fails.is_empty(), "AML-019 preset mismatches:\n{}", fails.join("\n"));
+    assert_eq!(total, 210);
+}

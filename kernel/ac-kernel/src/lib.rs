@@ -33,6 +33,7 @@ pub mod weak_subjectivity;
 pub mod adaptive_horizon;
 pub mod checkpoint_advance;
 pub mod multi_shard_compaction;
+pub mod transitive_shard_bridge;
 pub mod vectors;
 pub mod dispatch;
 
