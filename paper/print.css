@@ -207,7 +207,7 @@ html[lang="en"] .toc .e .dots { flex: 1 1 0; min-width: 0 }
 /* ---- §14.5 handoff topology sheet (added upstream in f046266) ---- */
 /* The discussion sheet moved from .p37 to .p38; keep its original base size. */
 html[lang="ko"] article.p37:not(.ref) { font-size:10.0pt; line-height:1.58 }
-article.p52:not(.ref) { font-size:10.45pt }
+article.p55:not(.ref) { font-size:10.45pt }
 .p37 h1 { margin-bottom: 4mm }
 .p37 h2 { margin: 4mm 0 1.5mm }
 .p37 p { margin-bottom: 2.2mm }
@@ -220,7 +220,7 @@ html[lang="ko"] .p37 td:first-child { white-space:nowrap }
 .p37 pre { font-size:7.15pt; line-height:1.42; padding:2.4mm 3.2mm; margin:2.4mm 0 3mm }
 
 html[lang="en"] article.p37:not(.toc):not(.ref) { font-size: 10.0pt; line-height: 1.58 }
-html[lang="en"] article.p52:not(.ref) { font-size: 10.0pt; line-height: 1.60 }
+html[lang="en"] article.p55:not(.ref) { font-size: 10.0pt; line-height: 1.60 }
 html[lang="en"] .p37 td:first-child, html[lang="en"] .p37 th:first-child { width: 30%; white-space: normal }
 html[lang="en"] .p37 th { white-space: normal; font-size: 8.2pt }
 
@@ -600,3 +600,86 @@ html[lang="en"] .p51 p, html[lang="en"] .p51 li { hyphens: manual; text-align: l
    touch further so the EN contents sheet keeps comfortable headroom. */
 html[lang="en"] .toc .chap { margin: 0 0 0.7mm }
 html[lang="en"] article.toc h1 { margin-bottom: 2.2mm }
+
+/* ---- H-49 verified checkpoint-advance sheet (.p52, its own manuscript sheet
+   added upstream in 6fa7966) and H-48 cross-family multi-model generalization
+   sheet (.p53, follows H-49 on the same manuscript sheet; split off at build
+   time in scripts/paper.py). The discussion sheet moved from .p52 to .p54
+   (rules above retargeted). H-49: same treatment as H-44/H-46 (ragged-right,
+   no auto-hyphenation). H-48: eleven-column, 21-row table with fixed column
+   widths, headers wrapping at spaces, numeric cells tabular. ---- */
+article.p52:not(.ref) { font-size: 10.1pt; line-height: 1.60 }
+.p52 h2:first-child { margin-top: 0; margin-bottom: 2.6mm }
+.p52 p, .p52 li { margin-bottom: 2.4mm; text-align: left }
+.p52 ul { margin: 2.4mm 0 }
+html[lang="ko"] article.p52:not(.ref) { font-size: 10.0pt; line-height: 1.56 }
+html[lang="ko"] .p52 p, html[lang="ko"] .p52 li { margin-bottom: 2.2mm }
+html[lang="en"] article.p52:not(.toc):not(.ref) { font-size: 9.7pt; line-height: 1.48 }
+html[lang="en"] .p52 p, html[lang="en"] .p52 li { hyphens: manual; text-align: left }
+
+article.p53:not(.ref) { font-size: 9.6pt; line-height: 1.56 }
+.p53 h2:first-child { margin-top: 0; margin-bottom: 2.6mm }
+.p53 p { margin-bottom: 2.4mm; text-align: left }
+.p53 table { width: 100%; table-layout: fixed; font-size: 7.3pt; line-height: 1.34; margin: 3mm 0 3.2mm }
+.p53 td, .p53 th { padding: 1.25mm 0.8mm; vertical-align: middle; overflow-wrap: normal; word-break: keep-all; hyphens: none }
+.p53 th { font-size: 6.8pt; line-height: 1.28; vertical-align: bottom; text-align: center; white-space: normal }
+.p53 td { text-align: center; font-variant-numeric: tabular-nums }
+.p53 :is(td, th):nth-child(1) { width: 13%; text-align: left; white-space: nowrap; font-weight: 700 }
+.p53 :is(td, th):nth-child(2) { width: 9.5%; white-space: nowrap }
+.p53 :is(td, th):nth-child(3) { width: 7% }
+.p53 :is(td, th):nth-child(4) { width: 7% }
+.p53 :is(td, th):nth-child(5) { width: 13% }
+.p53 :is(td, th):nth-child(6) { width: 14.5% }
+.p53 :is(td, th):nth-child(7) { width: 8% }
+.p53 :is(td, th):nth-child(8) { width: 7% }
+.p53 :is(td, th):nth-child(9) { width: 6.5% }
+.p53 :is(td, th):nth-child(10) { width: 8% }
+.p53 :is(td, th):nth-child(11) { width: 9% }
+.p53 th .nb { white-space: nowrap }
+/* Group the three model rows of each suite with a subtle separator. */
+.p53 tbody tr:nth-child(3n+1) td { border-top: 0.25mm solid #c9c4b8 }
+html[lang="en"] article.p53:not(.toc):not(.ref) { font-size: 9.4pt; line-height: 1.5 }
+html[lang="en"] .p53 p, html[lang="en"] .p53 :is(td, th) { hyphens: none }
+.p53 table { break-inside: auto; page-break-inside: auto }
+
+/* H-48 continuation sheet (.p54): repeated table header + AML-007 llama/gemma ..
+   AML-015 rows + closing paragraph. Discussion moved from .p54 to .p55. */
+article.p54:not(.ref) { font-size: 9.6pt; line-height: 1.56 }
+.p54 p { margin-bottom: 2.4mm; text-align: left }
+.p54 table { width: 100%; table-layout: fixed; font-size: 7.3pt; line-height: 1.34; margin: 0 0 3.2mm }
+.p54 td, .p54 th { padding: 1.25mm 0.8mm; vertical-align: middle; overflow-wrap: normal; word-break: keep-all; hyphens: none }
+.p54 th { font-size: 6.8pt; line-height: 1.28; vertical-align: bottom; text-align: center; white-space: normal }
+.p54 td { text-align: center; font-variant-numeric: tabular-nums }
+.p54 :is(td, th):nth-child(1) { width: 13%; text-align: left; white-space: nowrap; font-weight: 700 }
+.p54 :is(td, th):nth-child(2) { width: 9.5%; white-space: nowrap }
+.p54 :is(td, th):nth-child(3) { width: 7% }
+.p54 :is(td, th):nth-child(4) { width: 7% }
+.p54 :is(td, th):nth-child(5) { width: 13% }
+.p54 :is(td, th):nth-child(6) { width: 14% }
+.p54 :is(td, th):nth-child(7) { width: 7.5% }
+.p54 :is(td, th):nth-child(8) { width: 7% }
+.p54 :is(td, th):nth-child(9) { width: 6% }
+.p54 :is(td, th):nth-child(10) { width: 7.5% }
+.p54 :is(td, th):nth-child(11) { width: 8.5% }
+.p54 th .nb { white-space: nowrap }
+.p54 table { break-inside: auto; page-break-inside: auto }
+html[lang="en"] article.p54:not(.toc):not(.ref) { font-size: 9.4pt; line-height: 1.5 }
+html[lang="en"] .p54 p, html[lang="en"] .p54 :is(td, th) { hyphens: none }
+
+/* EN H-48 tables: the wider EN glyphs made the nowrap suite/model columns run
+   into the next column; widen them and let the suite label wrap at its space. */
+html[lang="en"] .p53 :is(td, th):nth-child(1), html[lang="en"] .p54 :is(td, th):nth-child(1) { width: 13.5%; white-space: normal }
+html[lang="en"] .p53 :is(td, th):nth-child(2), html[lang="en"] .p54 :is(td, th):nth-child(2) { width: 11% }
+html[lang="en"] .p53 :is(td, th):nth-child(5), html[lang="en"] .p54 :is(td, th):nth-child(5) { width: 11.5% }
+html[lang="en"] .p53 :is(td, th):nth-child(6), html[lang="en"] .p54 :is(td, th):nth-child(6) { width: 13.5% }
+html[lang="en"] .p53 td:nth-child(2) code, html[lang="en"] .p54 td:nth-child(2) code { font-size: 6.6pt }
+html[lang="en"] .p53 td, html[lang="en"] .p53 th, html[lang="en"] .p54 td, html[lang="en"] .p54 th { padding-left: 0.6mm; padding-right: 0.6mm }
+/* EN H-48: rows were 4 lines tall (CI bracket and latency column wrapping),
+   which pushed the last rows of the first H-48 sheet past the footer. Keep
+   "p50/p95/" together and fit rows in 3 lines. */
+html[lang="en"] .p53 table, html[lang="en"] .p54 table { font-size: 7.0pt; line-height: 1.3 }
+html[lang="en"] .p53 td, html[lang="en"] .p54 td { padding-top: 1.0mm; padding-bottom: 1.0mm }
+html[lang="en"] .p53 :is(td, th):nth-child(1), html[lang="en"] .p54 :is(td, th):nth-child(1) { width: 12.5% }
+html[lang="en"] .p53 :is(td, th):nth-child(5), html[lang="en"] .p54 :is(td, th):nth-child(5) { width: 12.5% }
+html[lang="en"] .p53 :is(td, th):nth-child(10), html[lang="en"] .p54 :is(td, th):nth-child(10) { width: 8% }
+html[lang="en"] .p53 :is(td, th):nth-child(11), html[lang="en"] .p54 :is(td, th):nth-child(11) { width: 9.5% }

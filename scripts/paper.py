@@ -111,7 +111,7 @@ LABELS = [
     "ARCHITECTURE", "OBSERVATION MODEL", "DECODABILITY", "PLANNING", "PROTOCOL",
     "CONCURRENCY", "ANALYSIS", "JOINT EVALUATION", "COUNTING ARGUMENT", "RATTLE",
     "PARTITION SAFETY", "OFFLINE ALLOCATION", "PLACEMENT CENSUS",
-    "PROTOCOL MODEL", "COUNTEREXAMPLES", "PROCESS FAILURES", "TIMING SIDE-CHANNEL", "HANDOFF TOPOLOGY", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "CROSS-HOP REVOCATION", "FEDERATED EPOCH", "GOSSIP ECLIPSE", "CLOCK-SKEW LEASE", "BYZANTINE QUORUM CLOCK", "EQUIVOCATION QUORUM CLOCK", "RECONFIGURABLE QUORUM CLOCK", "CHAINED HANDOFF LIGHT CLIENT", "WEAK-SUBJECTIVITY CHECKPOINT", "ADAPTIVE CHECKPOINT HORIZON", "DISCUSSION",
+    "PROTOCOL MODEL", "COUNTEREXAMPLES", "PROCESS FAILURES", "TIMING SIDE-CHANNEL", "HANDOFF TOPOLOGY", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "CROSS-HOP REVOCATION", "FEDERATED EPOCH", "GOSSIP ECLIPSE", "CLOCK-SKEW LEASE", "BYZANTINE QUORUM CLOCK", "EQUIVOCATION QUORUM CLOCK", "RECONFIGURABLE QUORUM CLOCK", "CHAINED HANDOFF LIGHT CLIENT", "WEAK-SUBJECTIVITY CHECKPOINT", "ADAPTIVE CHECKPOINT HORIZON", "CHECKPOINT ADVANCE", "CROSS-MODEL GENERALIZATION", "CROSS-MODEL GENERALIZATION", "DISCUSSION",
 ]
 
 LANG_CONFIG = {
@@ -146,7 +146,9 @@ def section(md):
     # CommonMark treats "**...race)**이" as literal asterisks because the closing
     # "**" is not right-flanking before a Hangul syllable. Insert an invisible
     # HTML comment so the emphasis closes; the manuscript itself is untouched.
-    md = re.sub(r"(\*\*[^*\n]+?\*\*)(?=[\uac00-\ud7a3])", r"\1<!-- -->", md)
+    # (H-48, 6b0cd94: "**, **서브밀리초 ..." made the old pattern pair a closing
+    # "**" with the next opening "**"; require the span to end in a non-separator.)
+    md = re.sub(r"(\*\*[^*\n]+?[^\s*,;:]\*\*)(?=[\uac00-\ud7a3])", r"\1<!-- -->", md)
     # H-28 T10.3 (added upstream in a1c68a5) puts absolute-value bars inside a code
     # span in a table cell. GFM splits the cell at those bars and drops the rest of
     # the cell. Escape bars that sit inside code spans on table rows before parsing;
@@ -393,16 +395,49 @@ def build_lang(lang, refs_only=False, html_only=False):
             split_src.append(part[:h46].strip())
             split_src.append(part[h46:].strip())
     sheets_src = split_src
+    # H-48 cross-family multi-model generalization (added upstream in 6b0cd94)
+    # follows H-49 (added upstream in 6fa7966, its own manuscript sheet) without a
+    # blank line; it gets its own layout sheet, without touching the manuscript.
+    split_src = []
+    for part in sheets_src:
+        h48 = None
+        for marker in ("\n## 교차 모델 계열 다중 LLM 일반화", "\n## Cross-Family Multi-Model Real-LLM"):
+            if marker in part:
+                h48 = part.index(marker)
+                break
+        if h48 is None:
+            split_src.append(part)
+        else:
+            split_src.append(part[:h48].strip())
+            split_src.append(part[h48:].strip())
+    sheets_src = split_src
+    # H-48 sheet: heading + intro + 21-row eleven-column table + long closing
+    # paragraph do not fit on one sheet, so the table is split at build time after
+    # the AML-005 group (after the AML-007 qwen2.5:3b row): 12 + 9 rows. The
+    # continuation sheet repeats the table header. Manuscript untouched.
+    split_src = []
+    h48_done = False
+    for part in sheets_src:
+        if not h48_done and part.startswith(("## 교차 모델 계열 다중 LLM 일반화", "## Cross-Family Multi-Model Real-LLM")):
+            lines = part.split("\n")
+            hdr = [k for k, l in enumerate(lines) if l.startswith("|") and "AML-" not in l]
+            row = [k for k, l in enumerate(lines) if l.startswith("| AML-007 ") and "qwen2.5:3b" in l]
+            assert len(hdr) >= 2 and len(row) == 1, "H-48 table split point not found"
+            head = "\n".join(lines[: row[0] + 1]).strip()
+            tail = "\n".join(lines[hdr[0] : hdr[0] + 2] + lines[row[0] + 1 :]).strip()
+            split_src.append(head)
+            split_src.append(tail)
+            h48_done = True
+        else:
+            split_src.append(part)
+    sheets_src = split_src
     pages = [typeset_blocks(section(part)) for part in sheets_src]
 
     def wrap_latency_header(fragment):
         # Presentation only: let the long last-column header break before "p99".
         return fragment.replace("p95 / p99 (ms)", "p95 / <wbr>p99 (ms)")
 
-    pages = [
-        wrap_latency_header(x) if i in (37, 38) else x
-        for i, x in enumerate(pages)
-    ]
+    pages = [wrap_latency_header(x) for x in pages]
     def nowrap_utilret_header(fragment):
         # Presentation only: keep "(B3/B0)" of the UtilRet header on one line.
         return fragment.replace("UtilRet (B3/B0)", 'UtilRet <span class="nb">(B3/B0)</span>')
@@ -481,6 +516,10 @@ def build_lang(lang, refs_only=False, html_only=False):
                     # Unnumbered H-46 subsection (### in the manuscript): listed under chapter 14 with its tag.
                     h46_title = re.sub(r"\s*\(H-46[^)]*\)\s*$", "", line[4:].strip())
                     chapters[-1][1].append(("H-46", h46_title, pageno))
+                elif line.startswith(("## 교차 모델 계열 다중 LLM 일반화", "## Cross-Family Multi-Model Real-LLM")):
+                    # Unnumbered H-48 subsection: listed under chapter 14 with its tag.
+                    h48_title = re.sub(r"\s*\(H-48[^)]*\)\s*$", "", line[3:].strip())
+                    chapters[-1][1].append(("H-48", h48_title, pageno))
                 elif line.startswith(("## 약주관성 체크포인트 지평선", "## Weak-Subjectivity Checkpoint Horizons")):
                     # Unnumbered H-44 subsection: listed under chapter 14 with its tag.
                     h44_title = re.sub(r"\s*\(H-44,[^)]*\)\s*$", "", line[3:].strip())
