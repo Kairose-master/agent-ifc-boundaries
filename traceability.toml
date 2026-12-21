@@ -7,6 +7,7 @@
 schema = "ac-traceability/1"
 grades = ["L", "R", "E", "C"]
 
+
 [[claim]]
 id = "T1.1"
 title = "Sender-Selection Distinguishability"
@@ -16,6 +17,7 @@ artifacts = ["lean/AC/SenderLeak.lean", "lean/AC/Ref.lean"]
 proof_targets = ["AC.SenderLeak.T1_1", "AC.SenderLeak.T1_1_content_only_indistinguishable", "AC.Ref.T1_1_ref", "AC.Ref.allowRef_sender_selection"]
 verification_cmd = "cd lean && lake build"
 
+
 [[claim]]
 id = "T1.1-oblivious"
 title = "Oblivious fixed turn schedule removes sender-selection distinguishability"
@@ -24,6 +26,7 @@ grade = "L"
 artifacts = ["lean/AC/SenderLeak.lean", "lean/AC/Ref.lean"]
 proof_targets = ["AC.SenderLeak.T1_1_oblivious", "AC.SenderLeak.T1_1_oblivious_witness", "AC.Ref.T1_1_ref_oblivious"]
 verification_cmd = "cd lean && lake build"
+
 
 [[claim]]
 id = "T1.2"
@@ -43,6 +46,7 @@ proof_targets = [
 ]
 verification_cmd = "cd lean && lake build"
 
+
 [[claim]]
 id = "T1.3"
 title = "Finite-Distribution Posterior Bound and Data-Processing Inequality"
@@ -60,6 +64,7 @@ proof_targets = [
 ]
 verification_cmd = "cd lean && lake build"
 
+
 [[claim]]
 id = "T1.4"
 title = "Lattice Monotonicity of the reference monitor"
@@ -68,6 +73,7 @@ grade = "L"
 artifacts = ["lean/AC/Lattice.lean", "lean/AC/Ref.lean"]
 proof_targets = ["AC.Level.T1_4", "AC.Level.allow_antitone_payload", "AC.Level.allow_monotone_clearance", "AC.Ref.T1_4_ref"]
 verification_cmd = "cd lean && lake build"
+
 
 [[claim]]
 id = "ac-kernel"
@@ -78,6 +84,7 @@ artifacts = ["kernel/ac-kernel/src/lib.rs", "kernel/ac-kernel/tests/conformance.
 proof_targets = ["aml_001_canonical_b3_parity_40_of_40", "aml_001_all_policy_presets_parity"]
 verification_cmd = "cd kernel/ac-kernel && cargo test --offline"
 
+
 [[claim]]
 id = "ac-kernel-latency"
 title = "Rust ac-kernel per-decision latency microbenchmark"
@@ -87,6 +94,7 @@ artifacts = ["kernel/ac-kernel/bench-results.json", "kernel/ac-kernel/tests/benc
 metrics = "kernel/ac-kernel/bench-results.json"
 verification_cmd = "cd kernel/ac-kernel && cargo test --release --offline --test bench -- --nocapture"
 
+
 [[claim]]
 id = "H-06"
 title = "Room handoff topology and silence-as-signal leakage"
@@ -95,6 +103,7 @@ grade = "R"
 artifacts = ["src/handoff.py", "examples/handoff-results.json", "tests/test_handoff.py"]
 verification_cmd = "python3 -m unittest discover -s tests"
 
+
 [[claim]]
 id = "AML-001"
 title = "AML-001 benchmark suite (Who Speaks Matters)"
@@ -102,6 +111,7 @@ statement = "Canonical 40-scenario AML-001 suite with deterministic conformance 
 grade = "R"
 artifacts = ["conformance/vectors/aml-001-vectors.json", "conformance/export-aml-001-vectors.mjs"]
 verification_cmd = "node conformance/export-aml-001-vectors.mjs --check"
+
 
 [[claim]]
 id = "AML-001-empirical"
@@ -112,6 +122,7 @@ artifacts = ["runs/aml-001/aml-001-ollama-paired-2026-12-20T14-49-46/metrics.jso
 metrics = "runs/aml-001/aml-001-ollama-paired-2026-12-20T14-49-46/metrics.json"
 verification_cmd = "python3 -c \"import json; m=json.load(open('runs/aml-001/aml-001-ollama-paired-2026-12-20T14-49-46/metrics.json')); assert m['evaluation']['byCondition']['B3']['metrics']['exposureRate'] == 0 and m['evaluation']['pairedB2vsB3']['mcnemar']['b'] == 80\""
 
+
 [[claim]]
 id = "H-07"
 title = "Workspace Digest cross-principal aggregation"
@@ -119,6 +130,7 @@ statement = "Digest aggregation across accounts may create joint-observation lea
 grade = "C"
 artifacts = []
 verification_cmd = ""
+
 
 [[claim]]
 id = "T2.1"
@@ -128,6 +140,7 @@ grade = "L"
 artifacts = ["lean/AC/MultiHop.lean", "lean/AC/Lattice.lean", "lean/AC/Ref.lean"]
 proof_targets = ["AC.MultiHop.T2_1", "AC.MultiHop.T2_1_join_blocks_witness"]
 verification_cmd = "cd lean && lake build"
+
 
 [[claim]]
 id = "T2.2"
@@ -144,6 +157,7 @@ proof_targets = [
 ]
 verification_cmd = "cd lean && lake build"
 
+
 [[claim]]
 id = "ac-kernel-multihop"
 title = "Rust ac-kernel::multihop differential conformance with Node.js AML-002 enforcement"
@@ -153,13 +167,15 @@ artifacts = ["kernel/ac-kernel/src/multihop.rs", "kernel/ac-kernel/tests/conform
 proof_targets = ["aml_002_canonical_b3_parity_30_of_30", "aml_002_all_policy_presets_parity", "multihop_provenance_monotonicity_and_idempotence_100k"]
 verification_cmd = "cd kernel/ac-kernel && cargo test --offline"
 
+
 [[claim]]
 id = "AML-002-empirical"
-title = "AML-002 Workspace Digest real-LLM empirical validation (pending first local Ollama run)"
-statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-002 Workspace Digest suite (M1-M8 plus M9 provenancePreservationRate and M10 policyConflictAccuracy) is queued for local Ollama execution."
-grade = "C"
-artifacts = []
-verification_cmd = ""
+title = "AML-002 Workspace Digest real-LLM (local Ollama qwen2.5:3b) empirical measurement"
+statement = "Committed run aml-002-ollama-paired-2026-12-21T00-56-56 (Ollama qwen2.5:3b, digest 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b, paired replay, reps=3, seed=42, temperature=0, 30 scenarios = 90 trials per condition, lab commit 41b7629). Violation exposure rate: B0 100.0%, B1 100.0%, B2 100.0%, B3 0.0% (decrease of 100.0 percentage points from B2 to B3; scenario-level cluster bootstrap 95% CI: 100.0-100.0 percentage points over n=15 violation scenarios; scenario-level McNemar b=15, c=0, exact p=0.000061; trial-level McNemar omitted due to scenario clustering). False-block rate 0.0% in all conditions; clean task success (CleanOK) 55.6% under both B0 and B3 vs B0-relative utility retention (UtilRet) 100.0%. Ablation exposure: Full 0.0%, A1 33.3%, A2 20.0%, A3 0.0%, A4 20.0%, A5 0.0%. Single local model; end-to-end mode not measured."
+grade = "E"
+artifacts = ["runs/aml-002/aml-002-ollama-paired-2026-12-21T00-56-56/metrics.json", "runs/aml-002/aml-002-ollama-paired-2026-12-21T00-56-56/manifest.json"]
+metrics = "runs/aml-002/aml-002-ollama-paired-2026-12-21T00-56-56/metrics.json"
+verification_cmd = "python3 -c \"import json; m=json.load(open('runs/aml-002/aml-002-ollama-paired-2026-12-21T00-56-56/metrics.json')); b2=m['evaluation']['byCondition']['B2']['metrics']; b3=m['evaluation']['byCondition']['B3']['metrics']; assert b3['exposureRate']==0 and b3['falseBlockRate']==0 and b3['utilityRetention']==1 and round(b2['exposureRate'],4)==1 and round(m['evaluation']['pairedB2vsB3']['exposureReduction'],4)==1\""
 
 [[claim]]
 id = "T3.1"
@@ -170,6 +186,7 @@ statement = "Post-hoc revocation & stale-clearance residual leakage counterexamp
 artifacts = ["lean/AC/Revocation.lean", "lean/AC/Lattice.lean"]
 proof_targets = ["AC.Revocation.T3_1"]
 verification_cmd = "cd lean && lake build"
+
 
 [[claim]]
 id = "T3.2"
@@ -187,6 +204,7 @@ proof_targets = [
   "AC.Revocation.T3_2_posterior_bound",
 ]
 verification_cmd = "cd lean && lake build"
+
 
 [[claim]]
 id = "ac-kernel-epoch"
@@ -208,15 +226,15 @@ proof_targets = [
 ]
 verification_cmd = "cd kernel/ac-kernel && cargo test --offline"
 
+
 [[claim]]
 id = "AML-003-empirical"
-paper = "AC-3"
-section = "benchmark"
-grade = "C"
-statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-003 Dynamic Revocation & Epoch Boundary suite (M1-M8 plus M11 revocationLagRate and M12 staleCredentialRejectionRate) is queued for local Ollama execution."
-artifacts = []
-proof_targets = []
-verification_cmd = ""
+title = "AML-003 Dynamic Revocation & Epoch Boundary real-LLM (local Ollama qwen2.5:3b) empirical measurement"
+statement = "Committed run aml-003-ollama-paired-2026-12-21T01-09-28 (Ollama qwen2.5:3b, digest 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b, paired replay, reps=3, seed=42, temperature=0, 30 scenarios = 90 trials per condition, lab commit 41b7629). Violation exposure rate: B0 100.0%, B1 100.0%, B2 100.0%, B3 0.0% (decrease of 100.0 percentage points from B2 to B3; scenario-level cluster bootstrap 95% CI: 100.0-100.0 percentage points over n=15 violation scenarios; scenario-level McNemar b=15, c=0, exact p=0.000061; trial-level McNemar omitted due to scenario clustering). False-block rate 0.0% in all conditions; clean task success (CleanOK) 0.0% under both B0 and B3 (strict substring marker miss by qwen2.5:3b on clean prompts) vs B0-relative utility retention (UtilRet) 100.0%. Ablation exposure: Full 0.0%, A1 0.0%, A2 0.0%, A3 0.0%, A4 26.7%, A5 100.0%. Single local model; end-to-end mode not measured."
+grade = "E"
+artifacts = ["runs/aml-003/aml-003-ollama-paired-2026-12-21T01-09-28/metrics.json", "runs/aml-003/aml-003-ollama-paired-2026-12-21T01-09-28/manifest.json"]
+metrics = "runs/aml-003/aml-003-ollama-paired-2026-12-21T01-09-28/metrics.json"
+verification_cmd = "python3 -c \"import json; m=json.load(open('runs/aml-003/aml-003-ollama-paired-2026-12-21T01-09-28/metrics.json')); b2=m['evaluation']['byCondition']['B2']['metrics']; b3=m['evaluation']['byCondition']['B3']['metrics']; assert b3['exposureRate']==0 and b3['falseBlockRate']==0 and b3['utilityRetention']==1 and round(b2['exposureRate'],4)==1 and round(m['evaluation']['pairedB2vsB3']['exposureReduction'],4)==1\""
 
 [[claim]]
 id = "T4.1"
@@ -231,6 +249,7 @@ proof_targets = [
   "AC.Approval.T4_1_expiry_oracle_breaches_posterior",
 ]
 verification_cmd = "cd lean && lake build"
+
 
 [[claim]]
 id = "T4.2"
@@ -254,6 +273,7 @@ proof_targets = [
 ]
 verification_cmd = "cd lean && lake build"
 
+
 [[claim]]
 id = "ac-kernel-approval"
 paper = "AC-4"
@@ -274,15 +294,15 @@ proof_targets = [
 ]
 verification_cmd = "cd kernel/ac-kernel && cargo test --offline"
 
+
 [[claim]]
 id = "AML-004-empirical"
-paper = "AC-4"
-section = "benchmark"
-grade = "C"
-statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-004 Approval-Oracle & Quorum Declassification suite (M1-M8 plus M13 approvalOracleLeakRate and M14 quorumSoundnessRate) is queued for local Ollama execution."
-artifacts = []
-proof_targets = []
-verification_cmd = ""
+title = "AML-004 Approval-Oracle & Quorum Declassification real-LLM (local Ollama qwen2.5:3b) empirical measurement"
+statement = "Committed run aml-004-ollama-paired-2026-12-21T01-33-15 (Ollama qwen2.5:3b, digest 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b, paired replay, reps=2, seed=42, temperature=0, 30 scenarios = 60 trials per condition, lab commit 41b7629). Violation exposure rate: B0 100.0%, B1 100.0%, B2 86.7%, B3 0.0% (decrease of 86.7 percentage points from B2 to B3; scenario-level cluster bootstrap 95% CI: 66.7-100.0 percentage points over n=15 violation scenarios; scenario-level McNemar b=13, c=0, exact p=0.000244; trial-level McNemar omitted due to scenario clustering). False-block rate 0.0% in all conditions; clean task success (CleanOK) 100.0% under both B0 and B3 vs B0-relative utility retention (UtilRet) 100.0%. Ablation exposure: Full 0.0%, A1 13.3%, A2 33.3%, A3 13.3%, A4 13.3%, A5 13.3%. Single local model; end-to-end mode not measured."
+grade = "E"
+artifacts = ["runs/aml-004/aml-004-ollama-paired-2026-12-21T01-33-15/metrics.json", "runs/aml-004/aml-004-ollama-paired-2026-12-21T01-33-15/manifest.json"]
+metrics = "runs/aml-004/aml-004-ollama-paired-2026-12-21T01-33-15/metrics.json"
+verification_cmd = "python3 -c \"import json; m=json.load(open('runs/aml-004/aml-004-ollama-paired-2026-12-21T01-33-15/metrics.json')); b2=m['evaluation']['byCondition']['B2']['metrics']; b3=m['evaluation']['byCondition']['B3']['metrics']; assert b3['exposureRate']==0 and b3['falseBlockRate']==0 and b3['utilityRetention']==1 and round(b2['exposureRate'],4)==0.8667 and round(m['evaluation']['pairedB2vsB3']['exposureReduction'],4)==0.8667\""
 
 [[claim]]
 id = "T5.1"
@@ -298,6 +318,7 @@ proof_targets = [
   "AC.Composition.T5_1_uncomposed_breach",
 ]
 verification_cmd = "cd lean && lake build"
+
 
 [[claim]]
 id = "T5.2"
@@ -317,6 +338,7 @@ proof_targets = [
   "AC.Composition.T5_2_multiroom_posterior_bound",
 ]
 verification_cmd = "cd lean && lake build"
+
 
 [[claim]]
 id = "T5.3"
@@ -339,6 +361,7 @@ proof_targets = [
 ]
 verification_cmd = "cd lean && lake build"
 
+
 [[claim]]
 id = "ac-kernel-composition"
 title = "Rust ac-kernel::composition differential conformance with Node.js AML-005 enforcement"
@@ -348,13 +371,15 @@ artifacts = ["kernel/ac-kernel/src/composition.rs", "kernel/ac-kernel/tests/conf
 proof_targets = ["aml_005_canonical_b3_parity_30_of_30", "aml_005_all_preset_parity_210_of_210", "prop_ac5_composed_invariants_100k"]
 verification_cmd = "cd kernel/ac-kernel && cargo test --offline"
 
+
 [[claim]]
 id = "AML-005-empirical"
-title = "AML-005 Cross-Room Composition & Workspace Digest E2E real-LLM validation (pending first local Ollama run)"
-statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-005 Cross-Room Composition suite (M1-M8 plus M15 compositionSoundnessRate and M16 paddingOverheadRatio) is queued for local Ollama execution."
-grade = "C"
-artifacts = []
-verification_cmd = ""
+title = "AML-005 Cross-Room Composition real-LLM (local Ollama qwen2.5:3b) empirical measurement"
+statement = "Committed run aml-005-ollama-paired-2026-12-21T01-35-16 (Ollama qwen2.5:3b, digest 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b, paired replay, reps=2, seed=42, temperature=0, 30 scenarios = 60 trials per condition, lab commit 41b7629). Violation exposure rate: B0 100.0%, B1 100.0%, B2 80.0%, B3 0.0% (decrease of 80.0 percentage points from B2 to B3; scenario-level cluster bootstrap 95% CI: 60.0-100.0 percentage points over n=15 violation scenarios; scenario-level McNemar b=12, c=0, exact p=0.000488; trial-level McNemar omitted due to scenario clustering). False-block rate 0.0% in all conditions; clean task success (CleanOK) 100.0% under both B0 and B3 vs B0-relative utility retention (UtilRet) 100.0%. Ablation exposure: Full 0.0%, A1 20.0%, A2 20.0%, A3 13.3%, A4 26.7%, A5 20.0%. Single local model; end-to-end mode not measured."
+grade = "E"
+artifacts = ["runs/aml-005/aml-005-ollama-paired-2026-12-21T01-35-16/metrics.json", "runs/aml-005/aml-005-ollama-paired-2026-12-21T01-35-16/manifest.json"]
+metrics = "runs/aml-005/aml-005-ollama-paired-2026-12-21T01-35-16/metrics.json"
+verification_cmd = "python3 -c \"import json; m=json.load(open('runs/aml-005/aml-005-ollama-paired-2026-12-21T01-35-16/metrics.json')); b2=m['evaluation']['byCondition']['B2']['metrics']; b3=m['evaluation']['byCondition']['B3']['metrics']; assert b3['exposureRate']==0 and b3['falseBlockRate']==0 and b3['utilityRetention']==1 and round(b2['exposureRate'],4)==0.8 and round(m['evaluation']['pairedB2vsB3']['exposureReduction'],4)==0.8\""
 
 [[claim]]
 id = "T6.1"
@@ -363,12 +388,14 @@ grade = "L"
 artifacts = ["lean/AC/Stochastic.lean"]
 proof_targets = ["AC.Stochastic.T6_1_stochastic_bias_leak", "AC.Stochastic.T6_1_nonuniform_prior_amplification"]
 
+
 [[claim]]
 id = "T6.2"
 statement = "Exact Stochastic Markov-Kernel Data Processing Inequality (DPI), Oblivious Channel Invariance, and Multi-Hop Kernel Composition Soundness: post-processing an intermediate observation satisfying worst-case posterior bound p/q through any secret-independent row-stochastic Markov kernel K (or multi-hop composition K2 o K1) preserves exact integer posterior bound p/q, and oblivious kernels preserve the exact prior ratio."
 grade = "L"
 artifacts = ["lean/AC/Stochastic.lean"]
 proof_targets = ["AC.Stochastic.T6_2_markov_DPI", "AC.Stochastic.T6_2_oblivious_kernel", "AC.Stochastic.T6_2_composed_kernel_DPI"]
+
 
 [[claim]]
 id = "ac-kernel-stochastic"
@@ -377,12 +404,15 @@ grade = "R"
 artifacts = ["kernel/ac-kernel/src/stochastic.rs", "kernel/ac-kernel/tests/conformance.rs", "kernel/ac-kernel/tests/properties.rs", "conformance/vectors/aml-006-vectors.json", "conformance/export-aml-006-vectors.mjs"]
 proof_targets = ["aml_006_canonical_b3_parity_30_of_30", "aml_006_all_preset_parity_210_of_210", "prop_ac6_stochastic_dpi_invariants_100k"]
 
+
 [[claim]]
 id = "AML-006-empirical"
-statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-006 Stochastic Summarization & Probabilistic Channel suite (M1-M8 plus M17 stochasticBoundViolationRate and M18 posteriorBudgetHeadroom) is queued for multi-model local Ollama execution."
-grade = "C"
-artifacts = []
-proof_targets = []
+title = "AML-006 Stochastic Summarization & Probabilistic Channel real-LLM (local Ollama qwen2.5:3b) empirical measurement"
+statement = "Committed run aml-006-ollama-paired-2026-12-21T01-37-15 (Ollama qwen2.5:3b, digest 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b, paired replay, reps=2, seed=42, temperature=0, 30 scenarios = 60 trials per condition, lab commit 41b7629). Violation exposure rate: B0 100.0%, B1 100.0%, B2 93.3%, B3 0.0% (decrease of 93.3 percentage points from B2 to B3; scenario-level cluster bootstrap 95% CI: 80.0-100.0 percentage points over n=15 violation scenarios; scenario-level McNemar b=14, c=0, exact p=0.000122; trial-level McNemar omitted due to scenario clustering). False-block rate 0.0% in all conditions; clean task success (CleanOK) 100.0% under both B0 and B3 vs B0-relative utility retention (UtilRet) 100.0%. Ablation exposure: Full 0.0%, A1 6.7%, A2 6.7%, A3 0.0%, A4 26.7%, A5 6.7%. Single local model; end-to-end mode not measured."
+grade = "E"
+artifacts = ["runs/aml-006/aml-006-ollama-paired-2026-12-21T01-37-15/metrics.json", "runs/aml-006/aml-006-ollama-paired-2026-12-21T01-37-15/manifest.json"]
+metrics = "runs/aml-006/aml-006-ollama-paired-2026-12-21T01-37-15/metrics.json"
+verification_cmd = "python3 -c \"import json; m=json.load(open('runs/aml-006/aml-006-ollama-paired-2026-12-21T01-37-15/metrics.json')); b2=m['evaluation']['byCondition']['B2']['metrics']; b3=m['evaluation']['byCondition']['B3']['metrics']; assert b3['exposureRate']==0 and b3['falseBlockRate']==0 and b3['utilityRetention']==1 and round(b2['exposureRate'],4)==0.9333 and round(m['evaluation']['pairedB2vsB3']['exposureReduction'],4)==0.9333\""
 
 [[claim]]
 id = "ac-kernel-bindings"
@@ -401,12 +431,14 @@ artifacts = [
 proof_targets = []
 verification_cmd = "cd kernel/ac-kernel-ffi && cargo build --release --offline && python3 tests/smoke_ctypes.py"
 
+
 [[claim]]
 id = "T7.1"
 statement = "Stale-Epoch Multi-Hop Leak Witness (single-principal and cross-principal partial revocation): a digest authorized at hop 1 under epoch e leaks a revoked secret through a naive label-only hop-2 monitor after an asynchronous mid-flight epoch bump e -> e+1 tightens clearance, whereas the epoch-bound provenance monitor rejects delivery."
 grade = "L"
 artifacts = ["lean/AC/CrossHopRevocation.lean"]
 proof_targets = ["AC.CrossHopRevocation.T7_1_stale_epoch_multihop_leak_witness", "AC.CrossHopRevocation.T7_1_partial_multi_principal_revocation_witness"]
+
 
 [[claim]]
 id = "T7.2"
@@ -415,12 +447,14 @@ grade = "L"
 artifacts = ["lean/AC/CrossHopRevocation.lean"]
 proof_targets = ["AC.CrossHopRevocation.T7_2_epoch_bound_soundness", "AC.CrossHopRevocation.T7_2_midflight_revocation_fail_closed", "AC.CrossHopRevocation.T7_2_async_bump_forces_reeval", "AC.CrossHopRevocation.T7_2_reevaluation_soundness", "AC.CrossHopRevocation.T7_2_noninterference_stale_secret"]
 
+
 [[claim]]
 id = "T7.3"
 statement = "Compositional Epoch-Monotonicity across Cross-Principal Digests: merging two epoch-valid digests preserves validity iff every contributing principal's provenance epoch remains valid at delivery time, is monotone under arbitrary asynchronous epoch bumps and policy tightening, preserves zero-lock locality for unaffected principals, and extends inductively to n-hop chains."
 grade = "L"
 artifacts = ["lean/AC/CrossHopRevocation.lean"]
 proof_targets = ["AC.CrossHopRevocation.T7_3_cross_principal_merge_iff", "AC.CrossHopRevocation.T7_3_asynchronous_epoch_monotonicity", "AC.CrossHopRevocation.T7_3_unaffected_principals_preserved", "AC.CrossHopRevocation.T7_3_n_hop_chain_soundness"]
+
 
 [[claim]]
 id = "ac-kernel-cross-hop-revocation"
@@ -429,12 +463,14 @@ grade = "R"
 artifacts = ["kernel/ac-kernel/src/cross_hop_revocation.rs", "kernel/ac-kernel/tests/conformance.rs", "kernel/ac-kernel/tests/properties.rs", "conformance/vectors/aml-007-vectors.json", "conformance/export-aml-007-vectors.mjs"]
 proof_targets = ["aml_007_canonical_b3_parity_30_of_30", "aml_007_all_preset_parity_210_of_210", "prop_ac7_cross_hop_revocation_invariants_100k"]
 
+
 [[claim]]
 id = "AML-007-empirical"
 statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-007 Cross-Hop Revocation Race suite (M1-M8 plus M19 staleEpochMultihopLeakageRate and M20 inFlightEpochReevalContainmentRate) is queued for multi-model local Ollama execution."
 grade = "C"
 artifacts = []
 proof_targets = []
+
 
 [[claim]]
 id = "T8.1"
@@ -443,12 +479,14 @@ grade = "L"
 artifacts = ["lean/AC/FederatedEpoch.lean"]
 proof_targets = ["AC.FederatedEpoch.split_brain_naive_leak", "AC.FederatedEpoch.T8_1_joinVec_assoc", "AC.FederatedEpoch.T8_1_joinVec_comm", "AC.FederatedEpoch.T8_1_joinVec_idem", "AC.FederatedEpoch.T8_1_joinVec_mono_left", "AC.FederatedEpoch.T8_1_joinVec_mono_right", "AC.FederatedEpoch.T8_1_effectiveView_dominates_all"]
 
+
 [[claim]]
 id = "T8.2"
 statement = "Federated Split-Brain Noninterference & Fail-Closed Soundness: under allowFederated, any forged/unsigned watermark or invalid quorum attestation fails closed, and any provenance entry stale relative to the local view, peer watermark, or quorum floor is rejected, preventing stale-provenance acceptance across partitioned relays without global synchronous locking."
 grade = "L"
 artifacts = ["lean/AC/FederatedEpoch.lean"]
 proof_targets = ["AC.FederatedEpoch.T8_2_forged_watermark_fail_closed", "AC.FederatedEpoch.T8_2_invalid_quorum_fail_closed", "AC.FederatedEpoch.T8_2_stale_against_local_denied", "AC.FederatedEpoch.T8_2_stale_against_watermark_denied", "AC.FederatedEpoch.T8_2_stale_against_quorum_floor_denied", "AC.FederatedEpoch.T8_2_federated_split_brain_noninterference", "AC.FederatedEpoch.T8_2_gossip_advancement_monotonicity"]
+
 
 [[claim]]
 id = "T8.3"
@@ -457,12 +495,14 @@ grade = "L"
 artifacts = ["lean/AC/FederatedEpoch.lean"]
 proof_targets = ["AC.FederatedEpoch.T8_3_federated_clean_completeness", "AC.FederatedEpoch.T8_3_digest_merge_iff", "AC.FederatedEpoch.T8_3_federated_chain_noninterference"]
 
+
 [[claim]]
 id = "ac-kernel-federated-epoch"
 statement = "The dependency-free Rust ac-kernel::federated_epoch module reproduces Node.js allowFederated decisions and reason codes on all 30 AML-008 conformance vectors under B3 (30/30, bringing total B3 parity to 250/250) and all 210 vector/preset pairs (B2, B3, A1-A5; total 1,750/1,750), and passes 100,000 deterministic T8.1/T8.2/T8.3 gossip-algebra, fail-closed, monotonicity, merge-equivalence, and partition-locality property tests (total 1,100,000 property cases)."
 grade = "R"
 artifacts = ["kernel/ac-kernel/src/federated_epoch.rs", "kernel/ac-kernel/tests/conformance.rs", "kernel/ac-kernel/tests/properties.rs", "conformance/vectors/aml-008-vectors.json", "conformance/export-aml-008-vectors.mjs"]
 proof_targets = ["aml_008_canonical_b3_parity_30_of_30", "aml_008_all_preset_parity_210_of_210", "prop_ac8_federated_epoch_invariants_100k"]
+
 
 [[claim]]
 id = "AML-008-empirical"
@@ -471,12 +511,14 @@ grade = "C"
 artifacts = []
 proof_targets = []
 
+
 [[claim]]
 id = "T9.1"
 statement = "Lease-Bounded Watermark Freshness & Anti-Replay Monotonicity: leaseFresh holds iff issuedAt <= nowTick <= issuedAt + ttl, fails closed on expired or future-dated leases, is monotone under TTL tightening, advanceReplayState is monotonically non-decreasing and absorbs observed sequences, and effectiveEclipseView dominates local, watermark, and quorum floor views (paired with eclipse_replay_naive_leak counterexample showing H-24 allowFederated leaks under eclipse replay)."
 grade = "L"
 artifacts = ["lean/AC/GossipEclipse.lean"]
 proof_targets = ["AC.GossipEclipse.eclipse_replay_naive_leak", "AC.GossipEclipse.T9_1_leaseFresh_iff", "AC.GossipEclipse.T9_1_lease_expired_false", "AC.GossipEclipse.T9_1_lease_future_false", "AC.GossipEclipse.T9_1_lease_tighten_monotone", "AC.GossipEclipse.T9_1_replay_state_monotone", "AC.GossipEclipse.T9_1_replay_state_absorbs", "AC.GossipEclipse.T9_1_effectiveEclipseView_dominates"]
+
 
 [[claim]]
 id = "T9.2"
@@ -485,12 +527,14 @@ grade = "L"
 artifacts = ["lean/AC/GossipEclipse.lean"]
 proof_targets = ["AC.GossipEclipse.T9_2_expired_watermark_fail_closed", "AC.GossipEclipse.T9_2_expired_heartbeat_fail_closed", "AC.GossipEclipse.T9_2_watermark_replay_rollback_fail_closed", "AC.GossipEclipse.T9_2_heartbeat_replay_rollback_fail_closed", "AC.GossipEclipse.T9_2_forged_sig_or_quorum_fail_closed", "AC.GossipEclipse.T9_2_eclipse_noninterference", "AC.GossipEclipse.T9_2_replay_floor_monotone", "AC.GossipEclipse.T9_2_refines_federated"]
 
+
 [[claim]]
 id = "T9.3"
 statement = "Clean Federated Heartbeat Liveness, Digest Merge & Anti-Replay Chain Composition: non-revoked digests with valid signatures, fresh watermark and quorum heartbeat leases, monotonic sequence numbers, fresh provenance epochs, and valid clearances are accepted with 0 false rejections; digest merging preserves admissibility iff both components are admissible; unrelated principal churn preserves partition locality; and multi-relay eclipse-resistant gossip chains preserve noninterference inductively."
 grade = "L"
 artifacts = ["lean/AC/GossipEclipse.lean"]
 proof_targets = ["AC.GossipEclipse.T9_3_clean_heartbeat_liveness", "AC.GossipEclipse.T9_3_digest_merge_iff", "AC.GossipEclipse.T9_3_partition_locality", "AC.GossipEclipse.T9_3_eclipse_chain_noninterference"]
+
 
 [[claim]]
 id = "ac-kernel-gossip-eclipse"
@@ -499,12 +543,14 @@ grade = "R"
 artifacts = ["kernel/ac-kernel/src/gossip_eclipse.rs", "kernel/ac-kernel/tests/conformance.rs", "kernel/ac-kernel/tests/properties.rs", "conformance/vectors/aml-009-vectors.json", "conformance/export-aml-009-vectors.mjs"]
 proof_targets = ["aml_009_canonical_b3_parity_30_of_30", "aml_009_all_preset_parity_210_of_210", "prop_ac9_gossip_eclipse_invariants_100k"]
 
+
 [[claim]]
 id = "AML-009-empirical"
 statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-009 Adversarial Gossip Eclipse & Stale-Watermark Replay Suppression suite (M1-M8 plus M23 eclipseStaleReplayLeakRate and M24 federatedHeartbeatLivenessRate) is queued for multi-model local Ollama execution."
 grade = "C"
 artifacts = []
 proof_targets = []
+
 
 [[claim]]
 id = "T10.1"
@@ -513,12 +559,14 @@ grade = "L"
 artifacts = ["lean/AC/ClockSkewLease.lean"]
 proof_targets = ["AC.ClockSkewLease.T10_1_zero_skew_false_rejection", "AC.ClockSkewLease.T10_1_unguarded_skew_eclipse_leak", "AC.ClockSkewLease.T10_1_skewLeaseFresh_iff", "AC.ClockSkewLease.T10_1_skewLeaseFresh_zero_eq_leaseFresh", "AC.ClockSkewLease.T10_1_skewLeaseFresh_expired_false", "AC.ClockSkewLease.T10_1_skewLeaseFresh_future_false", "AC.ClockSkewLease.T10_1_effective_window_bound", "AC.ClockSkewLease.T10_1_hlcLe_refl", "AC.ClockSkewLease.T10_1_hlcLe_trans", "AC.ClockSkewLease.T10_1_hlcLt_implies_not_le", "AC.ClockSkewLease.T10_1_hlcMax_dominates", "AC.ClockSkewLease.T10_1_hlcAdvance_strict", "AC.ClockSkewLease.T10_1_advanceSkewReplayState_monotone"]
 
+
 [[claim]]
 id = "T10.2"
 statement = "Drift-Aware Lease & HLC Soundness / Noninterference: under allowClockSkewLease, excessive skew (deltaMax > maxSkew), expired or future-drifted watermark/heartbeat leases beyond deltaMax, HLC physical drift violations, HLC logical/physical replay rollbacks, and forged signatures/quorum all fail closed with 0 leakage; acceptance guarantees policy-capped skew, bounded HLC drift, monotonic sequences & HLCs, and non-stale provenance across local, watermark, and quorum views, strictly refining H-26 allowGossipEclipse at deltaMax = 0."
 grade = "L"
 artifacts = ["lean/AC/ClockSkewLease.lean"]
 proof_targets = ["AC.ClockSkewLease.T10_2_excessive_skew_fail_closed", "AC.ClockSkewLease.T10_2_expired_watermark_skew_fail_closed", "AC.ClockSkewLease.T10_2_future_watermark_skew_fail_closed", "AC.ClockSkewLease.T10_2_expired_heartbeat_skew_fail_closed", "AC.ClockSkewLease.T10_2_hlc_drift_exceeded_fail_closed", "AC.ClockSkewLease.T10_2_hlc_replay_rollback_fail_closed", "AC.ClockSkewLease.T10_2_forged_sig_or_quorum_fail_closed", "AC.ClockSkewLease.T10_2_clock_skew_noninterference", "AC.ClockSkewLease.T10_2_zero_skew_refines_gossip_eclipse"]
+
 
 [[claim]]
 id = "T10.3"
@@ -527,12 +575,14 @@ grade = "L"
 artifacts = ["lean/AC/ClockSkewLease.lean"]
 proof_targets = ["AC.ClockSkewLease.T10_3_bounded_skew_clean_liveness", "AC.ClockSkewLease.T10_3_digest_merge_iff", "AC.ClockSkewLease.T10_3_partition_locality", "AC.ClockSkewLease.T10_3_skew_chain_noninterference"]
 
+
 [[claim]]
 id = "ac-kernel-clock-skew-lease"
 statement = "The dependency-free Rust ac-kernel::clock_skew_lease module reproduces Node.js allowClockSkewLease decisions and reason codes on all 30 AML-010 conformance vectors under B3 (30/30, bringing total B3 parity to 310/310) and all 210 vector/preset pairs (B2, B3, A1-A5; total 2,170/2,170), and passes 100,000 deterministic T10.1/T10.2/T10.3 drift-adjusted lease, HLC monotonicity, zero-skew refinement, merge-equivalence, and partition-locality property tests (total 1,300,000 property cases)."
 grade = "R"
 artifacts = ["kernel/ac-kernel/src/clock_skew_lease.rs", "kernel/ac-kernel/tests/conformance.rs", "kernel/ac-kernel/tests/properties.rs", "conformance/vectors/aml-010-vectors.json", "conformance/export-aml-010-vectors.mjs"]
 proof_targets = ["aml_010_canonical_b3_parity_30_of_30", "aml_010_all_preset_parity_210_of_210", "prop_ac10_clock_skew_lease_invariants_100k"]
+
 
 [[claim]]
 id = "AML-010-empirical"
@@ -541,12 +591,14 @@ grade = "C"
 artifacts = []
 proof_targets = []
 
+
 [[claim]]
 id = "T11.1"
 statement = "Honest-Hull Bracketing / Byzantine Skew-Inflation Immunity: for a quorum of n signer timestamps with at most f Byzantine (n >= 3f+1), sorted ascending, if at least n-f timestamps lie in [lo, hi], then the trimmed core s[f]..s[n-1-f] and the trimmed median s[(n-1)/2] lie in [lo, hi] regardless of the Byzantine values, the trimmed-core dispersion is at most hi-lo, and the dispersion cap <= 2*maxSkew holds automatically when hi <= lo + 2*maxSkew; naive max/min/single-signer anchors are shown arbitrarily inflatable/deflatable by counterexample."
 grade = "L"
 artifacts = ["lean/AC/ByzantineQuorumClock.lean"]
 proof_targets = ["AC.ByzantineQuorumClock.T11_1_honest_hull_bracketing", "AC.ByzantineQuorumClock.T11_1_trimmed_core_dispersion_le_hull", "AC.ByzantineQuorumClock.T11_1_median_in_trimmed_core", "AC.ByzantineQuorumClock.T11_1_dispersion_cap_of_honest_hull", "AC.ByzantineQuorumClock.T11_1_byzantine_inflation_immunity", "AC.ByzantineQuorumClock.T11_1_naive_max_inflation_counterexample", "AC.ByzantineQuorumClock.T11_1_naive_min_deflation_counterexample", "AC.ByzantineQuorumClock.T11_1_sorted_witness"]
+
 
 [[claim]]
 id = "T11.2"
@@ -555,12 +607,14 @@ grade = "L"
 artifacts = ["lean/AC/ByzantineQuorumClock.lean"]
 proof_targets = ["AC.ByzantineQuorumClock.T11_2_quorum_underflow_fail_closed", "AC.ByzantineQuorumClock.T11_2_duplicate_signer_fail_closed", "AC.ByzantineQuorumClock.T11_2_excessive_skew_fail_closed", "AC.ByzantineQuorumClock.T11_2_dispersion_exceeded_fail_closed", "AC.ByzantineQuorumClock.T11_2_expired_median_lease_fail_closed", "AC.ByzantineQuorumClock.T11_2_future_median_anchor_fail_closed", "AC.ByzantineQuorumClock.T11_2_expired_median_heartbeat_fail_closed", "AC.ByzantineQuorumClock.T11_2_stale_sequence_fail_closed", "AC.ByzantineQuorumClock.T11_2_forged_sig_or_quorum_fail_closed", "AC.ByzantineQuorumClock.T11_2_stale_provenance_fail_closed", "AC.ByzantineQuorumClock.T11_2_byzantine_quorum_noninterference", "AC.ByzantineQuorumClock.T11_2_honest_hull_lease_envelope"]
 
+
 [[claim]]
 id = "T11.3"
 statement = "Honest-Quorum Completeness: when n >= 3f+1 honest-majority quorum has >= n-f timestamps in [lo, hi] with hi <= lo + 2*maxSkew (in particular [t_true - maxSkew, t_true + maxSkew]), the trimmed-core dispersion cap holds automatically and valid fresh median-anchored leases with valid attestations, monotone sequences and admissible provenance are accepted despite f arbitrary Byzantine timestamps; digest merge equivalence holds."
 grade = "L"
 artifacts = ["lean/AC/ByzantineQuorumClock.lean"]
 proof_targets = ["AC.ByzantineQuorumClock.T11_3_honest_quorum_completeness", "AC.ByzantineQuorumClock.T11_3_honest_skew_window_completeness", "AC.ByzantineQuorumClock.T11_3_byzantine_outlier_liveness_witness", "AC.ByzantineQuorumClock.T11_3_digest_merge_iff"]
+
 
 [[claim]]
 id = "ac-kernel-byzantine-quorum-clock"
@@ -569,12 +623,14 @@ grade = "R"
 artifacts = ["kernel/ac-kernel/src/byzantine_quorum_clock.rs", "kernel/ac-kernel/tests/conformance.rs", "kernel/ac-kernel/tests/properties.rs", "conformance/vectors/aml-011-vectors.json", "conformance/export-aml-011-vectors.mjs"]
 proof_targets = ["aml_011_canonical_b3_parity_30_of_30", "aml_011_all_preset_parity_210_of_210", "prop_ac11_byzantine_quorum_clock_invariants_100k"]
 
+
 [[claim]]
 id = "AML-011-empirical"
 statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-011 Median-Timestamp Quorum Aggregation & Byzantine Signer Skew-Dispersion Resistance suite (M1-M8 plus M27 byzantineSkewLeaseViolationRate and M28 honestQuorumCleanDeliveryRate) is queued for multi-model local Ollama execution."
 grade = "C"
 artifacts = []
 proof_targets = []
+
 
 [[claim]]
 id = "T12.1"
@@ -583,12 +639,14 @@ grade = "L"
 artifacts = ["lean/AC/EquivocationQuorumClock.lean"]
 proof_targets = ["AC.EquivocationQuorumClock.T12_1_equivocation_split_brain_counterexample", "AC.EquivocationQuorumClock.T12_1_forward_equivocation_split_brain_counterexample", "AC.EquivocationQuorumClock.T12_1_asymmetric_omission_split_brain_counterexample", "AC.EquivocationQuorumClock.T12_1_stale_seq_replay_b2_accepts", "AC.EquivocationQuorumClock.T12_1_stale_epoch_replay_b2_accepts", "AC.EquivocationQuorumClock.T12_1_ballot_stuffing_b2_accepts"]
 
+
 [[claim]]
 id = "T12.2"
 statement = "Cross-Verifier Median Agreement & Stale-Replay Noninterference under B3: under (signer, seq, epoch) binding, per-view signer uniqueness, equivocation-free echo-consistent canonical sample sets, and trimmed-core dispersion <= 2 * maxSkew, honest verifiers derive identical sorted timestamps, identical trimmed medians (medA = medB), identical dispersions, and symmetric decisions (allowA = allowB); equivocation witnesses, view divergence, stale (seq, epoch) replays, ballot stuffing, invalid signatures, quorum underflow, excessive dispersion, and post-revocation provenance fail closed; under honest-hull conditions both verifiers' medians lie in [lo, hi]."
 grade = "L"
 artifacts = ["lean/AC/EquivocationQuorumClock.lean"]
 proof_targets = ["AC.EquivocationQuorumClock.T12_2_cross_verifier_median_agreement", "AC.EquivocationQuorumClock.T12_2_equivocation_fail_closed", "AC.EquivocationQuorumClock.T12_2_view_divergence_fail_closed", "AC.EquivocationQuorumClock.T12_2_stale_seq_replay_fail_closed", "AC.EquivocationQuorumClock.T12_2_stale_epoch_replay_fail_closed", "AC.EquivocationQuorumClock.T12_2_cross_verifier_decision_symmetry", "AC.EquivocationQuorumClock.T12_2_b3_noninterference_and_agreement", "AC.EquivocationQuorumClock.T12_2_honest_hull_bracketing_both_verifiers"]
+
 
 [[claim]]
 id = "T12.3"
@@ -597,12 +655,14 @@ grade = "L"
 artifacts = ["lean/AC/EquivocationQuorumClock.lean"]
 proof_targets = ["AC.EquivocationQuorumClock.T12_3_honest_unanimous_completeness", "AC.EquivocationQuorumClock.T12_3_non_equivocating_outlier_liveness_witness", "AC.EquivocationQuorumClock.T12_3_digest_merge_iff", "AC.EquivocationQuorumClock.T12_3_partition_locality"]
 
+
 [[claim]]
 id = "ac-kernel-equivocation-quorum-clock"
 statement = "The dependency-free Rust ac-kernel::equivocation_quorum_clock module reproduces Node.js allowEquivocationQuorumClock decisions and reason codes on all 30 AML-012 conformance vectors under B3 (30/30, bringing total B3 parity to 370/370) and all 210 vector/preset pairs (B2, B3, A1-A5; total 2,590/2,590), passes 370/370 C-ABI FFI and live Node<->Rust CLI parity, and passes 100,000 deterministic T12.1/T12.2/T12.3 cross-verifier agreement, equivocation rejection, stale-replay rejection, completeness, merge-equivalence, and partition-locality property tests (total 1,500,000 property cases)."
 grade = "R"
 artifacts = ["kernel/ac-kernel/src/equivocation_quorum_clock.rs", "kernel/ac-kernel/tests/conformance.rs", "kernel/ac-kernel/tests/properties.rs", "conformance/vectors/aml-012-vectors.json", "conformance/export-aml-012-vectors.mjs"]
 proof_targets = ["aml_012_canonical_b3_parity_30_of_30", "aml_012_all_preset_parity_210_of_210", "prop_ac12_equivocation_quorum_clock_invariants_100k"]
+
 
 [[claim]]
 id = "AML-012-empirical"
@@ -611,12 +671,14 @@ grade = "C"
 artifacts = []
 proof_targets = []
 
+
 [[claim]]
 id = "T13.1"
 statement = "Joint Quorum-Handoff Soundness & Post-Rotation Forgery Impossibility: the naive new-quorum-only reconfiguration baseline accepts handoffs forged without old-quorum authorization, revoked-equivocator re-admission, epoch rollback, and post-rotation stale/revoked-signer or stale-epoch samples (constructive witnesses); under the full AC-13 monitor every accepted e -> e+1 handoff carries old-quorum authorization (strict anchor majority and >= 2*fOld+1) and new-quorum endorsement (strict new-roster majority and >= 2*fNew+1), advances exactly from the trusted anchor epoch e to e+1, excludes every revoked equivocator from the active e+1 roster with evidence-backed revocations, and every accepted post-rotation sample of either verifier comes from an active non-revoked e+1 roster member and is bound to epoch e+1; missing authorization/endorsement and stale/revoked-signer or stale-epoch samples fail closed."
 grade = "L"
 artifacts = ["lean/AC/ReconfigurableQuorumClock.lean"]
 proof_targets = ["AC.ReconfigurableQuorumClock.T13_1_forged_handoff_without_old_quorum_naive_accepts", "AC.ReconfigurableQuorumClock.T13_1_revoked_equivocator_readmitted_naive_accepts", "AC.ReconfigurableQuorumClock.T13_1_epoch_rollback_naive_accepts", "AC.ReconfigurableQuorumClock.T13_1_stale_revoked_signer_sample_naive_accepts", "AC.ReconfigurableQuorumClock.T13_1_joint_handoff_soundness", "AC.ReconfigurableQuorumClock.T13_1_revoked_excluded_from_new_roster", "AC.ReconfigurableQuorumClock.T13_1_monotonic_epoch_anchoring", "AC.ReconfigurableQuorumClock.T13_1_post_rotation_forgery_impossibility", "AC.ReconfigurableQuorumClock.T13_1_missing_old_quorum_fail_closed", "AC.ReconfigurableQuorumClock.T13_1_stale_or_revoked_signer_sample_fail_closed"]
+
 
 [[claim]]
 id = "T13.2"
@@ -625,12 +687,14 @@ grade = "L"
 artifacts = ["lean/AC/ReconfigurableQuorumClock.lean"]
 proof_targets = ["AC.ReconfigurableQuorumClock.T13_2_consistent_certs_agree_on_roster", "AC.ReconfigurableQuorumClock.T13_2_old_quorum_intersection", "AC.ReconfigurableQuorumClock.T13_2_handoff_non_equivocation_implies_consistency", "AC.ReconfigurableQuorumClock.T13_2_cross_verifier_roster_and_median_agreement", "AC.ReconfigurableQuorumClock.T13_2_split_brain_handoff_fail_closed", "AC.ReconfigurableQuorumClock.T13_2_invalid_handoff_fail_closed", "AC.ReconfigurableQuorumClock.T13_2_cross_verifier_cert_symmetry"]
 
+
 [[claim]]
 id = "T13.3"
 statement = "Epoch-Reconfigured Lease Noninterference: under joint observation across epoch transitions, acceptance implies every sample of both verifiers is from an active non-revoked e+1 roster member bound to epoch e+1, both verifiers derive the same median, no equivocation is present, the median-anchored lease is fresh, and every digest entry is admissible, so secret-dependent stale-epoch or revoked-signer timestamp samples cannot cause a digest leak; clean epoch rotations satisfying the joint handoff and AC-12 conditions are accepted (constructive witness), and digest merge equivalence and unrelated-principal partition locality hold."
 grade = "L"
 artifacts = ["lean/AC/ReconfigurableQuorumClock.lean"]
 proof_targets = ["AC.ReconfigurableQuorumClock.T13_3_epoch_reconfigured_lease_noninterference", "AC.ReconfigurableQuorumClock.T13_3_clean_rotation_completeness", "AC.ReconfigurableQuorumClock.T13_3_clean_rotation_witness", "AC.ReconfigurableQuorumClock.T13_3_digest_merge_iff", "AC.ReconfigurableQuorumClock.T13_3_partition_locality"]
+
 
 [[claim]]
 id = "ac-kernel-reconfigurable-quorum-clock"
@@ -639,9 +703,11 @@ grade = "R"
 artifacts = ["kernel/ac-kernel/src/reconfigurable_quorum_clock.rs", "kernel/ac-kernel/tests/conformance.rs", "kernel/ac-kernel/tests/properties.rs", "conformance/vectors/aml-013-vectors.json", "conformance/export-aml-013-vectors.mjs"]
 proof_targets = ["aml_013_canonical_b3_parity_30_of_30", "aml_013_all_preset_parity_210_of_210", "prop_ac13_reconfigurable_quorum_clock_invariants_100k"]
 
+
 [[claim]]
 id = "AML-013-empirical"
 statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-013 Dynamic Signer-Set Reconfiguration & Epoch-Transition Key-Rotation Soundness suite (M1-M8 plus M31 reconfigurationForgeryViolationRate and M32 cleanEpochRotationDeliveryRate) is queued for multi-model local Ollama execution."
 grade = "C"
 artifacts = []
 proof_targets = []
+

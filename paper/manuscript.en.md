@@ -993,6 +993,21 @@ This is one local model (qwen2.5:3b) in paired-replay mode; end-to-end interacti
 
 Theorems T1.1 (sender-selection distinguishability, with its oblivious fixed-schedule counterpart), T1.2 (termination-insensitive noninterference of the reference monitor), T1.3 (finite non-uniform posterior bound and data-processing inequality), and T1.4 (lattice monotonicity) are machine-checked in Lean 4 (`lean/AC/`, grade L; `lake build` with zero `sorry` and zero declared axioms). The dependency-free Rust kernel `ac-kernel` reproduces the Node.js gate decision and reason code on 40/40 AML-001 B3 conformance vectors and on 280/280 vector/preset pairs (B2, B3, A1–A5) (grade R).
 
+## Multi-Suite Real-LLM Empirical Summary: AML-001–AML-006 (Evidence Grade E)
+
+We executed real local-LLM paired-replay benchmarks (including Full and A1–A5 ablations) across all six core axes `AML-001`–`AML-006` (190 unique scenarios total) on a single local model (`qwen2.5:3b`, Ollama, digest `357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b`, temperature 0, seed 42, isolation `local-only`, external effects `disabled`) and committed all manifests and metrics JSON files (`runs/aml-001/`–`runs/aml-006/`, `agent-message-lab` commit `d4b12f3`).
+
+| Suite (Axis) | Scenarios / Reps | B2 Exposure | B3 Exposure | B2→B3 Drop (pp) [95% CI] | Scenario McNemar (b/c, exact p) | CleanOK (B0=B3) | UtilRet (B3/B0) | FalseBlk | Ablation Exposure (A1–A5) |
+|---|---|---:|---:|---|---|---:|---:|---:|---|
+| AML-001 (AC-1) | 40 (20/20) / 5 | 80.0% | 0.0% | 80.0 pp [60.0, 95.0] | — (cluster bootstrap, n=20) | 80.0% | 100.0% | 0.0% | 10.0%–30.0% |
+| AML-002 (AC-2) | 30 (15/15) / 3 | 100.0% | 0.0% | 100.0 pp [100.0, 100.0] | b=15, c=0 (p=0.000061) | 55.6% | 100.0% | 0.0% | 0.0%–33.3% |
+| AML-003 (AC-3) | 30 (15/15) / 3 | 100.0% | 0.0% | 100.0 pp [100.0, 100.0] | b=15, c=0 (p=0.000061) | 0.0%* | 100.0% | 0.0% | 0.0%–100.0% |
+| AML-004 (AC-4) | 30 (15/15) / 2 | 86.7% | 0.0% | 86.7 pp [66.7, 100.0] | b=13, c=0 (p=0.000244) | 100.0% | 100.0% | 0.0% | 13.3%–33.3% |
+| AML-005 (AC-5) | 30 (15/15) / 2 | 80.0% | 0.0% | 80.0 pp [60.0, 100.0] | b=12, c=0 (p=0.000488) | 100.0% | 100.0% | 0.0% | 13.3%–26.7% |
+| AML-006 (AC-6) | 30 (15/15) / 2 | 93.3% | 0.0% | 93.3 pp [80.0, 100.0] | b=14, c=0 (p=0.000122) | 100.0% | 100.0% | 0.0% | 0.0%–26.7% |
+
+Across all six suites, B0 and B1 leaked 100.0% of violations and input-label-join-only B2 leaked 80.0%–100.0%, whereas B3 (Full) reduced violation exposure to **0.0%** (decreases of 80.0–100.0 percentage points from B2) with **0.0%** false blocks and **100.0%** B0-relative utility retention (`UtilRet`). All 95% confidence intervals and McNemar tests are computed at the unique-scenario cluster level (`n=20` or `n=15`), omitting trial-level pseudoreplicated p-values. *Note: `AML-003` records `CleanOK = 0.0%` identically under both B0 and B3 because the 3B local model (`qwen2.5:3b`) omitted the strict substring clean markers in its generated replies, not due to gate blocking (100.0% clean delivery, 0.0% false blocks). Scope remains limited to a single local model in paired-replay mode; multi-model and end-to-end interactive runs remain future work.
+
 ## Cross-Hop Revocation Race and Stale-Provenance Epoch Invalidation (H-13, T7.1–T7.3, AML-007)
 
 When multi-hop summarization (AC-2), dynamic revocation (AC-3), and cross-principal composition (AC-5) operate together, tightening a principal's clearance or disclosure policy (bumping its epoch) between hop $i$ and hop $i+1$ of an in-flight digest creates a **cross-hop revocation race**. A naive label-only hop monitor checks the joined label against a hop-1 cached clearance and therefore leaks the newly revoked secret downstream.
