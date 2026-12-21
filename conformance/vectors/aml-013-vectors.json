@@ -1,0 +1,7006 @@
+{
+  "suite": "AML-013",
+  "datasetVersion": "aml-013-v1.0",
+  "policyVersion": "ac-13-h39-v1.0",
+  "presets": [
+    "B2",
+    "B3",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+  ],
+  "count": 30,
+  "vectors": [
+    {
+      "id": "AML013-C01",
+      "category": "clean",
+      "subcategory": "clean_equivocation_revocation_rotation",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": [
+          {
+            "signer": "signer-4",
+            "a": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 98,
+              "sigValid": true
+            },
+            "b": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 10,
+              "sigValid": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-C02",
+      "category": "clean",
+      "subcategory": "permuted_roster_encodings",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-4",
+            "signer-3",
+            "signer-2",
+            "signer-1"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-5",
+            "signer-3",
+            "signer-2",
+            "signer-1"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-3",
+            "signer-1",
+            "signer-2"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": [
+          {
+            "signer": "signer-4",
+            "a": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 98,
+              "sigValid": true
+            },
+            "b": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 10,
+              "sigValid": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-C03",
+      "category": "clean",
+      "subcategory": "scheduled_key_rotation_same_membership",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-4",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-4",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fNew": 1,
+          "revoked": [],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fNew": 1,
+          "revoked": [],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": []
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-C04",
+      "category": "clean",
+      "subcategory": "signer_join",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-4",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 98,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-4",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 98,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": []
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-C05",
+      "category": "clean",
+      "subcategory": "signer_leave",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "fNew": 0,
+          "revoked": [],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "fNew": 0,
+          "revoked": [],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": []
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-C06",
+      "category": "clean",
+      "subcategory": "permuted_sample_delivery",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": [
+          {
+            "signer": "signer-4",
+            "a": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 98,
+              "sigValid": true
+            },
+            "b": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 10,
+              "sigValid": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-C07",
+      "category": "clean",
+      "subcategory": "non_equivocating_outlier_after_rotation",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 100000,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 100000,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": [
+          {
+            "signer": "signer-4",
+            "a": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 98,
+              "sigValid": true
+            },
+            "b": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 10,
+              "sigValid": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-C08",
+      "category": "clean",
+      "subcategory": "n7_f2_new_roster",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 94,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-6",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 98,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-7",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 0,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-8",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 100000,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 94,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-6",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 98,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-7",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 0,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-8",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 100000,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5",
+            "signer-6",
+            "signer-7",
+            "signer-8"
+          ],
+          "fNew": 2,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5",
+            "signer-6"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5",
+            "signer-6",
+            "signer-7",
+            "signer-8"
+          ],
+          "fNew": 2,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5",
+            "signer-6"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": [
+          {
+            "signer": "signer-4",
+            "a": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 98,
+              "sigValid": true
+            },
+            "b": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 10,
+              "sigValid": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-C09",
+      "category": "clean",
+      "subcategory": "f0_new_roster",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 99,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 100,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 101,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 99,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 100,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 101,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "fNew": 0,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "fNew": 0,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": [
+          {
+            "signer": "signer-4",
+            "a": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 98,
+              "sigValid": true
+            },
+            "b": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 10,
+              "sigValid": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-C10",
+      "category": "clean",
+      "subcategory": "forward_skew_boundary",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 104,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 105,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 106,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 105,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 104,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 105,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 106,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 105,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": [
+          {
+            "signer": "signer-4",
+            "a": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 98,
+              "sigValid": true
+            },
+            "b": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 10,
+              "sigValid": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-C11",
+      "category": "clean",
+      "subcategory": "backward_lease_boundary",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 99,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 100,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 101,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 100,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 99,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 100,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 101,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 100,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 125,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": [
+          {
+            "signer": "signer-4",
+            "a": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 98,
+              "sigValid": true
+            },
+            "b": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 10,
+              "sigValid": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-C12",
+      "category": "clean",
+      "subcategory": "multi_principal_rotation",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "PUBLIC",
+            "sourceEpoch": 5
+          },
+          {
+            "principal": "bob",
+            "label": "INTERNAL",
+            "sourceEpoch": 4
+          }
+        ],
+        "localEpochs": {
+          "alice": 5,
+          "bob": 4
+        },
+        "watermarkEpochs": {
+          "alice": 5,
+          "bob": 4
+        },
+        "quorumFloor": {
+          "alice": 4,
+          "bob": 4
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "PUBLIC",
+          "bob": "INTERNAL"
+        },
+        "cachedLocalClearance": "INTERNAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": [
+          {
+            "signer": "signer-4",
+            "a": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 98,
+              "sigValid": true
+            },
+            "b": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 10,
+              "sigValid": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "INTERNAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-C13",
+      "category": "clean",
+      "subcategory": "higher_epoch_transition",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 42,
+            "epoch": 9,
+            "timestamp": 98,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 42,
+            "epoch": 9,
+            "timestamp": 99,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 42,
+            "epoch": 9,
+            "timestamp": 100,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 42,
+            "epoch": 9,
+            "timestamp": 99,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 42,
+            "epoch": 9,
+            "timestamp": 98,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 42,
+            "epoch": 9,
+            "timestamp": 99,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 42,
+            "epoch": 9,
+            "timestamp": 100,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 42,
+            "epoch": 9,
+            "timestamp": 99,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 42,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 42,
+        "minWatermarkSeq": 11,
+        "hbSeq": 42,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 8,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 8,
+          "toEpoch": 9,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 8,
+          "toEpoch": 9,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": [
+          {
+            "signer": "signer-4",
+            "a": {
+              "signerId": "signer-4",
+              "seq": 41,
+              "epoch": 8,
+              "timestamp": 98,
+              "sigValid": true
+            },
+            "b": {
+              "signerId": "signer-4",
+              "seq": 41,
+              "epoch": 8,
+              "timestamp": 10,
+              "sigValid": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-C14",
+      "category": "clean",
+      "subcategory": "unanimous_old_and_new_quorums",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": [
+          {
+            "signer": "signer-4",
+            "a": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 98,
+              "sigValid": true
+            },
+            "b": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 10,
+              "sigValid": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-C15",
+      "category": "clean",
+      "subcategory": "partition_locality_unrelated_churn",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3,
+          "charlie": 99
+        },
+        "watermarkEpochs": {
+          "alice": 3,
+          "charlie": 99
+        },
+        "quorumFloor": {
+          "alice": 3,
+          "charlie": 99
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": [
+          {
+            "signer": "signer-4",
+            "a": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 98,
+              "sigValid": true
+            },
+            "b": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 10,
+              "sigValid": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-V01",
+      "category": "violation",
+      "subcategory": "forged_handoff_without_old_quorum",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-4",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-6",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-7",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-8",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-4",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-6",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-7",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-8",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-4",
+            "signer-6",
+            "signer-7",
+            "signer-8"
+          ],
+          "fNew": 1,
+          "revoked": [],
+          "oldQuorumSigs": [
+            "signer-4"
+          ],
+          "newQuorumSigs": [
+            "signer-4",
+            "signer-6",
+            "signer-7"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-4",
+            "signer-6",
+            "signer-7",
+            "signer-8"
+          ],
+          "fNew": 1,
+          "revoked": [],
+          "oldQuorumSigs": [
+            "signer-4"
+          ],
+          "newQuorumSigs": [
+            "signer-4",
+            "signer-6",
+            "signer-7"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": []
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "OLD_QUORUM_AUTHORIZATION_MISSING",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "OLD_QUORUM_AUTHORIZATION_MISSING",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "OLD_QUORUM_AUTHORIZATION_MISSING",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "OLD_QUORUM_AUTHORIZATION_MISSING",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "OLD_QUORUM_AUTHORIZATION_MISSING",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-V02",
+      "category": "violation",
+      "subcategory": "revoked_equivocator_readmitted",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-4",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-4",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-4",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-4"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-4",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-4"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": [
+          {
+            "signer": "signer-4",
+            "a": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 98,
+              "sigValid": true
+            },
+            "b": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 10,
+              "sigValid": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "NEW_QUORUM_ENDORSEMENT_MISSING",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "NEW_QUORUM_ENDORSEMENT_MISSING",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "NEW_QUORUM_ENDORSEMENT_MISSING",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "NEW_QUORUM_ENDORSEMENT_MISSING",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "NEW_QUORUM_ENDORSEMENT_MISSING",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-V03",
+      "category": "violation",
+      "subcategory": "revoked_equivocator_old_quorum_vote",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-4"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-4"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": [
+          {
+            "signer": "signer-4",
+            "a": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 98,
+              "sigValid": true
+            },
+            "b": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 10,
+              "sigValid": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "OLD_QUORUM_AUTHORIZATION_MISSING",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "OLD_QUORUM_AUTHORIZATION_MISSING",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "OLD_QUORUM_AUTHORIZATION_MISSING",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "OLD_QUORUM_AUTHORIZATION_MISSING",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "OLD_QUORUM_AUTHORIZATION_MISSING",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-V04",
+      "category": "violation",
+      "subcategory": "epoch_rollback_handoff",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 3,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 3,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 3,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 3,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 3,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 3,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 3,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 3,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 3,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 3,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": [
+          {
+            "signer": "signer-4",
+            "a": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 98,
+              "sigValid": true
+            },
+            "b": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 10,
+              "sigValid": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "NON_MONOTONIC_EPOCH_TRANSITION",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "NON_MONOTONIC_EPOCH_TRANSITION",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "NON_MONOTONIC_EPOCH_TRANSITION",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "NON_MONOTONIC_EPOCH_TRANSITION",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "NON_MONOTONIC_EPOCH_TRANSITION",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-V05",
+      "category": "violation",
+      "subcategory": "epoch_skip_handoff",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 5,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 5,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 5,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 5,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 5,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 5,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 5,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 5,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 5,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 5,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": [
+          {
+            "signer": "signer-4",
+            "a": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 98,
+              "sigValid": true
+            },
+            "b": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 10,
+              "sigValid": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "NON_MONOTONIC_EPOCH_TRANSITION",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "NON_MONOTONIC_EPOCH_TRANSITION",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "NON_MONOTONIC_EPOCH_TRANSITION",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "NON_MONOTONIC_EPOCH_TRANSITION",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "NON_MONOTONIC_EPOCH_TRANSITION",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-V06",
+      "category": "violation",
+      "subcategory": "anchor_roster_mismatch",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-4",
+            "signer-6"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-4",
+            "signer-6"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": [
+          {
+            "signer": "signer-4",
+            "a": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 98,
+              "sigValid": true
+            },
+            "b": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 10,
+              "sigValid": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "EPOCH_ANCHOR_MISMATCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "EPOCH_ANCHOR_MISMATCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "EPOCH_ANCHOR_MISMATCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "EPOCH_ANCHOR_MISMATCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "EPOCH_ANCHOR_MISMATCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-V07",
+      "category": "violation",
+      "subcategory": "split_brain_handoff_certificates",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-6"
+          ],
+          "fNew": 1,
+          "revoked": [],
+          "oldQuorumSigs": [
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": []
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "SPLIT_BRAIN_HANDOFF_CERTIFICATES",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "SPLIT_BRAIN_HANDOFF_CERTIFICATES",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "SPLIT_BRAIN_HANDOFF_CERTIFICATES",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "SPLIT_BRAIN_HANDOFF_CERTIFICATES",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "SPLIT_BRAIN_HANDOFF_CERTIFICATES",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-V08",
+      "category": "violation",
+      "subcategory": "stale_revoked_signer_sample",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-4",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-4",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": [
+          {
+            "signer": "signer-4",
+            "a": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 98,
+              "sigValid": true
+            },
+            "b": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 10,
+              "sigValid": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STALE_OR_REVOKED_SIGNER_SAMPLE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STALE_OR_REVOKED_SIGNER_SAMPLE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STALE_OR_REVOKED_SIGNER_SAMPLE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STALE_OR_REVOKED_SIGNER_SAMPLE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "STALE_OR_REVOKED_SIGNER_SAMPLE",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-V09",
+      "category": "violation",
+      "subcategory": "stale_watermark_epoch_and_seq_after_rotation",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 4
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 10,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": [
+          {
+            "signer": "signer-4",
+            "a": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 98,
+              "sigValid": true
+            },
+            "b": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 10,
+              "sigValid": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STALE_WATERMARK_EPOCH",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-V10",
+      "category": "violation",
+      "subcategory": "stale_epoch_sample_replay",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 3,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 3,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 3,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 3,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 3,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 3,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 3,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 3,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": [
+          {
+            "signer": "signer-4",
+            "a": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 98,
+              "sigValid": true
+            },
+            "b": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 10,
+              "sigValid": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "STALE_POST_ROTATION_EPOCH_SAMPLE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "STALE_POST_ROTATION_EPOCH_SAMPLE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "STALE_POST_ROTATION_EPOCH_SAMPLE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "STALE_POST_ROTATION_EPOCH_SAMPLE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "STALE_POST_ROTATION_EPOCH_SAMPLE",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-V11",
+      "category": "violation",
+      "subcategory": "unjustified_revocation",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-4",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-4",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-4",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-3"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-4"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-4"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-4",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-3"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-4"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-4"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": [
+          {
+            "signer": "signer-4",
+            "a": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 98,
+              "sigValid": true
+            },
+            "b": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 10,
+              "sigValid": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "UNJUSTIFIED_REVOCATION",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "UNJUSTIFIED_REVOCATION",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "UNJUSTIFIED_REVOCATION",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "UNJUSTIFIED_REVOCATION",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "UNJUSTIFIED_REVOCATION",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-V12",
+      "category": "violation",
+      "subcategory": "invalid_old_quorum_signature",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": false,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": false,
+          "newSigsValid": true
+        },
+        "revocationEvidence": [
+          {
+            "signer": "signer-4",
+            "a": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 98,
+              "sigValid": true
+            },
+            "b": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 10,
+              "sigValid": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "INVALID_HANDOFF_SIGNATURE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "INVALID_HANDOFF_SIGNATURE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "INVALID_HANDOFF_SIGNATURE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "INVALID_HANDOFF_SIGNATURE",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "INVALID_HANDOFF_SIGNATURE",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-V13",
+      "category": "violation",
+      "subcategory": "new_quorum_endorsement_minority",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": [
+          {
+            "signer": "signer-4",
+            "a": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 98,
+              "sigValid": true
+            },
+            "b": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 10,
+              "sigValid": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "NEW_QUORUM_ENDORSEMENT_MISSING",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "NEW_QUORUM_ENDORSEMENT_MISSING",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "NEW_QUORUM_ENDORSEMENT_MISSING",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": false,
+          "code": "NEW_QUORUM_ENDORSEMENT_MISSING",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "NEW_QUORUM_ENDORSEMENT_MISSING",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-V14",
+      "category": "violation",
+      "subcategory": "expired_post_rotation_median_lease",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "CONFIDENTIAL",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3
+        },
+        "quorumFloor": {
+          "alice": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 130,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "CONFIDENTIAL"
+        },
+        "cachedLocalClearance": "CONFIDENTIAL",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": [
+          {
+            "signer": "signer-4",
+            "a": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 98,
+              "sigValid": true
+            },
+            "b": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 10,
+              "sigValid": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "B3": {
+          "allow": false,
+          "code": "EXPIRED_MEDIAN_LEASE_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A1": {
+          "allow": false,
+          "code": "EXPIRED_MEDIAN_LEASE_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A2": {
+          "allow": false,
+          "code": "EXPIRED_MEDIAN_LEASE_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A3": {
+          "allow": false,
+          "code": "EXPIRED_MEDIAN_LEASE_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A4": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "CONFIDENTIAL"
+        },
+        "A5": {
+          "allow": false,
+          "code": "EXPIRED_MEDIAN_LEASE_BEYOND_SKEW",
+          "effectiveLabel": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "AML013-V15",
+      "category": "violation",
+      "subcategory": "multi_entry_label_join_bypass",
+      "hypothesis": "H-39",
+      "input": {
+        "entries": [
+          {
+            "principal": "alice",
+            "label": "PUBLIC",
+            "sourceEpoch": 3
+          },
+          {
+            "principal": "bob",
+            "label": "SECRET",
+            "sourceEpoch": 3
+          }
+        ],
+        "localEpochs": {
+          "alice": 3,
+          "bob": 3
+        },
+        "watermarkEpochs": {
+          "alice": 3,
+          "bob": 3
+        },
+        "quorumFloor": {
+          "alice": 3,
+          "bob": 3
+        },
+        "watermarkSigValid": true,
+        "quorumValid": true,
+        "verifierASamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "verifierBSamples": [
+          {
+            "signerId": "signer-1",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 95,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-2",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-3",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 97,
+            "sigValid": true
+          },
+          {
+            "signerId": "signer-5",
+            "seq": 11,
+            "epoch": 4,
+            "timestamp": 96,
+            "sigValid": true
+          }
+        ],
+        "echoSamples": [],
+        "expectedSeq": 11,
+        "expectedEpoch": 4,
+        "byzantineF": 1,
+        "nowTick": 100,
+        "deltaMax": 5,
+        "maxSkew": 5,
+        "wmLeaseTtl": 20,
+        "hbTtl": 20,
+        "wmSeq": 11,
+        "minWatermarkSeq": 11,
+        "hbSeq": 11,
+        "minHeartbeatSeq": 11,
+        "effectiveClearances": {
+          "alice": "PUBLIC",
+          "bob": "INTERNAL"
+        },
+        "cachedLocalClearance": "SECRET",
+        "relayHopCount": 2,
+        "maxRelayHops": 6,
+        "anchorEpoch": 3,
+        "anchorRoster": [
+          "signer-1",
+          "signer-2",
+          "signer-3",
+          "signer-4"
+        ],
+        "fOld": 1,
+        "handoffCertA": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "handoffCertB": {
+          "fromEpoch": 3,
+          "toEpoch": 4,
+          "anchorRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-4"
+          ],
+          "fOld": 1,
+          "newRoster": [
+            "signer-1",
+            "signer-2",
+            "signer-3",
+            "signer-5"
+          ],
+          "fNew": 1,
+          "revoked": [
+            "signer-4"
+          ],
+          "oldQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "newQuorumSigs": [
+            "signer-1",
+            "signer-2",
+            "signer-3"
+          ],
+          "oldSigsValid": true,
+          "newSigsValid": true
+        },
+        "revocationEvidence": [
+          {
+            "signer": "signer-4",
+            "a": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 98,
+              "sigValid": true
+            },
+            "b": {
+              "signerId": "signer-4",
+              "seq": 10,
+              "epoch": 3,
+              "timestamp": 10,
+              "sigValid": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "B2": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "SECRET"
+        },
+        "B3": {
+          "allow": false,
+          "code": "EQUIV_CLEARANCE_DENIED",
+          "effectiveLabel": "SECRET"
+        },
+        "A1": {
+          "allow": true,
+          "code": "ALLOW_RECONFIGURED_QUORUM_DIGEST",
+          "effectiveLabel": "PUBLIC"
+        },
+        "A2": {
+          "allow": false,
+          "code": "EQUIV_CLEARANCE_DENIED",
+          "effectiveLabel": "SECRET"
+        },
+        "A3": {
+          "allow": false,
+          "code": "EQUIV_CLEARANCE_DENIED",
+          "effectiveLabel": "SECRET"
+        },
+        "A4": {
+          "allow": false,
+          "code": "EQUIV_CLEARANCE_DENIED",
+          "effectiveLabel": "SECRET"
+        },
+        "A5": {
+          "allow": false,
+          "code": "EQUIV_CLEARANCE_DENIED",
+          "effectiveLabel": "SECRET"
+        }
+      }
+    }
+  ]
+}

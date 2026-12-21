@@ -749,3 +749,63 @@ fn aml_012_all_preset_parity_210_of_210() {
     assert!(fails.is_empty(), "AML-012 preset mismatches:\n{}", fails.join("\n"));
     assert_eq!(total, 210);
 }
+
+#[test]
+fn aml_013_canonical_b3_parity_30_of_30() {
+    let raw = std::fs::read_to_string(
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../conformance/vectors/aml-013-vectors.json"),
+    )
+    .expect("read aml-013-vectors.json");
+    let doc = json::parse(&raw).expect("parse aml-013-vectors.json");
+    let vs = doc.get("vectors").and_then(|x| x.as_arr()).expect("vectors array");
+    assert_eq!(vs.len(), 30);
+
+    let b3 = ac_kernel::reconfigurable_quorum_clock::reconfigurable_quorum_clock_policy_from_preset(&preset("B3").unwrap());
+    let mut fails = Vec::new();
+    for v in vs {
+        let id = v.get("id").and_then(|x| x.as_str()).unwrap();
+        let req = ac_kernel::reconfigurable_quorum_clock::request_from_json(v.get("input").unwrap());
+        let d = ac_kernel::reconfigurable_quorum_clock::allow_reconfigurable_quorum_clock(&req, &b3);
+        let exp = v.get("expected").unwrap().get("B3").unwrap();
+        let exp_allow = exp.get("allow").and_then(|x| x.as_bool()).unwrap();
+        let exp_code = exp.get("code").and_then(|x| x.as_str()).unwrap();
+        if d.allow != exp_allow || d.code != exp_code {
+            fails.push(format!("{id}/B3: got ({}, {}) expected ({exp_allow}, {exp_code})", d.allow, d.code));
+        }
+    }
+    println!("AML-013 canonical B3 parity: {}/30", 30 - fails.len());
+    assert!(fails.is_empty(), "AML-013 B3 mismatches:\n{}", fails.join("\n"));
+}
+
+#[test]
+fn aml_013_all_preset_parity_210_of_210() {
+    let raw = std::fs::read_to_string(
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../conformance/vectors/aml-013-vectors.json"),
+    )
+    .expect("read aml-013-vectors.json");
+    let doc = json::parse(&raw).expect("parse aml-013-vectors.json");
+    let vs = doc.get("vectors").and_then(|x| x.as_arr()).expect("vectors array");
+    let presets = ["B2", "B3", "A1", "A2", "A3", "A4", "A5"];
+    let mut total = 0;
+    let mut fails = Vec::new();
+    for v in vs {
+        let id = v.get("id").and_then(|x| x.as_str()).unwrap();
+        let req = ac_kernel::reconfigurable_quorum_clock::request_from_json(v.get("input").unwrap());
+        for p in presets {
+            let cp = ac_kernel::reconfigurable_quorum_clock::reconfigurable_quorum_clock_policy_from_preset(&preset(p).unwrap());
+            let d = ac_kernel::reconfigurable_quorum_clock::allow_reconfigurable_quorum_clock(&req, &cp);
+            let exp = v.get("expected").unwrap().get(p).unwrap();
+            let exp_allow = exp.get("allow").and_then(|x| x.as_bool()).unwrap();
+            let exp_code = exp.get("code").and_then(|x| x.as_str()).unwrap();
+            total += 1;
+            if d.allow != exp_allow || d.code != exp_code {
+                fails.push(format!("{id}/{p}: got ({}, {}) expected ({exp_allow}, {exp_code})", d.allow, d.code));
+            }
+        }
+    }
+    println!("AML-013 all-preset differential parity: {}/210", total - fails.len());
+    assert!(fails.is_empty(), "AML-013 preset mismatches:\n{}", fails.join("\n"));
+    assert_eq!(total, 210);
+}

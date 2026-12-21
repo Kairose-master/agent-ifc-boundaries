@@ -1638,3 +1638,254 @@ fn prop_ac12_equivocation_quorum_clock_invariants_100k() {
     }
     println!("equivocation quorum clock agreement & replay invariants (T12.1/T12.2/T12.3): 100000 cases");
 }
+
+#[test]
+fn prop_ac13_reconfigurable_quorum_clock_invariants_100k() {
+    use ac_kernel::equivocation_quorum_clock::SignedSample;
+    use ac_kernel::federated_epoch::FederatedProvEntry;
+    use ac_kernel::reconfigurable_quorum_clock::{
+        allow_reconfigurable_quorum_clock, certs_consistent, handoff_valid, old_quorum_authorized,
+        ReconfigurableQuorumClockPolicy, ReconfigurableQuorumClockRequest, HandoffCert,
+        RevocationEvidence,
+    };
+    use ac_kernel::Level;
+    use std::collections::BTreeMap;
+
+    let mut rng = Rng(0xAC13_F039_2026);
+    let full = ReconfigurableQuorumClockPolicy::FULL;
+    let principals = ["alice", "bob"];
+    let levels = [Level::Public, Level::Internal, Level::Confidential, Level::Secret];
+    let sid = |i: usize| format!("signer-{i}");
+
+    for _ in 0..100_000 {
+        let anchor_epoch = 1 + (rng.next() % 20);
+        let to_epoch = anchor_epoch + 1;
+        let anchor: Vec<String> = (1..=4).map(sid).collect();
+        let f_old = 1u64;
+        // New roster: revoke signer-4 (equivocator), add signer-5.
+        let new_roster: Vec<String> = vec![sid(1), sid(2), sid(3), sid(5)];
+        let revoked = vec![sid(4)];
+        let mk_cert = |order_rev: bool| {
+            let mut nr = new_roster.clone();
+            if order_rev {
+                nr.reverse();
+            }
+            HandoffCert {
+                from_epoch: anchor_epoch,
+                to_epoch,
+                anchor_roster: anchor.clone(),
+                f_old,
+                new_roster: nr,
+                f_new: 1,
+                revoked: revoked.clone(),
+                old_quorum_sigs: vec![sid(1), sid(2), sid(3)],
+                new_quorum_sigs: vec![sid(1), sid(2), sid(3)],
+                old_sigs_valid: true,
+                new_sigs_valid: true,
+            }
+        };
+        let evidence = vec![RevocationEvidence {
+            signer: sid(4),
+            a: SignedSample { signer_id: sid(4), seq: 10, epoch: anchor_epoch, timestamp: 98, sig_valid: true },
+            b: SignedSample { signer_id: sid(4), seq: 10, epoch: anchor_epoch, timestamp: 10, sig_valid: true },
+        }];
+
+        let max_skew: u64 = 1 + (rng.next() % 10);
+        let t_true: u64 = 100 + (rng.next() % 200);
+        let expected_seq: u64 = 1 + (rng.next() % 50);
+        let ids = [1usize, 2, 3, 5];
+        let mut samples = Vec::new();
+        for (k, i) in ids.iter().enumerate() {
+            let ts = if k == 3 && rng.next() % 2 == 0 {
+                t_true + 100_000
+            } else {
+                t_true.saturating_sub(max_skew) + (rng.next() % (2 * max_skew + 1))
+            };
+            samples.push(SignedSample {
+                signer_id: sid(*i),
+                seq: expected_seq,
+                epoch: to_epoch,
+                timestamp: ts,
+                sig_valid: true,
+            });
+        }
+        let mut view_b = samples.clone();
+        if rng.next() % 2 == 0 {
+            view_b.reverse();
+        }
+
+        let mut local = BTreeMap::new();
+        let mut wm = BTreeMap::new();
+        let mut q = BTreeMap::new();
+        let mut clr = BTreeMap::new();
+        for &p in &principals {
+            local.insert(p.to_string(), rng.next() % 5);
+            wm.insert(p.to_string(), rng.next() % 5);
+            q.insert(p.to_string(), rng.next() % 5);
+            clr.insert(p.to_string(), levels[(rng.next() as usize) % 4]);
+        }
+        let mk_entry = |rng: &mut Rng| FederatedProvEntry {
+            principal: principals[(rng.next() as usize) % 2].to_string(),
+            label: levels[(rng.next() as usize) % 4],
+            source_epoch: rng.next() % 6,
+        };
+        let d1 = vec![mk_entry(&mut rng)];
+        let d2 = vec![mk_entry(&mut rng)];
+
+        let mut base = ac_kernel::equivocation_quorum_clock::EquivocationQuorumClockRequest {
+            entries: d1.clone(),
+            local_epochs: local.clone(),
+            watermark_epochs: wm.clone(),
+            quorum_floor: q.clone(),
+            watermark_sig_valid: rng.next() % 10 != 0,
+            quorum_valid: rng.next() % 10 != 0,
+            verifier_a_samples: samples.clone(),
+            verifier_b_samples: view_b.clone(),
+            echo_samples: Vec::new(),
+            expected_seq,
+            expected_epoch: to_epoch,
+            byzantine_f: 1,
+            now_tick: t_true.saturating_sub(max_skew) + (rng.next() % (2 * max_skew + 40)),
+            delta_max: rng.next() % (max_skew + 3),
+            max_skew,
+            wm_lease_ttl: 10 + (rng.next() % 40),
+            hb_ttl: 10 + (rng.next() % 40),
+            wm_seq: 3 + (rng.next() % 10),
+            min_watermark_seq: 5,
+            hb_seq: 3 + (rng.next() % 10),
+            min_heartbeat_seq: 5,
+            effective_clearances: clr.clone(),
+            cached_local_clearance: Level::Secret,
+            relay_hop_count: 2,
+            max_relay_hops: 6,
+        };
+        base.expected_seq = expected_seq;
+
+        let req = ReconfigurableQuorumClockRequest {
+            base: base.clone(),
+            anchor_epoch,
+            anchor_roster: anchor.clone(),
+            f_old,
+            cert_a: mk_cert(false),
+            cert_b: mk_cert(true),
+            evidence: evidence.clone(),
+        };
+        assert!(handoff_valid(anchor_epoch, &anchor, f_old, &evidence, &req.cert_a));
+        assert!(certs_consistent(&req.cert_a, &req.cert_b));
+
+        let dec = allow_reconfigurable_quorum_clock(&req, &full);
+
+        // Law 1 (T13.2): swapping the two verifiers' certificates and views preserves the decision
+        let mut swapped = req.clone();
+        swapped.cert_a = req.cert_b.clone();
+        swapped.cert_b = req.cert_a.clone();
+        // cert_a determines the active roster; permuted encodings are canonically equal
+        let ds = allow_reconfigurable_quorum_clock(&swapped, &full);
+        assert_eq!(dec.allow, ds.allow, "T13.2 cert swap symmetry violated");
+
+        // Law 2 (T13.1): forged handoff without old-quorum authorization fails closed
+        {
+            let mut forged = req.clone();
+            for c in [&mut forged.cert_a, &mut forged.cert_b] {
+                c.new_roster = vec![sid(4), sid(6), sid(7), sid(8)];
+                c.revoked = vec![];
+                c.old_quorum_sigs = vec![sid(4)];
+                c.new_quorum_sigs = vec![sid(4), sid(6), sid(7)];
+            }
+            forged.evidence = vec![];
+            assert!(!old_quorum_authorized(&anchor, &[], &[sid(4)], f_old));
+            assert!(!allow_reconfigurable_quorum_clock(&forged, &full).allow, "T13.1 forged handoff accepted");
+        }
+
+        // Law 3 (T13.1): revoked equivocator re-admitted into e+1 roster fails closed
+        {
+            let mut bad = req.clone();
+            for c in [&mut bad.cert_a, &mut bad.cert_b] {
+                c.new_roster = vec![sid(1), sid(2), sid(4), sid(5)];
+            }
+            assert!(!allow_reconfigurable_quorum_clock(&bad, &full).allow, "T13.1 revoked re-admission accepted");
+        }
+
+        // Law 4 (T13.1): epoch rollback / skip fails closed
+        {
+            let mut rb = req.clone();
+            rb.cert_a.to_epoch = anchor_epoch;
+            rb.cert_b.to_epoch = anchor_epoch;
+            assert!(!allow_reconfigurable_quorum_clock(&rb, &full).allow, "T13.1 epoch rollback accepted");
+            let mut sk = req.clone();
+            sk.cert_a.to_epoch = anchor_epoch + 2;
+            sk.cert_b.to_epoch = anchor_epoch + 2;
+            assert!(!allow_reconfigurable_quorum_clock(&sk, &full).allow, "T13.1 epoch skip accepted");
+        }
+
+        // Law 5 (T13.2): split-brain handoff certificates fail closed
+        {
+            let mut sb = req.clone();
+            sb.cert_b.new_roster = vec![sid(1), sid(2), sid(3), sid(6)];
+            assert!(!certs_consistent(&sb.cert_a, &sb.cert_b));
+            assert!(!allow_reconfigurable_quorum_clock(&sb, &full).allow, "T13.2 split-brain handoff accepted");
+        }
+
+        // Law 6 (T13.1/T13.3): post-rotation sample from revoked or non-member signer fails closed
+        {
+            let mut st = req.clone();
+            st.base.verifier_a_samples[3].signer_id = if rng.next() % 2 == 0 { sid(4) } else { sid(9) };
+            st.base.verifier_b_samples = st.base.verifier_a_samples.clone();
+            assert!(!allow_reconfigurable_quorum_clock(&st, &full).allow, "T13.1 stale/revoked signer sample accepted");
+        }
+
+        // Law 7 (T13.1): post-rotation sample bound to the stale epoch e fails closed
+        {
+            let mut st = req.clone();
+            st.base.verifier_a_samples[0].epoch = anchor_epoch;
+            st.base.verifier_b_samples = st.base.verifier_a_samples.clone();
+            assert!(!allow_reconfigurable_quorum_clock(&st, &full).allow, "T13.1 stale epoch sample accepted");
+        }
+
+        // Law 8 (T13.3): acceptance implies active-member, epoch-bound samples
+        if dec.allow {
+            for smp in req.base.verifier_a_samples.iter().chain(req.base.verifier_b_samples.iter()) {
+                assert!(new_roster.contains(&smp.signer_id));
+                assert!(!revoked.contains(&smp.signer_id));
+                assert_eq!(smp.epoch, to_epoch);
+            }
+        }
+
+        // Law 9 (T13.3): clean rotation completeness
+        {
+            let mut fresh = req.clone();
+            fresh.base.delta_max = max_skew;
+            fresh.base.now_tick = t_true;
+            fresh.base.watermark_sig_valid = true;
+            fresh.base.quorum_valid = true;
+            fresh.base.wm_seq = 20;
+            fresh.base.hb_seq = 20;
+            fresh.base.wm_lease_ttl = 60;
+            fresh.base.hb_ttl = 60;
+            let p = principals[0];
+            fresh.base.entries = vec![FederatedProvEntry { principal: p.to_string(), label: Level::Public, source_epoch: 9 }];
+            fresh.base.local_epochs.insert(p.to_string(), 1);
+            fresh.base.watermark_epochs.insert(p.to_string(), 1);
+            fresh.base.quorum_floor.insert(p.to_string(), 1);
+            fresh.base.effective_clearances.insert(p.to_string(), Level::Secret);
+            let d = allow_reconfigurable_quorum_clock(&fresh, &full);
+            assert!(d.allow, "T13.3 clean rotation completeness violated: {}", d.code);
+        }
+
+        // Law 10 (T13.3): digest merge equivalence & partition locality
+        let mut r2 = req.clone();
+        r2.base.entries = d2.clone();
+        let dec2 = allow_reconfigurable_quorum_clock(&r2, &full);
+        let mut rm = req.clone();
+        rm.base.entries = d1.clone();
+        rm.base.entries.extend(d2.clone());
+        let decm = allow_reconfigurable_quorum_clock(&rm, &full);
+        assert_eq!(decm.allow, dec.allow && dec2.allow, "T13.3 digest merge equivalence violated");
+
+        let mut rl = req.clone();
+        rl.base.local_epochs.insert("carol".to_string(), rng.next() % 100);
+        let decl = allow_reconfigurable_quorum_clock(&rl, &full);
+        assert_eq!(decl.allow, dec.allow, "T13.3 partition locality violated");
+    }
+    println!("reconfigurable quorum clock handoff & rotation invariants (T13.1/T13.2/T13.3): 100000 cases");
+}
