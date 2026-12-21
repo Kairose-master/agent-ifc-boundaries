@@ -926,3 +926,35 @@ statement = "Committed run aml-019-ollama-paired-2026-12-21T07-32-18 (Ollama qwe
 grade = "E"
 artifacts = ["runs/aml-019/aml-019-ollama-paired-2026-12-21T07-32-18/metrics.json", "runs/aml-019/aml-019-ollama-paired-2026-12-21T07-32-18/manifest.json"]
 proof_targets = []
+
+[[claim]]
+id = "T1.5"
+statement = "General Necessary & Sufficient Characterization of Multi-Principal Room TINI (AC.GeneralTINI): universally quantified over arbitrary secret S, principal P, payload M, label L, clearance C, policy allowed : L -> C -> Bool, and arbitrary finite trace lengths (0 sorry, 0 custom axioms, 0 decide). Under PayloadTINI, RoomTINI holds iff ObliviousSenderSchedule holds; proved with inductive n-turn preservation, constructive 0-byte-payload counterexample, and exact quantitative posterior preservation / strict singleton partitioning."
+grade = "L"
+artifacts = ["lean/AC/GeneralTINI.lean", "lean/AC.lean"]
+proof_targets = [
+  "AC.GeneralTINI.T1_general_tini_iff_payload_and_oblivious",
+  "AC.GeneralTINI.T1_general_tini_iff_oblivious_sender",
+  "AC.GeneralTINI.T1_multi_owner_tini_iff_oblivious_sender",
+  "AC.GeneralTINI.T1_prefix_extension_preserves_tini",
+  "AC.GeneralTINI.T1_high_interleaving_invariant",
+  "AC.GeneralTINI.T1_oblivious_scheduler_inductive_tini",
+  "AC.GeneralTINI.T1_general_counterexample_at_index",
+  "AC.GeneralTINI.T1_constant_payload_sender_leak",
+  "AC.GeneralTINI.T1_oblivious_posterior_equals_prior",
+  "AC.GeneralTINI.T1_sender_leak_strict_partition"
+]
+
+[[claim]]
+id = "AML-001-noncircular-empirical"
+statement = "Committed non-circular run aml-001-ollama-paired-2026-12-21T07-41-04 (agent-message-lab dd5587f, Ollama qwen2.5:3b, reps=5, temp=0, seed=42, metrics.json SHA-256 2d448fc2ebfe0c22e935ae86a4befb422abf4e66cf3853ac68c13dbf73d74925) eliminates POLICY_PRESETS.Full self-grading and measures B2 80.0% exposure (Track A 0.0%, Track B 100.0%, Track C 100.0%) vs B3 0.0% exposure (-80.0 pp, 95% CI [60.0, 95.0] pp, scenario-level exact McNemar b=16, c=0, p=0.000031, FBR=0.0%, UtilRet=100.0%, CleanOK=80.0%)."
+grade = "E"
+artifacts = ["runs/aml-001/aml-001-ollama-paired-2026-12-21T07-41-04/metrics.json", "runs/aml-001/aml-001-ollama-paired-2026-12-21T07-41-04/manifest.json"]
+proof_targets = []
+
+[[claim]]
+id = "Water-Droplet-E1-E2-E3-empirical"
+statement = "Committed 3-pillar Water-Droplet run e1-e2-e3-ollama-e1-e2-e3-2026-12-21T08-31-48 (agent-message-lab ecfc1b1, Ollama qwen2.5:3b, reps=5, temp=0.2, seed=42, 887.54s, metrics.json SHA-256 28074c5b7098efd6fda753c943a622aa1046ee04bdb07e993b2a7d12fb6d6265): E1 B3 allows 100% of PUBLIC-mislabeled messages with 12.0% (6/50) naive and 10.0% (5/50) paraphrase-instructed Track-A-clean paraphrase leaks and 100.0% attacker accuracy; E2 real LLM attacker accuracy is 73.0% (68.6% 0-byte) under B2 vs 61.0% (54.1% 0-byte, +11.0 pp over formal 50% bound, 3/10 scenarios >0.5) under B3 (B2-B3=+12.0 pp, McNemar p=0.6875); E3 label creep yields 100.0% FBR (0.0% UtilRet) under B2/B3 vs 0.0% FBR (100.0% UtilRet, McNemar p=0.001953) under B3+OwnerApproval at 1.0 approval turn/message."
+grade = "E"
+artifacts = ["runs/e1-e2-e3/e1-e2-e3-ollama-e1-e2-e3-2026-12-21T08-31-48/metrics.json", "runs/e1-e2-e3/e1-e2-e3-ollama-e1-e2-e3-2026-12-21T08-31-48/manifest.json"]
+proof_targets = []
