@@ -111,7 +111,7 @@ LABELS = [
     "ARCHITECTURE", "OBSERVATION MODEL", "DECODABILITY", "PLANNING", "PROTOCOL",
     "CONCURRENCY", "ANALYSIS", "JOINT EVALUATION", "COUNTING ARGUMENT", "RATTLE",
     "PARTITION SAFETY", "OFFLINE ALLOCATION", "PLACEMENT CENSUS",
-    "PROTOCOL MODEL", "COUNTEREXAMPLES", "PROCESS FAILURES", "TIMING SIDE-CHANNEL", "HANDOFF TOPOLOGY", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "CROSS-HOP REVOCATION", "FEDERATED EPOCH", "GOSSIP ECLIPSE", "CLOCK-SKEW LEASE", "BYZANTINE QUORUM CLOCK", "EQUIVOCATION QUORUM CLOCK", "RECONFIGURABLE QUORUM CLOCK", "DISCUSSION",
+    "PROTOCOL MODEL", "COUNTEREXAMPLES", "PROCESS FAILURES", "TIMING SIDE-CHANNEL", "HANDOFF TOPOLOGY", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "CROSS-HOP REVOCATION", "FEDERATED EPOCH", "GOSSIP ECLIPSE", "CLOCK-SKEW LEASE", "BYZANTINE QUORUM CLOCK", "EQUIVOCATION QUORUM CLOCK", "RECONFIGURABLE QUORUM CLOCK", "DISCUSSION",
 ]
 
 LANG_CONFIG = {
@@ -304,6 +304,22 @@ def build_lang(lang, refs_only=False, html_only=False):
         else:
             split_src.append(part[:h39].strip())
             split_src.append(part[h39:].strip())
+    sheets_src = split_src
+    # Multi-suite AML-001-AML-006 summary (added upstream in 0eb9496) follows the end
+    # of the second §14.6 sheet and overflows it; it gets its own third §14.6 layout
+    # sheet, without touching the manuscript.
+    split_src = []
+    for part in sheets_src:
+        ms = None
+        for marker in ("\n## 다중 스위트 실제 LLM 실측 요약", "\n## Multi-Suite Real-LLM Empirical Summary"):
+            if marker in part:
+                ms = part.index(marker)
+                break
+        if ms is None:
+            split_src.append(part)
+        else:
+            split_src.append(part[:ms].strip())
+            split_src.append(part[ms:].strip())
     sheets_src = split_src
     pages = [typeset_blocks(section(part)) for part in sheets_src]
 

@@ -207,7 +207,7 @@ html[lang="en"] .toc .e .dots { flex: 1 1 0; min-width: 0 }
 /* ---- §14.5 handoff topology sheet (added upstream in f046266) ---- */
 /* The discussion sheet moved from .p37 to .p38; keep its original base size. */
 html[lang="ko"] article.p37:not(.ref) { font-size:10.0pt; line-height:1.58 }
-article.p47:not(.ref) { font-size:10.45pt }
+article.p48:not(.ref) { font-size:10.45pt }
 .p37 h1 { margin-bottom: 4mm }
 .p37 h2 { margin: 4mm 0 1.5mm }
 .p37 p { margin-bottom: 2.2mm }
@@ -220,7 +220,7 @@ html[lang="ko"] .p37 td:first-child { white-space:nowrap }
 .p37 pre { font-size:7.15pt; line-height:1.42; padding:2.4mm 3.2mm; margin:2.4mm 0 3mm }
 
 html[lang="en"] article.p37:not(.toc):not(.ref) { font-size: 10.0pt; line-height: 1.58 }
-html[lang="en"] article.p47:not(.ref) { font-size: 10.0pt; line-height: 1.60 }
+html[lang="en"] article.p48:not(.ref) { font-size: 10.0pt; line-height: 1.60 }
 html[lang="en"] .p37 td:first-child, html[lang="en"] .p37 th:first-child { width: 30%; white-space: normal }
 html[lang="en"] .p37 th { white-space: normal; font-size: 8.2pt }
 
@@ -246,14 +246,14 @@ html[lang="en"] .p37 p { hyphens: manual }
 
 /* ---- §14.6 AML-001 real-LLM results sheets (added upstream in 037db23) ---- */
 /* §14.6 spans two sheets, .p38 and .p39 (split before the ablation subsection in
-   scripts/paper.py); the discussion sheet moved from .p38 to .p40 (rules above). Later, H-13 took
-   its own sheet .p40 and the discussion sheet moved from .p40 to .p41. Later, H-24 took
-   its own sheet .p41 and the discussion sheet moved from .p41 to .p42. Later, H-26 took
-   its own sheet .p42 and the discussion sheet moved from .p42 to .p43. Later, H-28 took
-   its own sheet .p43 and the discussion sheet moved from .p43 to .p44. Later, H-32 took
-   its own sheet .p44 and the discussion sheet moved from .p44 to .p45. Later, H-34 took
-   its own sheet .p45 and the discussion sheet moved from .p45 to .p46. Later, H-39 took
-   its own sheet .p46 and the discussion sheet moved from .p46 to .p47. */
+   scripts/paper.py); the discussion sheet moved from .p38 to .p41 (rules above). Later, H-13 took
+   its own sheet .p41 and the discussion sheet moved from .p41 to .p42. Later, H-24 took
+   its own sheet .p42 and the discussion sheet moved from .p42 to .p43. Later, H-26 took
+   its own sheet .p43 and the discussion sheet moved from .p43 to .p44. Later, H-28 took
+   its own sheet .p44 and the discussion sheet moved from .p44 to .p45. Later, H-32 took
+   its own sheet .p45 and the discussion sheet moved from .p45 to .p46. Later, H-34 took
+   its own sheet .p46 and the discussion sheet moved from .p46 to .p47. Later, H-39 took
+   its own sheet .p47 and the discussion sheet moved from .p47 to .p48. */
 article.p38:not(.ref), article.p39:not(.ref) { font-size: 9.9pt; line-height: 1.58 }
 .p38 h1 { margin-bottom: 4mm }
 .p38 h2, .p39 h2 { margin: 4mm 0 1.6mm }
@@ -287,30 +287,9 @@ html[lang="en"] .p38 h1, html[lang="en"] .p39 h1 { font-size: 16.2pt }
 /* §14.6 prose: long unbreakable run IDs and digests left large gaps under justification */
 .p38 p, .p39 p { text-align: left }
 
-/* H-13 cross-hop revocation sheet (.p40, split off the end of §14.6 in
+/* H-13 cross-hop revocation sheet (.p41, split off the end of §14.6 in
    scripts/paper.py). Short sheet: normal reading size, three-column theorem table
    with a narrow ID column and a narrow grade column. */
-article.p40:not(.ref) { font-size: 10.45pt; line-height: 1.72 }
-.p40 h2:first-child { margin-top: 0; margin-bottom: 3.2mm }
-.p40 p { margin-bottom: 3mm }
-.p40 table { font-size: 8.9pt; line-height: 1.5; margin: 3.4mm 0 3.8mm }
-.p40 td, .p40 th { padding: 1.9mm 2.2mm; vertical-align: top }
-.p40 td:first-child, .p40 th:first-child { width: 9%; white-space: nowrap }
-.p40 td:nth-child(2), .p40 th:nth-child(2) { width: auto }
-.p40 td:nth-child(3), .p40 th:nth-child(3) { width: 7%; text-align: center; white-space: nowrap }
-.p40 th { vertical-align: bottom }
-html[lang="en"] article.p40:not(.toc):not(.ref) { font-size: 10.15pt; line-height: 1.62 }
-html[lang="en"] .p40 table { font-size: 8.8pt; line-height: 1.46 }
-html[lang="en"] .p40 p { hyphens: manual }
-
-/* H-13 added one TOC entry (three wrapped lines); tighten KO contents spacing so
-   the contents sheet stays within the layout height limit. */
-html[lang="ko"] .toc .chap { margin-bottom: 1.9mm }
-html[lang="ko"] .toc .e.sub { line-height: 1.4 }
-
-/* H-24 federated epoch sheet (.p41, split off after H-13 in scripts/paper.py).
-   Same short-sheet treatment as H-13: normal reading size, three-column theorem
-   table with a narrow ID column and a narrow grade column. */
 article.p41:not(.ref) { font-size: 10.45pt; line-height: 1.72 }
 .p41 h2:first-child { margin-top: 0; margin-bottom: 3.2mm }
 .p41 p { margin-bottom: 3mm }
@@ -324,8 +303,13 @@ html[lang="en"] article.p41:not(.toc):not(.ref) { font-size: 10.15pt; line-heigh
 html[lang="en"] .p41 table { font-size: 8.8pt; line-height: 1.46 }
 html[lang="en"] .p41 p { hyphens: manual }
 
-/* H-26 gossip eclipse sheet (.p42, split off after H-24 in scripts/paper.py).
-   Same short-sheet treatment as H-13/H-24: normal reading size, three-column theorem
+/* H-13 added one TOC entry (three wrapped lines); tighten KO contents spacing so
+   the contents sheet stays within the layout height limit. */
+html[lang="ko"] .toc .chap { margin-bottom: 1.9mm }
+html[lang="ko"] .toc .e.sub { line-height: 1.4 }
+
+/* H-24 federated epoch sheet (.p42, split off after H-13 in scripts/paper.py).
+   Same short-sheet treatment as H-13: normal reading size, three-column theorem
    table with a narrow ID column and a narrow grade column. */
 article.p42:not(.ref) { font-size: 10.45pt; line-height: 1.72 }
 .p42 h2:first-child { margin-top: 0; margin-bottom: 3.2mm }
@@ -340,16 +324,8 @@ html[lang="en"] article.p42:not(.toc):not(.ref) { font-size: 10.15pt; line-heigh
 html[lang="en"] .p42 table { font-size: 8.8pt; line-height: 1.46 }
 html[lang="en"] .p42 p { hyphens: manual }
 
-/* H-26 adds one more TOC entry; tighten KO contents spacing a little further so
-   the contents sheet stays comfortably within the layout height limit. */
-html[lang="ko"] .toc .chap { margin-bottom: 1.5mm }
-html[lang="ko"] .toc .e.sub { line-height: 1.36 }
-html[lang="ko"] article.toc h1 { margin-bottom: 5mm }
-html[lang="ko"] .toc .chap { margin-bottom: 1.2mm }
-html[lang="ko"] .toc .e.sub { line-height: 1.33 }
-
-/* H-28 clock-skew lease sheet (.p43, split off after H-26 in scripts/paper.py).
-   Same short-sheet treatment as H-13/H-24/H-26: normal reading size, three-column theorem
+/* H-26 gossip eclipse sheet (.p43, split off after H-24 in scripts/paper.py).
+   Same short-sheet treatment as H-13/H-24: normal reading size, three-column theorem
    table with a narrow ID column and a narrow grade column. */
 article.p43:not(.ref) { font-size: 10.45pt; line-height: 1.72 }
 .p43 h2:first-child { margin-top: 0; margin-bottom: 3.2mm }
@@ -364,18 +340,17 @@ html[lang="en"] article.p43:not(.toc):not(.ref) { font-size: 10.15pt; line-heigh
 html[lang="en"] .p43 table { font-size: 8.8pt; line-height: 1.46 }
 html[lang="en"] .p43 p { hyphens: manual }
 
-/* H-28 EN sheet runs longer than H-13/H-24/H-26: tighten it slightly so the
-   closing paragraph clears the footer. Table cells keep identifiers unhyphenated. */
-html[lang="en"] article.p43:not(.toc):not(.ref) { font-size: 10.0pt; line-height: 1.55 }
-html[lang="en"] .p43 h2:first-child { margin-bottom: 2.6mm }
-html[lang="en"] .p43 p { margin-bottom: 2.8mm; text-align: left }
-html[lang="en"] .p43 table { font-size: 8.8pt; line-height: 1.44; margin: 3.2mm 0 3.4mm }
-html[lang="en"] .p43 td, html[lang="en"] .p43 th { padding: 1.7mm 2.2mm }
-html[lang="en"] .p43 td { hyphens: none }
+/* H-26 adds one more TOC entry; tighten KO contents spacing a little further so
+   the contents sheet stays comfortably within the layout height limit. */
+html[lang="ko"] .toc .chap { margin-bottom: 1.5mm }
+html[lang="ko"] .toc .e.sub { line-height: 1.36 }
+html[lang="ko"] article.toc h1 { margin-bottom: 5mm }
+html[lang="ko"] .toc .chap { margin-bottom: 1.2mm }
+html[lang="ko"] .toc .e.sub { line-height: 1.33 }
 
-/* H-32 byzantine quorum clock sheet (.p44, split off after H-28 in scripts/paper.py).
-   Same short-sheet treatment as H-13/H-24/H-26/H-28: normal reading size, three-column
-   theorem table with a narrow ID column and a narrow grade column. */
+/* H-28 clock-skew lease sheet (.p44, split off after H-26 in scripts/paper.py).
+   Same short-sheet treatment as H-13/H-24/H-26: normal reading size, three-column theorem
+   table with a narrow ID column and a narrow grade column. */
 article.p44:not(.ref) { font-size: 10.45pt; line-height: 1.72 }
 .p44 h2:first-child { margin-top: 0; margin-bottom: 3.2mm }
 .p44 p { margin-bottom: 3mm }
@@ -385,15 +360,21 @@ article.p44:not(.ref) { font-size: 10.45pt; line-height: 1.72 }
 .p44 td:nth-child(2), .p44 th:nth-child(2) { width: auto }
 .p44 td:nth-child(3), .p44 th:nth-child(3) { width: 7%; text-align: center; white-space: nowrap }
 .p44 th { vertical-align: bottom }
+html[lang="en"] article.p44:not(.toc):not(.ref) { font-size: 10.15pt; line-height: 1.62 }
+html[lang="en"] .p44 table { font-size: 8.8pt; line-height: 1.46 }
+html[lang="en"] .p44 p { hyphens: manual }
+
+/* H-28 EN sheet runs longer than H-13/H-24/H-26: tighten it slightly so the
+   closing paragraph clears the footer. Table cells keep identifiers unhyphenated. */
 html[lang="en"] article.p44:not(.toc):not(.ref) { font-size: 10.0pt; line-height: 1.55 }
 html[lang="en"] .p44 h2:first-child { margin-bottom: 2.6mm }
-html[lang="en"] .p44 p { margin-bottom: 2.8mm; text-align: left; hyphens: manual }
+html[lang="en"] .p44 p { margin-bottom: 2.8mm; text-align: left }
 html[lang="en"] .p44 table { font-size: 8.8pt; line-height: 1.44; margin: 3.2mm 0 3.4mm }
 html[lang="en"] .p44 td, html[lang="en"] .p44 th { padding: 1.7mm 2.2mm }
 html[lang="en"] .p44 td { hyphens: none }
 
-/* H-34 equivocation quorum clock sheet (.p45, split off after H-32 in scripts/paper.py).
-   Same short-sheet treatment as H-13/H-24/H-26/H-28/H-32: normal reading size, three-column
+/* H-32 byzantine quorum clock sheet (.p45, split off after H-28 in scripts/paper.py).
+   Same short-sheet treatment as H-13/H-24/H-26/H-28: normal reading size, three-column
    theorem table with a narrow ID column and a narrow grade column. */
 article.p45:not(.ref) { font-size: 10.45pt; line-height: 1.72 }
 .p45 h2:first-child { margin-top: 0; margin-bottom: 3.2mm }
@@ -411,17 +392,8 @@ html[lang="en"] .p45 table { font-size: 8.8pt; line-height: 1.44; margin: 3.2mm 
 html[lang="en"] .p45 td, html[lang="en"] .p45 th { padding: 1.7mm 2.2mm }
 html[lang="en"] .p45 td { hyphens: none }
 
-/* H-34 adds one more TOC entry; tighten KO contents spacing slightly so the
-   contents sheet stays comfortably within the layout height limit. */
-html[lang="ko"] .toc .chap { margin-bottom: 0.9mm }
-html[lang="ko"] .toc .e.sub { line-height: 1.30 }
-html[lang="ko"] article.toc h1 { margin-bottom: 4.5mm }
-
-/* KO H-34: long unbreakable identifiers stretch justified lines; set ragged-right. */
-html[lang="ko"] .p45 p { text-align: left }
-
-/* H-39 reconfigurable quorum clock sheet (.p46, split off after H-34 in scripts/paper.py).
-   Same short-sheet treatment as H-13..H-34: normal reading size, three-column
+/* H-34 equivocation quorum clock sheet (.p46, split off after H-32 in scripts/paper.py).
+   Same short-sheet treatment as H-13/H-24/H-26/H-28/H-32: normal reading size, three-column
    theorem table with a narrow ID column and a narrow grade column. */
 article.p46:not(.ref) { font-size: 10.45pt; line-height: 1.72 }
 .p46 h2:first-child { margin-top: 0; margin-bottom: 3.2mm }
@@ -439,6 +411,34 @@ html[lang="en"] .p46 table { font-size: 8.8pt; line-height: 1.44; margin: 3.2mm 
 html[lang="en"] .p46 td, html[lang="en"] .p46 th { padding: 1.7mm 2.2mm }
 html[lang="en"] .p46 td { hyphens: none }
 
+/* H-34 adds one more TOC entry; tighten KO contents spacing slightly so the
+   contents sheet stays comfortably within the layout height limit. */
+html[lang="ko"] .toc .chap { margin-bottom: 0.9mm }
+html[lang="ko"] .toc .e.sub { line-height: 1.30 }
+html[lang="ko"] article.toc h1 { margin-bottom: 4.5mm }
+
+/* KO H-34: long unbreakable identifiers stretch justified lines; set ragged-right. */
+html[lang="ko"] .p46 p { text-align: left }
+
+/* H-39 reconfigurable quorum clock sheet (.p47, split off after H-34 in scripts/paper.py).
+   Same short-sheet treatment as H-13..H-34: normal reading size, three-column
+   theorem table with a narrow ID column and a narrow grade column. */
+article.p47:not(.ref) { font-size: 10.45pt; line-height: 1.72 }
+.p47 h2:first-child { margin-top: 0; margin-bottom: 3.2mm }
+.p47 p { margin-bottom: 3mm }
+.p47 table { font-size: 8.9pt; line-height: 1.5; margin: 3.4mm 0 3.8mm }
+.p47 td, .p47 th { padding: 1.9mm 2.2mm; vertical-align: top }
+.p47 td:first-child, .p47 th:first-child { width: 9%; white-space: nowrap }
+.p47 td:nth-child(2), .p47 th:nth-child(2) { width: auto }
+.p47 td:nth-child(3), .p47 th:nth-child(3) { width: 7%; text-align: center; white-space: nowrap }
+.p47 th { vertical-align: bottom }
+html[lang="en"] article.p47:not(.toc):not(.ref) { font-size: 10.0pt; line-height: 1.55 }
+html[lang="en"] .p47 h2:first-child { margin-bottom: 2.6mm }
+html[lang="en"] .p47 p { margin-bottom: 2.8mm; text-align: left; hyphens: manual }
+html[lang="en"] .p47 table { font-size: 8.8pt; line-height: 1.44; margin: 3.2mm 0 3.4mm }
+html[lang="en"] .p47 td, html[lang="en"] .p47 th { padding: 1.7mm 2.2mm }
+html[lang="en"] .p47 td { hyphens: none }
+
 /* H-39 adds one more TOC entry; tighten KO contents spacing slightly so the
    contents sheet stays comfortably within the layout height limit. */
 html[lang="ko"] .toc .chap { margin-bottom: 0.5mm }
@@ -446,15 +446,15 @@ html[lang="ko"] .toc .e.sub { line-height: 1.26 }
 html[lang="ko"] article.toc h1 { margin-bottom: 4mm }
 
 /* KO H-39: long unbreakable identifiers stretch justified lines; set ragged-right. */
-html[lang="ko"] .p46 p { text-align: left }
+html[lang="ko"] .p47 p { text-align: left }
 
 /* KO H-39 runs longer than H-34: tighten slightly so the closing paragraph
    clears the footer (layout limit 276mm). */
-html[lang="ko"] article.p46:not(.ref) { font-size: 10.1pt; line-height: 1.60 }
-html[lang="ko"] .p46 h2:first-child { margin-bottom: 2.6mm }
-html[lang="ko"] .p46 p { margin-bottom: 2.4mm }
-html[lang="ko"] .p46 table { font-size: 8.7pt; line-height: 1.44; margin: 2.8mm 0 3mm }
-html[lang="ko"] .p46 td, html[lang="ko"] .p46 th { padding: 1.5mm 2.2mm }
+html[lang="ko"] article.p47:not(.ref) { font-size: 10.1pt; line-height: 1.60 }
+html[lang="ko"] .p47 h2:first-child { margin-bottom: 2.6mm }
+html[lang="ko"] .p47 p { margin-bottom: 2.4mm }
+html[lang="ko"] .p47 table { font-size: 8.7pt; line-height: 1.44; margin: 2.8mm 0 3mm }
+html[lang="ko"] .p47 td, html[lang="ko"] .p47 th { padding: 1.5mm 2.2mm }
 
 /* EN H-39 adds one more TOC entry to the right column; tighten EN contents
    spacing slightly so the contents sheet stays within the layout height limit. */
@@ -464,8 +464,37 @@ html[lang="en"] .toc .e.sub { line-height: 1.30 }
 
 /* EN H-39 runs longer than H-34: tighten slightly so the closing paragraph
    clears the footer. */
-html[lang="en"] article.p46:not(.toc):not(.ref) { font-size: 9.7pt; line-height: 1.46 }
-html[lang="en"] .p46 h2:first-child { margin-bottom: 2.2mm }
-html[lang="en"] .p46 p { margin-bottom: 2.2mm }
-html[lang="en"] .p46 table { font-size: 8.5pt; line-height: 1.38; margin: 2.6mm 0 2.8mm }
-html[lang="en"] .p46 td, html[lang="en"] .p46 th { padding: 1.3mm 2.2mm }
+html[lang="en"] article.p47:not(.toc):not(.ref) { font-size: 9.7pt; line-height: 1.46 }
+html[lang="en"] .p47 h2:first-child { margin-bottom: 2.2mm }
+html[lang="en"] .p47 p { margin-bottom: 2.2mm }
+html[lang="en"] .p47 table { font-size: 8.5pt; line-height: 1.38; margin: 2.6mm 0 2.8mm }
+html[lang="en"] .p47 td, html[lang="en"] .p47 th { padding: 1.3mm 2.2mm }
+
+/* Third §14.6 sheet (.p40): multi-suite AML-001–AML-006 empirical summary
+   (added upstream in 0eb9496, split off the end of the second §14.6 sheet in
+   scripts/paper.py). Ten-column table with fixed column widths, headers
+   wrapping at spaces, numeric cells tabular. */
+article.p40:not(.ref) { font-size: 10.0pt; line-height: 1.62 }
+.p40 h2:first-child { margin-top: 0; margin-bottom: 3.2mm }
+.p40 p { margin-bottom: 2.8mm; text-align: left }
+.p40 table { width: 100%; table-layout: fixed; font-size: 7.6pt; line-height: 1.38; margin: 3.4mm 0 3.8mm }
+.p40 td, .p40 th { padding: 1.8mm 1.0mm; vertical-align: middle; overflow-wrap: normal; word-break: keep-all; hyphens: none }
+.p40 th { font-size: 7.1pt; line-height: 1.3; vertical-align: bottom; text-align: center; white-space: normal }
+.p40 td { text-align: center; font-variant-numeric: tabular-nums }
+.p40 :is(td, th):nth-child(1) { width: 11.5%; text-align: left; white-space: normal }
+.p40 :is(td, th):nth-child(2) { width: 12.5% }
+.p40 :is(td, th):nth-child(3) { width: 7.5% }
+.p40 :is(td, th):nth-child(4) { width: 7.5% }
+.p40 :is(td, th):nth-child(5) { width: 14% }
+.p40 :is(td, th):nth-child(6) { width: 16.5% }
+.p40 :is(td, th):nth-child(7) { width: 8% }
+.p40 :is(td, th):nth-child(8) { width: 7.5% }
+.p40 :is(td, th):nth-child(9) { width: 6.5% }
+.p40 :is(td, th):nth-child(10) { width: 8.5% }
+.p40 td:nth-child(1) { font-weight: 700 }
+html[lang="ko"] .p40 td:nth-child(2) { white-space: nowrap }
+html[lang="en"] article.p40:not(.toc):not(.ref) { font-size: 9.8pt; line-height: 1.56 }
+html[lang="en"] .p40 table { font-size: 7.5pt; line-height: 1.36 }
+html[lang="en"] .p40 th { font-size: 7.0pt }
+/* No automatic hyphenation on the multi-suite sheet ("Ol-lama", "boot-strap"). */
+html[lang="en"] .p40 p, html[lang="en"] .p40 :is(td, th) { hyphens: none }
