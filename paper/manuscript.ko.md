@@ -62,7 +62,7 @@ B3의 핵심은 **페이로드 라벨 결합(`joinLabels`)**, **비밀 독립적
 
 ## 3. 형식 보장 (증거 등급 L)
 
-`lean/AC/`는 Lean 4 (`v4.37.1`, 외부 Mathlib 무의존)에서 **총 642개 정리**를 `0 sorry`, `0 custom axiom`으로 기계 검증한다(`python3 scripts/gates.py --only G3` 통과).
+`lean/AC/`는 Lean 4 (`v4.37.1`, 외부 Mathlib 무의존)에서 **총 658개 정리**를 `0 sorry`, `0 custom axiom`으로 기계 검증한다(`python3 scripts/gates.py --only G3` 통과).
 
 ### 3.1 일반 필요충분 정리 `T1.5` (`AC.GeneralTINI`, 신규 18개 정리)
 
@@ -91,7 +91,7 @@ B3의 핵심은 **페이로드 라벨 결합(`joinLabels`)**, **비밀 독립적
 2. **정확한 적응형 StochasticRoomTINI (`T1_6e_adaptive_multiturn_zero_divergence`)**: 모든 턴·모든 이력에서 $\varepsilon_t = 0$이면 적응형 $n$-턴 트레이스는 정확히 구별 불가능하다.
 3. **쌍별 비밀 형태 (`T1_6e_adaptive_pairwise_additive_l1_bound`, `T1_6e_adaptive_pairwise_zero_divergence`)** 및 `T1.6d` 가법 형태를 회복하는 **이력 비의존 특수 경우 (`T1_6e_history_independent_special_case`)**.
 4. **적응형 다중 턴 베이즈 공격자 이점 상한 `T1.6f` (`T1_6f_adaptive_bayes_advantage_bound`, `T1_6f_adaptive_eps_oblivious_attacker_bound`, `T1_6f_adaptive_oblivious_zero_advantage`, `T1_6f_adaptive_pairwise_oblivious_zero_advantage`)**: `T1.6c`를 임의 이력 의존 $n$-턴 적응형 커널로 확장하여 `adaptiveBayesSuccessMass` $\le \max_s \pi(s) \cdot D^n + Z_{\text{prior}} \cdot (\sum_{i<n} \varepsilon_{t+i}) D^{n-1}$임을 증명하고, 모든 턴이 망각적(기준선 또는 쌍별)일 때 정확히 $\max_s \pi(s) \cdot D^n$(사전확률 대비 이점 0)으로 붕괴함을 보인다. 등급 **L**(0 `sorry`, 0 사용자 정의 공리; `#print axioms`는 `propext`, `Classical.choice`, `Quot.sound`만 보고).
-5. **일괄 망각 병렬 브로드캐스트 및 지연 이탈 방어 `T1.6g–T1.6h` (`AC.BatchOblivious`, 11개; `AC.BarrierStraggler`, 13개 정리)**: (a) `T1_6g_privacy_latency_bandwidth_trilemma` — 무누출 스케줄링은 $1\times$ 슬롯의 $(k-1)/2$ 기대 추가 순차 턴($k=4$에서 $3/2=1.50$) 또는 $0$ 추가 라운드의 $k\times$ 병렬 슬롯 대역폭 중 하나를 반드시 지불하며, 무패딩 병렬화는 $1/4 \to 4/4$ 재누출; (b) `T1_6h_fixed_deadline_dummy_restores_zero_advantage` 및 `T1_6h_privacy_latency_bandwidth_reliability_frontier` — 배리어 타임아웃 $T_{\text{bar}}$에서 비밀 상관 지연자(straggler)를 축출하면 0바이트에서도 누출이 재개방되나(완전 축출 $4/4$, 부분 축출 $p_{\text{to}}=1/2$에서 1라운드 $5/8 \to$ 2라운드 $13/16$), 고정 마감 $T_{\text{bar}}$까지 대기해 동일 형태 `NoOp` 더미를 치환하면 꼬리 완수 질량 $D - p_{\text{to}}$의 정직한 비용으로 적응형 베이즈 이점 0을 복원.
+5. **일괄 브로드캐스트·지연 이탈 방어·망각 재시도 `T1.6g–T1.6i` (`BatchOblivious`, `BarrierStraggler`, `ObliviousRetry`, 40개 정리)**: (a) `T1_6g` 트릴레마 — 무누출 스케줄링은 $(k-1)/2$ 추가 순차 턴($k=4$에서 $1.50$) 또는 $k\times$ 병렬 슬롯을 요구하며 무패딩 병렬화는 $1/4 \to 4/4$ 재누출; (b) `T1_6h` — $T_{\text{bar}}$ 지연자 축출은 누출을 재개방($4/4$ 완전, $5/8 \to 13/16$ 부분)하나 고정 마감 `NoOp` 더미 치환은 $D - p_{\text{to}}$ 완수 질량에서 이점 0 복원; (c) `T1_6i` — 망각 1라운드 뒤 2라운드 조건부 표적 재시도는 누출을 재개방($1/4 \to 4/4$ 완전, $4/16 \to 10/16$ 부분)하나, 고정 $r$-라운드 망각 재시도는 $r\cdot k$ 슬롯에서 이점 0과 기하 꼬리실패 감쇠 $p_{\text{to}}^r / D^r$을 동시 달성.
 
 ### 3.2 핵심 커널 정리군 (`T1.1–T6`)
 
@@ -101,7 +101,7 @@ B3의 핵심은 **페이로드 라벨 결합(`joinLabels`)**, **비밀 독립적
 | **T1.5** | `GeneralTINI` | 임의 공간·임의 트레이스 길이 다중 주체 방 TINI ⇔ 망각 발신자 스케줄 (18개 정리) |
 | **T1.6** | `GeneralProbTINI` | 임의 유한 분포 확률적 방 TINI ⇔ 정확 사후확률 불변성, `(발신자, 페이로드)` $L_1$ 분해, 베이즈 최적 공격자 상한, $n$-턴 가법 합성 (33개 정리) |
 | **T1.6e–T1.6f** | `AdaptiveProbTINI` | 적응형 이력 의존 다중 턴 확률 합성(`T1.6e`) 및 베이즈 최적 공격자 이점 상한(`T1.6f`): 모든 실현 이력에서 턴별 조건부 $L_1 \le \varepsilon_t$ ⇒ $n$-턴 트레이스 $L_1 \le (\sum_t \varepsilon_t) D^{n-1}$ 및 `adaptiveBayesSuccessMass` $\le \max\pi \cdot D^n + Z_{\text{prior}} \cdot \mathrm{budget}$; $\varepsilon_t=0$에서 정확히 이점 0으로 붕괴 (15개 정리) |
-| **T1.6g–T1.6h** | `BatchOblivious`, `BarrierStraggler` | 프라이버시–지연–대역폭–꼬리신뢰성 프런티어: 순차 $(k-1)/2$턴 대 병렬 $k\times$슬롯; 무패딩($1/4\to 4/4$) 및 지연자 축출($5/8\to 13/16$ 부분, $4/4$ 완전)은 0바이트 재누출; 고정 마감 `NoOp` 더미 치환이 $D-p_{\text{to}}$ 완수 질량에서 0 적응형 베이즈 이점 복원 (24개 정리) |
+| **T1.6g–T1.6i** | `BatchOblivious`, `BarrierStraggler`, `ObliviousRetry` | 4원 프라이버시–지연–대역폭–신뢰성 프런티어: 순차 $(k-1)/2$턴 대 병렬 $k\times$슬롯; 무패딩·축출·조건부 재시도는 0바이트 재누출; 고정 마감 더미 및 고정 $r$-라운드 망각 재시도가 $p_{\text{to}}^r/D^r$ 꼬리 감쇠와 이점 0 복원 (40개 정리) |
 | **T2** | `MultiHop` | 다중 홉 요약·전달 시 출처 라벨 결합(join) 단조성 및 라벨 붕괴 방지 |
 | **T3** | `Revocation`, `CrossHopRevocation` | 동적 권한 회수 후 에포크 단조 거부 및 진행 중(in-flight) 홉 재평가 |
 | **T4** | `Approval` | 승인 지연·거절/만료 오라클 분리를 통한 비밀 의존 거절 누출 차단 |
