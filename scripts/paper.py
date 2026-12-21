@@ -111,7 +111,7 @@ LABELS = [
     "ARCHITECTURE", "OBSERVATION MODEL", "DECODABILITY", "PLANNING", "PROTOCOL",
     "CONCURRENCY", "ANALYSIS", "JOINT EVALUATION", "COUNTING ARGUMENT", "RATTLE",
     "PARTITION SAFETY", "OFFLINE ALLOCATION", "PLACEMENT CENSUS",
-    "PROTOCOL MODEL", "COUNTEREXAMPLES", "PROCESS FAILURES", "TIMING SIDE-CHANNEL", "HANDOFF TOPOLOGY", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "CROSS-HOP REVOCATION", "FEDERATED EPOCH", "GOSSIP ECLIPSE", "CLOCK-SKEW LEASE", "BYZANTINE QUORUM CLOCK", "EQUIVOCATION QUORUM CLOCK", "RECONFIGURABLE QUORUM CLOCK", "CHAINED HANDOFF LIGHT CLIENT", "DISCUSSION",
+    "PROTOCOL MODEL", "COUNTEREXAMPLES", "PROCESS FAILURES", "TIMING SIDE-CHANNEL", "HANDOFF TOPOLOGY", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "CROSS-HOP REVOCATION", "FEDERATED EPOCH", "GOSSIP ECLIPSE", "CLOCK-SKEW LEASE", "BYZANTINE QUORUM CLOCK", "EQUIVOCATION QUORUM CLOCK", "RECONFIGURABLE QUORUM CLOCK", "CHAINED HANDOFF LIGHT CLIENT", "DISCUSSION",
 ]
 
 LANG_CONFIG = {
@@ -336,6 +336,28 @@ def build_lang(lang, refs_only=False, html_only=False):
             split_src.append(part[:h40].strip())
             split_src.append(part[h40:].strip())
     sheets_src = split_src
+    # Multi-suite AML-001-AML-014 summary (expanded upstream in 7ab78ba): the
+    # 14-row table plus the closing paragraph overflow the third §14.6 sheet, so
+    # the table is split after the AML-007 row at build time; the fourth §14.6
+    # layout sheet repeats the table header and carries AML-008-AML-014 plus the
+    # closing paragraph. The manuscript is untouched.
+    split_src = []
+    for part in sheets_src:
+        cp = None
+        if part.startswith(("## 다중 스위트 실제 LLM 실측 요약", "## Multi-Suite Real-LLM Empirical Summary")):
+            lines = part.split("\n")
+            hdr = [k for k, l in enumerate(lines) if l.startswith("|") and "AML-" not in l]
+            row8 = [k for k, l in enumerate(lines) if l.startswith("| AML-008 ")]
+            assert len(hdr) >= 2 and len(row8) == 1, "multi-suite table split point not found"
+            head = "\n".join(lines[: row8[0]]).strip()
+            tail = "\n".join(lines[hdr[0] : hdr[0] + 2] + lines[row8[0] :]).strip()
+            cp = True
+        if cp is None:
+            split_src.append(part)
+        else:
+            split_src.append(head)
+            split_src.append(tail)
+    sheets_src = split_src
     pages = [typeset_blocks(section(part)) for part in sheets_src]
 
     def wrap_latency_header(fragment):
@@ -346,6 +368,11 @@ def build_lang(lang, refs_only=False, html_only=False):
         wrap_latency_header(x) if i in (37, 38) else x
         for i, x in enumerate(pages)
     ]
+    def nowrap_utilret_header(fragment):
+        # Presentation only: keep "(B3/B0)" of the UtilRet header on one line.
+        return fragment.replace("UtilRet (B3/B0)", 'UtilRet <span class="nb">(B3/B0)</span>')
+
+    pages = [nowrap_utilret_header(x) for x in pages]
     nbody = len(pages)
     assert len(LABELS) == nbody, f"[{lang}] Expected {len(LABELS)} sheets, got {nbody}"
 
