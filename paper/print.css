@@ -64,7 +64,7 @@ body {
 }
 
 html[lang="en"] body {
-  font: 10.45pt/1.66 "Noto Serif", serif;
+  font: 10.45pt/1.54 "Noto Serif", serif;
   hyphens: none;
   word-break: normal;
   overflow-wrap: break-word;
@@ -415,3 +415,8 @@ html[lang="ko"] table.wide-table { break-inside: avoid; page-break-inside: avoid
 .sumop .sb { bottom: -0.7em; }
 /* Keep a re-typeset summation formula together instead of breaking inside it */
 span.math.inline:has(.sumop) { white-space: nowrap; }
+
+/* c28: slightly tighter EN heading spacing to keep the body within 10 pages */
+html[lang="en"] .paper-body h2 { margin-top: 4.6mm; }
+html[lang="en"] .paper-body h3 { margin-top: 3.2mm; }
+html[lang="en"] .paper-body h4 { margin-top: 2.3mm; }
