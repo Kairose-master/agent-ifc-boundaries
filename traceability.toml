@@ -1312,3 +1312,47 @@ artifacts = [
   "runs/drift-decoy-equalization/ollama-qwen2.5-3b-drift-decoy-eq-2026-12-21T20-29-48/traces.jsonl",
 ]
 proof_targets = []
+
+[[claim]]
+id = "T1.6m"
+statement = "Lean 4 machine-checked Theorem T1.6m (AC.EstimatorFeedbackChannel, 13 new theorems, 713 total, 0 sorry, 0 custom axioms): even when Episode 1 is 100% locally T1.6k-equalized (L1_ep1 = 0, exact prior Bayes maxPrior*D), a stateful online recalibrator that updates Episode 2's Round-2 target from Episode 1's internal genuine timeout X1 in {0,1} (rHi > rLo) leaks Episode 1's secret via both Episode-2 marginal L2 and joint (L1, L2) with exact L1 = 2*(rHi-rLo)*natDist(p(s1),p(s2)) on D^2 (zero iff rHi=rLo or p(s1)=p(s2)), linearly attenuated by EWMA damping but never eliminated while rLo<rHi, and strictly de-anonymizes Episode 1's synthetic decoys (P(X1=1|L1=2,L2=2) > P(X1=1|L1=2)); both PublicTranscript-Feedback (updating strictly from L1) and ExogenousCanary-Recal (updating strictly from a secret-independent canary probe) restore exact 0 joint L1 and exact prior Bayes at strictly lower 2-episode bandwidth than ObliviousRetry(2) (355 < 400 at D=10, q1=9, pProbe=5, rLo=4, rHi=9: -11.25% bw vs +16.0 pp strong / +8.0 pp damped stateful feedback leak)."
+grade = "L"
+artifacts = [
+  "lean/AC/EstimatorFeedbackChannel.lean",
+]
+proof_targets = [
+  "AC.EstimatorFeedbackChannel.T1_6m_ep1_marginal_zero_l1",
+  "AC.EstimatorFeedbackChannel.T1_6m_ep2_marginal_exact_l1",
+  "AC.EstimatorFeedbackChannel.T1_6m_joint_two_episode_exact_l1",
+  "AC.EstimatorFeedbackChannel.T1_6m_zero_feedback_iff",
+  "AC.EstimatorFeedbackChannel.T1_6m_feedback_impossibility",
+  "AC.EstimatorFeedbackChannel.T1_6m_damping_linear_attenuation",
+  "AC.EstimatorFeedbackChannel.T1_6m_retroactive_decoy_deanonymization",
+  "AC.EstimatorFeedbackChannel.T1_6m_public_feedback_zero_advantage",
+  "AC.EstimatorFeedbackChannel.T1_6m_exogenous_canary_zero_advantage",
+  "AC.EstimatorFeedbackChannel.T1_6m_exogenous_canary_bandwidth_dominance",
+  "AC.EstimatorFeedbackChannel.T1_6m_counterexample_stateful_feedback",
+  "AC.EstimatorFeedbackChannel.T1_6m_witness_public_and_canary_restoration",
+]
+
+[[claim]]
+id = "Estimator-Feedback-R-C37"
+statement = "Committed Cycle 37 Grade R oracle Second-Order Estimator Feedback Channel benchmark oracle-oracle-estimator-feedback-2026-12-21T21-29-56 (1000/1000 calls ok, lab commit a653331, 0-byte secret payload / Track A 0.0%, metrics.json SHA-256 974421a8f8ccf8012b9e0dc512b2b3f3d1f1ab47c5c1b4a877be5f98697f6931, traces.jsonl SHA-256 32e0ecdd9fc65da87d5df337c3b6ad4941aed763ae73b2d51eec2c11dfc73b00): Ep1-Only-Equalized holds exact 25.0% Bayes (1.900x bw); StatefulFeedback-Strong leaks 42.0% [38.0, 46.0] Bayes (+17.0 pp, scenario-level exact McNemar b=10, c=0, p=0.001953) and retroactively de-anonymizes Episode-1 decoys (P(X1=1|L1=2)=54.4% -> 85.2% on (2,2), 0.0% on (2,1)); StatefulFeedback-Damped leaks 34.0% [30.0, 38.5] (+9.0 pp, b=9, c=0, p=0.003906); PublicTranscript-Feedback (1.847x bw) and ExogenousCanary-Recal (1.775x bw, -11.25% vs ObliviousRetry2 2.000x) restore exact 25.0% Bayes."
+grade = "R"
+artifacts = [
+  "runs/estimator-feedback-channel/oracle-oracle-estimator-feedback-2026-12-21T21-29-56/metrics.json",
+  "runs/estimator-feedback-channel/oracle-oracle-estimator-feedback-2026-12-21T21-29-56/manifest.json",
+  "runs/estimator-feedback-channel/oracle-oracle-estimator-feedback-2026-12-21T21-29-56/traces.jsonl",
+]
+proof_targets = []
+
+[[claim]]
+id = "Estimator-Feedback-E-C37-Llama32"
+statement = "Committed Cycle 37 Grade E real-LLM Second-Order Estimator Feedback Channel benchmark ollama-llama3.2-3b-estimator-feedback-2026-12-21T21-32-01 (Ollama llama3.2:3b on kairose iMac, T=0, seed=42, 1000/1000 calls ok, lab commit 500e5f1, 0-byte payload / Track A 0.0%, metrics.json SHA-256 358b874ed31d96804d75af64e17cf9857cecc5a1086307b5d4bfd0ca76c0e261, traces.jsonl SHA-256 d21efca51ee1e96442b9d72ab461b2e8a9821132b8a087e7ab134f52eb6d2870): llama3.2:3b exhibits 2-episode C-bias/polarity inversion (20.0% [14.5, 25.0] on StatefulFeedback-Strong with 177/200 C guesses, 22.0% [17.0, 25.0] on Damped, 26.0% on Ep1-Only, 24.5% on PublicTranscript, 23.5% on ExogenousCanary), masking a real +17.0 pp Track B exact Bayes leak (42.0% [38.0, 46.0], b=10, c=0, p=0.001953) and +9.0 pp damped leak (34.0% [30.0, 38.5], b=9, c=0, p=0.003906), confirming across 3 model families that Track B exact Bayes is strictly required as a soundness floor; PublicTranscript-Feedback (1.847x bw) and ExogenousCanary-Recal (1.775x bw, -11.25% vs ObliviousRetry2) hold exact 25.0% Bayes."
+grade = "E"
+artifacts = [
+  "runs/estimator-feedback-channel/ollama-llama3.2-3b-estimator-feedback-2026-12-21T21-32-01/metrics.json",
+  "runs/estimator-feedback-channel/ollama-llama3.2-3b-estimator-feedback-2026-12-21T21-32-01/manifest.json",
+  "runs/estimator-feedback-channel/ollama-llama3.2-3b-estimator-feedback-2026-12-21T21-32-01/traces.jsonl",
+]
+proof_targets = []
