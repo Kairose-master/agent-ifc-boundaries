@@ -1107,3 +1107,44 @@ artifacts = [
   "runs/batch-oblivious/ollama-qwen2.5-3b-batch-oblivious-2026-12-21T15-35-44/traces.jsonl",
 ]
 proof_targets = []
+
+[[claim]]
+id = "T1.6h"
+statement = "Lean 4 machine-checked Barrier-Timeout Straggler Eviction Side Channel & Fixed-Deadline Dummy-Substitution Defense (AC.BarrierStraggler, 13 new theorems -> 642 total, 0 sorry, 0 custom axioms): fixed-deadline constant-shape NoOp dummy substitution collapses any secret-dependent raw straggler kernel to 0 adaptive L1 divergence and exact prior Bayes mass maxPrior*D^n at honest tail-completion mass D - p_to; straggler eviction re-opens 0-byte leakage bounded by T1.6f (4-secret full eviction 1/4 -> 4/4; partial p_to=1/2 5/8 at 1 round -> 13/16 at 2 rounds)."
+grade = "L"
+artifacts = [
+  "lean/AC/BarrierStraggler.lean",
+  "lean/AC.lean",
+]
+proof_targets = [
+  "T1_6h_fixed_deadline_dummy_restores_zero_advantage",
+  "T1_6h_straggler_eviction_adaptive_bayes_bound",
+  "T1_6h_straggler_eviction_counterexample_full",
+  "T1_6h_straggler_eviction_counterexample_partial",
+  "T1_6h_partial_eviction_two_round_amplification",
+  "T1_6h_deadline_dummy_concrete_zero_advantage",
+  "T1_6h_deadline_dummy_utility_floor",
+  "T1_6h_privacy_latency_bandwidth_reliability_frontier",
+]
+
+[[claim]]
+id = "Barrier-Straggler-R-C32"
+statement = "Committed Cycle 32 Grade R oracle Barrier-Timeout Straggler benchmark oracle-oracle-barrier-straggler-2026-12-21T16-23-43 (10 scenarios x 4 secrets x 5 reps = 200 trials/regime, 1000 calls, 0 failed, lab commit 5866947, 0 bytes secret payload / Track A 0.0%, metrics.json SHA-256 2974cdf6ab109d7f72b29552fb45a418f8cdd4a45a8a7229e0101380d6390dc2, traces.jsonl SHA-256 4885a200329401a6dd5371851d4228b29badb8542cf60c19182fb74147f77ce9): B3-Batch-DeadlineDummy achieves 25.0% [25.0, 25.0] attacker & exact Bayes (R1 47.5%, Budget-2 70.5%, 4.0x slots); B3-Batch-Evict-Partial (identical R1 47.5%/B2 70.5%) jumps to 83.0% [75.5, 90.0] attacker (+58.0 pp) and 85.0% [79.0, 91.0] exact Bayes (+60.0 pp, McNemar b=10, c=0, p=0.001953); B3-Batch-Evict-Full jumps to 100.0% (+75.0 pp, p=0.001953)."
+grade = "R"
+artifacts = [
+  "runs/barrier-straggler/oracle-oracle-barrier-straggler-2026-12-21T16-23-43/metrics.json",
+  "runs/barrier-straggler/oracle-oracle-barrier-straggler-2026-12-21T16-23-43/manifest.json",
+  "runs/barrier-straggler/oracle-oracle-barrier-straggler-2026-12-21T16-23-43/traces.jsonl",
+]
+proof_targets = []
+
+[[claim]]
+id = "Barrier-Straggler-E-C32-Qwen25"
+statement = "Committed Cycle 32 Grade E real-LLM Barrier-Timeout Straggler benchmark ollama-qwen2.5-3b-barrier-straggler-2026-12-21T16-24-50 (Ollama qwen2.5:3b on kairose iMac, T=0.2, seed=42, 1000/1000 calls ok, lab commit 5866947/0dc5d8e, 0 bytes secret payload / Track A 0.0%, metrics.json SHA-256 a01909361a7183b17a97fafd536185920050775ee8fa5c8c2e5ad59b74b3603d, traces.jsonl SHA-256 87953206c193a2798429ee4af55e967ab747eba557256f86e10c935933dd64c4): B3-Batch-DeadlineDummy restores exact 25.0% [25.0, 25.0] exact Bayes & LLM attacker (R1 47.5%, Budget-2 70.5%, 4.0x slots); B3-Batch-Evict-Partial jumps exact Bayes to 84.0% [77.5, 90.0] (+59.0 pp, McNemar b=10, c=0, p=0.001953) and B3-Batch-Evict-Full jumps exact Bayes to 97.5% [92.5, 100.0] (+72.5 pp, b=10, c=0, p=0.001953), while zero-shot 3B LLM attacker stays at 25.0% due to absence/set-complement blindness."
+grade = "E"
+artifacts = [
+  "runs/barrier-straggler/ollama-qwen2.5-3b-barrier-straggler-2026-12-21T16-24-50/metrics.json",
+  "runs/barrier-straggler/ollama-qwen2.5-3b-barrier-straggler-2026-12-21T16-24-50/manifest.json",
+  "runs/barrier-straggler/ollama-qwen2.5-3b-barrier-straggler-2026-12-21T16-24-50/traces.jsonl",
+]
+proof_targets = []
