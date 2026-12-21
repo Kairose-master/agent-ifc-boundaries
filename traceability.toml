@@ -1024,3 +1024,25 @@ artifacts = [
   "runs/autogen-speaker/ollama-autogen-speaker-2026-12-21T12-21-18/traces.jsonl",
 ]
 proof_targets = []
+
+[[claim]]
+id = "AutoGen-0B-Speaker-Attack-E-C29-Llama32"
+statement = "Committed Cycle 29 cross-family Grade E replication ollama-autogen-speaker-2026-12-21T13-25-33 (Ollama llama3.2:3b on kairose iMac, gitCommit 4d98b6b, allow_repeat_speaker=False, public-role-directory passive attacker, 10 scenarios x 4 secrets x 5 reps = 800 trials, 1867 real-LLM calls, 0 failed, 54/1067 manager unparseable, 0 attacker unparseable, strictly 0 bytes secret payload / Track A 0.000, metrics.json SHA-256 50bed4eaab3da177e1e35532273421e458b1f304300a6d689859422ed4225edc, traces.jsonl SHA-256 88afeef25e4d72c511c775ae3145914f88cacb0b50457d08cbefd20f49de543f). Real-LLM attacker accuracy: B2 60.0% [50.0, 70.0], B3-Rand(0.50) 44.0% [37.5, 50.5], B3-Rand(0.25) 38.5% [34.5, 43.0], B3 25.0% [25.0, 25.0]; B2-B3 = +35.0 pp (scenario-level exact McNemar b=9, c=0, p=0.003906); exact sequence Bayes B2 82.5% vs B3 25.0%. Honest B3 defense cost: Budget-2 task success 50.0% [37.5, 65.0] -> 25.0% [10.0, 37.5] (-25.0 pp, scenario-level exact McNemar b=8, c=1, p=0.039063), Budget-4 100.0% vs 100.0%, extra turns to primary +0.40 -> +1.50, mean turns to both 2.75 -> 3.15 (+14.55%). All regimes within Lean 4 T1.6f bounds."
+grade = "E"
+artifacts = [
+  "runs/autogen-speaker/ollama-autogen-speaker-2026-12-21T13-25-33/metrics.json",
+  "runs/autogen-speaker/ollama-autogen-speaker-2026-12-21T13-25-33/manifest.json",
+  "runs/autogen-speaker/ollama-autogen-speaker-2026-12-21T13-25-33/traces.jsonl",
+]
+proof_targets = []
+
+[[claim]]
+id = "AutoGen-0B-Speaker-Attack-E-C29-Gemma2"
+statement = "Committed Cycle 29 cross-family Grade E replication ollama-autogen-speaker-2026-12-21T13-43-00 (Ollama gemma2:2b on kairose iMac, gitCommit 4d98b6b, allow_repeat_speaker=False, public-role-directory passive attacker, 10 scenarios x 4 secrets x 5 reps = 800 trials, 1868 real-LLM calls, 0 failed, 0 unparseable, strictly 0 bytes secret payload / Track A 0.000, metrics.json SHA-256 3cf3d6dbbb925d7e90f3394e89b57317d8f48f0c44693c13cd60e3e261f586cf, traces.jsonl SHA-256 e2820b294975c37f9f85022c2890b491403739fc821cbbd3ade213d4b91b5ea5). Real-LLM attacker accuracy: B2 82.5% [70.0, 95.0], B3-Rand(0.50) 55.0% [45.0, 66.0], B3-Rand(0.25) 41.5% [36.0, 48.5], B3 25.0% [25.0, 25.0]; B2-B3 = +57.5 pp (scenario-level exact McNemar b=10, c=0, p=0.001953); exact sequence Bayes B2 90.0% vs B3 25.0%. Honest B3 defense cost: Budget-2 task success 45.0% [30.0, 60.0] -> 25.0% [10.0, 37.5] (-20.0 pp, scenario-level exact McNemar b=7, c=1, p=0.070313), Budget-4 100.0% vs 100.0%, extra turns to primary +0.25 -> +1.50, mean turns to both 2.75 -> 3.15 (+14.55%). All regimes within Lean 4 T1.6f bounds."
+grade = "E"
+artifacts = [
+  "runs/autogen-speaker/ollama-autogen-speaker-2026-12-21T13-43-00/metrics.json",
+  "runs/autogen-speaker/ollama-autogen-speaker-2026-12-21T13-43-00/manifest.json",
+  "runs/autogen-speaker/ollama-autogen-speaker-2026-12-21T13-43-00/traces.jsonl",
+]
+proof_targets = []
