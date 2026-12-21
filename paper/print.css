@@ -433,3 +433,8 @@ code.hash { word-break: break-all; overflow-wrap: anywhere; }
 
 /* c29: §5.3 3-model comparison table — keep "model (N calls)" on one line */
 table.wide-table.model-col td:first-child { white-space: nowrap; }
+/* c30: §5.4 PeerSync added ~1 page; modest margin reduction + KO line-height to keep 13 pp */
+@page { margin: 18mm 17mm 17mm 17mm; }
+html[lang="ko"] body { line-height: 1.5; } html[lang="en"] body { line-height: 1.46; }
+/* c30: short parenthetical table annotations stay on one line */
+.nowrap { white-space: nowrap; }

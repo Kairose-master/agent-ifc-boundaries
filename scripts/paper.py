@@ -242,6 +242,8 @@ def md_to_html(md, lang="ko"):
         return tbl.replace("<table", f'<table class="std-table cols-{cols}"', 1)
 
     html = re.sub(r"<table\b[\s\S]*?</table>", _tag_table, html)
+    # c30: keep short parenthetical annotations such as "(+1/brd)" / "(+1/건)" on one line in table cells
+    html = re.sub(r"\(\+1/(brd|건)\)", lambda m: '<span class="nowrap">' + m.group(0) + '</span>', html)
     # Allow long hex digests/hashes inside <code> to wrap cleanly without stretching justified lines
     # Let long snake_case identifiers in inline code break after "_" so justified
     # English lines are not stretched into rivers (invisible <wbr>, text unchanged).
