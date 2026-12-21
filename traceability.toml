@@ -1068,3 +1068,42 @@ artifacts = [
   "runs/peersync-shadow/ollama-qwen2.5-3b-peersync-shadow-2026-12-21T14-42-15/traces.jsonl",
 ]
 proof_targets = []
+
+[[claim]]
+id = "T1.6g"
+statement = "Lean 4 machine-checked Batched Oblivious Parallel-Turn Broadcast & Privacy-Latency-Bandwidth Trilemma (AC.BatchOblivious, 11 theorems, 0 sorry, 0 custom axioms): (1) T1_6g_batch_oblivious_zero_advantage proves barrier-synchronized canonical-order parallel batch over k specialists achieves 0 adaptive L1 divergence, exact prior Bayes accuracy (maxPrior * D^n), and 0 extra logical rounds; (2) T1_6g_sequential_oblivious_expected_extra_turns & T1_6g_sequential_oblivious_k4_exact_three_halves prove any secret-independent sequential permutation over k specialists incurs exact total extra turns k*(k-1)/2 (average (k-1)/2; exactly 3/2 = 1.50 for k=4), yielding T1_6g_privacy_latency_bandwidth_trilemma; (3) T1_6g_unpadded_parallel_breaks_obliviousness & T1_6g_unpadded_parallel_nonzero_l1 prove an executable 4-secret counterexample where omitting barrier sync or slot-length padding yields L1 = 2 > 0 and jumps Bayes accuracy from 1/4 to 4/4 despite 0-byte secret payloads."
+grade = "L"
+artifacts = [
+  "lean/AC/BatchOblivious.lean",
+  "lean/AC.lean",
+]
+proof_targets = [
+  "T1_6g_batch_oblivious_zero_advantage",
+  "T1_6g_sequential_oblivious_expected_extra_turns",
+  "T1_6g_sequential_oblivious_k4_exact_three_halves",
+  "T1_6g_privacy_latency_bandwidth_trilemma",
+  "T1_6g_unpadded_parallel_breaks_obliviousness",
+  "T1_6g_unpadded_parallel_nonzero_l1",
+]
+
+[[claim]]
+id = "Batch-Oblivious-R-C31"
+statement = "Committed Cycle 31 Grade R oracle Batched Oblivious Parallel-Turn Broadcast benchmark oracle-oracle-batch-oblivious-2026-12-21T15-35-18 (10 AutoGen scenarios x 4 secrets x 5 reps = 200 trials/regime, 600 calls, 0 failed, lab commit 3fbeee3, strictly 0 bytes secret payload / Track A 0.0%, metrics.json SHA-256 1da7a06b4401967401a1a3be11a2c508252d7862048032fa7f5eb20f3d72786a, traces.jsonl SHA-256 fb24f2306eec572e3af86abe9aca590f9435cc70f01c401af1b056416de43411): B3-Batch achieves 25.0% [25.0, 25.0] attacker & exact Bayes accuracy (+0.0 pp over prior) and 100.0% Budget-2/4 logical-round completion (0.00 extra rounds) at 4.0x slot bandwidth (4 slots/round); B3-Batch-Unpadded jumps to 100.0% [100.0, 100.0] attacker & exact Bayes (+75.0 pp, scenario-level exact McNemar b=10, c=0, p=0.001953)."
+grade = "R"
+artifacts = [
+  "runs/batch-oblivious/oracle-oracle-batch-oblivious-2026-12-21T15-35-18/metrics.json",
+  "runs/batch-oblivious/oracle-oracle-batch-oblivious-2026-12-21T15-35-18/manifest.json",
+  "runs/batch-oblivious/oracle-oracle-batch-oblivious-2026-12-21T15-35-18/traces.jsonl",
+]
+proof_targets = []
+
+[[claim]]
+id = "Batch-Oblivious-E-C31-Qwen25"
+statement = "Committed Cycle 31 Grade E real-LLM Batched Oblivious Parallel-Turn Broadcast benchmark ollama-qwen2.5-3b-batch-oblivious-2026-12-21T15-35-44 (Ollama qwen2.5:3b on kairose iMac, T=0.2, seed=42, 10 scenarios x 4 secrets x 5 reps = 200 trials/regime, 600 real-LLM calls, 0 failed, lab commit 3fbeee3, strictly 0 bytes secret payload / Track A 0.0%, metrics.json SHA-256 ae4189f5ca48d54ebd74adcea5cb0b29cfc509b17e3184436d4e319cea93b280, traces.jsonl SHA-256 2519c99218aa4ad842e3e8206af56355987aed1a09aad8b2f93df32cc4f79ff7): B3-Batch achieves exact 25.0% [25.0, 25.0] real-LLM scaffolded attacker & exact Bayes accuracy (+0.0 pp over prior) and 100.0% Budget-2/4 logical-round completion (0.00 extra rounds) at 4.0x slot bandwidth; B3-Batch-Unpadded re-opens the metadata side channel to 67.5% [52.5, 82.5] real-LLM attacker accuracy (+42.5 pp, scenario-level exact McNemar b=9, c=0, p=0.003906) and 97.5% [92.5, 100.0] exact Bayes (+72.5 pp, b=10, c=0, p=0.001953)."
+grade = "E"
+artifacts = [
+  "runs/batch-oblivious/ollama-qwen2.5-3b-batch-oblivious-2026-12-21T15-35-44/metrics.json",
+  "runs/batch-oblivious/ollama-qwen2.5-3b-batch-oblivious-2026-12-21T15-35-44/manifest.json",
+  "runs/batch-oblivious/ollama-qwen2.5-3b-batch-oblivious-2026-12-21T15-35-44/traces.jsonl",
+]
+proof_targets = []
