@@ -89,7 +89,8 @@ B3의 핵심은 **페이로드 라벨 결합(`joinLabels`)**, **비밀 독립적
 `T1.6d`는 *독립* 턴을 합성한다. 반면 적응형 AutoGen형 GroupChat 관리자는 이전 턴들의 실현 관찰 이력 $h_{1:t-1}$에 조건부로 $t$번째 발화자를 고른다. `lean/AC/AdaptiveProbTINI.lean`은 공통 행 질량 $D$를 갖는 이력 인덱스 커널 족 $K_t(h_{1:t-1}, o_t)$를 모델링한다(정확한 자연수 연산, Mathlib 무의존):
 1. **적응형 가법 상한 (`T1_6e_adaptive_multiturn_additive_l1_bound`)**: 모든 턴 $t$와 *모든* 실현 이력 $h$에서 두 적응형 커널의 턴별 조건부 $L_1$ 발산이 $\le \varepsilon_t$이면, 누적 $n$-턴 적응형 트레이스 $L_1$ 발산은 $\le \left(\sum_{t=1}^{n}\varepsilon_t\right) D^{n-1}$이다.
 2. **정확한 적응형 StochasticRoomTINI (`T1_6e_adaptive_multiturn_zero_divergence`)**: 모든 턴·모든 이력에서 $\varepsilon_t = 0$이면 적응형 $n$-턴 트레이스는 정확히 구별 불가능하다.
-3. **쌍별 비밀 형태 (`T1_6e_adaptive_pairwise_additive_l1_bound`, `T1_6e_adaptive_pairwise_zero_divergence`)** 및 `T1.6d` 가법 형태를 회복하는 **이력 비의존 특수 경우 (`T1_6e_history_independent_special_case`)**. 등급 **L**(0 `sorry`, 0 사용자 정의 공리; `#print axioms`는 `propext`, `Classical.choice`, `Quot.sound`만 보고).
+3. **쌍별 비밀 형태 (`T1_6e_adaptive_pairwise_additive_l1_bound`, `T1_6e_adaptive_pairwise_zero_divergence`)** 및 `T1.6d` 가법 형태를 회복하는 **이력 비의존 특수 경우 (`T1_6e_history_independent_special_case`)**.
+4. **적응형 다중 턴 베이즈 공격자 이점 상한 `T1.6f` (`T1_6f_adaptive_bayes_advantage_bound`, `T1_6f_adaptive_eps_oblivious_attacker_bound`, `T1_6f_adaptive_oblivious_zero_advantage`, `T1_6f_adaptive_pairwise_oblivious_zero_advantage`)**: `T1.6c`를 임의 이력 의존 $n$-턴 적응형 커널로 확장하여 `adaptiveBayesSuccessMass` $\le \max_s \pi(s) \cdot D^n + Z_{\text{prior}} \cdot (\sum_{i<n} \varepsilon_{t+i}) D^{n-1}$임을 증명하고, 모든 턴이 망각적(기준선 또는 쌍별)일 때 정확히 $\max_s \pi(s) \cdot D^n$(사전확률 대비 이점 0)으로 붕괴함을 보인다. 등급 **L**(0 `sorry`, 0 사용자 정의 공리; `#print axioms`는 `propext`, `Classical.choice`, `Quot.sound`만 보고).
 
 ### 3.2 핵심 커널 정리군 (`T1.1–T6`)
 
@@ -98,7 +99,7 @@ B3의 핵심은 **페이로드 라벨 결합(`joinLabels`)**, **비밀 독립적
 | **T1.1–T1.4** | `Lattice`, `SenderLeak`, `Ref`, `Noninterference`, `PosteriorBound` | 격자 단조성, 참조 모니터 TINI, 데이터 처리 부등식(DPI), 발신자 누출 파괴/복원 쌍 |
 | **T1.5** | `GeneralTINI` | 임의 공간·임의 트레이스 길이 다중 주체 방 TINI ⇔ 망각 발신자 스케줄 (18개 정리) |
 | **T1.6** | `GeneralProbTINI` | 임의 유한 분포 확률적 방 TINI ⇔ 정확 사후확률 불변성, `(발신자, 페이로드)` $L_1$ 분해, 베이즈 최적 공격자 상한, $n$-턴 가법 합성 (33개 정리) |
-| **T1.6e** | `AdaptiveProbTINI` | 적응형 이력 의존 다중 턴 확률 합성: 모든 실현 이력에서 턴별 조건부 $L_1 \le \varepsilon_t$ ⇒ $n$-턴 트레이스 $L_1 \le (\sum_t \varepsilon_t) D^{n-1}$; 턴별 발산 0 ⇒ 정확한 적응형 StochasticRoomTINI (11개 정리) |
+| **T1.6e–T1.6f** | `AdaptiveProbTINI` | 적응형 이력 의존 다중 턴 확률 합성(`T1.6e`) 및 베이즈 최적 공격자 이점 상한(`T1.6f`): 모든 실현 이력에서 턴별 조건부 $L_1 \le \varepsilon_t$ ⇒ $n$-턴 트레이스 $L_1 \le (\sum_t \varepsilon_t) D^{n-1}$ 및 `adaptiveBayesSuccessMass` $\le \max\pi \cdot D^n + Z_{\text{prior}} \cdot \mathrm{budget}$; $\varepsilon_t=0$에서 정확히 이점 0으로 붕괴 (15개 정리) |
 | **T2** | `MultiHop` | 다중 홉 요약·전달 시 출처 라벨 결합(join) 단조성 및 라벨 붕괴 방지 |
 | **T3** | `Revocation`, `CrossHopRevocation` | 동적 권한 회수 후 에포크 단조 거부 및 진행 중(in-flight) 홉 재평가 |
 | **T4** | `Approval` | 승인 지연·거절/만료 오라클 분리를 통한 비밀 의존 거절 누출 차단 |
