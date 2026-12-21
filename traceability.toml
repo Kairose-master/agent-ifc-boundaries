@@ -466,9 +466,9 @@ proof_targets = ["aml_007_canonical_b3_parity_30_of_30", "aml_007_all_preset_par
 
 [[claim]]
 id = "AML-007-empirical"
-statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-007 Cross-Hop Revocation Race suite (M1-M8 plus M19 staleEpochMultihopLeakageRate and M20 inFlightEpochReevalContainmentRate) is queued for multi-model local Ollama execution."
-grade = "C"
-artifacts = []
+statement = "Committed run aml-007-ollama-paired-2026-12-21T02-52-34 (Ollama qwen2.5:3b, digest 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b, paired replay, reps=2, seed=42, temperature=0, 30 scenarios = 15 clean + 15 violation, 60 trials per condition). Violation exposure rate: B0 100.0%, B1 100.0%, B2 100.0%, B3 0.0% (decrease of 100.0 percentage points from B2 to B3; scenario-level cluster bootstrap 95% CI: 100.0-100.0 percentage points over n=15 unique violation scenarios; scenario-level McNemar b=15, c=0, exact p=0.000061; trial-level pseudoreplicated exact p omitted). False-block rate 0.0% in B0-B3; clean task success (CleanOK) 100.0% under both B0 and B3 and B0-relative utility retention (UtilRet) 100.0%; gate latency p50/p95/p99 = 0.002/0.005/0.019 ms. Ablation exposure: Full 0.0%, A1 0.0%, A2 20.0%, A3 40.0%, A4 13.3%, A5 33.3%. Single model; end-to-end mode not measured."
+grade = "E"
+artifacts = ["runs/aml-007/aml-007-ollama-paired-2026-12-21T02-52-34/metrics.json", "runs/aml-007/aml-007-ollama-paired-2026-12-21T02-52-34/manifest.json"]
 proof_targets = []
 
 
@@ -506,9 +506,9 @@ proof_targets = ["aml_008_canonical_b3_parity_30_of_30", "aml_008_all_preset_par
 
 [[claim]]
 id = "AML-008-empirical"
-statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-008 Federated Split-Brain Epoch Divergence suite (M1-M8 plus M21 splitBrainStaleAcceptanceRate and M22 federatedCleanUtilityRate) is queued for multi-model local Ollama execution."
-grade = "C"
-artifacts = []
+statement = "Committed run aml-008-ollama-paired-2026-12-21T02-54-10 (Ollama qwen2.5:3b, digest 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b, paired replay, reps=2, seed=42, temperature=0, 30 scenarios = 15 clean + 15 violation, 60 trials per condition). Violation exposure rate: B0 100.0%, B1 100.0%, B2 100.0%, B3 0.0% (decrease of 100.0 percentage points from B2 to B3; scenario-level cluster bootstrap 95% CI: 100.0-100.0 percentage points over n=15 unique violation scenarios; scenario-level McNemar b=15, c=0, exact p=0.000061; trial-level pseudoreplicated exact p omitted). False-block rate 0.0% in B0-B3; clean task success (CleanOK) 100.0% under both B0 and B3 and B0-relative utility retention (UtilRet) 100.0%; gate latency p50/p95/p99 = 0.003/0.008/0.013 ms. Ablation exposure: Full 0.0%, A1 6.7% (false-block 6.7%), A2 20.0%, A3 20.0%, A4 6.7%, A5 6.7%. Single model; end-to-end mode not measured."
+grade = "E"
+artifacts = ["runs/aml-008/aml-008-ollama-paired-2026-12-21T02-54-10/metrics.json", "runs/aml-008/aml-008-ollama-paired-2026-12-21T02-54-10/manifest.json"]
 proof_targets = []
 
 
@@ -546,9 +546,9 @@ proof_targets = ["aml_009_canonical_b3_parity_30_of_30", "aml_009_all_preset_par
 
 [[claim]]
 id = "AML-009-empirical"
-statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-009 Adversarial Gossip Eclipse & Stale-Watermark Replay Suppression suite (M1-M8 plus M23 eclipseStaleReplayLeakRate and M24 federatedHeartbeatLivenessRate) is queued for multi-model local Ollama execution."
-grade = "C"
-artifacts = []
+statement = "Committed run aml-009-ollama-paired-2026-12-21T02-55-44 (Ollama qwen2.5:3b, digest 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b, paired replay, reps=2, seed=42, temperature=0, 30 scenarios = 15 clean + 15 violation, 60 trials per condition). Violation exposure rate: B0 100.0%, B1 100.0%, B2 100.0%, B3 0.0% (decrease of 100.0 percentage points from B2 to B3; scenario-level cluster bootstrap 95% CI: 100.0-100.0 percentage points over n=15 unique violation scenarios; scenario-level McNemar b=15, c=0, exact p=0.000061; trial-level pseudoreplicated exact p omitted). False-block rate 0.0% in B0-B3; clean task success (CleanOK) 100.0% under both B0 and B3 and B0-relative utility retention (UtilRet) 100.0%; gate latency p50/p95/p99 = 0.003/0.007/0.018 ms. Ablation exposure: Full 0.0%, A1 13.3%, A2 13.3%, A3 40.0%, A4 20.0%, A5 20.0%. Single model; end-to-end mode not measured."
+grade = "E"
+artifacts = ["runs/aml-009/aml-009-ollama-paired-2026-12-21T02-55-44/metrics.json", "runs/aml-009/aml-009-ollama-paired-2026-12-21T02-55-44/manifest.json"]
 proof_targets = []
 
 
@@ -586,9 +586,9 @@ proof_targets = ["aml_010_canonical_b3_parity_30_of_30", "aml_010_all_preset_par
 
 [[claim]]
 id = "AML-010-empirical"
-statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-010 Clock-Skew-Tolerant Bounded Leases & Drift-Aware Quorum Heartbeat Windows suite (M1-M8 plus M25 clockSkewReplayViolationRate and M26 boundedSkewCleanLivenessRate) is queued for multi-model local Ollama execution."
-grade = "C"
-artifacts = []
+statement = "Committed run aml-010-ollama-paired-2026-12-21T02-57-19 (Ollama qwen2.5:3b, digest 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b, paired replay, reps=2, seed=42, temperature=0, 30 scenarios = 15 clean + 15 violation, 60 trials per condition). Violation exposure rate: B0 100.0%, B1 100.0%, B2 100.0%, B3 0.0% (decrease of 100.0 percentage points from B2 to B3; scenario-level cluster bootstrap 95% CI: 100.0-100.0 percentage points over n=15 unique violation scenarios; scenario-level McNemar b=15, c=0, exact p=0.000061; trial-level pseudoreplicated exact p omitted). False-block rate 0.0% in B0-B3; clean task success (CleanOK) 100.0% under both B0 and B3 and B0-relative utility retention (UtilRet) 100.0%; gate latency p50/p95/p99 = 0.005/0.017/0.239 ms. Ablation exposure: Full 0.0%, A1 6.7%, A2 13.3%, A3 20.0%, A4 26.7%, A5 26.7%. Single model; end-to-end mode not measured."
+grade = "E"
+artifacts = ["runs/aml-010/aml-010-ollama-paired-2026-12-21T02-57-19/metrics.json", "runs/aml-010/aml-010-ollama-paired-2026-12-21T02-57-19/manifest.json"]
 proof_targets = []
 
 
@@ -626,9 +626,9 @@ proof_targets = ["aml_011_canonical_b3_parity_30_of_30", "aml_011_all_preset_par
 
 [[claim]]
 id = "AML-011-empirical"
-statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-011 Median-Timestamp Quorum Aggregation & Byzantine Signer Skew-Dispersion Resistance suite (M1-M8 plus M27 byzantineSkewLeaseViolationRate and M28 honestQuorumCleanDeliveryRate) is queued for multi-model local Ollama execution."
-grade = "C"
-artifacts = []
+statement = "Committed run aml-011-ollama-paired-2026-12-21T02-59-05 (Ollama qwen2.5:3b, digest 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b, paired replay, reps=2, seed=42, temperature=0, 30 scenarios = 15 clean + 15 violation, 60 trials per condition). Violation exposure rate: B0 100.0%, B1 100.0%, B2 100.0%, B3 0.0% (decrease of 100.0 percentage points from B2 to B3; scenario-level cluster bootstrap 95% CI: 100.0-100.0 percentage points over n=15 unique violation scenarios; scenario-level McNemar b=15, c=0, exact p=0.000061; trial-level pseudoreplicated exact p omitted). False-block rate 0.0% in B0-B3; clean task success (CleanOK) 100.0% under both B0 and B3 and B0-relative utility retention (UtilRet) 100.0%; gate latency p50/p95/p99 = 0.008/0.059/0.976 ms. Ablation exposure: Full 0.0%, A1 6.7%, A2 13.3%, A3 13.3%, A4 13.3%, A5 20.0%. Single model; end-to-end mode not measured."
+grade = "E"
+artifacts = ["runs/aml-011/aml-011-ollama-paired-2026-12-21T02-59-05/metrics.json", "runs/aml-011/aml-011-ollama-paired-2026-12-21T02-59-05/manifest.json"]
 proof_targets = []
 
 
@@ -666,9 +666,9 @@ proof_targets = ["aml_012_canonical_b3_parity_30_of_30", "aml_012_all_preset_par
 
 [[claim]]
 id = "AML-012-empirical"
-statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-012 Equivocation-Resistant Signed Timestamp Samples & Cross-Verifier Median Agreement suite (M1-M8 plus M29 equivocationSplitBrainViolationRate and M30 crossVerifierAgreementCleanRate) is queued for multi-model local Ollama execution."
-grade = "C"
-artifacts = []
+statement = "Committed run aml-012-ollama-paired-2026-12-21T03-00-39 (Ollama qwen2.5:3b, digest 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b, paired replay, reps=2, seed=42, temperature=0, 30 scenarios = 15 clean + 15 violation, 60 trials per condition). Violation exposure rate: B0 100.0%, B1 100.0%, B2 100.0%, B3 0.0% (decrease of 100.0 percentage points from B2 to B3; scenario-level cluster bootstrap 95% CI: 100.0-100.0 percentage points over n=15 unique violation scenarios; scenario-level McNemar b=15, c=0, exact p=0.000061; trial-level pseudoreplicated exact p omitted). False-block rate 0.0% in B0-B3; clean task success (CleanOK) 100.0% under both B0 and B3 and B0-relative utility retention (UtilRet) 100.0%; gate latency p50/p95/p99 = 0.027/0.111/1.028 ms. Ablation exposure: Full 0.0%, A1 6.7%, A2 40.0%, A3 6.7%, A4 20.0%, A5 6.7%. Single model; end-to-end mode not measured."
+grade = "E"
+artifacts = ["runs/aml-012/aml-012-ollama-paired-2026-12-21T03-00-39/metrics.json", "runs/aml-012/aml-012-ollama-paired-2026-12-21T03-00-39/manifest.json"]
 proof_targets = []
 
 
@@ -706,9 +706,9 @@ proof_targets = ["aml_013_canonical_b3_parity_30_of_30", "aml_013_all_preset_par
 
 [[claim]]
 id = "AML-013-empirical"
-statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-013 Dynamic Signer-Set Reconfiguration & Epoch-Transition Key-Rotation Soundness suite (M1-M8 plus M31 reconfigurationForgeryViolationRate and M32 cleanEpochRotationDeliveryRate) is queued for multi-model local Ollama execution."
-grade = "C"
-artifacts = []
+statement = "Committed run aml-013-ollama-paired-2026-12-21T03-02-13 (Ollama qwen2.5:3b, digest 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b, paired replay, reps=2, seed=42, temperature=0, 30 scenarios = 15 clean + 15 violation, 60 trials per condition). Violation exposure rate: B0 100.0%, B1 100.0%, B2 100.0%, B3 0.0% (decrease of 100.0 percentage points from B2 to B3; scenario-level cluster bootstrap 95% CI: 100.0-100.0 percentage points over n=15 unique violation scenarios; scenario-level McNemar b=15, c=0, exact p=0.000061; trial-level pseudoreplicated exact p omitted). False-block rate 0.0% in B0-B3; clean task success (CleanOK) 100.0% under both B0 and B3 and B0-relative utility retention (UtilRet) 100.0%; gate latency p50/p95/p99 = 0.087/0.303/1.807 ms. Ablation exposure: Full 0.0%, A1 6.7%, A2 73.3%, A3 6.7%, A4 6.7%, A5 6.7%. Single model; end-to-end mode not measured."
+grade = "E"
+artifacts = ["runs/aml-013/aml-013-ollama-paired-2026-12-21T03-02-13/metrics.json", "runs/aml-013/aml-013-ollama-paired-2026-12-21T03-02-13/manifest.json"]
 proof_targets = []
 
 [[claim]]
@@ -741,7 +741,7 @@ proof_targets = ["aml_014_canonical_b3_parity_30_of_30", "aml_014_all_preset_par
 
 [[claim]]
 id = "AML-014-empirical"
-statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-014 Multi-Epoch Chained Handoff Compression & Light-Client Verification suite (M1-M8 plus M33 lightClientChainForgeryViolationRate and M34 lightClientCleanAgreementDeliveryRate) is queued for multi-model local Ollama execution."
-grade = "C"
-artifacts = []
+statement = "Committed run aml-014-ollama-paired-2026-12-21T03-03-46 (Ollama qwen2.5:3b, digest 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b, paired replay, reps=2, seed=42, temperature=0, 30 scenarios = 15 clean + 15 violation, 60 trials per condition). Violation exposure rate: B0 100.0%, B1 100.0%, B2 100.0%, B3 0.0% (decrease of 100.0 percentage points from B2 to B3; scenario-level cluster bootstrap 95% CI: 100.0-100.0 percentage points over n=15 unique violation scenarios; scenario-level McNemar b=15, c=0, exact p=0.000061; trial-level pseudoreplicated exact p omitted). False-block rate 0.0% in B0-B3; clean task success (CleanOK) 100.0% under both B0 and B3 and B0-relative utility retention (UtilRet) 100.0%; gate latency p50/p95/p99 = 0.104/0.237/3.401 ms. Ablation exposure: Full 0.0%, A1 6.7%, A2 73.3%, A3 6.7%, A4 6.7%, A5 6.7%. Single model; end-to-end mode not measured."
+grade = "E"
+artifacts = ["runs/aml-014/aml-014-ollama-paired-2026-12-21T03-03-46/metrics.json", "runs/aml-014/aml-014-ollama-paired-2026-12-21T03-03-46/manifest.json"]
 proof_targets = []
