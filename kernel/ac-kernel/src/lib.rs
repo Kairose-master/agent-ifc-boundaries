@@ -28,6 +28,7 @@ pub mod clock_skew_lease;
 pub mod byzantine_quorum_clock;
 pub mod equivocation_quorum_clock;
 pub mod reconfigurable_quorum_clock;
+pub mod chained_handoff_light_client;
 pub mod vectors;
 pub mod dispatch;
 

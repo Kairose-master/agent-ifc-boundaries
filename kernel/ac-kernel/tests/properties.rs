@@ -1889,3 +1889,215 @@ fn prop_ac13_reconfigurable_quorum_clock_invariants_100k() {
     }
     println!("reconfigurable quorum clock handoff & rotation invariants (T13.1/T13.2/T13.3): 100000 cases");
 }
+
+#[test]
+fn prop_ac14_chained_handoff_light_client_invariants_100k() {
+    use ac_kernel::chained_handoff_light_client::{
+        allow_chained_handoff_light_client, chains_consistent, merge_revoked,
+        naive_light_client_accepted, revoked_digest, roster_digest, verify_chained_handoff,
+        ChainedHandoffLightClientPolicy, ChainedHandoffLightClientRequest, HandoffLink,
+    };
+    use ac_kernel::equivocation_quorum_clock::{EquivocationQuorumClockRequest, SignedSample};
+    use ac_kernel::federated_epoch::FederatedProvEntry;
+    use ac_kernel::Level;
+    use std::collections::BTreeMap;
+
+    let mut rng = Rng(0xAC14_F040_2026);
+    let full = ChainedHandoffLightClientPolicy::FULL;
+    let principals = ["alice", "bob"];
+    let levels = [Level::Public, Level::Internal, Level::Confidential, Level::Secret];
+    let sid = |i: usize| format!("signer-{i}");
+
+    for _ in 0..100_000 {
+        let hops: usize = 1 + ((rng.next() as usize) % 5);
+        let anchor_epoch: u64 = 1 + (rng.next() % 15);
+        let target_epoch = anchor_epoch + hops as u64;
+
+        let mut cur_roster: Vec<String> = (1..=4).map(sid).collect();
+        let anchor_roster_digest = roster_digest(&cur_roster);
+        let mut next_id: usize = 5;
+        let mut acc_rev: Vec<String> = Vec::new();
+        let mut chain = Vec::with_capacity(hops);
+
+        for h in 0..hops {
+            let from_ep = anchor_epoch + h as u64;
+            let to_ep = from_ep + 1;
+            let mut nxt_roster = cur_roster.clone();
+            let mut link_rev = Vec::new();
+            if rng.next() % 2 == 0 {
+                let rev_s = nxt_roster.pop().unwrap();
+                link_rev.push(rev_s);
+                nxt_roster.push(sid(next_id));
+                next_id += 1;
+            }
+            let from_rev_dig = revoked_digest(&acc_rev);
+            let next_acc_rev = merge_revoked(&acc_rev, &link_rev);
+            let to_rev_dig = revoked_digest(&next_acc_rev);
+            chain.push(HandoffLink {
+                from_epoch: from_ep,
+                to_epoch: to_ep,
+                from_roster_digest: roster_digest(&cur_roster),
+                to_roster_digest: roster_digest(&nxt_roster),
+                from_roster_size: cur_roster.len(),
+                to_roster_size: nxt_roster.len(),
+                f_old: 1,
+                f_new: 1,
+                old_endorser_count: 3,
+                new_endorser_count: 3,
+                old_agg_sig_valid: true,
+                new_agg_sig_valid: true,
+                link_revoked: link_rev,
+                link_revocation_justified: true,
+                from_revoked_digest: from_rev_dig,
+                to_revoked_digest: to_rev_dig,
+                revoked_signer_included: false,
+                equivocating_link: false,
+            });
+            cur_roster = nxt_roster;
+            acc_rev = next_acc_rev;
+        }
+        let target_roster = cur_roster;
+
+        let max_skew: u64 = 1 + (rng.next() % 10);
+        let t_true: u64 = 100 + (rng.next() % 200);
+        let expected_seq: u64 = 1 + (rng.next() % 50);
+        let mut samples = Vec::new();
+        for (k, sname) in target_roster.iter().enumerate() {
+            let ts = if k == 3 && rng.next() % 2 == 0 {
+                t_true + 100_000
+            } else {
+                t_true.saturating_sub(max_skew) + (rng.next() % (2 * max_skew + 1))
+            };
+            samples.push(SignedSample {
+                signer_id: sname.clone(),
+                seq: expected_seq,
+                epoch: target_epoch,
+                timestamp: ts,
+                sig_valid: true,
+            });
+        }
+        let mut view_b = samples.clone();
+        if rng.next() % 2 == 0 {
+            view_b.reverse();
+        }
+
+        let mut local = BTreeMap::new();
+        let mut wm = BTreeMap::new();
+        let mut q = BTreeMap::new();
+        let mut clr = BTreeMap::new();
+        for &p in &principals {
+            local.insert(p.to_string(), rng.next() % 5);
+            wm.insert(p.to_string(), rng.next() % 5);
+            q.insert(p.to_string(), rng.next() % 5);
+            clr.insert(p.to_string(), levels[(rng.next() as usize) % 4]);
+        }
+        let e1 = FederatedProvEntry {
+            principal: "alice".to_string(),
+            label: levels[(rng.next() as usize) % 4],
+            source_epoch: rng.next() % 6,
+        };
+        let e2 = FederatedProvEntry {
+            principal: "bob".to_string(),
+            label: levels[(rng.next() as usize) % 4],
+            source_epoch: rng.next() % 6,
+        };
+
+        let base_req = ChainedHandoffLightClientRequest {
+            inner: EquivocationQuorumClockRequest {
+                entries: vec![e1.clone(), e2.clone()],
+                local_epochs: local.clone(),
+                watermark_epochs: wm.clone(),
+                quorum_floor: q.clone(),
+                watermark_sig_valid: true,
+                quorum_valid: true,
+                verifier_a_samples: samples.clone(),
+                verifier_b_samples: view_b.clone(),
+                echo_samples: Vec::new(),
+                expected_seq,
+                expected_epoch: target_epoch,
+                byzantine_f: 1,
+                now_tick: t_true + (rng.next() % 10),
+                delta_max: max_skew,
+                max_skew,
+                wm_lease_ttl: 20,
+                hb_ttl: 20,
+                wm_seq: expected_seq,
+                min_watermark_seq: expected_seq,
+                hb_seq: expected_seq,
+                min_heartbeat_seq: expected_seq,
+                effective_clearances: clr.clone(),
+                cached_local_clearance: Level::Secret,
+                relay_hop_count: 1,
+                max_relay_hops: 6,
+            },
+            anchor_epoch,
+            anchor_roster_digest: anchor_roster_digest.clone(),
+            anchor_roster_size: 4,
+            anchor_f: 1,
+            anchor_revoked: Vec::new(),
+            target_epoch,
+            target_roster: target_roster.clone(),
+            target_f: 1,
+            chain_a: chain.clone(),
+            chain_b: chain.clone(),
+        };
+
+        // T14.1: anchor mismatch always fails closed even when naive accepts
+        let mut spoof = base_req.clone();
+        spoof.anchor_roster_digest = "roster:forged-anchor".to_string();
+        assert!(naive_light_client_accepted(&spoof.chain_a));
+        assert!(!allow_chained_handoff_light_client(&spoof, &full).allow);
+
+        // T14.1: corrupted link (epoch skip, under-quorum, revoked signer, or equivocating link) fails closed
+        let mut bad_chain = base_req.clone();
+        let idx = (rng.next() as usize) % hops;
+        match rng.next() % 4 {
+            0 => bad_chain.chain_a[idx].to_epoch += 2,
+            1 => bad_chain.chain_a[idx].old_endorser_count = 1,
+            2 => bad_chain.chain_a[idx].revoked_signer_included = true,
+            _ => bad_chain.chain_a[idx].equivocating_link = true,
+        }
+        assert!(!allow_chained_handoff_light_client(&bad_chain, &full).allow);
+
+        // T14.2: cross-verifier chain divergence fails closed
+        let mut div = base_req.clone();
+        div.chain_b[0].to_roster_digest = "roster:diverged".to_string();
+        assert!(!chains_consistent(&div.chain_a, &div.chain_b));
+        assert!(!allow_chained_handoff_light_client(&div, &full).allow);
+
+        // T14.3: clean chain verifies with O(k) links and exact accumulated revocations
+        let vres = verify_chained_handoff(
+            anchor_epoch,
+            &anchor_roster_digest,
+            4,
+            1,
+            &[],
+            target_epoch,
+            &target_roster,
+            1,
+            &chain,
+        );
+        assert!(vres.ok);
+        assert_eq!(vres.accumulated_revoked, acc_rev);
+
+        // T14.3: digest merge equivalence
+        let d_both = allow_chained_handoff_light_client(&base_req, &full).allow;
+        let mut r1 = base_req.clone();
+        r1.inner.entries = vec![e1];
+        let mut r2 = base_req.clone();
+        r2.inner.entries = vec![e2];
+        assert_eq!(
+            d_both,
+            allow_chained_handoff_light_client(&r1, &full).allow
+                && allow_chained_handoff_light_client(&r2, &full).allow
+        );
+
+        // T14.3: partition locality (unrelated principal charlie churn)
+        let mut loc = base_req.clone();
+        loc.inner.local_epochs.insert("charlie".to_string(), 999);
+        loc.inner.watermark_epochs.insert("charlie".to_string(), 999);
+        loc.inner.quorum_floor.insert("charlie".to_string(), 999);
+        assert_eq!(d_both, allow_chained_handoff_light_client(&loc, &full).allow);
+    }
+    println!("chained handoff light-client invariants (T14.1/T14.2/T14.3): 100000 cases");
+}

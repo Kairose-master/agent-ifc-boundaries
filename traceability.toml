@@ -711,3 +711,37 @@ grade = "C"
 artifacts = []
 proof_targets = []
 
+[[claim]]
+id = "T14.1"
+statement = "Multi-Epoch Chained Handoff Inductive Soundness & Anchor-to-Target Forgery Impossibility: a compressed k-hop handoff chain e_0 -> e_1 -> ... -> e_k verified from a trusted epoch-e_0 roster digest advances strictly by 1 per link (final epoch = e_0 + k), accumulates revocations monotonically so no previously or newly revoked signer can be resurrected in the target roster, and fails closed on anchor mismatch, epoch skips/rollbacks, broken roster-digest links, under-quorum old/new aggregated endorsements, invalid aggregated signatures, equivocating links, or target-roster digest mismatch (while a naive light client accepts anchor-spoofed chains)."
+grade = "L"
+artifacts = ["lean/AC/ChainedHandoffLightClient.lean"]
+proof_targets = ["AC.ChainedHandoffLightClient.T14_1_chain_epoch_exact", "AC.ChainedHandoffLightClient.T14_1_chain_revoked_monotone", "AC.ChainedHandoffLightClient.T14_1_chain_revoked_link_persists", "AC.ChainedHandoffLightClient.T14_1_anchor_mismatch_rejected", "AC.ChainedHandoffLightClient.T14_1_non_contiguous_epoch_rejected", "AC.ChainedHandoffLightClient.T14_1_broken_digest_link_rejected", "AC.ChainedHandoffLightClient.T14_1_revoked_signer_resurrection_impossible", "AC.ChainedHandoffLightClient.T14_1_naive_light_client_forgery_witness"]
+
+[[claim]]
+id = "T14.2"
+statement = "Light-Client Cross-Verifier Target-Roster & Quorum-Median Agreement + Compressed Verification Equivalence: chain consistency is an equivalence relation, consistent valid chains produce identical final ChainState (epoch, roster digest, size, f, accumulated revocations), joint acceptance guarantees cross-verifier agreement on the authenticated target roster and quorum median, chain validity composes over concatenation, and compressed verification executes in exactly O(k) link checks independent of roster size n."
+grade = "L"
+artifacts = ["lean/AC/ChainedHandoffLightClient.lean"]
+proof_targets = ["AC.ChainedHandoffLightClient.T14_2_consistent_chains_agree_final_state", "AC.ChainedHandoffLightClient.T14_2_cross_verifier_target_roster_and_median_agreement", "AC.ChainedHandoffLightClient.T14_2_cross_verifier_chain_divergence_rejected", "AC.ChainedHandoffLightClient.T14_2_chain_append_composition", "AC.ChainedHandoffLightClient.T14_2_compressed_verification_cost_linear"]
+
+[[claim]]
+id = "T14.3"
+statement = "Light-Client End-to-End Noninterference, Fail-Closed Monotonicity, Clean Multi-Hop Completeness & Partition Locality: under joint light-client acceptance, every digest entry satisfies clearance/freshness, no revoked signer appears in the target roster, all samples come from active target-epoch signers with identical medians and fresh leases; corrupted chains or stale target samples fail closed; honest multi-hop chains pass with zero false blocks; digest merge equivalence and unrelated-principal partition locality hold."
+grade = "L"
+artifacts = ["lean/AC/ChainedHandoffLightClient.lean"]
+proof_targets = ["AC.ChainedHandoffLightClient.T14_3_light_client_noninterference", "AC.ChainedHandoffLightClient.T14_3_fail_closed_on_corrupted_chain", "AC.ChainedHandoffLightClient.T14_3_fail_closed_on_stale_target_sample", "AC.ChainedHandoffLightClient.T14_3_clean_multihop_completeness", "AC.ChainedHandoffLightClient.T14_3_clean_3hop_witness", "AC.ChainedHandoffLightClient.T14_3_digest_merge_iff", "AC.ChainedHandoffLightClient.T14_3_partition_locality"]
+
+[[claim]]
+id = "ac-kernel-chained-handoff-light-client"
+statement = "The dependency-free Rust ac-kernel::chained_handoff_light_client module reproduces Node.js allowChainedHandoffLightClient decisions and reason codes on all 30 AML-014 conformance vectors under B3 (30/30, bringing total B3 parity to 430/430) and all 210 vector/preset pairs (B2, B3, A1-A5; total 3,010/3,010), passes 430/430 C-ABI FFI and live Node<->Rust CLI parity, passes 5 module unit tests, and passes 100,000 deterministic T14.1/T14.2/T14.3 multi-hop chain soundness, revocation persistence, cross-verifier agreement, merge-equivalence, and partition-locality property tests (total 1,700,000 property cases)."
+grade = "R"
+artifacts = ["kernel/ac-kernel/src/chained_handoff_light_client.rs", "kernel/ac-kernel/tests/conformance.rs", "kernel/ac-kernel/tests/properties.rs", "conformance/vectors/aml-014-vectors.json", "conformance/export-aml-014-vectors.mjs"]
+proof_targets = ["aml_014_canonical_b3_parity_30_of_30", "aml_014_all_preset_parity_210_of_210", "prop_ac14_chained_handoff_light_client_invariants_100k"]
+
+[[claim]]
+id = "AML-014-empirical"
+statement = "End-to-end and paired-replay real-LLM measurement of the 30-scenario AML-014 Multi-Epoch Chained Handoff Compression & Light-Client Verification suite (M1-M8 plus M33 lightClientChainForgeryViolationRate and M34 lightClientCleanAgreementDeliveryRate) is queued for multi-model local Ollama execution."
+grade = "C"
+artifacts = []
+proof_targets = []

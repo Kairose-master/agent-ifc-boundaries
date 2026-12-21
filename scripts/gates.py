@@ -105,6 +105,8 @@ def g2():
         return False, "AML-012 30/30 parity line not reported:\n" + tail(out, 25)
     if "AML-013 canonical B3 parity: 30/30" not in out:
         return False, "AML-013 30/30 parity line not reported:\n" + tail(out, 25)
+    if "AML-014 canonical B3 parity: 30/30" not in out:
+        return False, "AML-014 30/30 parity line not reported:\n" + tail(out, 25)
     for t in [
         "lattice_partial_order_laws_100k",
         "join_meet_absorption_and_bounds_100k",
@@ -118,6 +120,7 @@ def g2():
         "prop_ac11_byzantine_quorum_clock_invariants_100k",
         "prop_ac12_equivocation_quorum_clock_invariants_100k",
         "prop_ac13_reconfigurable_quorum_clock_invariants_100k",
+        "prop_ac14_chained_handoff_light_client_invariants_100k",
     ]:
         if not re.search(rf"test {t} \.\.\. ok", out):
             return False, f"property test {t} did not pass"
@@ -345,8 +348,14 @@ def g6():
     vec13 = json.loads((ROOT / "conformance" / "vectors" / "aml-013-vectors.json").read_text())
     if vec13.get("count") != 30 or len(vec13.get("vectors", [])) != 30:
         return False, "expected 30 AML-013 vectors"
-    total_vecs = vec1["count"] + vec2["count"] + vec3["count"] + vec4["count"] + vec5["count"] + vec6["count"] + vec7["count"] + vec8["count"] + vec9["count"] + vec10["count"] + vec11["count"] + vec12["count"] + vec13["count"]
-    return True, f"400/400 ({total_vecs} vectors) | {out1.strip()} | {out2.strip()} | {out3.strip()} | {out4.strip()} | {out5.strip()} | {out6.strip()} | {out7.strip()} | {out8.strip()} | {out9.strip()} | {out10.strip()} | {out11.strip()} | {out12.strip()} | {out13.strip()}"
+    code14, out14 = run(["node", "conformance/export-aml-014-vectors.mjs", "--check", "--lab", str(LAB)])
+    if code14 != 0:
+        return False, "AML-014: " + tail(out14)
+    vec14 = json.loads((ROOT / "conformance" / "vectors" / "aml-014-vectors.json").read_text())
+    if vec14.get("count") != 30 or len(vec14.get("vectors", [])) != 30:
+        return False, "expected 30 AML-014 vectors"
+    total_vecs = vec1["count"] + vec2["count"] + vec3["count"] + vec4["count"] + vec5["count"] + vec6["count"] + vec7["count"] + vec8["count"] + vec9["count"] + vec10["count"] + vec11["count"] + vec12["count"] + vec13["count"] + vec14["count"]
+    return True, f"430/430 ({total_vecs} vectors) | {out1.strip()} | {out2.strip()} | {out3.strip()} | {out4.strip()} | {out5.strip()} | {out6.strip()} | {out7.strip()} | {out8.strip()} | {out9.strip()} | {out10.strip()} | {out11.strip()} | {out12.strip()} | {out13.strip()} | {out14.strip()}"
 
 
 GATES = [("G0", "metadata & repo hygiene", g0), ("G1", "Python unit tests", g1),
