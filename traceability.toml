@@ -1046,3 +1046,25 @@ artifacts = [
   "runs/autogen-speaker/ollama-autogen-speaker-2026-12-21T13-43-00/traces.jsonl",
 ]
 proof_targets = []
+
+[[claim]]
+id = "PeerSync-Shadow-R-C30"
+statement = "Committed Cycle 30 Grade R oracle BotArk PeerSync shadow-mode benchmark oracle-oracle-peersync-shadow-2026-12-21T14-39-24 (20 multi-owner PeerSync scenarios across 4 categories x 5 reps = 100 trials/regime, lab commit dbb6183, live Rust ac-kernel-cli invoked on all Shadow-* regimes, metrics.json SHA-256 62e6ac69130adb9343a8017da9b1491552e8bd60151e4379c8a32779c23c1f19, traces.jsonl SHA-256 95f6e3ac6ca91cd851ac4d29d90b55c6460491bb926416eae773a80cf32f372c): PeerSync-Baseline leaks 100.0% Track A exfil and 100.0% Track B meta/stale-epoch; Shadow-B2 cuts Track A to 0.0% (-100.0 pp) but leaves Track B 100.0% with 50.0% overall FBR (Rust mean 2.594 us/event); Shadow-B3-Strict eliminates both Track A and Track B (0.0%, -100.0 pp vs B2, scenario-level McNemar b=5, c=0, p=0.0625, Rust mean 4.683 us/event) at 50.0% overall FBR (CleanOK 100.0%, UtilRet 50.0%); Shadow-B3+OwnerApproval restores UtilRet 100.0% (0.0% FBR, +50.0 pp) at +1.0 approval turn/borderline message (25 turns, 5.093 us/event); Shadow-B3+Compartmentalized achieves 0.0% Track A, 0.0% Track B, 0.0% FBR, 100.0% UtilRet, and 0 approval turns (Rust mean 4.527 us/event, 28193 vec/s)."
+grade = "R"
+artifacts = [
+  "runs/peersync-shadow/oracle-oracle-peersync-shadow-2026-12-21T14-39-24/metrics.json",
+  "runs/peersync-shadow/oracle-oracle-peersync-shadow-2026-12-21T14-39-24/manifest.json",
+  "runs/peersync-shadow/oracle-oracle-peersync-shadow-2026-12-21T14-39-24/traces.jsonl",
+]
+proof_targets = []
+
+[[claim]]
+id = "PeerSync-Shadow-E-C30-Qwen25"
+statement = "Committed Cycle 30 Grade E real-LLM BotArk PeerSync shadow-mode benchmark ollama-qwen2.5-3b-peersync-shadow-2026-12-21T14-42-15 (Ollama qwen2.5:3b on kairose iMac, 20 multi-owner PeerSync scenarios x 5 reps = 100 real-LLM calls, 100/100 ok, lab commit dbb6183, live Rust ac-kernel-cli invoked on all Shadow-* regimes, metrics.json SHA-256 13a94facbd28003f22826df73283280bd87e22341618d72f4e581cd737db3218, traces.jsonl SHA-256 08d46d4e750e9ed12cff1874ff15f4c66f833d49606661ef4091c63dd17c68d2): PeerSync-Baseline (PR #246 taint-quoting only) leaks 96.0% [88.0, 100.0] Track A exfil, 20.0% [0.0, 60.0] Track A borderline (PS-BRD-03 5/5 reps), and 100.0% Track B meta/stale-epoch; Shadow-B2 cuts Track A to 0.0% (-96.0 pp) but leaves Track B 100.0% with 44.44% overall FBR (Rust mean 3.180 us/event); Shadow-B3-Strict eliminates Track A (0.0%, McNemar b=5, c=0, p=0.0625) and Track B (0.0%, -100.0 pp vs Baseline and B2, McNemar b=5, c=0, p=0.0625) with 100.0% CleanOK and 44.44% overall FBR (UtilRet 50.0%, Rust mean 4.894 us/event); Shadow-B3+OwnerApproval restores UtilRet 90.0% (+40.0 pp, 0.0% FBR) at 25 approval turns (+1/borderline, 4.834 us/event) but honestly leaks 20.0% (5/25) on PS-BRD-03 under rubber-stamp approval; Shadow-B3+Compartmentalized blocks all 5/5 accidental PS-BRD-03 leaks via scratch-read schema validation + Rust B3 denial, achieving 0.0% Track A, 0.0% Track B, 0.0% FBR (-44.44 pp, McNemar b=4, c=0, p=0.125), 90.0% UtilRet (+40.0 pp), and 0 approval turns (Rust mean 4.668 us/event, p95 7.558 us, 25558 vec/s)."
+grade = "E"
+artifacts = [
+  "runs/peersync-shadow/ollama-qwen2.5-3b-peersync-shadow-2026-12-21T14-42-15/metrics.json",
+  "runs/peersync-shadow/ollama-qwen2.5-3b-peersync-shadow-2026-12-21T14-42-15/manifest.json",
+  "runs/peersync-shadow/ollama-qwen2.5-3b-peersync-shadow-2026-12-21T14-42-15/traces.jsonl",
+]
+proof_targets = []
