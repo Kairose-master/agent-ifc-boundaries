@@ -446,3 +446,5 @@ p, li { margin-bottom: 2.1mm; } li { margin-bottom: 1.25mm; } .paper-body h2 { m
 html[lang="ko"] body { line-height: 1.49; }
 /* c33: T1.6i + further prose compression; relax EN line-height 1.33 -> 1.37 and KO 1.49 -> 1.50 (both still 13 pp; EN 1.38 / KO 1.52 spill to 14) */
 html[lang="ko"] body { line-height: 1.50; } html[lang="en"] body { line-height: 1.37; }
+/* c34: T1.6j FullCohortRetry additions pushed both PDFs to 14 pp; tighten line-height KO 1.50 -> 1.48, EN 1.37 -> 1.32 (both 13 pp; KO 1.50 / EN 1.33 spill to 14) */
+html[lang="ko"] body { line-height: 1.48; } html[lang="en"] body { line-height: 1.32; }
