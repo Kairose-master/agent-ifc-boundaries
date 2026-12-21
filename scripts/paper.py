@@ -205,9 +205,30 @@ def md_to_html(md, lang="ko"):
 
     html = re.sub(r"<table\b[\s\S]*?</table>", _tag_table, html)
     # Allow long hex digests/hashes inside <code> to wrap cleanly without stretching justified lines
+    # Let long snake_case identifiers in inline code break after "_" so justified
+    # English lines are not stretched into rivers (invisible <wbr>, text unchanged).
+    def _wbr_code(m):
+        inner = m.group(1)
+        if "_" in inner and len(inner) >= 18:
+            inner = inner.replace("_", "_<wbr>")
+        return "<code>" + inner + "</code>"
+
+    html = re.sub(r"<code>([^<]*)</code>", _wbr_code, html)
     html = re.sub(r"<code>([0-9a-f]{32,})</code>", r'<code class="hash">\1</code>', html)
     # Left-align paragraphs/list items containing 64-char SHA-256 hashes so justification never stretches preceding words
     html = re.sub(r'<(p|li)>((?:(?!</\1>).)*?<code class="hash">)', r'<\1 class="has-hash">\2', html, flags=re.S)
+    # Left-align paragraphs/list items holding long identifiers so justification
+    # never stretches a line into rivers around them.
+    def _long_ident(m):
+        tag, body = m.group(1), m.group(2)
+        if 'class="has-hash"' in m.group(0):
+            return m.group(0)
+        codes = [re.sub(r"<[^>]+>", "", c) for c in re.findall(r"<code\b[^>]*>(.*?)</code>", body, flags=re.S)]
+        if any(len(c.replace("<wbr>", "")) >= 28 for c in codes):
+            return f'<{tag} class="has-hash">{body}</{tag}>'
+        return m.group(0)
+
+    html = re.sub(r"<(p|li)>(.*?)</\1>", _long_ident, html, flags=re.S)
     return html
 
 

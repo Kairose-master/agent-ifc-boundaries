@@ -389,3 +389,7 @@ p.refnote {
   border-top: 0.6pt solid #b8cbd2;
   break-after: avoid;
 }
+
+/* Allow wide empirical tables to split across pages (repeated header) to avoid large blank areas */
+table.wide-table { break-inside: auto; page-break-inside: auto; }
+html[lang="ko"] table.wide-table { break-inside: avoid; page-break-inside: avoid; }
