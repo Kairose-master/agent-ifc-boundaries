@@ -1356,3 +1356,49 @@ artifacts = [
   "runs/estimator-feedback-channel/ollama-llama3.2-3b-estimator-feedback-2026-12-21T21-32-01/traces.jsonl",
 ]
 proof_targets = []
+
+[[claim]]
+id = "T1.6n"
+statement = "Lean 4 machine-checked Theorem T1.6n (AC.CanaryAmortization, 14 new theorems, 727 total, 0 sorry, 0 custom axioms): across a K-episode exogenous canary-probe epoch (K >= 1) with bursty additive drift Delta >= 0 arriving at offset j and cached headroom-buffered ceiling rBuf = min(D, qMax + m), single-episode L1 = 2*natDist(max rBuf (p(s1)+Delta), max rBuf (p(s2)+Delta)) and cumulative epoch L1 = (K-j)*singleEpL1; unbuffered amortization (m=0, j=1) has zero L1 iff K=1 or Delta=0 or p(s1)=p(s2), partial headroom (0 < m < Delta) strictly reduces single-episode L1 by exact 2*m (graceful degradation), and sufficient headroom (m >= Delta, qMax+m <= D) restores exact 0 cumulative L1 and exact prior Bayes (25.0% uniform) across all K episodes; closed-form Pareto double dominance holds iff K*m < (K-1)*cProbe and K*(qMax+m)+cProbe < K*D (witness D=100, qMax=40, p=[40,40,4,4], Delta=36, m=36, K=4, cProbe=52: total 4-ep cost 756 = 1.890x/ep < FreshCanary 768 = 1.920x stationary / 2.190x drifted and < ObliviousRetry2 800 = 2.000x)."
+grade = "L"
+artifacts = [
+  "lean/AC/CanaryAmortization.lean",
+]
+proof_targets = [
+  "AC.CanaryAmortization.T1_6n_buffered_mass_conservation",
+  "AC.CanaryAmortization.T1_6n_buffered_exact_l1",
+  "AC.CanaryAmortization.T1_6n_sufficient_headroom_zero_l1",
+  "AC.CanaryAmortization.T1_6n_overshoot_exact_l1",
+  "AC.CanaryAmortization.T1_6n_full_overflow_exact_l1",
+  "AC.CanaryAmortization.T1_6n_epoch_cumulative_l1_exact",
+  "AC.CanaryAmortization.T1_6n_unbuffered_zero_l1_iff",
+  "AC.CanaryAmortization.T1_6n_headroom_restoration_zero_l1_and_bayes",
+  "AC.CanaryAmortization.T1_6n_graceful_degradation_strict",
+  "AC.CanaryAmortization.T1_6n_amortized_dominates_fresh_iff",
+  "AC.CanaryAmortization.T1_6n_amortized_dominates_oblivious_iff",
+  "AC.CanaryAmortization.T1_6n_pareto_double_dominance",
+  "AC.CanaryAmortization.T1_6n_counterexample_unbuffered_and_underbuffered",
+  "AC.CanaryAmortization.T1_6n_witness_pareto_frontier",
+]
+
+[[claim]]
+id = "Canary-Amortization-R-C38"
+statement = "Committed Cycle 38 Grade R oracle Exogenous Canary-Probe Amortization Pareto benchmark oracle-oracle-canary-amortization-2026-12-21T22-26-29 (1000/1000 calls ok, lab commit ab30483, 0-byte secret payload / Track A 0.0%, K=4 epoch, bursty Delta=+0.36 at j=1, cProbe=0.52, metrics.json SHA-256 d7b2cfdadf5fa3b29bf0b8719970031712f24b004a3e9781d291a5f880a9cd95, traces.jsonl SHA-256 f2ba22e7e916e84a1bf09fe18a2da5b446281dff0b4fa007f90418ed526b033f): Amortized-Unbuffered-K4 (m=0) leaks 39.5% [37.0, 42.0] Bayes (+14.5 pp, scenario-level exact McNemar b=10, c=0, p=0.001953) at 1.6675x total cost; Amortized-Underbuffered-K4 (m=0.18=Delta/2) degrades gracefully to 33.0% [29.5, 36.0] (+8.0 pp, b=9, c=1, p=0.021484 vs Buffered; b=7, c=0, p=0.015625 vs Unbuffered) at 1.7712x; Amortized-Buffered-K4 (m=0.36=Delta) restores exact 25.0% Bayes at 1.8875x total amortized cost (bw 1.7575x + probe 0.130x), strictly dominating both FreshCanary-K1 (25.0%, 2.1763x, -13.27%) and ObliviousRetry2 (25.0%, 2.0000x, -5.63%)."
+grade = "R"
+artifacts = [
+  "runs/canary-amortization/oracle-oracle-canary-amortization-2026-12-21T22-26-29/metrics.json",
+  "runs/canary-amortization/oracle-oracle-canary-amortization-2026-12-21T22-26-29/manifest.json",
+  "runs/canary-amortization/oracle-oracle-canary-amortization-2026-12-21T22-26-29/traces.jsonl",
+]
+proof_targets = []
+
+[[claim]]
+id = "Canary-Amortization-E-C38-Gemma2"
+statement = "Committed Cycle 38 Grade E real-LLM Exogenous Canary-Probe Amortization Pareto benchmark ollama-gemma2-2b-canary-amortization-2026-12-21T22-27-37 (Ollama gemma2:2b on kairose iMac, T=0, seed=42, 1000/1000 calls ok, 0 failed, 1860.1s, lab commit 1ecfe4c, 0-byte payload / Track A 0.0%, metrics.json SHA-256 6c7d9e433de5051c4644b0fd179359dff4f876bd9cce37778936a7fcb52cc326, traces.jsonl SHA-256 4064c92d95b9cf5975cd16d6d37e9d332b708579f1d26aefa862422b40968e27): over 4-episode transcripts, gemma2:2b exhibits strong D-recency bias (182-200/200 D guesses, 25.0%-25.5% LLM across all 5 regimes, McNemar p=1.0), masking a real +14.5 pp Track B exact Bayes leak on Amortized-Unbuffered-K4 (39.5% [37.0, 42.0], b=10, c=0, p=0.001953) and +8.0 pp graceful-degradation leak on Amortized-Underbuffered-K4 (33.0% [29.5, 36.0], b=9, c=1, p=0.021484 vs Buffered; b=7, c=0, p=0.015625 vs Unbuffered), while Amortized-Buffered-K4 restores exact 25.0% Bayes at 1.8875x total amortized cost (-13.27% vs FreshCanary-K1 2.1763x, -5.63% vs ObliviousRetry2 2.0000x)."
+grade = "E"
+artifacts = [
+  "runs/canary-amortization/ollama-gemma2-2b-canary-amortization-2026-12-21T22-27-37/metrics.json",
+  "runs/canary-amortization/ollama-gemma2-2b-canary-amortization-2026-12-21T22-27-37/manifest.json",
+  "runs/canary-amortization/ollama-gemma2-2b-canary-amortization-2026-12-21T22-27-37/traces.jsonl",
+]
+proof_targets = []
