@@ -330,4 +330,107 @@ theorem T1_6e_history_independent_special_case {O : Type} (obsSpace : List O)
     D eps (fun t _ => hK t) (fun t _ => hQ t) n 0 []
     (fun i hi _ => by simpa using hEps i hi)
 
+/-! ### Theorem T1.6f: Adaptive Multi-Turn Bayes-Optimal Attacker Advantage Bound -/
+
+/-- Exact unnormalized Bayes-optimal attacker success mass over all n-turn
+    adaptive observation traces starting at turn t with history h:
+      ∑_{tr ∈ allTraces obsSpace n} max_{s ∈ secrets} (prior s * adaptiveMass (K s) t h tr).
+    Dividing by (Z_prior * D^n) gives exact Bayes-optimal accuracy. -/
+def adaptiveBayesSuccessMass {S O : Type} (secrets : List S) (obsSpace : List O)
+    (prior : S → Nat) (K : SecretAdaptiveKernel S O) (n t : Nat) (h : List O) : Nat :=
+  bayesSuccessMass secrets (allTraces obsSpace n) prior (fun s tr => adaptiveMass (K s) t h tr)
+
+/-- **Theorem T1.6f (Adaptive Multi-Turn Bayes-Optimal Attacker Advantage Bound):**
+    Lifts T1.6c to arbitrary history-dependent adaptive n-turn kernels: for any
+    finite secret space, observation space, prior, secret-indexed adaptive
+    kernel family K, and secret-independent adaptive baseline Q whose rows all
+    sum to D, the Bayes-optimal attacker's scaled success mass over n-turn
+    adaptive traces is bounded above by:
+      maxPrior * D^n + ∑_{s ∈ secrets} prior s * adaptiveTraceL1(K s, Q, n, t, h). -/
+theorem T1_6f_adaptive_bayes_advantage_bound {S O : Type}
+    (secrets : List S) (obsSpace : List O)
+    (prior : S → Nat) (K : SecretAdaptiveKernel S O) (Q : AdaptiveKernel O) (D : Nat)
+    (hQ : ∀ t' h', sumList obsSpace (fun o => Q t' h' o) = D)
+    (n t : Nat) (h : List O) :
+    adaptiveBayesSuccessMass secrets obsSpace prior K n t h ≤
+      maxList secrets prior * D ^ n +
+        sumList secrets (fun s => prior s * adaptiveTraceL1 obsSpace (K s) Q n t h) := by
+  unfold adaptiveBayesSuccessMass adaptiveTraceL1
+  have hBase := T1_6_bayes_attacker_advantage_bound secrets (allTraces obsSpace n) prior
+    (fun s tr => adaptiveMass (K s) t h tr) (fun tr => adaptiveMass Q t h tr)
+  rw [adaptiveMass_total obsSpace Q D hQ n t h] at hBase
+  exact hBase
+
+/-- **Theorem T1.6f (Adaptive ε-Oblivious Multi-Turn Attacker Bound):**
+    Combining T1.6c and T1.6e: if at every turn offset i < n and every
+    realized history h', every secret's conditional kernel K s (t + i) h' is
+    within L1 divergence ≤ eps (t + i) of the secret-independent adaptive
+    baseline Q (t + i) h', then the Bayes-optimal attacker's n-turn success
+    mass is bounded by:
+      maxPrior * D^n + Z_prior * (∑_{i<n} eps (t + i)) * D^(n-1). -/
+theorem T1_6f_adaptive_eps_oblivious_attacker_bound {S O : Type}
+    (secrets : List S) (obsSpace : List O)
+    (prior : S → Nat) (K : SecretAdaptiveKernel S O) (Q : AdaptiveKernel O)
+    (D : Nat) (eps : Nat → Nat)
+    (hK : ∀ s ∈ secrets, ∀ t' h', sumList obsSpace (fun o => K s t' h' o) = D)
+    (hQ : ∀ t' h', sumList obsSpace (fun o => Q t' h' o) = D)
+    (n t : Nat) (h : List O)
+    (hEps : ∀ s ∈ secrets, ∀ i, i < n → ∀ h' : List O,
+      l1Div obsSpace (K s (t + i) h') (Q (t + i) h') ≤ eps (t + i)) :
+    adaptiveBayesSuccessMass secrets obsSpace prior K n t h ≤
+      maxList secrets prior * D ^ n +
+        sumList secrets prior * adaptiveBudget D eps n t := by
+  have hBase := T1_6f_adaptive_bayes_advantage_bound secrets obsSpace prior K Q D hQ n t h
+  have hDiv :
+      sumList secrets (fun s => prior s * adaptiveTraceL1 obsSpace (K s) Q n t h) ≤
+      sumList secrets prior * adaptiveBudget D eps n t := by
+    rw [← sumList_mul_right]
+    exact sumList_mono secrets (fun s hs =>
+      Nat.mul_le_mul_left (prior s)
+        (T1_6e_adaptive_multiturn_additive_l1_bound obsSpace (K s) Q D eps
+          (hK s hs) hQ n t h (hEps s hs)))
+  exact Nat.le_trans hBase (Nat.add_le_add_left hDiv _)
+
+/-- **Theorem T1.6f corollary (Exact Adaptive Obliviousness Zero Advantage):**
+    When every turn's conditional kernel is oblivious (L1 = 0 against Q at
+    every turn and every history), the Bayes-optimal attacker's n-turn success
+    mass collapses to EXACTLY maxPrior * D^n (zero inference gain over prior). -/
+theorem T1_6f_adaptive_oblivious_zero_advantage {S O : Type}
+    (secrets : List S) (obsSpace : List O)
+    (prior : S → Nat) (K : SecretAdaptiveKernel S O) (Q : AdaptiveKernel O) (D : Nat)
+    (hK : ∀ s ∈ secrets, ∀ t' h', sumList obsSpace (fun o => K s t' h' o) = D)
+    (hQ : ∀ t' h', sumList obsSpace (fun o => Q t' h' o) = D)
+    (n t : Nat) (h : List O)
+    (hZero : ∀ s ∈ secrets, ∀ i, i < n → ∀ h' : List O,
+      l1Div obsSpace (K s (t + i) h') (Q (t + i) h') = 0) :
+    adaptiveBayesSuccessMass secrets obsSpace prior K n t h =
+      maxList secrets prior * D ^ n := by
+  unfold adaptiveBayesSuccessMass
+  apply T1_6_oblivious_zero_advantage secrets (allTraces obsSpace n) prior
+    (fun s tr => adaptiveMass (K s) t h tr) (fun tr => adaptiveMass Q t h tr) (D ^ n)
+  · exact adaptiveMass_total obsSpace Q D hQ n t h
+  · intro s hs tr htr
+    have hL1 : adaptiveTraceL1 obsSpace (K s) Q n t h = 0 :=
+      T1_6e_adaptive_multiturn_zero_divergence obsSpace (K s) Q D (hK s hs) hQ n t h (hZero s hs)
+    have hEq := (l1Div_eq_zero_iff (allTraces obsSpace n)
+      (fun tr' => adaptiveMass (K s) t h tr') (fun tr' => adaptiveMass Q t h tr')).mp hL1
+    exact hEq tr htr
+
+/-- **Theorem T1.6f corollary (Pairwise Adaptive Obliviousness Zero Advantage):**
+    Without fixing an external baseline Q, if a reference secret s₀ ∈ secrets
+    exists and every secret agrees with s₀ at every turn and history, then
+    the Bayes-optimal attacker has zero advantage over prior guessing. -/
+theorem T1_6f_adaptive_pairwise_oblivious_zero_advantage {S O : Type}
+    (secrets : List S) (obsSpace : List O)
+    (prior : S → Nat) (K : SecretAdaptiveKernel S O) (D : Nat) (s₀ : S)
+    (hs₀ : s₀ ∈ secrets)
+    (hK : ∀ s ∈ secrets, ∀ t' h', sumList obsSpace (fun o => K s t' h' o) = D)
+    (n t : Nat) (h : List O)
+    (hPair : ∀ s₁ ∈ secrets, ∀ s₂ ∈ secrets, ∀ i, i < n → ∀ h' : List O,
+      l1Div obsSpace (K s₁ (t + i) h') (K s₂ (t + i) h') = 0) :
+    adaptiveBayesSuccessMass secrets obsSpace prior K n t h =
+      maxList secrets prior * D ^ n :=
+  T1_6f_adaptive_oblivious_zero_advantage secrets obsSpace prior K (K s₀) D hK (hK s₀ hs₀) n t h
+    (fun s hs i hi h' => hPair s hs s₀ hs₀ i hi h')
+
 end AC.AdaptiveProbTINI

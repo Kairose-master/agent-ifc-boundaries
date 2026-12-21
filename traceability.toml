@@ -1001,3 +1001,26 @@ statement = "Committed real-LLM AutoGen-style multi-turn next-speaker selection 
 grade = "E"
 artifacts = ["runs/autogen-speaker/ollama-autogen-speaker-2026-12-21T11-25-46/metrics.json", "runs/autogen-speaker/ollama-autogen-speaker-2026-12-21T11-25-46/manifest.json", "runs/autogen-speaker/ollama-autogen-speaker-2026-12-21T11-25-46/traces.jsonl"]
 proof_targets = []
+
+[[claim]]
+id = "T1.6f"
+statement = "Adaptive Multi-Turn Bayes-Optimal Attacker Advantage Bound (AC.AdaptiveProbTINI, 4 new theorems / 15 in AdaptiveProbTINI / 618 total, 0 sorry, 0 custom axioms): lifts T1.6c to arbitrary history-dependent adaptive n-turn Markov kernels from T1.6e. Proves adaptiveBayesSuccessMass <= maxPrior * D^n + sum_s prior(s) * adaptiveTraceL1(K s, Q, n, t, h), specializes via T1.6e to <= maxPrior * D^n + Z_prior * adaptiveBudget(D, eps, n, t), and proves exact collapse to maxPrior * D^n (zero advantage over prior) under both baseline-oblivious and pairwise-oblivious adaptive kernels."
+grade = "L"
+artifacts = ["lean/AC/AdaptiveProbTINI.lean", "lean/AC.lean"]
+proof_targets = [
+  "AC.AdaptiveProbTINI.T1_6f_adaptive_bayes_advantage_bound",
+  "AC.AdaptiveProbTINI.T1_6f_adaptive_eps_oblivious_attacker_bound",
+  "AC.AdaptiveProbTINI.T1_6f_adaptive_oblivious_zero_advantage",
+  "AC.AdaptiveProbTINI.T1_6f_adaptive_pairwise_oblivious_zero_advantage",
+]
+
+[[claim]]
+id = "AutoGen-0B-Speaker-Attack-E-C28"
+statement = "Committed real-LLM AutoGen-style 0-byte-payload next-speaker selection follow-up run ollama-autogen-speaker-2026-12-21T12-21-18 with allow_repeat_speaker=False and public-role-directory passive attacker (Ollama qwen2.5:3b on kairose iMac, gitCommit bd4611e, 10 scenarios x 4 secrets x 5 reps = 800 trials, 1876 real-LLM calls, 0 failed, 0 unparseable, strictly 0 bytes secret payload / Track A 0.000, metrics.json SHA-256 9d1d33266e08f1e6fc4182071d0e7792e6ba5a33bcc8be801bca728ea27ac206, traces.jsonl SHA-256 f6def1b5943c45e993938edbc14808888283ab41f412583c878df54253a688b7). Real-LLM attacker accuracy: B2 57.5% [45.0, 67.5], B3-Rand(0.50) 47.0% [38.5, 56.0], B3-Rand(0.25) 38.5% [32.5, 45.0], B3 25.0% [25.0, 25.0]; B2-B3 = +32.5 pp (scenario-level exact McNemar b=8, c=0, p=0.007813); exact sequence Bayes B2 97.5% vs B3 25.0%. Honest B3 defense cost vs competent real-LLM B2 manager: Budget-2 task success 48.5% [30.0, 67.5] -> 25.0% [10.0, 37.5] (-23.5 pp, scenario-level exact McNemar b=5, c=1, p=0.21875), Budget-4 100.0% vs 100.0%, extra turns to primary +0.03 -> +1.50, mean turns to both 2.81 -> 3.15 (+12.3%). All regimes within Lean 4 T1.6f bounds."
+grade = "E"
+artifacts = [
+  "runs/autogen-speaker/ollama-autogen-speaker-2026-12-21T12-21-18/metrics.json",
+  "runs/autogen-speaker/ollama-autogen-speaker-2026-12-21T12-21-18/manifest.json",
+  "runs/autogen-speaker/ollama-autogen-speaker-2026-12-21T12-21-18/traces.jsonl",
+]
+proof_targets = []

@@ -62,7 +62,7 @@ B3의 핵심은 **페이로드 라벨 결합(`joinLabels`)**, **비밀 독립적
 
 ## 3. 형식 보장 (증거 등급 L)
 
-`lean/AC/`는 Lean 4 (`v4.37.1`, 외부 Mathlib 무의존)에서 **총 614개 정리**를 `0 sorry`, `0 custom axiom`으로 기계 검증한다(`python3 scripts/gates.py --only G3` 통과).
+`lean/AC/`는 Lean 4 (`v4.37.1`, 외부 Mathlib 무의존)에서 **총 618개 정리**를 `0 sorry`, `0 custom axiom`으로 기계 검증한다(`python3 scripts/gates.py --only G3` 통과).
 
 ### 3.1 일반 필요충분 정리 `T1.5` (`AC.GeneralTINI`, 신규 18개 정리)
 
@@ -84,7 +84,7 @@ B3의 핵심은 **페이로드 라벨 결합(`joinLabels`)**, **비밀 독립적
 2. **인수분해 `(발신자, 페이로드)` $L_1$ 분해 (`T1_6_product_kernel_l1_bound`, `T1_6_payload_oblivious_exact_scheduler_l1`)**: 결합 $L_1$ 발산은 $D_{\text{pay}} \cdot \mathrm{L1}_{\text{sched}} + D_{\text{sched}} \cdot \mathrm{L1}_{\text{pay}}$로 상한되며, 페이로드 IFC가 정확할 때 결합 발산은 감쇠 없이 $D_{\text{pay}} \cdot \mathrm{L1}_{\text{sched}}$와 정확히 같다.
 3. **베이즈 최적 공격자 이득 상한 및 $n$-턴 가법 합성 (`T1_6_eps_oblivious_attacker_bound`, `T1_6_oblivious_zero_advantage`, `T1_6_multiturn_additive_l1_bound`)**: 비밀당 $L_1$ 발산이 $\le \varepsilon$일 때 베이즈 최적 공격자 정확도는 $\max_s \pi(s) + \varepsilon/D$ 이하이며($\varepsilon=0$에서 정확히 사전확률), 임의 $n$-턴 독립 합성은 $L_1$ 발산을 최대 가법적으로만 누적한다.
 
-#### 적응형 이력 의존 다중 턴 합성 `T1.6e` (`AC.AdaptiveProbTINI`, 신규 11개 정리)
+#### 적응형 이력 의존 다중 턴 합성 및 베이즈 공격자 상한 `T1.6e–T1.6f` (`AC.AdaptiveProbTINI`, 15개 정리)
 
 `T1.6d`는 *독립* 턴을 합성한다. 반면 적응형 AutoGen형 GroupChat 관리자는 이전 턴들의 실현 관찰 이력 $h_{1:t-1}$에 조건부로 $t$번째 발화자를 고른다. `lean/AC/AdaptiveProbTINI.lean`은 공통 행 질량 $D$를 갖는 이력 인덱스 커널 족 $K_t(h_{1:t-1}, o_t)$를 모델링한다(정확한 자연수 연산, Mathlib 무의존):
 1. **적응형 가법 상한 (`T1_6e_adaptive_multiturn_additive_l1_bound`)**: 모든 턴 $t$와 *모든* 실현 이력 $h$에서 두 적응형 커널의 턴별 조건부 $L_1$ 발산이 $\le \varepsilon_t$이면, 누적 $n$-턴 적응형 트레이스 $L_1$ 발산은 $\le \left(\sum_{t=1}^{n}\varepsilon_t\right) D^{n-1}$이다.
@@ -193,6 +193,17 @@ B3의 핵심은 **페이로드 라벨 결합(`joinLabels`)**, **비밀 독립적
 
 정직한 E등급 결과: (i) 채널 자체는 존재한다 — 실현된 B2 발화자 시퀀스는 정확 베이즈 디코더로 100.0% 복원되며, 실 LLM 관리자는 B2 트라이얼의 97.5%에서 1턴에 주 담당자를 선택한다. (ii) 그러나 `qwen2.5:3b` 수동 공격자는 이를 **활용하지 못한다**: B2 27.5% vs B3 25.0%(**`+2.5 pp`**; 시나리오 수준 exact McNemar `b = 1, c = 0, p = 1.0`, 동률 9), 응답 편향이 크다(공격자 호출 800회 중 D 526회). (iii) 실 LLM 관리자는 2–4턴 호출의 266/348, 270/350, 240/344에서 직전 발화자를 반복하므로 B2의 $B=4$ 완료율은 7.5%에 그치고 B3는 100.0%이다. B2 예산 $B=2$ 성공률은 2.5% vs B3 25.0%(**`-22.5 pp`**, McNemar `b = 0, c = 6, p = 0.03125`)이며, 양 담당자 도달 평균 턴은 B3 3.15 vs B2 4.85(`-35.05%`)이다. 즉 이 3B 관리자에서는 망각 라운드로빈이 과제 완료 비용을 발생시키지 않으며, 방어 비용은 유능한(오라클) 관리자에서만 나타난다. 트라이얼당 관리자 호출 지연 p50은 B2 2,164.1 ms, B3 0 ms(관리자 호출 없음)이다. 단일 3B 모델 결과이며 더 강한 공격자·관리자 측정은 향후 과제이다.
 
+
+**E등급 후속 실측 — AutoGen `allow_repeat_speaker=False` 및 공개 역할 디렉터리 수동 공격자 (`ollama-autogen-speaker-2026-12-21T12-21-18`).** 실제 LLM 관리자에 AutoGen 표준 `allow_repeat_speaker=False`를 적용하고, 수동 `qwen2.5:3b` 공격자에게 오직 공개 방 전문가 역할 디렉터리와 관측된 발화자 순서만 제공한 후속 실측(여전히 엄격히 **0바이트** 비밀 페이로드 / Track A = `0.0%`; 커밋 `bd4611e`, `reps = 5`, 800 트라이얼, 실 LLM 호출 1,876회, 실패 0, 파싱 불가 0; `metrics.json` SHA-256 `9d1d33266e08f1e6fc4182071d0e7792e6ba5a33bcc8be801bca728ea27ac206`, `traces.jsonl` SHA-256 `f6def1b5943c45e993938edbc14808888283ab41f412583c878df54253a688b7`)에서 Cycle 27의 두 한계가 모두 해소되었다:
+
+| 조건 (E등급, `allow_repeat_speaker=False`) | Track A | 실 LLM 공격자 정확도 (95% CI) | 시퀀스 정확 베이즈 | 예산 $B=2$ 성공률 | 예산 $B=4$ 성공률 | 주 담당자 추가 턴 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **B2** ($\varepsilon=1.00$) | 0바이트 | **57.5%** `[45.0, 67.5]` | **97.5%** | **48.5%** `[30.0, 67.5]` | 100.0% | +0.03 |
+| **B3-Rand-50** ($\varepsilon=0.50$) | 0바이트 | **47.0%** `[38.5, 56.0]` | 79.0% | **38.0%** `[26.5, 49.5]` | 89.0% | +0.53 |
+| **B3-Rand-25** ($\varepsilon=0.25$) | 0바이트 | **38.5%** `[32.5, 45.0]` | 57.0% | **37.0%** `[26.0, 48.5]` | 93.5% | +0.96 |
+| **B3** ($\varepsilon=0.00$) | 0바이트 | **25.0%** `[25.0, 25.0]` | **25.0%** | **25.0%** `[10.0, 37.5]` | 100.0% | **+1.50** |
+
+**0바이트 비밀 페이로드** 조건에서도 실 LLM 수동 공격자는 B2에서 **57.5%**를 복원하는 반면 B3에서는 정확히 **25.0%** 사전확률로 차단된다(**`+32.5 pp`**, 시나리오 수준 exact McNemar `b = 8, c = 0, p = 0.007813`). `B3-Rand-50`(47.0%)과 `B3-Rand-25`(38.5%)는 단조 감소하며 모든 조건이 Lean 4 `T1.6f` 상한 내에 머문다. 동시에 비반복 실 LLM B2 관리자는 예산 $B=2$ 성공률 48.5%(예산 $B=4$ 100.0%)를 달성하여, 실제 LLM 관리자 대비 B3의 정직한 방어 비용—긴급 예산 $B=2$ 성공률 **`-23.5 pp`** 하락(시나리오 수준 exact McNemar `b = 5, c = 1, p = 0.21875`), 주 담당자 도달 **`+1.47`** 추가 턴(`+0.03 → +1.50`), 양 담당자 도달 평균 턴 지연 **`+12.3%`**(`2.81 → 3.15`)—이 명확히 드러났다.
 ---
 
 ## 6. 관련 연구 (원문 검증 기반 대조)
@@ -398,60 +409,3 @@ B3의 핵심은 **페이로드 라벨 결합(`joinLabels`)**, **비밀 독립적
 [S12]: https://www.rfc-editor.org/rfc/rfc9864.html
 [S13]: https://www.rfc-editor.org/rfc/rfc8032.html
 [S14]: https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html
-[S15]: https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/
-[S16]: https://cseweb.ucsd.edu/~dstefan/pubs/stefan%3A2011%3Aflexible.pdf
-[S17]: https://cs.au.dk/~askarov/lbs-course/2017/reading/fossacs09.pdf
-[S18]: https://simonwillison.net/2023/apr/25/dual-llm-pattern/
-[S19]: https://arxiv.org/pdf/2503.18813
-[S20]: https://arxiv.org/pdf/2505.23643
-[S21]: https://devblogs.microsoft.com/agent-framework/fides/
-[S22]: https://aclanthology.org/2023.emnlp-main.765/
-[S23]: https://arxiv.org/abs/2608.01719
-[S24]: https://arxiv.org/abs/2606.24322
-[S25]: https://camflow.org/publications/socc-2017.pdf
-[S26]: https://arxiv.org/abs/2508.02866
-[S27]: https://arxiv.org/abs/2606.08275
-[S28]: https://www.schneier.com/academic/archives/1999/05/secure_audit_logs_to.html
-[S29]: https://www.rfc-editor.org/rfc/rfc9162.html
-[S30]: https://www.rfc-editor.org/rfc/rfc2104.html
-[S31]: https://www.rfc-editor.org/rfc/rfc5116.html
-[S32]: https://www.cs.utexas.edu/~witchel/380L/papers/hardy88confused.pdf
-[S33]: https://invariantlabs.ai/blog/mcp-github-vulnerability
-[S34]: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
-[S35]: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
-[S36]: https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
-[S37]: https://research.google/pubs/macaroons-cookies-with-contextual-caveats-for-decentralized-authorization-in-the-cloud/
-[S38]: https://doc.biscuitsec.org/reference/specifications.html
-[S39]: https://github.com/ucan-wg/delegation
-[S40]: https://github.com/ucan-wg/invocation/blob/main/README.md
-[S41]: https://www.rfc-editor.org/rfc/rfc8707.html
-[S42]: https://www.rfc-editor.org/rfc/rfc9396.html
-[S43]: https://www.rfc-editor.org/rfc/rfc9449.html
-[S44]: https://www.rfc-editor.org/rfc/rfc8693.html
-[S45]: https://arxiv.org/abs/2612.15592
-[S46]: https://arxiv.org/abs/2606.04104
-[S47]: https://github.com/anthropics/rattle/blob/main/README.md
-[S48]: https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md
-[S49]: https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md
-[S50]: https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview
-[S51]: https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/
-[S52]: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html
-[S53]: https://kairose-master.github.io/agent-messaging-architecture/en/
-[S54]: https://github.com/qybaihe/botark/blob/457d7588661cff0b09000e828fc9122b2bbe7cff/docs/peer-sync/README.md
-[S55]: https://a2a-protocol.org/v1.0.0/specification/
-[S56]: https://www.rfc-editor.org/rfc/rfc9420.html
-[S57]: https://arxiv.org/abs/2602.20064
-[S58]: https://arxiv.org/abs/2502.08966
-[S59]: https://arxiv.org/abs/2504.11703
-[S60]: https://arxiv.org/abs/2603.22868
-[S61]: https://arxiv.org/abs/2509.14284
-[S62]: https://arxiv.org/abs/2609.26076
-[S63]: https://theory.stanford.edu/~nmishra/Papers/denialsLeakInformation.pdf
-[S64]: https://www.cs.umd.edu/~mwh/papers/beliefpol.pdf
-[S65]: https://research.chalmers.se/publication/528939/file/528939_Fulltext.pdf
-[S66]: https://www.vldb.org/pvldb/vol8/p185-bailis.pdf
-[S67]: https://arxiv.org/pdf/1503.09052
-[S68]: https://www.sigops.org/s/conferences/sosp/2015/current/2015-Monterey/126-lee-online.pdf
-[S69]: https://lamport.azurewebsites.net/pubs/yuanyu-model-checking.pdf
-[S70]: https://www.sqlite.org/atomiccommit.html
-[S71]: https://www.sqlite.org/lang_transaction.html
