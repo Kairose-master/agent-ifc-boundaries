@@ -56,7 +56,7 @@ html, body {
 }
 
 body {
-  font: 10.18pt/1.69 "Noto Serif CJK KR", "Noto Serif", serif;
+  font: 10.18pt/1.58 "Noto Serif CJK KR", "Noto Serif", serif;
   font-kerning: normal;
   word-break: keep-all;
   overflow-wrap: break-word;
@@ -420,3 +420,13 @@ span.math.inline:has(.sumop) { white-space: nowrap; }
 html[lang="en"] .paper-body h2 { margin-top: 4.6mm; }
 html[lang="en"] .paper-body h3 { margin-top: 3.2mm; }
 html[lang="en"] .paper-body h4 { margin-top: 2.3mm; }
+
+/* t16f: KO density tuning to keep 13 pp */
+html[lang="ko"] p, html[lang="ko"] li { margin-bottom: 2.0mm; }
+html[lang="ko"] .paper-body h2 { margin-top: 4.6mm; }
+html[lang="ko"] .paper-body h3 { margin-top: 2.9mm; }
+html[lang="ko"] .paper-body h4 { margin-top: 1.8mm; }
+
+/* t16f: break long inline-code identifiers only at <wbr> (after "_"), not mid-token */
+code { word-break: keep-all; overflow-wrap: normal; }
+code.hash { word-break: break-all; overflow-wrap: anywhere; }
