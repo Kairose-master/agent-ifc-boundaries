@@ -207,7 +207,7 @@ html[lang="en"] .toc .e .dots { flex: 1 1 0; min-width: 0 }
 /* ---- §14.5 handoff topology sheet (added upstream in f046266) ---- */
 /* The discussion sheet moved from .p37 to .p38; keep its original base size. */
 html[lang="ko"] article.p37:not(.ref) { font-size:10.0pt; line-height:1.58 }
-article.p50:not(.ref) { font-size:10.45pt }
+article.p51:not(.ref) { font-size:10.45pt }
 .p37 h1 { margin-bottom: 4mm }
 .p37 h2 { margin: 4mm 0 1.5mm }
 .p37 p { margin-bottom: 2.2mm }
@@ -220,7 +220,7 @@ html[lang="ko"] .p37 td:first-child { white-space:nowrap }
 .p37 pre { font-size:7.15pt; line-height:1.42; padding:2.4mm 3.2mm; margin:2.4mm 0 3mm }
 
 html[lang="en"] article.p37:not(.toc):not(.ref) { font-size: 10.0pt; line-height: 1.58 }
-html[lang="en"] article.p50:not(.ref) { font-size: 10.0pt; line-height: 1.60 }
+html[lang="en"] article.p51:not(.ref) { font-size: 10.0pt; line-height: 1.60 }
 html[lang="en"] .p37 td:first-child, html[lang="en"] .p37 th:first-child { width: 30%; white-space: normal }
 html[lang="en"] .p37 th { white-space: normal; font-size: 8.2pt }
 
@@ -561,3 +561,21 @@ html[lang="en"] .p41 table { font-size: 7.5pt; line-height: 1.36 }
 html[lang="en"] .p41 th { font-size: 7.0pt }
 html[lang="en"] .p41 p, html[lang="en"] .p41 :is(td, th) { hyphens: none }
 .p41 th .nb { white-space: nowrap }
+
+/* ---- H-44 weak-subjectivity checkpoint sheet (.p50, split off after H-40 in
+   scripts/paper.py). The discussion sheet moved from .p50 to .p51 (rules above
+   retargeted). Same treatment as H-40: ragged-right, no auto-hyphenation. ---- */
+article.p50:not(.ref) { font-size: 10.1pt; line-height: 1.60 }
+.p50 h2:first-child { margin-top: 0; margin-bottom: 2.6mm }
+.p50 p, .p50 li { margin-bottom: 2.4mm; text-align: left }
+.p50 ul { margin: 2.4mm 0 }
+html[lang="ko"] article.p50:not(.ref) { font-size: 10.0pt; line-height: 1.56 }
+html[lang="ko"] .p50 p, html[lang="ko"] .p50 li { margin-bottom: 2.2mm }
+html[lang="en"] article.p50:not(.toc):not(.ref) { font-size: 9.7pt; line-height: 1.48 }
+html[lang="en"] .p50 p, html[lang="en"] .p50 li { hyphens: manual; text-align: left }
+
+/* H-44 adds one more (two-line) TOC entry; tighten EN contents spacing so the
+   EN contents sheet stays comfortably within the layout height limit. */
+html[lang="en"] article.toc h1 { margin-bottom: 2.6mm }
+html[lang="en"] .toc .chap { margin: 0 0 1.0mm }
+html[lang="en"] .toc .e.sub { line-height: 1.23 }

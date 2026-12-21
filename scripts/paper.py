@@ -111,7 +111,7 @@ LABELS = [
     "ARCHITECTURE", "OBSERVATION MODEL", "DECODABILITY", "PLANNING", "PROTOCOL",
     "CONCURRENCY", "ANALYSIS", "JOINT EVALUATION", "COUNTING ARGUMENT", "RATTLE",
     "PARTITION SAFETY", "OFFLINE ALLOCATION", "PLACEMENT CENSUS",
-    "PROTOCOL MODEL", "COUNTEREXAMPLES", "PROCESS FAILURES", "TIMING SIDE-CHANNEL", "HANDOFF TOPOLOGY", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "CROSS-HOP REVOCATION", "FEDERATED EPOCH", "GOSSIP ECLIPSE", "CLOCK-SKEW LEASE", "BYZANTINE QUORUM CLOCK", "EQUIVOCATION QUORUM CLOCK", "RECONFIGURABLE QUORUM CLOCK", "CHAINED HANDOFF LIGHT CLIENT", "DISCUSSION",
+    "PROTOCOL MODEL", "COUNTEREXAMPLES", "PROCESS FAILURES", "TIMING SIDE-CHANNEL", "HANDOFF TOPOLOGY", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "REAL-LLM RESULTS", "CROSS-HOP REVOCATION", "FEDERATED EPOCH", "GOSSIP ECLIPSE", "CLOCK-SKEW LEASE", "BYZANTINE QUORUM CLOCK", "EQUIVOCATION QUORUM CLOCK", "RECONFIGURABLE QUORUM CLOCK", "CHAINED HANDOFF LIGHT CLIENT", "WEAK-SUBJECTIVITY CHECKPOINT", "DISCUSSION",
 ]
 
 LANG_CONFIG = {
@@ -358,6 +358,21 @@ def build_lang(lang, refs_only=False, html_only=False):
             split_src.append(head)
             split_src.append(tail)
     sheets_src = split_src
+    # H-44 (added upstream in a66ed60) follows H-40 on the same manuscript sheet;
+    # it gets its own layout sheet, without touching the manuscript.
+    split_src = []
+    for part in sheets_src:
+        h44 = None
+        for marker in ("\n## 약주관성 체크포인트 지평선", "\n## Weak-Subjectivity Checkpoint Horizons"):
+            if marker in part:
+                h44 = part.index(marker)
+                break
+        if h44 is None:
+            split_src.append(part)
+        else:
+            split_src.append(part[:h44].strip())
+            split_src.append(part[h44:].strip())
+    sheets_src = split_src
     pages = [typeset_blocks(section(part)) for part in sheets_src]
 
     def wrap_latency_header(fragment):
@@ -442,6 +457,10 @@ def build_lang(lang, refs_only=False, html_only=False):
                     # Unnumbered H-40 subsection: listed under chapter 14 with its tag.
                     h40_title = re.sub(r"\s*\(H-40,[^)]*\)\s*$", "", line[3:].strip())
                     chapters[-1][1].append(("H-40", h40_title, pageno))
+                elif line.startswith(("## 약주관성 체크포인트 지평선", "## Weak-Subjectivity Checkpoint Horizons")):
+                    # Unnumbered H-44 subsection: listed under chapter 14 with its tag.
+                    h44_title = re.sub(r"\s*\(H-44,[^)]*\)\s*$", "", line[3:].strip())
+                    chapters[-1][1].append(("H-44", h44_title, pageno))
 
         def entry(num, title, pageno, cls):
             return (
