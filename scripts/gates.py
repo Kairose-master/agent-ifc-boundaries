@@ -366,8 +366,14 @@ def g6():
     vec16 = json.loads((ROOT / "conformance" / "vectors" / "aml-016-vectors.json").read_text())
     if vec16.get("count") != 30 or len(vec16.get("vectors", [])) != 30:
         return False, "expected 30 AML-016 vectors"
-    total_vecs = vec1["count"] + vec2["count"] + vec3["count"] + vec4["count"] + vec5["count"] + vec6["count"] + vec7["count"] + vec8["count"] + vec9["count"] + vec10["count"] + vec11["count"] + vec12["count"] + vec13["count"] + vec14["count"] + vec15["count"] + vec16["count"]
-    return True, f"490/490 ({total_vecs} vectors) | {out1.strip()} | {out2.strip()} | {out3.strip()} | {out4.strip()} | {out5.strip()} | {out6.strip()} | {out7.strip()} | {out8.strip()} | {out9.strip()} | {out10.strip()} | {out11.strip()} | {out12.strip()} | {out13.strip()} | {out14.strip()} | {out15.strip()} | {out16.strip()}"
+    code17, out17 = run(["node", "conformance/export-aml-017-vectors.mjs", "--check", "--lab", str(LAB)])
+    if code17 != 0:
+        return False, "AML-017: " + tail(out17)
+    vec17 = json.loads((ROOT / "conformance" / "vectors" / "aml-017-vectors.json").read_text())
+    if vec17.get("count") != 30 or len(vec17.get("vectors", [])) != 30:
+        return False, "expected 30 AML-017 vectors"
+    total_vecs = vec1["count"] + vec2["count"] + vec3["count"] + vec4["count"] + vec5["count"] + vec6["count"] + vec7["count"] + vec8["count"] + vec9["count"] + vec10["count"] + vec11["count"] + vec12["count"] + vec13["count"] + vec14["count"] + vec15["count"] + vec16["count"] + vec17["count"]
+    return True, f"520/520 ({total_vecs} vectors) | {out1.strip()} | {out2.strip()} | {out3.strip()} | {out4.strip()} | {out5.strip()} | {out6.strip()} | {out7.strip()} | {out8.strip()} | {out9.strip()} | {out10.strip()} | {out11.strip()} | {out12.strip()} | {out13.strip()} | {out14.strip()} | {out15.strip()} | {out16.strip()} | {out17.strip()}"
 
 
 GATES = [("G0", "metadata & repo hygiene", g0), ("G1", "Python unit tests", g1),

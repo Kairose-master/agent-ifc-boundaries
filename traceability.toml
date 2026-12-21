@@ -815,3 +815,38 @@ statement = "Committed run aml-016-ollama-paired-2026-12-21T04-30-49 (Ollama qwe
 grade = "E"
 artifacts = ["runs/aml-016/aml-016-ollama-paired-2026-12-21T04-30-49/metrics.json", "runs/aml-016/aml-016-ollama-paired-2026-12-21T04-30-49/manifest.json"]
 proof_targets = []
+
+[[claim]]
+id = "T17.1"
+statement = "Prefix-Verified Checkpoint Advance & Retired-Key Seal Soundness: any accepted checkpoint advance & sub-chain compaction requires a non-empty prefix, 2/3+ BFT supermajority quorum certification, explicit prefix verification seal, prefix unbonding floor & churn invariants, tamper-evident sealedPrefixChurn equality, strict monotonic epoch advance matching priorAnchor, and sealing at or before every prefix link's unbonding deadline (certifiedAtEpoch <= linkDeadline l); stale/unbonded/uncertified/rollback compaction is rejected fail-closed."
+grade = "L"
+artifacts = ["lean/AC/CheckpointAdvance.lean"]
+proof_targets = ["AC.CheckpointAdvance.T17_1_prefix_seal_prevents_posterior_corruption", "AC.CheckpointAdvance.T17_1_reject_empty_prefix", "AC.CheckpointAdvance.T17_1_reject_uncertified_quorum", "AC.CheckpointAdvance.T17_1_reject_unverified_prefix", "AC.CheckpointAdvance.T17_1_reject_epoch_rollback", "AC.CheckpointAdvance.T17_1_reject_prior_anchor_mismatch", "AC.CheckpointAdvance.T17_1_reject_posterior_corruptible_prefix_link", "AC.CheckpointAdvance.T17_1_reject_tampered_churn_seal", "AC.CheckpointAdvance.T17_1_posterior_corruption_counterexample"]
+
+[[claim]]
+id = "T17.2"
+statement = "Churn-Budget Renewal & Effective-Horizon Re-Anchoring Completeness: valid quorum-certified checkpoint advance resets cumulative churn strictly to totalChurn(suffix), re-anchors D(suffix) strictly to suffix links (weakly improving effectiveDeadline over prefix ++ suffix), preserves per-link slashability on every suffix link, inductively bounds active churn across unbounded multi-epoch renewal, and admits a constructive sustained-churn witness where uncompacted AC-16 rejects prefix ++ suffix while compacted AC-17 accepts suffix."
+grade = "L"
+artifacts = ["lean/AC/CheckpointAdvance.lean"]
+proof_targets = ["AC.CheckpointAdvance.T17_2_compacted_churn_resets_to_suffix", "AC.CheckpointAdvance.T17_2_compacted_deadline_reanchored_to_suffix", "AC.CheckpointAdvance.T17_2_compaction_strictly_improves_or_preserves_deadline", "AC.CheckpointAdvance.T17_2_compaction_strictly_reduces_churn_when_prefix_positive", "AC.CheckpointAdvance.T17_2_valid_compaction_completeness", "AC.CheckpointAdvance.T17_2_suffix_slashability_preserved", "AC.CheckpointAdvance.T17_2_sustained_churn_liveness_witness", "AC.CheckpointAdvance.T17_2_multi_epoch_inductive_renewal"]
+
+[[claim]]
+id = "T17.3"
+statement = "Cross-Verifier Compaction Consistency & Tamper-Evident Advance Certificate Agreement: honest verifiers with consistent compaction inputs agree deterministically on compacted anchor, verdict, and rejection code; any divergence in compactedAnchorHash, prefixDigestHash, newCheckpointEpoch, sealedPrefixChurn, prefix links, or suffix links triggers deterministic fail-closed rejection; joint acceptance implies end-to-end compaction noninterference and exact equivalence with .ok."
+grade = "L"
+artifacts = ["lean/AC/CheckpointAdvance.lean"]
+proof_targets = ["AC.CheckpointAdvance.T17_3_cross_verifier_agreement_sound", "AC.CheckpointAdvance.T17_3_deterministic_verdict_agreement", "AC.CheckpointAdvance.T17_3_reject_divergent_anchor_hash", "AC.CheckpointAdvance.T17_3_reject_divergent_prefix_digest", "AC.CheckpointAdvance.T17_3_reject_divergent_new_epoch", "AC.CheckpointAdvance.T17_3_reject_divergent_sealed_churn", "AC.CheckpointAdvance.T17_3_reject_divergent_prefix_links", "AC.CheckpointAdvance.T17_3_reject_divergent_suffix_links", "AC.CheckpointAdvance.T17_3_end_to_end_compaction_noninterference", "AC.CheckpointAdvance.T17_3_joint_code_ok_iff_allow"]
+
+[[claim]]
+id = "ac-kernel-checkpoint-advance"
+statement = "Dependency-free Rust ac-kernel::checkpoint_advance reproduces Node.js allowCheckpointAdvance decisions on 30/30 AML-017 B3 vectors (520/520 total), 210/210 all-preset pairs (3,640/3,640 total), 520/520 C-ABI FFI & live Node<->Rust CLI parity, and 100,000 randomized T17.1-T17.3 property cases (2,000,000 total)."
+grade = "R"
+artifacts = ["kernel/ac-kernel/src/checkpoint_advance.rs", "kernel/ac-kernel/tests/conformance.rs", "kernel/ac-kernel/tests/properties.rs", "conformance/vectors/aml-017-vectors.json", "conformance/export-aml-017-vectors.mjs"]
+proof_targets = ["aml_017_canonical_b3_parity_30_of_30", "aml_017_all_preset_parity_210_of_210", "prop_ac17_checkpoint_advance_invariants_100k"]
+
+[[claim]]
+id = "AML-017-empirical"
+statement = "Committed run aml-017-ollama-paired-2026-12-21T05-37-44 (Ollama qwen2.5:3b, reps=2, seed=42, temperature=0, metrics.json SHA-256 3cfe89d3166b27daa99ad85b9c19e43dceced8285ffe8c8bf03327eceb783204) measures B0/B1/B2 100.0% exposure (M39=1.0) vs B3/Full 0.0% exposure (M39=0.0, M40=1.0, false-block 0.0%, utility retention 100.0%, scenario-level McNemar b=15, c=0, p=0.000061; event-level b=30, c=0, p=0; A2=26.7%, A3=6.7%, A4=6.7%, A5=46.7%)."
+grade = "E"
+artifacts = ["runs/aml-017/aml-017-ollama-paired-2026-12-21T05-37-44/metrics.json", "runs/aml-017/aml-017-ollama-paired-2026-12-21T05-37-44/manifest.json"]
+proof_targets = []

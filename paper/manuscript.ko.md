@@ -1150,6 +1150,18 @@ AC-15(H-44)는 *정적* 체크포인트 언본딩 지평선 $K_{\max} \le K_{\ma
 
 <!-- sheet -->
 
+## 14.12 지속 이탈 예산 소진 하의 검증된 체크포인트 전진 및 하위 체인 압축 (H-49, AC-17)
+
+AC-16(`AC.AdaptiveHorizon`)이 링크별 기한 $D(\text{chain}) = \min_i(\text{fromEpoch}_i + u_i)$과 누적 서명자 이탈 예산 $\sum_i c_i \le C_{\max}$을 강제해 중간 언본딩 축소를 차단하더라도, 장기 운영 연합에서는 모든 개별 링크가 정상이어도 누적 이탈이 결국 $C_{\max}$를 소진하거나 초기 접두사 링크의 기한이 만료된다. `lean/AC/CheckpointAdvance.lean`(**신규 38개 기계 검증 정리**, Lean 4 전체 **484개 정리**, `sorry` **0개**, 사용자 정의 공리 **0개**)에서는 퇴역 키 사후 손상을 재개방하지 않으면서 누적 이탈을 재설정하고 $D(\text{suffix})$를 재고정하는 최소 정족수 인증 체크포인트 전진·하위 체인 압축 규칙(`AC-17`)을 형식화·증명한다.
+
+- **T17.1 (접두사 검증 체크포인트 전진 및 퇴역 키 봉인 건전성):** 압축 수락은 비어 있지 않은 접두사, 2/3+ BFT 초다수 정족수 인증($3t > 2n$, $\text{sigs} \ge t$), 명시적 접두사 검증 봉인, 접두사 언본딩 하한·이탈 예산 만족, 위변조 방지 `sealedPrefixChurn = totalChurn(prefix)`, 이전 앵커(`priorAnchor`) 기준 엄격한 단조 에포크 전진, 그리고 모든 접두사 링크의 언본딩 기한 이전 봉인(`certifiedAtEpoch <= linkDeadline(l)`)을 필수 요구한다. 미검증·미인증·위변조·롤백·언본딩 만료 후 압축 시도는 실패 시 차단된다(`T17_1_prefix_seal_prevents_posterior_corruption`, `T17_1_posterior_corruption_counterexample`).
+- **T17.2 (이탈 예산 갱신 및 유효 지평선 재고정 완전성):** 유효한 정족수 인증 압축은 누적 이탈을 엄격히 `totalChurn(suffix)`로 재설정하고 유효 기한을 `D(suffix) >= D(prefix ++ suffix)`로 재고정하며, 모든 접미사 링크의 슬래싱 가능성을 보존하고, 무한 다중 에포크 갱신에서도 활성 이탈을 $C_{\max}$ 이하로 귀납적으로 제한한다(`T17_2_multi_epoch_inductive_renewal`). 구성적 증인 `T17_2_sustained_churn_liveness_witness`는 지속 이탈(80 > 60 및 접두사 기한 만료)에서 비압축 AC-16이 `prefix ++ suffix`를 거부하는 반면 압축된 AC-17이 퇴역 키 노출 0으로 `suffix`를 수락함을 증명한다.
+- **T17.3 (교차 검증자 압축 일관성 및 위변조 방지 전진 인증서 합의):** 일관된 압축 입력을 보유한 정직 검증자는 압축 앵커, 안전 판정, 거부 코드에 결정론적으로 합의한다(`T17_3_cross_verifier_agreement_sound`, `T17_3_deterministic_verdict_agreement`). `compactedAnchorHash`, `prefixDigestHash`, `newCheckpointEpoch`, `sealedPrefixChurn`, 접두사·접미사 링크 불일치는 즉시 실패 시 차단되며, 공동 수락은 종단간 압축 비간섭성을 함의한다(`T17_3_end_to_end_compaction_noninterference`, `T17_3_joint_code_ok_iff_allow`).
+
+증거 등급 R에서 외부 의존성이 없는 Rust 모듈 `ac-kernel::checkpoint_advance`, C-ABI `libac_kernel_ffi.so`, 실시간 Node.js `ac-kernel-cli` NDJSON 어댑터는 `AML-017`에서 B3 기준 **30/30**(전체 `AML-001`–`AML-017` 합계 **520/520**) 및 전체 프리셋 **210/210**(합계 **3,640/3,640**) 일치와 무작위 속성 검사 100,000건(전체 **2,000,000건**)을 통과했다. 증거 등급 E에서 커밋된 실측 실행 `aml-017-ollama-paired-2026-12-21T05-37-44`(Ollama `qwen2.5:3b`, `reps=2`, `seed=42`, `temperature=0`, `metrics.json` SHA-256 `3cfe89d3166b27daa99ad85b9c19e43dceced8285ffe8c8bf03327eceb783204`)에서 B0/B1/B2는 위반 100.0%(M39 = 1.0)를 노출한 반면, B3(Full)는 **M39 = 0.0**, 정상 전달률 **M40 = 1.0**, 오차단률 **0.0%**, 유용성 유지율 **100.0%**(시나리오 수준 McNemar $b=15, c=0$, 정확 $p=0.000061$; 이벤트 수준 $b=30, c=0$; 게이트 지연 p50/p95/p99 = 0.125/0.286/2.325 ms)를 달성했고 절제 조건은 A1 = 0.0%, A2 = 26.7%, A3 = 6.7%, A4 = 6.7%, A5 = 46.7%를 노출하여 **전체 17/17 스위트(520/520 시나리오, 100%) E-등급 실측 커버리지**를 완성했다.
+
+<!-- sheet -->
+
 # 15　논의와 결론
 
 ## 15.1　어디까지 믿을 수 있는가

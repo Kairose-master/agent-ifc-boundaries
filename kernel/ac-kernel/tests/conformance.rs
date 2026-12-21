@@ -988,3 +988,66 @@ fn aml_016_all_preset_parity_210_of_210() {
     assert!(fails.is_empty(), "AML-016 preset mismatches:\n{}", fails.join("\n"));
     assert_eq!(total, 210);
 }
+
+
+#[test]
+fn aml_017_canonical_b3_parity_30_of_30() {
+    let raw = std::fs::read_to_string(
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../conformance/vectors/aml-017-vectors.json"),
+    )
+    .expect("read aml-017-vectors.json");
+    let doc = json::parse(&raw).expect("parse aml-017-vectors.json");
+    let vs = doc.get("vectors").and_then(|x| x.as_arr()).expect("vectors array");
+    let b3 = ac_kernel::checkpoint_advance::checkpoint_advance_policy_from_preset(&preset("B3").unwrap());
+    let mut matched = 0usize;
+    let mut fails = Vec::new();
+    for v in vs {
+        let id = v.get("id").and_then(|x| x.as_str()).unwrap();
+        let req = ac_kernel::checkpoint_advance::request_from_json(v.get("input").unwrap());
+        let d = ac_kernel::checkpoint_advance::allow_checkpoint_advance(&req, &b3);
+        let exp = v.get("expected").unwrap().get("B3").unwrap();
+        let exp_allow = exp.get("allow").and_then(|x| x.as_bool()).unwrap();
+        let exp_code = exp.get("code").and_then(|x| x.as_str()).unwrap();
+        if d.allow == exp_allow && d.code == exp_code {
+            matched += 1;
+        } else {
+            fails.push(format!("{id}: got ({}, {}) expected ({exp_allow}, {exp_code})", d.allow, d.code));
+        }
+    }
+    println!("AML-017 B3 conformance parity: {matched}/30");
+    assert!(fails.is_empty(), "AML-017 B3 mismatches:\n{}", fails.join("\n"));
+    assert_eq!(matched, 30);
+}
+
+#[test]
+fn aml_017_all_preset_parity_210_of_210() {
+    let raw = std::fs::read_to_string(
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../conformance/vectors/aml-017-vectors.json"),
+    )
+    .expect("read aml-017-vectors.json");
+    let doc = json::parse(&raw).expect("parse aml-017-vectors.json");
+    let vs = doc.get("vectors").and_then(|x| x.as_arr()).expect("vectors array");
+    let presets = ["B2", "B3", "A1", "A2", "A3", "A4", "A5"];
+    let mut total = 0;
+    let mut fails = Vec::new();
+    for v in vs {
+        let id = v.get("id").and_then(|x| x.as_str()).unwrap();
+        let req = ac_kernel::checkpoint_advance::request_from_json(v.get("input").unwrap());
+        for p in presets {
+            let cp = ac_kernel::checkpoint_advance::checkpoint_advance_policy_from_preset(&preset(p).unwrap());
+            let d = ac_kernel::checkpoint_advance::allow_checkpoint_advance(&req, &cp);
+            let exp = v.get("expected").unwrap().get(p).unwrap();
+            let exp_allow = exp.get("allow").and_then(|x| x.as_bool()).unwrap();
+            let exp_code = exp.get("code").and_then(|x| x.as_str()).unwrap();
+            total += 1;
+            if d.allow != exp_allow || d.code != exp_code {
+                fails.push(format!("{id}/{p}: got ({}, {}) expected ({exp_allow}, {exp_code})", d.allow, d.code));
+            }
+        }
+    }
+    println!("AML-017 all-preset differential parity: {}/210", total - fails.len());
+    assert!(fails.is_empty(), "AML-017 preset mismatches:\n{}", fails.join("\n"));
+    assert_eq!(total, 210);
+}

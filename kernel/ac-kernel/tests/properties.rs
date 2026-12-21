@@ -2327,3 +2327,89 @@ fn prop_adaptive_horizon_invariants_100k() {
     }
     println!("adaptive weak-subjectivity horizon invariants (T16.1/T16.2/T16.3): 100000 cases");
 }
+
+
+#[test]
+fn prop_ac17_checkpoint_advance_invariants_100k() {
+    use ac_kernel::adaptive_horizon::{effective_deadline, link_deadline, total_chain_churn, AdaptiveLinkMeta};
+    use ac_kernel::checkpoint_advance::{
+        compacted_effective_deadline, compacted_total_churn, quorum_certified, CheckpointAdvanceCert,
+    };
+
+    let mut rng = Rng(0xAC17_2026_0049);
+
+    for _ in 0..100_000 {
+        let min_unbond = 2 + (rng.next() % 5);
+        let max_link_churn = 10 + (rng.next() % 30);
+        let max_total_churn = max_link_churn * 2;
+        let prior_anchor = rng.next() % 20;
+        let pref_len = 1 + (rng.next() % 3) as usize;
+        let suf_len = 1 + (rng.next() % 3) as usize;
+
+        let mut prefix = Vec::with_capacity(pref_len);
+        let mut e = prior_anchor;
+        for _ in 0..pref_len {
+            let u = min_unbond + (rng.next() % 8);
+            let c = rng.next() % (max_link_churn + 1);
+            prefix.push(AdaptiveLinkMeta { from_epoch: e, unbonding_horizon: u, link_churn: c });
+            e += 1 + (rng.next() % 2);
+        }
+        let new_cp = e;
+
+        let mut suffix = Vec::with_capacity(suf_len);
+        let mut se = new_cp;
+        for _ in 0..suf_len {
+            let u = min_unbond + (rng.next() % 10);
+            let c = rng.next() % (max_link_churn + 1);
+            suffix.push(AdaptiveLinkMeta { from_epoch: se, unbonding_horizon: u, link_churn: c });
+            se += 1 + (rng.next() % 2);
+        }
+
+        let mut full = prefix.clone();
+        full.extend(suffix.iter().cloned());
+
+        // Law 1 (T17.2): total_chain_churn(prefix ++ suffix) == total_chain_churn(prefix) + total_chain_churn(suffix)
+        let pref_churn = total_chain_churn(&prefix);
+        let suf_churn = total_chain_churn(&suffix);
+        assert_eq!(total_chain_churn(&full), pref_churn + suf_churn);
+
+        // Law 2 (T17.2): compacted_total_churn resets strictly to suffix churn
+        assert_eq!(compacted_total_churn(&prefix, &suffix), suf_churn);
+        if pref_churn > 0 {
+            assert!(compacted_total_churn(&prefix, &suffix) < total_chain_churn(&full));
+        }
+
+        // Law 3 (T17.2): compacted_effective_deadline >= effective_deadline(prefix ++ suffix)
+        let base_d = 10_000u64;
+        let full_d = effective_deadline(&full, base_d);
+        let comp_d = compacted_effective_deadline(&prefix, &suffix, base_d);
+        assert!(comp_d >= full_d);
+        assert_eq!(comp_d, effective_deadline(&suffix, base_d));
+
+        // Law 4 (T17.1): retired-key seal check detects posterior corruption whenever certified_at > link_deadline
+        let pref_min_d = effective_deadline(&prefix, base_d);
+        let cert_at = new_cp + (rng.next() % 12);
+        let any_expired = prefix.iter().any(|l| cert_at > link_deadline(l));
+        assert_eq!(any_expired, cert_at > pref_min_d);
+
+        // Law 5 (T17.1): BFT 2/3+ supermajority quorum certification soundness
+        let n = 4 + (rng.next() % 10);
+        let t = rng.next() % (n + 2);
+        let sigs = rng.next() % (n + 2);
+        let cert = CheckpointAdvanceCert {
+            old_checkpoint_epoch: prior_anchor,
+            new_checkpoint_epoch: new_cp,
+            certified_at_epoch: cert_at,
+            quorum_signatures: sigs,
+            quorum_threshold: t,
+            roster_size: n,
+            prefix_verified: true,
+            sealed_prefix_churn: pref_churn,
+            prefix_digest_hash: 1,
+            compacted_anchor_hash: 2,
+        };
+        let q_ok = quorum_certified(&cert);
+        assert_eq!(q_ok, t > 0 && t <= n && 3 * t > 2 * n && sigs >= t);
+        let _ = max_total_churn;
+    }
+}
