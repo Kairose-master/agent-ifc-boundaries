@@ -1151,7 +1151,7 @@ proof_targets = []
 
 [[claim]]
 id = "T1.6i"
-statement = "Lean 4 machine-checked Theorem T1.6i (AC.ObliviousRetry, 15 new theorems, 657 total, 0 sorry, 0 custom axioms): fixed-r-round oblivious retry preserves exact 0 adaptive L1 and exact prior Bayes mass (maxPrior * D^r) with geometric tail-failure decay p_to^r/D^r and strict completion recovery over 1-round T1.6h, while Round-2 conditional targeted retry after a 100%-oblivious Round 1 leaks 0-byte secrets (1/4 -> 4/4 full, 4/16 -> 10/16 partial at p_to=1/2)."
+statement = "Lean 4 machine-checked Theorem T1.6i (AC.ObliviousRetry, 16 new theorems, 658 total, 0 sorry, 0 custom axioms): fixed-r-round oblivious retry preserves exact 0 adaptive L1 and exact prior Bayes mass (maxPrior * D^r) with geometric tail-failure decay p_to^r/D^r and strict completion recovery over 1-round T1.6h, while Round-2 conditional targeted retry after a 100%-oblivious Round 1 leaks 0-byte secrets (1/4 -> 4/4 full, 4/16 -> 10/16 partial at p_to=1/2)."
 grade = "L"
 artifacts = [
   "lean/AC/ObliviousRetry.lean",
