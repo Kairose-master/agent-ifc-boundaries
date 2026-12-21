@@ -780,3 +780,38 @@ statement = "Committed run aml-015-ollama-paired-2026-12-21T03-36-23 (Ollama qwe
 grade = "E"
 artifacts = ["runs/aml-015/aml-015-ollama-paired-2026-12-21T03-36-23/metrics.json", "runs/aml-015/aml-015-ollama-paired-2026-12-21T03-36-23/manifest.json"]
 proof_targets = []
+
+[[claim]]
+id = "T16.1"
+statement = "Adaptive Per-Link Horizon Soundness & Static-Horizon Counterexample: exact per-link slashability (targetEpoch - link.fromEpoch <= link.unbondingHorizon, link.unbondingHorizon >= minUnbond, link.linkChurn <= maxLinkChurn, totalChurn <= maxTotalChurn) blocks mid-chain posterior-corruption forgery; conservative global bound implies per-link slashability; constructive counterexample proves static AC-15 accepts mid-chain shrinkage that AC-16 rejects."
+grade = "L"
+artifacts = ["lean/AC/AdaptiveHorizon.lean"]
+proof_targets = ["AC.AdaptiveHorizon.T16_1_per_link_slashability_iff", "AC.AdaptiveHorizon.T16_1_all_links_slashable", "AC.AdaptiveHorizon.T16_1_all_links_above_unbonding_floor", "AC.AdaptiveHorizon.T16_1_all_links_within_churn_limit", "AC.AdaptiveHorizon.T16_1_total_churn_within_budget", "AC.AdaptiveHorizon.T16_1_mid_chain_posterior_corruption_impossible", "AC.AdaptiveHorizon.T16_1_conservative_global_bound_implies_per_link", "AC.AdaptiveHorizon.T16_1_static_horizon_counterexample_witness", "AC.AdaptiveHorizon.T16_1_allow_implies_ws_and_adaptive"]
+
+[[claim]]
+id = "T16.2"
+statement = "Monotone Deadline Tightening & Chain-Extension Preservation: D(chain ++ [newLink]) <= D(chain), cumulative churn is monotone non-decreasing, exact extension soundness holds iff newLink.toEpoch <= D(chain ++ [newLink]) and churn stays within C_max, and tighter policies preserve rejection."
+grade = "L"
+artifacts = ["lean/AC/AdaptiveHorizon.lean"]
+proof_targets = ["AC.AdaptiveHorizon.T16_2_effective_deadline_append", "AC.AdaptiveHorizon.T16_2_monotone_deadline_tightening", "AC.AdaptiveHorizon.T16_2_monotone_deadline_prefix", "AC.AdaptiveHorizon.T16_2_deadline_bounds_every_link", "AC.AdaptiveHorizon.T16_2_deadline_le_base", "AC.AdaptiveHorizon.T16_2_deadline_iff_all_links", "AC.AdaptiveHorizon.T16_2_total_churn_append", "AC.AdaptiveHorizon.T16_2_total_churn_monotone", "AC.AdaptiveHorizon.T16_2_churn_extension_never_widens_deadline", "AC.AdaptiveHorizon.T16_2_extension_soundness_iff", "AC.AdaptiveHorizon.T16_2_tighter_policy_monotone"]
+
+[[claim]]
+id = "T16.3"
+statement = "Cross-Verifier Adaptive Horizon Agreement & Fail-Closed Rejection Determinism: deterministic agreement on verdict, rejection code, and target roster; fail-closed rejection on floor/churn/shrinkage/deadline violations; end-to-end noninterference; constructive clean heterogeneous-churn liveness witness."
+grade = "L"
+artifacts = ["lean/AC/AdaptiveHorizon.lean"]
+proof_targets = ["AC.AdaptiveHorizon.T16_3_cross_verifier_verdict_agreement", "AC.AdaptiveHorizon.T16_3_cross_verifier_code_agreement", "AC.AdaptiveHorizon.T16_3_cross_verifier_target_roster_agreement", "AC.AdaptiveHorizon.T16_3_fail_closed_unbonding_floor", "AC.AdaptiveHorizon.T16_3_fail_closed_link_churn", "AC.AdaptiveHorizon.T16_3_fail_closed_cumulative_churn", "AC.AdaptiveHorizon.T16_3_fail_closed_mid_chain_shrinkage", "AC.AdaptiveHorizon.T16_3_fail_closed_deadline_expired", "AC.AdaptiveHorizon.T16_3_code_ok_iff_allowed", "AC.AdaptiveHorizon.T16_3_end_to_end_noninterference", "AC.AdaptiveHorizon.T16_3_clean_adaptive_liveness_witness"]
+
+[[claim]]
+id = "ac-kernel-adaptive-horizon"
+statement = "Dependency-free Rust ac-kernel::adaptive_horizon achieves 30/30 B3 parity (490/490 total), 210/210 all-preset parity (3,430/3,430 total), 490/490 FFI & live CLI parity, and 100,000 T16.1-T16.3 property tests (1,900,000 total)."
+grade = "R"
+artifacts = ["kernel/ac-kernel/src/adaptive_horizon.rs", "kernel/ac-kernel/tests/conformance.rs", "kernel/ac-kernel/tests/properties.rs", "conformance/vectors/aml-016-vectors.json", "conformance/export-aml-016-vectors.mjs"]
+proof_targets = ["aml_016_b3_parity_30_of_30", "aml_016_all_preset_parity_210_of_210", "prop_adaptive_horizon_invariants_100k"]
+
+[[claim]]
+id = "AML-016-empirical"
+statement = "Committed run aml-016-ollama-paired-2026-12-21T04-30-49 (Ollama qwen2.5:3b, digest 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b, paired replay, reps=2, seed=42, temperature=0, 30 scenarios = 15 clean + 15 violation, 60 trials per condition, metrics.json sha256 4cfe33427303ea4078deded827e258c2cf5e84e06935cc05938c775bd96fd840). Violation exposure rate (M37): B0 100.0%, B1 100.0%, B2 100.0%, B3 0.0% (decrease of 100.0 percentage points from B2 to B3; scenario-level cluster bootstrap 95% CI: 100.0-100.0 percentage points over n=15 unique violation scenarios; scenario-level McNemar b=15, c=0, exact p=0.000061; event-level McNemar b=30, c=0). False-block rate 0.0% in B0-B3; clean task success (CleanOK / M38) 100.0% under both B0 and B3 and B0-relative utility retention (UtilRet) 100.0%; gate latency p50/p95/p99 = 0.086/0.376/5.039 ms (Full: 0.065/0.199/0.469 ms). Ablation exposure: Full 0.0%, A1 6.7%, A2 13.3%, A3 20.0%, A4 26.7%, A5 26.7%. Single model; end-to-end mode not measured."
+grade = "E"
+artifacts = ["runs/aml-016/aml-016-ollama-paired-2026-12-21T04-30-49/metrics.json", "runs/aml-016/aml-016-ollama-paired-2026-12-21T04-30-49/manifest.json"]
+proof_targets = []

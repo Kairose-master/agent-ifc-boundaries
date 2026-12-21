@@ -165,6 +165,12 @@ pub fn eval_json_value(obj: &Json) -> Result<DispatchDecision, String> {
             let d = crate::weak_subjectivity::allow_weak_subjectivity(&req, &p);
             (d.allow, d.code)
         }
+        "AML-016" | "AC-16" => {
+            let req = crate::adaptive_horizon::request_from_json(input);
+            let p = crate::adaptive_horizon::adaptive_horizon_policy_from_preset(&policy);
+            let d = crate::adaptive_horizon::allow_adaptive_horizon(&req, &p);
+            (d.allow, d.code)
+        }
         "AML-010" | "AC-10" => {
             let req = crate::clock_skew_lease::request_from_json(input);
             let p = crate::clock_skew_lease::clock_skew_lease_policy_from_preset(&policy);

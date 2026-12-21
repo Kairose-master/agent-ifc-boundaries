@@ -58,6 +58,7 @@ suites = [
     ("AML-013", "aml-013-vectors.json"),
     ("AML-014", "aml-014-vectors.json"),
     ("AML-015", "aml-015-vectors.json"),
+    ("AML-016", "aml-016-vectors.json"),
 ]
 
 total = 0

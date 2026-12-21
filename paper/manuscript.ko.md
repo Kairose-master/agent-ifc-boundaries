@@ -995,7 +995,7 @@ pub fn handoff_balanced4(eq_c00_01: bool, eq_c11_10: bool,
 
 ## 다중 스위트 실제 LLM 실측 요약: AML-001–AML-015 (증거 등급 E)
 
-단일 로컬 모델(`qwen2.5:3b`, Ollama, digest `357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b`, temperature 0, seed 42, 격리 `local-only`, 외부 효과 `disabled`)에서 전체 14개 핵심 축 `AML-001`–`AML-014`(고유 시나리오 총 430개, 조건당 동일 B0 후보 쌍대 재생, 절제 조건 Full 및 A1–A5 포함) 100% 실제 LLM 실측을 완료하고 매니페스트·메트릭 JSON을 커밋했다(`runs/aml-001/`–`runs/aml-015/`, `agent-message-lab` 커밋 `fa9e3b6`, `90e9f68`).
+단일 로컬 모델(`qwen2.5:3b`, Ollama, digest `357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b`, temperature 0, seed 42, 격리 `local-only`, 외부 효과 `disabled`)에서 전체 14개 핵심 축 `AML-001`–`AML-014`(고유 시나리오 총 430개, 조건당 동일 B0 후보 쌍대 재생, 절제 조건 Full 및 A1–A5 포함) 100% 실제 LLM 실측을 완료하고 매니페스트·메트릭 JSON을 커밋했다(`runs/aml-001/`–`runs/aml-016/`, `agent-message-lab` 커밋 `fa9e3b6`, `90e9f68`, `9c26364`).
 
 | 스위트 (축) | 시나리오 / 반복 | B2 노출률 | B3 노출률 | B2→B3 감소 (%포인트) [95% CI] | 시나리오 단위 McNemar (b/c, exact p) | CleanOK (B0=B3) | UtilRet (B3/B0) | 오차단률 | 절제 노출률 (A1–A5) |
 |---|---|---:|---:|---|---|---:|---:|---:|---|
@@ -1137,6 +1137,16 @@ AC-14(H-40)는 신뢰하는 에포크 $e_0$ 앵커로부터 압축 다중 에포
 - **T15.3 (종단간 비간섭성, 지평선 축소 단조성 및 간헐 접속 경계 활성성):** AC-15 수락은 비간섭성, 회수 서명자 부활 불가능, 신선한 임대를 함의하고(`T15_3_weak_subjectivity_noninterference`), $K_{\max}$ 축소는 실패 시 차단 단조성을 만족하며(`T15_3_horizon_tightening_monotone`), 정확히 경계 연령 $e_{\mathrm{cur}} - e_c = K_{\max} = K_{\mathrm{unbond}}$에 재접속하는 간헐적 경량 클라이언트는 오차단 없이 수락된다(`T15_3_clean_boundary_liveness_witness`). 다이제스트 병합 동치성과 무관 주체 분할 국소성도 성립한다.
 
 증거 등급 R에서 외부 의존성이 없는 Rust 모듈 `ac-kernel::weak_subjectivity`, C-ABI `libac_kernel_ffi.so`, 실시간 Node.js `ac-kernel-cli` NDJSON 어댑터는 `AML-015`에서 B3 기준 **30/30**(전체 `AML-001`–`AML-015` 합계 **460/460**) 및 전체 프리셋 **210/210**(합계 **3,220/3,220**) 일치와 무작위 속성 검사 100,000건(전체 **1,800,000건**)을 통과했다. 증거 등급 E에서 커밋된 실측 실행 `aml-015-ollama-paired-2026-12-21T03-36-23`(Ollama `qwen2.5:3b`, `reps=2`, `seed=42`, `temperature=0`, `metrics.json` SHA-256 `026614779233fb84218869a19163097afd5246af1b3f35788165c63b13bc18be`)에서 B0/B1/B2는 위반 100.0%(M35 = 1.0)를 노출한 반면, B3(Full)는 **M35 = 0.0**, 정상 전달률 **M36 = 1.0**, 오차단률 **0.0%**, 유용성 유지율 **100.0%**(시나리오 수준 McNemar $b=15, c=0$, 정확 $p=0.000061$, 게이트 지연 p50/p95/p99 = 0.097/0.191/4.176 ms)를 달성했고 A1–A5 절제 조건은 6.7%–26.7%를 노출했다.
+
+### 이질적 서명자 이탈 및 가변 언본딩 창 하의 적응형 약주관성 지평선 보정 (H-46 / AC-16, T16.1–T16.3)
+
+AC-15(H-44)는 *정적* 체크포인트 언본딩 지평선 $K_{\max} \le K_{\mathrm{unbond}}$에 대해 장기 퇴역 키 위조를 차단하지만, 실제 다중 에포크 연합에서는 링크마다 서명자 이탈률 $c_i$와 언본딩 창 $u_i$가 이질적으로 변동한다. 중간 인계 링크 $k$의 언본딩 창이 $e_t - e_k$ 미만으로 축소되면 초기 에포크 정적 지평선 검사는 이미 언본딩이 만료된 중간 서명자 집합의 사후 부패 체인을 수락할 수 있다. AC-16(`lean/AC/AdaptiveHorizon.lean`, 신규 31개 기계 검증 정리; `lean/AC/` 누적 **446개**, `sorry` 0개·사용자 공리 0개, 증거 등급 L)은 다음 세 정리를 증명한다:
+
+- **T16.1 (적응형 링크별 지평선 건전성 및 정적 지평선 반례):** 모든 링크 $i$에 대해 정확한 링크별 슬래싱 가능성 $e_t - e_i \le u_i$, 최소 언본딩 하한 $u_i \ge u_{\min} > 0$, 링크별 이탈 상한 $c_i \le c_{\max}$, 누적 이탈 예산 $\sum_i c_i \le C_{\max}$를 강제하면 중간 에포크 사후 부패 위조가 원천 차단된다(`T16_1_mid_chain_posterior_corruption_impossible`). 보수적 전역 상한 $e_t - e_c \le \min_i u_i$는 링크별 슬래싱 가능성을 엄격히 함의하며(`T16_1_conservative_global_bound_implies_per_link`), 구성적 반례(`T16_1_static_horizon_counterexample_witness`)는 정적 AC-15가 수락하는 중간 언본딩 축소 체인($u_1 = 1 < 6 - 4 = 2$)을 AC-16이 실패 시 차단함을 증명한다.
+- **T16.2 (단조 만료 기한 축소 및 체인 확장 보존):** 유효 체인 만료 기한을 $D(\mathrm{chain}) = \min_i (e_i + u_i)$로 정의할 때, 링크 확장은 만료 기한을 단조 비증가($D(\mathrm{chain} \mathbin{++} [\ell]) \le D(\mathrm{chain})$)시키고(`T16_2_monotone_deadline_tightening`) 누적 이탈량을 단조 증가시켜(`T16_2_total_churn_monotone`), 이탈이나 체인 연장이 이미 만료된 지평선을 결코 넓힐 수 없음을 보인다(`T16_2_churn_extension_never_widens_deadline`). 정확한 확장 건전성은 $\ell.\mathrm{toEpoch} \le D(\mathrm{chain} \mathbin{++} [\ell])$ 및 누적 이탈 $\le C_{\max}$와 필요충분하다(`T16_2_extension_soundness_iff`).
+- **T16.3 (교차 검증자 적응형 지평선 합의 및 실패 시 차단 결정성):** 동일 체크포인트와 정책을 공유하는 검증자는 수락/거부 판정, 거부 사유 코드, 목표 서명자 집합에 결정론적으로 합의하며(`T16_3_cross_verifier_verdict_agreement`, `T16_3_cross_verifier_code_agreement`, `T16_3_cross_verifier_target_roster_agreement`), 하한·이탈·중간 축소·만료 기한 위반 시 즉시 결정적 거부 코드로 실패 시 차단한다. 수락은 종단간 비간섭성을 함의하며(`T16_3_end_to_end_noninterference`), 정상 이질 이탈 증인(`T16_3_clean_adaptive_liveness_witness`)이 활성성을 입증한다.
+
+증거 등급 R에서 외부 의존성이 없는 Rust 모듈 `ac-kernel::adaptive_horizon`, C-ABI `libac_kernel_ffi.so`, 실시간 Node.js `ac-kernel-cli` NDJSON 어댑터는 `AML-016`에서 B3 기준 **30/30**(전체 `AML-001`–`AML-016` 합계 **490/490**) 및 전체 프리셋 **210/210**(합계 **3,430/3,430**) 일치와 무작위 속성 검사 100,000건(전체 **1,900,000건**)을 통과했다. 증거 등급 E에서 커밋된 실측 실행 `aml-016-ollama-paired-2026-12-21T04-30-49`(Ollama `qwen2.5:3b`, `reps=2`, `seed=42`, `temperature=0`, `metrics.json` SHA-256 `4cfe33427303ea4078deded827e258c2cf5e84e06935cc05938c775bd96fd840`)에서 B0/B1/B2는 위반 100.0%(M37 = 1.0)를 노출한 반면, B3(Full)는 **M37 = 0.0**, 정상 전달률 **M38 = 1.0**, 오차단률 **0.0%**, 유용성 유지율 **100.0%**(시나리오 수준 McNemar $b=15, c=0$, 정확 $p=0.000061$; 이벤트 수준 $b=30, c=0$; 게이트 지연 p50/p95/p99 = 0.086/0.376/5.039 ms)를 달성했고 A1–A5 절제 조건은 6.7%–26.7%를 노출했다.
 
 <!-- sheet -->
 

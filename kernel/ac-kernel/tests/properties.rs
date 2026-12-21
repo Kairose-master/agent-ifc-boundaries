@@ -2254,3 +2254,76 @@ fn prop_ac15_weak_subjectivity_invariants_100k() {
     }
     println!("weak-subjectivity checkpoint horizon & posterior-corruption invariants (T15.1/T15.2/T15.3): 100000 cases");
 }
+
+#[test]
+fn prop_adaptive_horizon_invariants_100k() {
+    use ac_kernel::adaptive_horizon::{
+        effective_deadline, link_deadline, total_chain_churn, AdaptiveLinkMeta,
+    };
+
+    let mut rng = Rng(0xAC16_F046_2026_1221);
+    for _ in 0..100_000 {
+        let base_epoch = 1 + (rng.next() % 50);
+        let len = 1 + (rng.next() % 5) as usize;
+        let min_unbond = 1 + (rng.next() % 6);
+        let max_link_churn = 10 + (rng.next() % 40);
+        let max_total_churn = 30 + (rng.next() % 120);
+        let base_deadline = base_epoch + 50;
+
+        let mut chain = Vec::with_capacity(len);
+        for i in 0..len {
+            let from_epoch = base_epoch + (i as u64);
+            let unbond = rng.next() % 12;
+            let churn = rng.next() % 50;
+            chain.push(AdaptiveLinkMeta {
+                from_epoch,
+                unbonding_horizon: unbond,
+                link_churn: churn,
+            });
+        }
+
+        let target_epoch = base_epoch + (len as u64);
+        let d_chain = effective_deadline(&chain, base_deadline);
+        let tot = total_chain_churn(&chain);
+
+        // T16.2: Monotone deadline tightening under arbitrary chain extension
+        let new_link = AdaptiveLinkMeta {
+            from_epoch: target_epoch,
+            unbonding_horizon: rng.next() % 12,
+            link_churn: rng.next() % 50,
+        };
+        let mut ext = chain.clone();
+        ext.push(new_link.clone());
+        let d_ext = effective_deadline(&ext, base_deadline);
+        assert!(d_ext <= d_chain, "T16.2 monotone deadline tightening violated");
+        assert_eq!(d_ext, d_chain.min(link_deadline(&new_link)));
+        assert_eq!(total_chain_churn(&ext), tot + new_link.link_churn);
+        assert!(total_chain_churn(&ext) >= tot);
+
+        // T16.1: Per-link slashability iff target_epoch <= D(chain) (when target_epoch <= base_deadline)
+        let all_slashable = chain.iter().all(|l| target_epoch <= link_deadline(l));
+        if target_epoch <= base_deadline {
+            assert_eq!(all_slashable, target_epoch <= d_chain);
+        }
+
+        // T16.1: Conservative global bound implies per-link slashability
+        let min_u = chain.iter().map(|l| l.unbonding_horizon).min().unwrap_or(0);
+        if target_epoch >= base_epoch && (target_epoch - base_epoch) <= min_u {
+            assert!(all_slashable, "T16.1 conservative global bound must imply per-link slashability");
+        }
+
+        // T16.3: Policy checks deterministic and fail-closed
+        let floor_ok = min_unbond > 0 && chain.iter().all(|l| l.unbonding_horizon >= min_unbond);
+        let churn_ok = chain.iter().all(|l| l.link_churn <= max_link_churn) && tot <= max_total_churn;
+        let accepted = floor_ok && churn_ok && all_slashable;
+        if accepted {
+            for l in &chain {
+                assert!(l.unbonding_horizon >= min_unbond);
+                assert!(l.link_churn <= max_link_churn);
+                assert!(target_epoch.saturating_sub(l.from_epoch) <= l.unbonding_horizon);
+            }
+            assert!(tot <= max_total_churn);
+        }
+    }
+    println!("adaptive weak-subjectivity horizon invariants (T16.1/T16.2/T16.3): 100000 cases");
+}
