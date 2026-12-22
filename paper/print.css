@@ -465,3 +465,9 @@ html[lang="en"] body { line-height: 1.30; }
 html[lang="en"] p, html[lang="en"] li { margin-bottom: 1.4mm; }
 html[lang="en"] .paper-body h2 { margin-top: 3.4mm; }
 html[lang="en"] .paper-body h3 { margin-top: 2.4mm; }
+/* final: references 3-entry orphan page (p.15) -> fit all 39 refs on one page; ref-item 8.0pt/1.4 -> 7.8pt/1.34, margin-bottom 1.3mm */
+.ref-item { font-size: 7.8pt; line-height: 1.34; margin-bottom: 1.3mm; }
+/* final: keep the title-block meta line (subtitle · preprint · anonymous author) on one line; 8.9pt -> 8.6pt */
+.title-block p { font-size: 8.6pt; }
+/* final: KO abstract justified lines showed stretched word gaps around inline code; left-align KO abstract only */
+html[lang="ko"] .abstract-box p { text-align: left; }
