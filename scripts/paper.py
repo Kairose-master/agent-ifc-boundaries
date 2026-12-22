@@ -128,7 +128,7 @@ LANG_CONFIG = {
         "header_left": "IFC / DIFC",
         "header_first": "PAPER 1 · RESEARCH ARTICLE",
         "refs_heading": "참고문헌",
-        "refs_note": "본 문헌 목록은 원문 검증을 거친 86편(S01–S71 및 Paper 1 보강 15편)으로, 각 항목은 확인된 1차 출처로 연결된다.",
+        "refs_note": "본 문헌 목록은 원문 검증을 거친 39편(핵심 1차 문헌 24편 및 Paper 1 보강 15편)으로, 각 항목은 확인된 1차 출처로 연결된다.",
         "join_ko": True,
     },
     "en": {
@@ -140,7 +140,7 @@ LANG_CONFIG = {
         "header_left": "IFC / DIFC",
         "header_first": "PAPER 1 · RESEARCH ARTICLE",
         "refs_heading": "References",
-        "refs_note": "All 86 verified entries (S01–S71 and 15 Paper 1 related-work additions) link directly to their primary sources.",
+        "refs_note": "All 39 verified entries (24 core primary sources and 15 Paper 1 related-work additions) link directly to their primary sources.",
         "join_ko": False,
     },
 }
