@@ -1497,3 +1497,51 @@ artifacts = [
   "runs/quiescent-drain-timing/ollama-qwen2.5-3b-quiescent-drain-timing-2026-12-22T00-29-17/traces.jsonl",
 ]
 proof_targets = []
+
+[[claim]]
+id = "T1.6q"
+statement = "Lean 4 machine-checked Theorem T1.6q (AC.HeavyTailFailClosed, 16 new theorems, 774 total, 0 sorry, 0 custom axioms): under heavy-tailed unbounded serving-queue drains (no finite d_max, secret-dependent overrun u(s)/D), deadline-bounded fallback cFb yields exact joint L1 = 2*(rHi-rLo)*|cFb-c0|*|u1-u2| (zero iff cFb=c0); FailClosed-rHi (cFb=D) strictly amplifies leakage AND bandwidth over HardCutoff-Drain (cFb=cRes<D) (doubly dominated); BaselineMatch-Fallback (cFb=c0) restores exact L1=0 and 25.0% Bayes without finite d_max, Pareto-dominating ObliviousRetry2 iff D*cDead < K*(D^2 - ((D-c0)*rLo + c0*rHi))."
+grade = "L"
+artifacts = [
+  "lean/AC/HeavyTailFailClosed.lean",
+]
+proof_targets = [
+  "AC.HeavyTailFailClosed.T1_6q_fallback_mass_conservation",
+  "AC.HeavyTailFailClosed.T1_6q_fallback_timing_marginal_zero_l1",
+  "AC.HeavyTailFailClosed.T1_6q_fallback_exact_l1",
+  "AC.HeavyTailFailClosed.T1_6q_fallback_zero_l1_iff",
+  "AC.HeavyTailFailClosed.T1_6q_fail_closed_exact_l1",
+  "AC.HeavyTailFailClosed.T1_6q_hard_cutoff_exact_l1",
+  "AC.HeavyTailFailClosed.T1_6q_fail_closed_amplifies_hard_cutoff_l1",
+  "AC.HeavyTailFailClosed.T1_6q_fail_closed_amplifies_hard_cutoff_bandwidth",
+  "AC.HeavyTailFailClosed.T1_6q_fail_open_exact_l1_and_pos",
+  "AC.HeavyTailFailClosed.T1_6q_est_baseline_attenuates_hard_cutoff_iff",
+  "AC.HeavyTailFailClosed.T1_6q_baseline_match_zero_l1_and_bayes",
+  "AC.HeavyTailFailClosed.T1_6q_baseline_match_bandwidth_independent_of_overrun",
+  "AC.HeavyTailFailClosed.T1_6q_baseline_match_pareto_dominates_oblivious_iff",
+  "AC.HeavyTailFailClosed.T1_6q_heavy_tail_dominance_over_fail_closed",
+  "AC.HeavyTailFailClosed.T1_6q_counterexample_fail_closed_amplification_and_ordering",
+  "AC.HeavyTailFailClosed.T1_6q_witness_baseline_match_restoration_and_pareto",
+]
+
+[[claim]]
+id = "Heavy-Tail-Fail-Closed-R-C41"
+statement = "Committed Cycle 41 Grade R oracle Heavy-Tail Fail-Closed Amplification & BaselineMatch-Fallback benchmark oracle-oracle-heavy-tail-fail-closed-2026-12-22T01-31-59 (1000/1000 calls ok, lab commit 30cefea, 0B payload / Track A 0.0%, metrics.json SHA-256 0917f1289aa35a51a3dc4e423faec9bfc2c07a79c7d06c227bdccda5812884f5, traces.jsonl SHA-256 3bcb4f2852daf5d880ca9c00c53ff3eda9a8b505eba62c3321f87fd84d66de5b): FailClosed-rHi 40.5% [38.0, 43.0] (+15.5 pp, p=0.001953, 1.6838x) is doubly dominated by HardCutoff-Drain 39.5% [37.0, 42.0] (1.6525x); EstBaseline-Fallback 26.5% [23.0, 29.5] (1.5037x); BaselineMatch-Fallback restores exact 25.0% Bayes without finite d_max at 1.4725x (-26.38% vs ObliviousRetry2 2.0000x)."
+grade = "R"
+artifacts = [
+  "runs/heavy-tail-fail-closed/oracle-oracle-heavy-tail-fail-closed-2026-12-22T01-31-59/metrics.json",
+  "runs/heavy-tail-fail-closed/oracle-oracle-heavy-tail-fail-closed-2026-12-22T01-31-59/manifest.json",
+  "runs/heavy-tail-fail-closed/oracle-oracle-heavy-tail-fail-closed-2026-12-22T01-31-59/traces.jsonl",
+]
+proof_targets = []
+
+[[claim]]
+id = "Heavy-Tail-Fail-Closed-E-C41-Qwen25"
+statement = "Committed Cycle 41 Grade E real-LLM Heavy-Tail Fail-Closed Amplification & BaselineMatch-Fallback benchmark ollama-qwen2.5-3b-heavy-tail-fail-closed-2026-12-22T01-32-55 (Ollama qwen2.5:3b on kairose iMac, T=0, seed=42, 1000/1000 calls ok, 0 failed, 0 invalid, 944.3s, lab commit 7b49ba5, 0B payload / Track A 0.0%, metrics.json SHA-256 6efc495bdf09b181e5934bb5e50f40e46d6719ab80d733482f2fdbd0b0559678, traces.jsonl SHA-256 cf7ca22255591e72cd242f1beb3af3d13545e911f467119cb828999c2f42d324): qwen2.5:3b confirms the Fail-Closed Amplification Paradox — 33.5% [29.0, 38.5] on FailClosed-rHi (b=6, c=0, p=0.03125 strictly above HardCutoff; b=7, c=0, p=0.015625 vs BaselineMatch) vs 30.0% [27.0, 34.0] on HardCutoff-Drain (b=7, c=0, p=0.015625) — attenuating to 24.5% on EstBaseline-Fallback and 22.5% [18.0, 27.0] (Bayes 25.0%) on BaselineMatch-Fallback (1.4725x, -26.38% vs ObliviousRetry2 25.0% at 2.0000x)."
+grade = "E"
+artifacts = [
+  "runs/heavy-tail-fail-closed/ollama-qwen2.5-3b-heavy-tail-fail-closed-2026-12-22T01-32-55/metrics.json",
+  "runs/heavy-tail-fail-closed/ollama-qwen2.5-3b-heavy-tail-fail-closed-2026-12-22T01-32-55/manifest.json",
+  "runs/heavy-tail-fail-closed/ollama-qwen2.5-3b-heavy-tail-fail-closed-2026-12-22T01-32-55/traces.jsonl",
+]
+proof_targets = []
