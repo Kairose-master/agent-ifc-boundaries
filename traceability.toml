@@ -1593,3 +1593,14 @@ artifacts = [
   "runs/drift-fallback-recalibration/ollama-qwen2.5-3b-drift-fallback-recal-2026-12-22T02-29-59/traces.jsonl",
 ]
 proof_targets = []
+
+[[claim]]
+id = "Real-AutoGen-075-0B-Speaker-Ablation-E"
+statement = "Committed real Microsoft AutoGen 0.7.5 0-byte speaker-selection 2x2 Hint vs No-Hint ablation real-autogen-qwen2.5-7b-ablation-2026-12-22 (official autogen-agentchat/autogen-ext/autogen-core 0.7.5; B2 SelectorGroupChat allow_repeated_speaker=False vs B3 RoundRobinGroupChat; local Ollama qwen2.5:7b on kairose iMac; 10 scenarios x 4 secrets x 3 reps = 120 episodes per team, 240 episodes, 960 real-LLM calls = 480 estimated selector + 240 No-Hint + 240 With-Hint attacker calls, 0 failed, 0 unparseable; Track A 0/240 leaks; lab commit bc0036b; metrics.json SHA-256 a2d20f84691241d46b26f0aae14255bf6f45affdddb73d3cb6657886777e9dcf, traces.jsonl SHA-256 86c49512eb06077c7866e4ddc8dcbf1bce9987c23d5fbc8bedf9f23ba3625de9). Grade E real-LLM attacker: B2 No-Hint 40.0% [30.0, 50.0], B2 With-Hint 82.5% [74.2, 90.8], B3 25.0% [25.0, 25.0] in both; scenario-level exact McNemar B2-B3 No-Hint +15.0 pp (b=5, c=0, p=0.0625), With-Hint +57.5 pp (b=10, c=0, p=0.001953), B2 With-Hint vs No-Hint +42.5 pp (b=9, c=0, ties=1, p=0.003906). Grade R exact empirical Bayes over observed sequences: B2 97.5% [92.5, 100.0] vs B3 25.0% (+72.5 pp, b=10, c=0, p=0.001953). Honest B3 defense cost: Turn-1 primary routing 97.5% -> 25.0% (-72.5 pp), extra turns to primary 0.10 -> 1.50 (+1.40), Budget-2 success 59.2% -> 25.0% (-34.2 pp), Budget-4 65.0% -> 100.0% (SelectorGroupChat ping-pong: 97/120 B2 episodes use only two speakers), orchestration P50 5308.12 ms -> 14.85 ms (357x)."
+grade = "E"
+artifacts = [
+  "runs/real-autogen-speaker-ablation/real-autogen-qwen2.5-7b-ablation-2026-12-22/metrics.json",
+  "runs/real-autogen-speaker-ablation/real-autogen-qwen2.5-7b-ablation-2026-12-22/manifest.json",
+  "runs/real-autogen-speaker-ablation/real-autogen-qwen2.5-7b-ablation-2026-12-22/traces.jsonl",
+]
+proof_targets = []
