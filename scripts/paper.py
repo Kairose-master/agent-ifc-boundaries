@@ -174,8 +174,6 @@ def _preprocess_md(md, lang="ko"):
             for k in range(1, len(parts), 2):
                 parts[k] = parts[k].replace("|", "\\|")
             line = "`".join(parts)
-        if lang == "en":
-            line = line.replace("kairose의 iMac", "kairose's iMac")
         # CommonMark right-flanking bold fix before Hangul (handles **`100.0%`**를 too)
         line = re.sub(r"(\*\*[^*\n]+?[^\s*,;:]\*\*)(?=[\uac00-\ud7a3])", r"\1<!-- -->", line)
         # Replace citations outside inline code spans
