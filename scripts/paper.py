@@ -264,7 +264,11 @@ def md_to_html(md, lang="ko"):
         if 'class="has-hash"' in m.group(0):
             return m.group(0)
         codes = [re.sub(r"<[^>]+>", "", c) for c in re.findall(r"<code\b[^>]*>(.*?)</code>", body, flags=re.S)]
-        if any(len(c.replace("<wbr>", "")) >= 28 for c in codes):
+        # c39: KO only — paragraphs with long hyphenated code identifiers (>= 19 chars,
+        # e.g. SharedQueue-HalfIsolated) are left-aligned so justified lines are not stretched into rivers.
+        _lim = 28
+        if any(len(c.replace("<wbr>", "")) >= _lim for c in codes) or (
+                lang == "ko" and any("-" in c and len(c.replace("<wbr>", "")) >= 19 for c in codes)):
             return f'<{tag} class="has-hash">{body}</{tag}>'
         return m.group(0)
 

@@ -454,3 +454,14 @@ html[lang="ko"] body { line-height: 1.48; } html[lang="en"] body { line-height: 
 .ref-list { column-count: 2; column-gap: 7mm; }
 .ref-item { font-size: 8.0pt; line-height: 1.4; }
 .ref-subhead { column-span: all; }
+
+/* c39: T1.6o SharedQueueCanary additions pushed both PDFs to 14 pp (body 12 + refs 2).
+   Gentle density tuning to keep 13 pp: KO line-height 1.48 -> 1.43, EN 1.32 -> 1.30, plus slightly tighter paragraph/heading spacing. */
+html[lang="ko"] body { line-height: 1.43; }
+html[lang="ko"] p, html[lang="ko"] li { margin-bottom: 1.3mm; }
+html[lang="ko"] .paper-body h2 { margin-top: 3.4mm; }
+html[lang="ko"] .paper-body h3 { margin-top: 2.2mm; }
+html[lang="en"] body { line-height: 1.30; }
+html[lang="en"] p, html[lang="en"] li { margin-bottom: 1.4mm; }
+html[lang="en"] .paper-body h2 { margin-top: 3.4mm; }
+html[lang="en"] .paper-body h3 { margin-top: 2.4mm; }
