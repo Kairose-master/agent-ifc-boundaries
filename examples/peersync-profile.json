@@ -1,0 +1,158 @@
+{
+  "profile": "peersync-bot-v1",
+  "source": {
+    "repository": "qybaihe/botark",
+    "pullRequest": 256,
+    "mergedAt": "2026-12-22T04:51:33Z",
+    "mergeCommit": "88b0db2871d41932d9794a06a3ea324de1d3265f",
+    "initialCommit": "b1aeefff82416c28b69a0c2c086e2b6c07556d11",
+    "reviewFixCommit": "c4904ac16f967f0a147a3a564f51e8d37b4df377",
+    "hardeningCommit": "5dcc4a8417fc1e2b756be1dfeec3a3f5939f6590",
+    "maintainerCommit": "a7936acfe6dc311d99e92ac587ee28374465618f"
+  },
+  "constants": {
+    "wireVersion": 1,
+    "botHopLimit": 3,
+    "botRepliesPerHour": 10,
+    "botReplyBytes": 4096,
+    "botHourlyBytes": 32768,
+    "hourWindowMs": 3600000,
+    "maxRevokedCertIds": 1024,
+    "certMaxTtlMs": 2592000000,
+    "certIatSkewMs": 300000,
+    "maxRemoteCertsPerOwner": 4,
+    "maxRemoteCertsPerRoom": 16,
+    "roomParticipantCap": 16,
+    "approvalTtlMs": 300000,
+    "promptBytes": 65536,
+    "transcriptCap": 2000
+  },
+  "invariants": [
+    {
+      "id": "reanchor_keeps_locally_known_revocations",
+      "vector": "PEERSYNC-3B-01",
+      "transition": "reanchorOk(room, link, checkpoint, sig) / ingestRoster",
+      "rule": "accepted checkpoint: revokedList(unionRevoked(currentEpoch(room).roster.revokedCertIds, checkpoint.revokedCertIds)) == revokedList(checkpoint.revokedCertIds); otherwise not applied",
+      "verdict": "REANCHOR_REJECTED"
+    },
+    {
+      "id": "departing_owner_bots_removed",
+      "vector": "PEERSYNC-3B-02",
+      "transition": "leave(roomId) as admin / ingestLeave(frame)",
+      "rule": "next.bots == current.bots.filter(b => b.ownerPeerId != departingPeerId) before assertRosterSuccession",
+      "verdict": "LEAVE_STRIPS_OWNER_BOTS"
+    },
+    {
+      "id": "revoked_cert_cap_aligned",
+      "vector": "PEERSYNC-3B-03",
+      "transition": "parseRevoked / assertRosterShape / revokeBotCert",
+      "rule": "len(revokedCertIds) <= MAX_REVOKED_CERT_IDS (1024) on the wire and in state identically; the 1025th revocation throws before sealing",
+      "verdict": "CAP_ALIGNED"
+    },
+    {
+      "id": "ingest_cert_fail_closed_and_bounded",
+      "vector": "PEERSYNC-3B-04",
+      "transition": "ingestCert(linkPeerId, bot.cert) / BotCertStore.saveRemote",
+      "rule": "unknown|left|quarantined room -> PERMANENT; owner not yet a member -> RETRY without persisting; departed owner or revoked cert -> PERMANENT; keep first certId; caps 4/owner and 16/room; evict and refuse expired",
+      "verdict": "INGEST_CERT_FAIL_CLOSED"
+    },
+    {
+      "id": "monotonic_bot_hop_and_post_await_revalidation",
+      "vector": "PEERSYNC-3B-05",
+      "transition": "nextBotHop / botDispatchState after await runIsolatedDispatch / approveBot",
+      "rule": "room.botHop is persisted (transcript eviction does not reset); only a validly signed human message sets it to 0; hop = botHop + 1 <= BOT_HOP_LIMIT across pending approvals; a revoked cert, expired cert, left room, quarantine or hop overflow after await creates no Decision Inbox card",
+      "verdict": "HOP_PERSISTED_RECHECKED"
+    },
+    {
+      "id": "rolling_hour_monotonic_guardrails",
+      "vector": "PEERSYNC-3B-06",
+      "transition": "BotGuardrails.assert / commit / prune",
+      "rule": "active replies = {r : r.at > max(now, lastSeenAt) - hourWindowMs or r.at > now}; lastSeenAt never moves backward; count < botRepliesPerHour and spent + bytes <= botHourlyBytes",
+      "verdict": "BURST_BLOCKED"
+    },
+    {
+      "id": "exp_fail_closed_iat_retry",
+      "vector": "PEERSYNC-3B-07",
+      "transition": "certArrival(cert, now) / certUsable",
+      "rule": "now >= exp -> reject; now < iat and iat - now <= certIatSkewMs -> retry; now < iat beyond skew -> reject; usable iff iat <= now < exp",
+      "verdict": "EXP_REJECT_IAT_RETRY"
+    },
+    {
+      "id": "single_use_bound_outbound_approval",
+      "vector": "PEERSYNC-3B-08",
+      "transition": "OutboundApprovalGate.take(binding) / releaseApprovedReply",
+      "rule": "release iff now < expiresAt and (approvalId, nonce, roomId, rosterEpoch, certId, sha256(exactOutboundBytes)) match; take() consumes before recheck; mismatch leaves pending; refusal emits zero wire frames",
+      "verdict": "NO_WIRE_FRAME"
+    },
+    {
+      "id": "approval_click_room_kind_routing",
+      "vector": "PEERSYNC-3B-09",
+      "transition": "routeNotificationClick(payload)",
+      "rule": "kind=='approval': roomId in peerSync rooms -> openPeerSyncRoom(roomId), else openCanvas(); non-approval: local room -> selectBot(roomId), known peerSync room -> openPeerSyncRoom(roomId), else no-op",
+      "verdict": "ROUTED_BY_ROOM_KIND"
+    }
+  ],
+  "fixtures": {
+    "botCert": {
+      "certId": "cert-helper-1",
+      "roomId": "ops-room-1",
+      "ownerPeerId": "chTjkj49FEuuBLGHR9sHmOlPWo1MMRlnQvCYMR3XOKg",
+      "botPubKey": "wjXeu_khiI8pEKlag0BEwBeDQk92BVVYvIUNxbRJVYs",
+      "displayName": "Helper",
+      "label": "Helper",
+      "iat": 1700000000000,
+      "exp": 1700086400000
+    },
+    "roomRoster": {
+      "roomId": "ops-room-1",
+      "title": "Ops",
+      "epoch": 4,
+      "prevHash": "NQjm8EGz88sN81BBoL1mg-MOy0SGZn1LMGbZzW88ISc",
+      "members": [
+        {
+          "peerId": "chTjkj49FEuuBLGHR9sHmOlPWo1MMRlnQvCYMR3XOKg",
+          "role": "admin",
+          "joinedEpoch": 1,
+          "signPub": "Yad0lrvH1OZ0mb2gUBblBrodAkXNpJ5NtL9tJw0UyGk"
+        },
+        {
+          "peerId": "SCxgFI_2a3at34YlW_cnJiUXQaCdhAJMYcY8Hnk9RIM",
+          "role": "member",
+          "joinedEpoch": 2,
+          "signPub": "dWCQxwgKs5phtOWg7xqZdK95_WR_xDCYfZ0qU-lM6l4"
+        }
+      ],
+      "bots": [
+        {
+          "botRef": "ref-cert-helper-1",
+          "certId": "cert-helper-1",
+          "displayName": "Helper",
+          "ownerPeerId": "chTjkj49FEuuBLGHR9sHmOlPWo1MMRlnQvCYMR3XOKg"
+        }
+      ],
+      "revokedCertIds": [
+        "cert-old-bot-0001"
+      ]
+    },
+    "approvalBinding": {
+      "approvalId": "approval-0001",
+      "nonce": "nonce-0001-0001",
+      "roomId": "solo-room-1",
+      "rosterEpoch": 2,
+      "certId": "cert-helper-1",
+      "outboundSha256": "fjyslmvp_p843ZbG67o5sZlbPJFMKsGQ_VBSPvdw29s",
+      "expiresAt": 1700000300000
+    },
+    "approvalRecord": {
+      "approvalId": "approval-0001",
+      "nonce": "nonce-0001-0001",
+      "roomId": "solo-room-1",
+      "rosterEpoch": 2,
+      "certId": "cert-helper-1",
+      "displayName": "Helper",
+      "body": "approved reply",
+      "hop": 1,
+      "expiresAt": 1700000300000
+    }
+  }
+}

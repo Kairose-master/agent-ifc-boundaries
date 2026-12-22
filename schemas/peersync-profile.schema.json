@@ -1,0 +1,473 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PeerSync bot.v1 profile (qybaihe/botark PR 256)",
+  "description": "Profile document for the PeerSync bot.v1 wire contract and its adversarial invariants, extracted from qybaihe/botark PR 256 (PeerSync PR 3b, merged 2026-12-22 as 88b0db2871d41932d9794a06a3ea324de1d3265f, including review fixes c4904ac, 5dcc4a8 and a7936acf). JSON Schema checks shape, bounds and pinned constants; arithmetic relations (exp > iat, exp - iat <= certMaxTtlMs, members + bots <= roomParticipantCap) and the canonical sorting of revokedCertIds are checked by src/peersync.py and tests/test_peersync.py. See agents/peersync.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile",
+    "source",
+    "constants",
+    "invariants",
+    "fixtures"
+  ],
+  "properties": {
+    "profile": {
+      "const": "peersync-bot-v1"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "pullRequest",
+        "mergedAt",
+        "mergeCommit",
+        "initialCommit",
+        "reviewFixCommit",
+        "hardeningCommit",
+        "maintainerCommit"
+      ],
+      "properties": {
+        "repository": {
+          "const": "qybaihe/botark"
+        },
+        "pullRequest": {
+          "const": 256
+        },
+        "mergedAt": {
+          "const": "2026-12-22T04:51:33Z"
+        },
+        "mergeCommit": {
+          "const": "88b0db2871d41932d9794a06a3ea324de1d3265f"
+        },
+        "initialCommit": {
+          "const": "b1aeefff82416c28b69a0c2c086e2b6c07556d11"
+        },
+        "reviewFixCommit": {
+          "const": "c4904ac16f967f0a147a3a564f51e8d37b4df377"
+        },
+        "hardeningCommit": {
+          "const": "5dcc4a8417fc1e2b756be1dfeec3a3f5939f6590"
+        },
+        "maintainerCommit": {
+          "const": "a7936acfe6dc311d99e92ac587ee28374465618f"
+        }
+      }
+    },
+    "constants": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wireVersion",
+        "botHopLimit",
+        "botRepliesPerHour",
+        "botReplyBytes",
+        "botHourlyBytes",
+        "hourWindowMs",
+        "maxRevokedCertIds",
+        "certMaxTtlMs",
+        "certIatSkewMs",
+        "maxRemoteCertsPerOwner",
+        "maxRemoteCertsPerRoom",
+        "roomParticipantCap",
+        "approvalTtlMs",
+        "promptBytes",
+        "transcriptCap"
+      ],
+      "properties": {
+        "wireVersion": {
+          "const": 1
+        },
+        "botHopLimit": {
+          "const": 3,
+          "description": "BOT_HOP_LIMIT: consecutive bot replies since the last valid human message."
+        },
+        "botRepliesPerHour": {
+          "const": 10,
+          "description": "BOT_REPLIES_PER_HOUR: replies per (room, cert) in a rolling hour."
+        },
+        "botReplyBytes": {
+          "const": 4096,
+          "description": "BOT_REPLY_BYTES: UTF-8 length of one outbound bot reply."
+        },
+        "botHourlyBytes": {
+          "const": 32768,
+          "description": "BOT_HOURLY_BYTES: bytes per (room, cert) in a rolling hour."
+        },
+        "hourWindowMs": {
+          "const": 3600000,
+          "description": "Rolling window length; strict reply.at > horizon - hourWindowMs."
+        },
+        "maxRevokedCertIds": {
+          "const": 1024,
+          "description": "MAX_REVOKED_CERT_IDS: one cap shared by parseRevoked (wire), assertRosterShape and revokeBotCert."
+        },
+        "certMaxTtlMs": {
+          "const": 2592000000,
+          "description": "CERT_MAX_TTL_MS: exp - iat at most 30 days."
+        },
+        "certIatSkewMs": {
+          "const": 300000,
+          "description": "CERT_IAT_SKEW_MS: a receiver up to 5 min behind the issuer returns RETRY for bot.cert; exp stays fail-closed."
+        },
+        "maxRemoteCertsPerOwner": {
+          "const": 4,
+          "description": "MAX_REMOTE_CERTS_PER_OWNER: stored remote certs (and admitted bots) per owner per room."
+        },
+        "maxRemoteCertsPerRoom": {
+          "const": 16,
+          "description": "MAX_REMOTE_CERTS_PER_ROOM: stored remote certs per room."
+        },
+        "roomParticipantCap": {
+          "const": 16,
+          "description": "ROOM_PARTICIPANT_CAP: members + bots."
+        },
+        "approvalTtlMs": {
+          "const": 300000,
+          "description": "Outbound approval TTL; now >= expiresAt expires the card."
+        },
+        "promptBytes": {
+          "const": 65536,
+          "description": "Isolated prompt transcript cap (most recent messages within 64 KiB)."
+        },
+        "transcriptCap": {
+          "const": 2000,
+          "description": "MESSAGE_MAX: persisted room transcript rows; botHop survives this eviction."
+        }
+      }
+    },
+    "invariants": {
+      "type": "array",
+      "minItems": 9,
+      "items": {
+        "$ref": "#/$defs/invariant"
+      }
+    },
+    "fixtures": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "botCert",
+        "roomRoster",
+        "approvalBinding",
+        "approvalRecord"
+      ],
+      "properties": {
+        "botCert": {
+          "$ref": "#/$defs/botCert"
+        },
+        "roomRoster": {
+          "$ref": "#/$defs/roomRoster"
+        },
+        "approvalBinding": {
+          "$ref": "#/$defs/approvalBinding"
+        },
+        "approvalRecord": {
+          "$ref": "#/$defs/approvalRecord"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{8,64}$"
+    },
+    "peerId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{43}$",
+      "description": "Base64url of an Ed25519 public key (32 bytes, unpadded)."
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "timestampMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000000000000
+    },
+    "hash43": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{43}$",
+      "description": "Unpadded base64url of a 32-byte SHA-256 digest."
+    },
+    "botCert": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Owner-signed BotCert (bot-cert.ts). Signed with domain 'botark/peer-sync/bot-cert/v1\\0' over canonical JSON. Forbidden fields botId, accountId, sessionId, hermesSessionKey and seed never appear on the wire. Arithmetic: exp > iat, exp - iat <= certMaxTtlMs.",
+      "required": [
+        "certId",
+        "roomId",
+        "ownerPeerId",
+        "botPubKey",
+        "displayName",
+        "label",
+        "iat",
+        "exp"
+      ],
+      "properties": {
+        "certId": {
+          "$ref": "#/$defs/id"
+        },
+        "roomId": {
+          "$ref": "#/$defs/id"
+        },
+        "ownerPeerId": {
+          "$ref": "#/$defs/peerId"
+        },
+        "botPubKey": {
+          "$ref": "#/$defs/peerId",
+          "description": "Base64url Ed25519 public key of the bot; the matching seed never leaves the owner."
+        },
+        "displayName": {
+          "$ref": "#/$defs/label"
+        },
+        "label": {
+          "$ref": "#/$defs/label"
+        },
+        "iat": {
+          "$ref": "#/$defs/timestampMs"
+        },
+        "exp": {
+          "$ref": "#/$defs/timestampMs"
+        }
+      }
+    },
+    "rosterMember": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "peerId",
+        "role",
+        "joinedEpoch",
+        "signPub"
+      ],
+      "properties": {
+        "peerId": {
+          "$ref": "#/$defs/peerId"
+        },
+        "role": {
+          "enum": [
+            "admin",
+            "member"
+          ]
+        },
+        "joinedEpoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "signPub": {
+          "$ref": "#/$defs/peerId"
+        }
+      }
+    },
+    "rosterBot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "botRef",
+        "certId",
+        "displayName",
+        "ownerPeerId"
+      ],
+      "properties": {
+        "botRef": {
+          "$ref": "#/$defs/id"
+        },
+        "certId": {
+          "$ref": "#/$defs/id"
+        },
+        "displayName": {
+          "$ref": "#/$defs/label"
+        },
+        "ownerPeerId": {
+          "$ref": "#/$defs/peerId"
+        }
+      }
+    },
+    "roomRoster": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Admin-signed RoomRoster (room.ts). Signed with domain 'botark/peer-sync/room-roster/v1\\0'. prevHash is the ZERO_PREV_HASH (43 'A's) for epoch 1 and hashRoster(parent) afterwards. Exactly one admin. members + bots <= roomParticipantCap. revokedCertIds is sorted unique and never shrinks; a revoked cert cannot sit in bots; a bot owner must be a member. It is omitted on the wire when empty so PR 3a roster hashes stay compatible.",
+      "required": [
+        "roomId",
+        "title",
+        "epoch",
+        "prevHash",
+        "members",
+        "bots"
+      ],
+      "properties": {
+        "roomId": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/label"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "prevHash": {
+          "$ref": "#/$defs/hash43"
+        },
+        "members": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/rosterMember"
+          }
+        },
+        "bots": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/rosterBot"
+          }
+        },
+        "revokedCertIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1024,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "Monotonic, sorted unique certificate ids. MAX_REVOKED_CERT_IDS = 1024 is enforced identically on the wire and in state; reanchor checkpoints must keep every locally known entry."
+        }
+      }
+    },
+    "approvalBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The single-use outbound approval 7-tuple (outbound-approval.ts, approval cards from bot-runner/service.ts dispatchBot). outboundSha256 is base64url(SHA-256(exact UTF-8 outbound bytes)). All seven fields must match at release; any mismatch leaves the card pending, expiry removes it, a match consumes it before the recheck runs.",
+      "required": [
+        "approvalId",
+        "nonce",
+        "roomId",
+        "rosterEpoch",
+        "certId",
+        "outboundSha256",
+        "expiresAt"
+      ],
+      "properties": {
+        "approvalId": {
+          "$ref": "#/$defs/id"
+        },
+        "nonce": {
+          "$ref": "#/$defs/id"
+        },
+        "roomId": {
+          "$ref": "#/$defs/id"
+        },
+        "rosterEpoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "certId": {
+          "$ref": "#/$defs/id"
+        },
+        "outboundSha256": {
+          "$ref": "#/$defs/hash43"
+        },
+        "expiresAt": {
+          "$ref": "#/$defs/timestampMs"
+        }
+      }
+    },
+    "approvalRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Local Decision Inbox record behind an approvalBinding. Never sent on the wire. hop is the consecutive bot hop budget position (1..botHopLimit).",
+      "required": [
+        "approvalId",
+        "nonce",
+        "roomId",
+        "rosterEpoch",
+        "certId",
+        "displayName",
+        "body",
+        "hop",
+        "expiresAt"
+      ],
+      "properties": {
+        "approvalId": {
+          "$ref": "#/$defs/id"
+        },
+        "nonce": {
+          "$ref": "#/$defs/id"
+        },
+        "roomId": {
+          "$ref": "#/$defs/id"
+        },
+        "rosterEpoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "certId": {
+          "$ref": "#/$defs/id"
+        },
+        "displayName": {
+          "$ref": "#/$defs/label"
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        },
+        "hop": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "expiresAt": {
+          "$ref": "#/$defs/timestampMs"
+        }
+      }
+    },
+    "invariant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "vector",
+        "transition",
+        "rule",
+        "verdict"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]{8,64}$"
+        },
+        "vector": {
+          "type": "string",
+          "pattern": "^PEERSYNC-3B-0[1-9]$"
+        },
+        "transition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "rule": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "verdict": {
+          "type": "string",
+          "pattern": "^[A-Z0-9_]{3,40}$"
+        }
+      }
+    }
+  }
+}

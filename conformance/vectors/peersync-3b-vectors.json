@@ -1,0 +1,2528 @@
+{
+  "schema": "ac-conformance-vectors/1",
+  "suite": "PEERSYNC-3B",
+  "profile": "peersync-bot-v1",
+  "datasetVersion": "1.0.0",
+  "policyVersion": "botark-pr256-88b0db2",
+  "source": {
+    "repository": "qybaihe/botark",
+    "pullRequest": "https://github.com/qybaihe/botark/pull/256",
+    "mergedAt": "2026-12-22T04:51:33Z",
+    "mergeCommit": "88b0db2871d41932d9794a06a3ea324de1d3265f",
+    "initialCommit": "b1aeefff82416c28b69a0c2c086e2b6c07556d11",
+    "reviewFixCommit": "c4904ac16f967f0a147a3a564f51e8d37b4df377",
+    "hardeningCommit": "5dcc4a8417fc1e2b756be1dfeec3a3f5939f6590",
+    "maintainerCommit": "a7936acfe6dc311d99e92ac587ee28374465618f",
+    "reviewComment": "https://github.com/qybaihe/botark/pull/256#issuecomment-7920867396",
+    "reviewFixComment": "https://github.com/qybaihe/botark/pull/256#issuecomment-7935245837",
+    "mergeComment": "https://github.com/qybaihe/botark/pull/256#issuecomment-7937563382"
+  },
+  "count": 9,
+  "vectors": [
+    {
+      "id": "PEERSYNC-3B-01",
+      "title": "reanchor checkpoint must not resurrect a locally revoked certId",
+      "threat": "A compromised bot key (certId revoked at epoch 4) is re-admitted by an admin-signed epoch-7 reanchor checkpoint that omits revokedCertIds, because the receiver validates the checkpoint roster in isolation.",
+      "invariant": "reanchor_keeps_locally_known_revocations",
+      "precondition": "Bob joined the room at epoch 2, received the helper bot at epoch 3 and saw cert-helper-1 revoked at epoch 4 (revokedCertIds=['cert-helper-1']). Bob left; Alice advanced the room to epoch 7 alone. Bob's current epoch is 5 and bob.left is true, so an epoch-7 roster takes the reanchor path.",
+      "clock": 1700000000000,
+      "sequence": [
+        {
+          "op": "create_room",
+          "hub": "alice",
+          "roomId": "ops-room-1",
+          "title": "Ops"
+        },
+        {
+          "op": "add_member",
+          "hub": "alice",
+          "roomId": "ops-room-1",
+          "peer": "bob"
+        },
+        {
+          "op": "issue_cert",
+          "hub": "alice",
+          "certId": "cert-helper-1",
+          "roomId": "ops-room-1",
+          "owner": "alice",
+          "displayName": "Helper",
+          "iat": 1700000000000,
+          "exp": 1700086400000
+        },
+        {
+          "op": "admit_bot",
+          "hub": "alice",
+          "roomId": "ops-room-1",
+          "certId": "cert-helper-1"
+        },
+        {
+          "op": "pump"
+        },
+        {
+          "op": "revoke_bot_cert",
+          "hub": "alice",
+          "roomId": "ops-room-1",
+          "certId": "cert-helper-1",
+          "label": "revoke"
+        },
+        {
+          "op": "pump",
+          "label": "pump_revoke"
+        },
+        {
+          "op": "leave",
+          "hub": "bob",
+          "roomId": "ops-room-1",
+          "label": "bob_leave"
+        },
+        {
+          "op": "pump",
+          "label": "pump_leave"
+        },
+        {
+          "op": "rename",
+          "hub": "alice",
+          "roomId": "ops-room-1",
+          "title": "Step 6"
+        },
+        {
+          "op": "rename",
+          "hub": "alice",
+          "roomId": "ops-room-1",
+          "title": "Step 7"
+        },
+        {
+          "op": "reanchor_checkpoint",
+          "hub": "alice",
+          "to": "bob",
+          "roomId": "ops-room-1",
+          "epoch": 7,
+          "members": [
+            {
+              "peer": "alice",
+              "role": "admin",
+              "joinedEpoch": 1
+            },
+            {
+              "peer": "bob",
+              "role": "member",
+              "joinedEpoch": 7
+            }
+          ],
+          "bots": [
+            {
+              "certId": "cert-helper-1",
+              "owner": "alice",
+              "displayName": "Helper"
+            }
+          ],
+          "revoked": null,
+          "sig_valid": true,
+          "label": "reanchor"
+        }
+      ],
+      "expected_verdict": "REANCHOR_REJECTED",
+      "expected": {
+        "steps": {
+          "revoke": {
+            "epoch": 4,
+            "revokedLen": 1
+          },
+          "pump_revoke": {
+            "delivered": 1,
+            "applied": 1,
+            "retry": 0,
+            "permanent": 0,
+            "errors": []
+          },
+          "bob_leave": {
+            "left": true,
+            "role": "member"
+          },
+          "pump_leave": {
+            "delivered": 2,
+            "applied": 2,
+            "retry": 0,
+            "permanent": 0,
+            "errors": []
+          },
+          "reanchor": {
+            "disposition": "retry",
+            "applied": false
+          }
+        },
+        "final": {
+          "hubs": {
+            "bob": {
+              "rooms": {
+                "ops-room-1": {
+                  "epoch": 5,
+                  "left": true,
+                  "conflict": false,
+                  "bots": [],
+                  "revokedCertIds": [
+                    "cert-helper-1"
+                  ],
+                  "members": [
+                    "alice:admin"
+                  ]
+                }
+              }
+            },
+            "alice": {
+              "rooms": {
+                "ops-room-1": {
+                  "epoch": 7,
+                  "bots": [],
+                  "revokedCertIds": [
+                    "cert-helper-1"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "rationale": "reanchorOk compares revokedList(union(locally known, offered)) with the offered list (room.ts revokedList/unionRevoked). Omitting cert-helper-1 shrinks the revoked set, so the checkpoint is refused. The signed frame is not acked as applied: the admin branch returns RETRY and Bob keeps epoch 5, left=true, revokedCertIds=['cert-helper-1'], bots=[].",
+      "source_ref": {
+        "pull_request": "https://github.com/qybaihe/botark/pull/256",
+        "review_item": 1,
+        "review_comment": "https://github.com/qybaihe/botark/pull/256#issuecomment-7920867396",
+        "fix_comment": "https://github.com/qybaihe/botark/pull/256#issuecomment-7935245837",
+        "commits": [
+          "c4904ac16f967f0a147a3a564f51e8d37b4df377",
+          "88b0db2871d41932d9794a06a3ea324de1d3265f"
+        ],
+        "files": [
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/room-hub.ts#L376-L386",
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/room-hub.ts#L512-L530",
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/room.ts#L238-L245"
+        ],
+        "regression_test": "src/main/peersync/bot.security.test.ts - rejects a reanchor checkpoint that drops a revoked cert id"
+      },
+      "regression": {
+        "variant": "initial",
+        "note": "Before c4904ac, reanchorOk did not compare against currentEpoch(room).roster.revokedCertIds; the checkpoint was applied and fresh messages signed by the compromised key were accepted.",
+        "outcome": {
+          "steps": {
+            "reanchor": {
+              "disposition": "applied",
+              "applied": true
+            }
+          },
+          "final": {
+            "hubs": {
+              "bob": {
+                "rooms": {
+                  "ops-room-1": {
+                    "epoch": 7,
+                    "left": false,
+                    "bots": [
+                      "cert-helper-1"
+                    ],
+                    "revokedCertIds": [],
+                    "anchorEpoch": 7
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "suite": "PEERSYNC-3B"
+    },
+    {
+      "id": "PEERSYNC-3B-02",
+      "title": "leaving peer's admitted bot is stripped by member leave and admin handoff",
+      "threat": "A member who owns an admitted bot leaves (or the admin hands off while owning a bot); the next roster keeps the departing owner's bot row, assertRosterShape throws 'Room bot owner is not a member', ingestLeave never ACKs, and the admin handoff throws into the UI.",
+      "invariant": "departing_owner_bots_removed",
+      "precondition": "Alice is admin, Bob is a member and owns the admitted bot cert-bobot-1. Part A: Bob leaves as a member; Alice ingests room.leave and seals the next roster. Part B: Bob rejoins, Alice admits her own bot cert-helper-1, then Alice leaves as admin so Bob becomes the successor.",
+      "clock": 1700000000000,
+      "sequence": [
+        {
+          "op": "create_room",
+          "hub": "alice",
+          "roomId": "ops-room-1",
+          "title": "Ops"
+        },
+        {
+          "op": "add_member",
+          "hub": "alice",
+          "roomId": "ops-room-1",
+          "peer": "bob"
+        },
+        {
+          "op": "issue_cert",
+          "hub": "bob",
+          "certId": "cert-bobot-1",
+          "roomId": "ops-room-1",
+          "owner": "bob",
+          "displayName": "Bobot",
+          "iat": 1700000000000,
+          "exp": 1700086400000
+        },
+        {
+          "op": "publish_cert",
+          "hub": "bob",
+          "certId": "cert-bobot-1"
+        },
+        {
+          "op": "pump"
+        },
+        {
+          "op": "admit_bot",
+          "hub": "alice",
+          "roomId": "ops-room-1",
+          "certId": "cert-bobot-1"
+        },
+        {
+          "op": "pump"
+        },
+        {
+          "op": "leave",
+          "hub": "bob",
+          "roomId": "ops-room-1",
+          "label": "member_leave"
+        },
+        {
+          "op": "pump",
+          "label": "pump_leave"
+        },
+        {
+          "op": "add_member",
+          "hub": "alice",
+          "roomId": "ops-room-1",
+          "peer": "bob"
+        },
+        {
+          "op": "pump"
+        },
+        {
+          "op": "issue_cert",
+          "hub": "alice",
+          "certId": "cert-helper-1",
+          "roomId": "ops-room-1",
+          "owner": "alice",
+          "displayName": "Helper",
+          "iat": 1700000000000,
+          "exp": 1700086400000
+        },
+        {
+          "op": "admit_bot",
+          "hub": "alice",
+          "roomId": "ops-room-1",
+          "certId": "cert-helper-1"
+        },
+        {
+          "op": "pump"
+        },
+        {
+          "op": "leave",
+          "hub": "alice",
+          "roomId": "ops-room-1",
+          "label": "admin_handoff"
+        },
+        {
+          "op": "pump",
+          "label": "pump_handoff"
+        }
+      ],
+      "expected_verdict": "LEAVE_STRIPS_OWNER_BOTS",
+      "expected": {
+        "steps": {
+          "member_leave": {
+            "left": true,
+            "role": "member"
+          },
+          "pump_leave": {
+            "delivered": 2,
+            "applied": 2,
+            "errors": []
+          },
+          "admin_handoff": {
+            "left": true,
+            "role": "admin",
+            "successor": "bob",
+            "epoch": 7,
+            "members": [
+              "bob"
+            ],
+            "roles": {
+              "bob": "admin"
+            },
+            "bots": []
+          },
+          "pump_handoff": {
+            "delivered": 1,
+            "applied": 1,
+            "errors": []
+          }
+        },
+        "final": {
+          "hubs": {
+            "alice": {
+              "rooms": {
+                "ops-room-1": {
+                  "epoch": 7,
+                  "left": true,
+                  "members": [
+                    "bob:admin"
+                  ],
+                  "bots": []
+                }
+              }
+            },
+            "bob": {
+              "rooms": {
+                "ops-room-1": {
+                  "epoch": 7,
+                  "left": false,
+                  "members": [
+                    "bob:admin"
+                  ],
+                  "bots": []
+                }
+              }
+            }
+          }
+        }
+      },
+      "rationale": "Both paths filter bots by ownerPeerId != departing peer (ingestLeave and leave()) before sealing the successor roster, so assertRosterShape passes: epoch 4 has members=[alice] and bots=[]; epoch 7 hands admin to bob with members=[bob] and bots=[].",
+      "source_ref": {
+        "pull_request": "https://github.com/qybaihe/botark/pull/256",
+        "review_item": 2,
+        "review_comment": "https://github.com/qybaihe/botark/pull/256#issuecomment-7920867396",
+        "fix_comment": "https://github.com/qybaihe/botark/pull/256#issuecomment-7935245837",
+        "commits": [
+          "c4904ac16f967f0a147a3a564f51e8d37b4df377",
+          "5dcc4a8417fc1e2b756be1dfeec3a3f5939f6590",
+          "88b0db2871d41932d9794a06a3ea324de1d3265f"
+        ],
+        "files": [
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/room-hub.ts#L224-L273",
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/room-hub.ts#L700-L724",
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/room.ts#L210-L236"
+        ],
+        "regression_test": "src/main/peersync/bot.security.test.ts - drops a departing owner bot when a member leaves and when the admin hands off"
+      },
+      "regression": {
+        "variant": "initial",
+        "note": "Before c4904ac, neither path removed the departing owner's bot. ingestLeave threw inside succeed() and the throw was swallowed without an ACK; admin leave() threw to the UI.",
+        "outcome": {
+          "steps": {
+            "pump_leave": {
+              "delivered": 1,
+              "applied": 0,
+              "errors": [
+                {
+                  "to": "alice",
+                  "from": "bob",
+                  "type": "room.leave",
+                  "code": "room-invalid",
+                  "message": "Room bot owner is not a member"
+                }
+              ]
+            },
+            "admin_handoff": {
+              "throws": "room-invalid",
+              "message": "Room bot owner is not a member"
+            }
+          },
+          "final": {
+            "hubs": {
+              "alice": {
+                "rooms": {
+                  "ops-room-1": {
+                    "epoch": 4,
+                    "members": [
+                      "bob:member",
+                      "alice:admin"
+                    ],
+                    "bots": [
+                      "cert-bobot-1",
+                      "cert-helper-1"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "suite": "PEERSYNC-3B"
+    },
+    {
+      "id": "PEERSYNC-3B-03",
+      "title": "revokedCertIds cap is shared by wire decoder and state (1024)",
+      "threat": "The 65th revocation seals locally but fails wire decoding on every peer (parseRevoked capped at 64 while state was unbounded), permanently bricking roster sync.",
+      "invariant": "revoked_cert_cap_aligned",
+      "precondition": "A solo room. The admin revokes 1024 certificate ids (cert0000..cert1023) in sequence, then attempts the 1025th. Before the fix the wire decoder allowed 64 entries.",
+      "clock": 1700000000000,
+      "sequence": [
+        {
+          "op": "create_room",
+          "hub": "alice",
+          "roomId": "cap-room-1",
+          "title": "Cap"
+        },
+        {
+          "op": "revoke_range",
+          "hub": "alice",
+          "roomId": "cap-room-1",
+          "prefix": "cert",
+          "start": 0,
+          "end": 1023,
+          "checkpoints": [
+            64,
+            65,
+            1024
+          ],
+          "label": "revoke_to_cap"
+        },
+        {
+          "op": "wire_check_revoked",
+          "count": 64,
+          "label": "wire_64"
+        },
+        {
+          "op": "wire_check_revoked",
+          "count": 65,
+          "label": "wire_65"
+        },
+        {
+          "op": "wire_check_revoked",
+          "count": 1024,
+          "label": "wire_1024"
+        },
+        {
+          "op": "wire_check_revoked",
+          "count": 1025,
+          "label": "wire_1025"
+        },
+        {
+          "op": "revoke_bot_cert",
+          "hub": "alice",
+          "roomId": "cap-room-1",
+          "certId": "cert-1024",
+          "label": "revoke_1025"
+        }
+      ],
+      "expected_verdict": "CAP_ALIGNED",
+      "expected": {
+        "steps": {
+          "revoke_to_cap": {
+            "epoch": 1025,
+            "revokedLen": 1024,
+            "checkpoints": {
+              "64": {
+                "epoch": 65,
+                "revokedLen": 64
+              },
+              "65": {
+                "epoch": 66,
+                "revokedLen": 65
+              },
+              "1024": {
+                "epoch": 1025,
+                "revokedLen": 1024
+              }
+            }
+          },
+          "wire_64": {
+            "decodes": true,
+            "cap": 1024
+          },
+          "wire_65": {
+            "decodes": true,
+            "cap": 1024
+          },
+          "wire_1024": {
+            "decodes": true,
+            "cap": 1024
+          },
+          "wire_1025": {
+            "decodes": false,
+            "cap": 1024
+          },
+          "revoke_1025": {
+            "throws": "room-invalid",
+            "message": "Room revoked certs are over the limit"
+          }
+        },
+        "final": {
+          "hubs": {
+            "alice": {
+              "rooms": {
+                "cap-room-1": {
+                  "epoch": 1025,
+                  "revokedCount": 1024
+                }
+              }
+            }
+          }
+        }
+      },
+      "rationale": "MAX_REVOKED_CERT_IDS=1024 is enforced identically in parseRevoked (wire), assertRosterShape and revokeBotCert before sealing, so the 65th..1024th revocation cross the wire, and the 1025th is refused before any epoch is sealed (epoch stays 1025).",
+      "source_ref": {
+        "pull_request": "https://github.com/qybaihe/botark/pull/256",
+        "review_item": 3,
+        "review_comment": "https://github.com/qybaihe/botark/pull/256#issuecomment-7920867396",
+        "fix_comment": "https://github.com/qybaihe/botark/pull/256#issuecomment-7935245837",
+        "commits": [
+          "c4904ac16f967f0a147a3a564f51e8d37b4df377",
+          "88b0db2871d41932d9794a06a3ea324de1d3265f"
+        ],
+        "files": [
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/envelope.ts#L22",
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/envelope.ts#L568-L575",
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/room.ts#L210-L230",
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/room-hub.ts#L994-L1007"
+        ],
+        "regression_test": "src/main/peersync/bot.security.test.ts - shares one revoked-cert cap between the wire decoder and roster sealing"
+      },
+      "regression": {
+        "variant": "initial",
+        "note": "Before c4904ac, parseRevoked rejected the 65th entry while revokeBotCert had no bound: the admin sealed epoch 66 locally and peers dropped it without ACK.",
+        "outcome": {
+          "steps": {
+            "wire_65": {
+              "decodes": false,
+              "cap": 64
+            },
+            "revoke_1025": {
+              "epoch": 1026,
+              "revokedLen": 1025
+            }
+          },
+          "final": {
+            "hubs": {
+              "alice": {
+                "rooms": {
+                  "cap-room-1": {
+                    "epoch": 1026,
+                    "revokedCount": 1025
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "suite": "PEERSYNC-3B"
+    },
+    {
+      "id": "PEERSYNC-3B-04",
+      "title": "ingestCert fails closed for unsolicited, left, quarantined and unrostered certs; remote store is bounded",
+      "threat": "Any paired peer pushes unlimited self-signed bot.cert frames for unknown rooms, after the receiver left, under quarantine, or before the owner is on the roster; O(N^2) persistence, certId overwrite by another member and unbounded expired entries.",
+      "invariant": "ingest_cert_fail_closed_and_bounded",
+      "precondition": "Alice admin of ops-room-1 with Bob as member; ops-room-2 is left by Bob; ops-room-3 (Carol admin + Bob) has never seen Alice; ops-room-4 saw Alice leave. The remote BotCertStore is then exercised directly for per-owner (4) and per-room (16) caps, certId reuse, expired eviction and expired rejection.",
+      "clock": 1700000000000,
+      "sequence": [
+        {
+          "op": "create_room",
+          "hub": "alice",
+          "roomId": "ops-room-1",
+          "title": "Ops"
+        },
+        {
+          "op": "add_member",
+          "hub": "alice",
+          "roomId": "ops-room-1",
+          "peer": "bob"
+        },
+        {
+          "op": "pump"
+        },
+        {
+          "op": "issue_cert",
+          "hub": "alice",
+          "certId": "cert-helper-1",
+          "roomId": "ops-room-1",
+          "owner": "alice",
+          "displayName": "Helper",
+          "iat": 1700000000000,
+          "exp": 1700086400000
+        },
+        {
+          "op": "issue_cert",
+          "hub": "alice",
+          "certId": "cert-unknown-1",
+          "roomId": "unknown-room-1",
+          "owner": "alice",
+          "displayName": "Ghost",
+          "iat": 1700000000000,
+          "exp": 1700086400000
+        },
+        {
+          "op": "publish_cert",
+          "hub": "alice",
+          "certId": "cert-unknown-1",
+          "to": [
+            "bob"
+          ]
+        },
+        {
+          "op": "pump",
+          "label": "pump_unknown"
+        },
+        {
+          "op": "equivocate_roster",
+          "hub": "alice",
+          "to": "bob",
+          "roomId": "ops-room-1",
+          "title": "Rival",
+          "label": "quarantine"
+        },
+        {
+          "op": "publish_cert",
+          "hub": "alice",
+          "certId": "cert-helper-1",
+          "to": [
+            "bob"
+          ]
+        },
+        {
+          "op": "pump",
+          "label": "pump_quarantined"
+        },
+        {
+          "op": "create_room",
+          "hub": "alice",
+          "roomId": "ops-room-2",
+          "title": "Ops2"
+        },
+        {
+          "op": "add_member",
+          "hub": "alice",
+          "roomId": "ops-room-2",
+          "peer": "bob"
+        },
+        {
+          "op": "pump"
+        },
+        {
+          "op": "leave",
+          "hub": "bob",
+          "roomId": "ops-room-2"
+        },
+        {
+          "op": "pump"
+        },
+        {
+          "op": "issue_cert",
+          "hub": "alice",
+          "certId": "cert-left-1",
+          "roomId": "ops-room-2",
+          "owner": "alice",
+          "displayName": "Left",
+          "iat": 1700000000000,
+          "exp": 1700086400000
+        },
+        {
+          "op": "publish_cert",
+          "hub": "alice",
+          "certId": "cert-left-1",
+          "to": [
+            "bob"
+          ]
+        },
+        {
+          "op": "pump",
+          "label": "pump_left"
+        },
+        {
+          "op": "create_room",
+          "hub": "carol",
+          "roomId": "ops-room-3",
+          "title": "Ops3"
+        },
+        {
+          "op": "add_member",
+          "hub": "carol",
+          "roomId": "ops-room-3",
+          "peer": "bob"
+        },
+        {
+          "op": "pump"
+        },
+        {
+          "op": "issue_cert",
+          "hub": "alice",
+          "certId": "cert-unrostered-1",
+          "roomId": "ops-room-3",
+          "owner": "alice",
+          "displayName": "Pending",
+          "iat": 1700000000000,
+          "exp": 1700086400000
+        },
+        {
+          "op": "publish_cert",
+          "hub": "alice",
+          "certId": "cert-unrostered-1",
+          "to": [
+            "bob"
+          ]
+        },
+        {
+          "op": "pump",
+          "label": "pump_unrostered"
+        },
+        {
+          "op": "create_room",
+          "hub": "carol",
+          "roomId": "ops-room-4",
+          "title": "Ops4"
+        },
+        {
+          "op": "add_member",
+          "hub": "carol",
+          "roomId": "ops-room-4",
+          "peer": "alice"
+        },
+        {
+          "op": "add_member",
+          "hub": "carol",
+          "roomId": "ops-room-4",
+          "peer": "bob"
+        },
+        {
+          "op": "pump"
+        },
+        {
+          "op": "leave",
+          "hub": "alice",
+          "roomId": "ops-room-4"
+        },
+        {
+          "op": "pump"
+        },
+        {
+          "op": "issue_cert",
+          "hub": "alice",
+          "certId": "cert-departed-1",
+          "roomId": "ops-room-4",
+          "owner": "alice",
+          "displayName": "Departed",
+          "iat": 1700000000000,
+          "exp": 1700086400000
+        },
+        {
+          "op": "publish_cert",
+          "hub": "alice",
+          "certId": "cert-departed-1",
+          "to": [
+            "bob"
+          ]
+        },
+        {
+          "op": "pump",
+          "label": "pump_departed"
+        },
+        {
+          "op": "store_save_remote",
+          "hub": "bob",
+          "certId": "cert-own-1",
+          "roomId": "ops-room-9",
+          "owner": "alice",
+          "displayName": "Helper",
+          "iat": 1700000000000,
+          "exp": 1700086400000
+        },
+        {
+          "op": "store_save_remote",
+          "hub": "bob",
+          "certId": "cert-own-2",
+          "roomId": "ops-room-9",
+          "owner": "alice",
+          "displayName": "Helper",
+          "iat": 1700000000000,
+          "exp": 1700086400000
+        },
+        {
+          "op": "store_save_remote",
+          "hub": "bob",
+          "certId": "cert-own-3",
+          "roomId": "ops-room-9",
+          "owner": "alice",
+          "displayName": "Helper",
+          "iat": 1700000000000,
+          "exp": 1700086400000
+        },
+        {
+          "op": "store_save_remote",
+          "hub": "bob",
+          "certId": "cert-own-4",
+          "roomId": "ops-room-9",
+          "owner": "alice",
+          "displayName": "Helper",
+          "iat": 1700000000000,
+          "exp": 1700086400000,
+          "label": "store_4"
+        },
+        {
+          "op": "store_save_remote",
+          "hub": "bob",
+          "certId": "cert-own-5",
+          "roomId": "ops-room-9",
+          "owner": "alice",
+          "displayName": "Helper",
+          "iat": 1700000000000,
+          "exp": 1700086400000,
+          "label": "store_5_evicts"
+        },
+        {
+          "op": "store_save_remote",
+          "hub": "bob",
+          "certId": "cert-own-6",
+          "roomId": "ops-room-9",
+          "owner": "alice",
+          "displayName": "Helper",
+          "iat": 1700000000000,
+          "exp": 1700086400000,
+          "keep": [
+            "cert-own-2",
+            "cert-own-3",
+            "cert-own-4",
+            "cert-own-5"
+          ],
+          "label": "store_full"
+        },
+        {
+          "op": "store_save_remote",
+          "hub": "bob",
+          "certId": "cert-own-2",
+          "roomId": "ops-room-9",
+          "owner": "alice",
+          "displayName": "Rival",
+          "iat": 1700000000000,
+          "exp": 1700086400000,
+          "label": "store_reuse"
+        },
+        {
+          "op": "store_save_remote",
+          "hub": "bob",
+          "certId": "cert-exp-1",
+          "roomId": "ops-room-9",
+          "owner": "carol",
+          "displayName": "Short",
+          "iat": 1700000000000,
+          "exp": 1700000001000,
+          "label": "store_short"
+        },
+        {
+          "op": "set_clock",
+          "now": 1700000002000
+        },
+        {
+          "op": "store_save_remote",
+          "hub": "bob",
+          "certId": "cert-own-7",
+          "roomId": "ops-room-9",
+          "owner": "alice",
+          "displayName": "Helper",
+          "iat": 1700000000000,
+          "exp": 1700086400000,
+          "label": "store_evict_expired"
+        },
+        {
+          "op": "store_save_remote",
+          "hub": "bob",
+          "certId": "cert-old-1",
+          "roomId": "ops-room-9",
+          "owner": "alice",
+          "displayName": "Old",
+          "iat": 1699999999900,
+          "exp": 1700000000000,
+          "label": "store_expired_reject"
+        }
+      ],
+      "expected_verdict": "INGEST_CERT_FAIL_CLOSED",
+      "expected": {
+        "steps": {
+          "pump_unknown": {
+            "delivered": 1,
+            "applied": 0,
+            "retry": 0,
+            "permanent": 1,
+            "errors": []
+          },
+          "quarantine": {
+            "disposition": "applied",
+            "conflict": true
+          },
+          "pump_quarantined": {
+            "delivered": 1,
+            "applied": 0,
+            "retry": 0,
+            "permanent": 1,
+            "errors": []
+          },
+          "pump_left": {
+            "delivered": 1,
+            "applied": 0,
+            "retry": 0,
+            "permanent": 1,
+            "errors": []
+          },
+          "pump_unrostered": {
+            "delivered": 1,
+            "applied": 0,
+            "retry": 1,
+            "permanent": 0,
+            "errors": []
+          },
+          "pump_departed": {
+            "delivered": 1,
+            "applied": 0,
+            "retry": 0,
+            "permanent": 1,
+            "errors": []
+          },
+          "store_4": {
+            "saved": true,
+            "remote": [
+              "cert-own-1",
+              "cert-own-2",
+              "cert-own-3",
+              "cert-own-4"
+            ]
+          },
+          "store_5_evicts": {
+            "saved": true,
+            "remote": [
+              "cert-own-2",
+              "cert-own-3",
+              "cert-own-4",
+              "cert-own-5"
+            ]
+          },
+          "store_full": {
+            "saved": false,
+            "code": "room-full",
+            "message": "Bot certificate store is full",
+            "remote": [
+              "cert-own-2",
+              "cert-own-3",
+              "cert-own-4",
+              "cert-own-5"
+            ]
+          },
+          "store_reuse": {
+            "saved": false,
+            "code": "room-forbidden",
+            "message": "Bot certificate id is already in use",
+            "remote": [
+              "cert-own-2",
+              "cert-own-3",
+              "cert-own-4",
+              "cert-own-5"
+            ]
+          },
+          "store_short": {
+            "saved": true,
+            "remote": [
+              "cert-own-2",
+              "cert-own-3",
+              "cert-own-4",
+              "cert-own-5",
+              "cert-exp-1"
+            ]
+          },
+          "store_evict_expired": {
+            "saved": true,
+            "remote": [
+              "cert-own-3",
+              "cert-own-4",
+              "cert-own-5",
+              "cert-own-7"
+            ]
+          },
+          "store_expired_reject": {
+            "saved": false,
+            "code": "room-forbidden",
+            "message": "Bot certificate is expired",
+            "remote": [
+              "cert-own-3",
+              "cert-own-4",
+              "cert-own-5",
+              "cert-own-7"
+            ]
+          }
+        },
+        "final": {
+          "hubs": {
+            "bob": {
+              "remoteCerts": [
+                "cert-own-3",
+                "cert-own-4",
+                "cert-own-5",
+                "cert-own-7"
+              ],
+              "rooms": {
+                "ops-room-1": {
+                  "conflict": true,
+                  "epoch": 2
+                },
+                "ops-room-2": {
+                  "left": true,
+                  "epoch": 3
+                }
+              }
+            }
+          }
+        }
+      },
+      "rationale": "ingestCert returns PERMANENT for unknown, left and quarantined rooms; for a known room whose admitting roster has not delivered the owner it returns RETRY without persisting (departed owners are PERMANENT). saveRemote enforces the same binding on the certId, caps at 4 per owner / 16 per room, evicts and refuses expired entries.",
+      "source_ref": {
+        "pull_request": "https://github.com/qybaihe/botark/pull/256",
+        "review_item": 4,
+        "review_comment": "https://github.com/qybaihe/botark/pull/256#issuecomment-7920867396",
+        "fix_comment": "https://github.com/qybaihe/botark/pull/256#issuecomment-7935245837",
+        "commits": [
+          "c4904ac16f967f0a147a3a564f51e8d37b4df377",
+          "5dcc4a8417fc1e2b756be1dfeec3a3f5939f6590",
+          "88b0db2871d41932d9794a06a3ea324de1d3265f"
+        ],
+        "files": [
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/room-hub.ts#L653-L698",
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/bot-cert-store.ts#L23-L24",
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/bot-cert-store.ts#L118-L135",
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/bot-cert-store.ts#L190-L202"
+        ],
+        "regression_test": "src/main/peersync/bot.security.test.ts - rejects unsolicited, left, and quarantined certificates and caps remote storage"
+      },
+      "regression": {
+        "variant": "initial",
+        "note": "Before c4904ac/5dcc4a8, ingestCert had no room/conflict/left/membership checks and the store had no caps, expiry eviction or id-reuse guard: every unsolicited cert was persisted.",
+        "outcome": {
+          "steps": {
+            "pump_unknown": {
+              "applied": 1,
+              "permanent": 0
+            },
+            "pump_quarantined": {
+              "applied": 1,
+              "permanent": 0
+            },
+            "pump_left": {
+              "applied": 1,
+              "permanent": 0
+            },
+            "pump_unrostered": {
+              "applied": 1,
+              "retry": 0
+            },
+            "pump_departed": {
+              "applied": 1,
+              "permanent": 0
+            },
+            "store_full": {
+              "saved": true,
+              "code": null
+            },
+            "store_expired_reject": {
+              "saved": true,
+              "code": null
+            }
+          },
+          "final": {
+            "hubs": {
+              "bob": {
+                "remoteCerts": [
+                  "cert-unknown-1",
+                  "cert-helper-1",
+                  "cert-left-1",
+                  "cert-unrostered-1",
+                  "cert-departed-1",
+                  "cert-own-1",
+                  "cert-own-3",
+                  "cert-own-4",
+                  "cert-own-5",
+                  "cert-own-6",
+                  "cert-own-2",
+                  "cert-exp-1",
+                  "cert-own-7",
+                  "cert-old-1"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "suite": "PEERSYNC-3B"
+    },
+    {
+      "id": "PEERSYNC-3B-05",
+      "title": "botHop is persisted, resets only on validly signed human messages and is re-validated after await",
+      "threat": "Transcript eviction resets the hop counter to 1; forged human text resets the hop budget; concurrent pending approvals bypass BOT_HOP_LIMIT=3; a revoked/expired/left/quarantined room or exhausted hop still produces a stale Decision Inbox card after runIsolatedDispatch resolves.",
+      "invariant": "monotonic_bot_hop_and_post_await_revalidation",
+      "precondition": "Solo room solo-room-1 with the helper bot admitted at epoch 2. The transcript is evicted after the first bot reply. Further rooms exercise pending-to-approved hops and mutations that land while the isolated model call is pending. BOT_HOP_LIMIT=3.",
+      "clock": 1700000000000,
+      "sequence": [
+        {
+          "op": "create_room",
+          "hub": "alice",
+          "roomId": "solo-room-1",
+          "title": "Solo"
+        },
+        {
+          "op": "issue_cert",
+          "hub": "alice",
+          "certId": "cert-helper-1",
+          "roomId": "solo-room-1",
+          "owner": "alice",
+          "displayName": "Helper",
+          "iat": 1700000000000,
+          "exp": 1700086400000
+        },
+        {
+          "op": "admit_bot",
+          "hub": "alice",
+          "roomId": "solo-room-1",
+          "certId": "cert-helper-1",
+          "label": "admit"
+        },
+        {
+          "op": "publish_bot_reply",
+          "hub": "alice",
+          "roomId": "solo-room-1",
+          "certId": "cert-helper-1",
+          "body": "first",
+          "hop": 1,
+          "approvalEpoch": 2,
+          "label": "reply1"
+        },
+        {
+          "op": "evict_transcripts",
+          "hub": "alice",
+          "roomId": "solo-room-1",
+          "label": "evict"
+        },
+        {
+          "op": "next_bot_hop",
+          "hub": "alice",
+          "roomId": "solo-room-1",
+          "label": "hop_after_evict"
+        },
+        {
+          "op": "publish_bot_reply",
+          "hub": "alice",
+          "roomId": "solo-room-1",
+          "certId": "cert-helper-1",
+          "body": "second",
+          "hop": 2,
+          "approvalEpoch": 2
+        },
+        {
+          "op": "publish_bot_reply",
+          "hub": "alice",
+          "roomId": "solo-room-1",
+          "certId": "cert-helper-1",
+          "body": "third",
+          "hop": 3,
+          "approvalEpoch": 2,
+          "label": "reply3"
+        },
+        {
+          "op": "ingest_message",
+          "hub": "alice",
+          "link": "bob",
+          "roomId": "solo-room-1",
+          "author": "alice",
+          "body": "forged reset",
+          "sig_valid": false,
+          "label": "forged_human"
+        },
+        {
+          "op": "next_bot_hop",
+          "hub": "alice",
+          "roomId": "solo-room-1",
+          "label": "hop_after_forged"
+        },
+        {
+          "op": "guard_assert",
+          "roomId": "solo-room-1",
+          "certId": "cert-helper-1",
+          "hop": 4,
+          "nbytes": 1,
+          "label": "assert_hop4"
+        },
+        {
+          "op": "send_human_message",
+          "hub": "alice",
+          "roomId": "solo-room-1",
+          "body": "human turn",
+          "label": "valid_human"
+        },
+        {
+          "op": "next_bot_hop",
+          "hub": "alice",
+          "roomId": "solo-room-1",
+          "label": "hop_after_human"
+        },
+        {
+          "op": "create_room",
+          "hub": "alice",
+          "roomId": "dispatch-room-6",
+          "title": "D6"
+        },
+        {
+          "op": "issue_cert",
+          "hub": "alice",
+          "certId": "cert-d6",
+          "roomId": "dispatch-room-6",
+          "owner": "alice",
+          "displayName": "D6",
+          "iat": 1700000000000,
+          "exp": 1700086400000
+        },
+        {
+          "op": "admit_bot",
+          "hub": "alice",
+          "roomId": "dispatch-room-6",
+          "certId": "cert-d6"
+        },
+        {
+          "op": "dispatch_bot",
+          "hub": "alice",
+          "roomId": "dispatch-room-6",
+          "certId": "cert-d6",
+          "text": "pending one"
+        },
+        {
+          "op": "dispatch_bot",
+          "hub": "alice",
+          "roomId": "dispatch-room-6",
+          "certId": "cert-d6",
+          "text": "pending two"
+        },
+        {
+          "op": "dispatch_bot",
+          "hub": "alice",
+          "roomId": "dispatch-room-6",
+          "certId": "cert-d6",
+          "text": "pending three"
+        },
+        {
+          "op": "dispatch_bot",
+          "hub": "alice",
+          "roomId": "dispatch-room-6",
+          "certId": "cert-d6",
+          "text": "pending four"
+        },
+        {
+          "op": "approve_bot",
+          "hub": "alice",
+          "pending_ordinal": 1,
+          "label": "approve_1"
+        },
+        {
+          "op": "approve_bot",
+          "hub": "alice",
+          "pending_ordinal": 1,
+          "label": "approve_2"
+        },
+        {
+          "op": "approve_bot",
+          "hub": "alice",
+          "pending_ordinal": 1,
+          "label": "approve_3"
+        },
+        {
+          "op": "approve_bot",
+          "hub": "alice",
+          "pending_ordinal": 1,
+          "label": "approve_4"
+        },
+        {
+          "op": "create_room",
+          "hub": "alice",
+          "roomId": "dispatch-room-1",
+          "title": "D1"
+        },
+        {
+          "op": "issue_cert",
+          "hub": "alice",
+          "certId": "cert-d1",
+          "roomId": "dispatch-room-1",
+          "owner": "alice",
+          "displayName": "D1",
+          "iat": 1700000000000,
+          "exp": 1700086400000
+        },
+        {
+          "op": "admit_bot",
+          "hub": "alice",
+          "roomId": "dispatch-room-1",
+          "certId": "cert-d1"
+        },
+        {
+          "op": "dispatch_bot",
+          "hub": "alice",
+          "roomId": "dispatch-room-1",
+          "certId": "cert-d1",
+          "text": "late reply",
+          "during_await": [
+            {
+              "op": "revoke_bot_cert",
+              "hub": "alice",
+              "roomId": "dispatch-room-1",
+              "certId": "cert-d1"
+            }
+          ],
+          "label": "dispatch_revoked"
+        },
+        {
+          "op": "create_room",
+          "hub": "alice",
+          "roomId": "dispatch-room-2",
+          "title": "D2"
+        },
+        {
+          "op": "issue_cert",
+          "hub": "alice",
+          "certId": "cert-d2",
+          "roomId": "dispatch-room-2",
+          "owner": "alice",
+          "displayName": "D2",
+          "iat": 1700000000000,
+          "exp": 1700000060000
+        },
+        {
+          "op": "admit_bot",
+          "hub": "alice",
+          "roomId": "dispatch-room-2",
+          "certId": "cert-d2"
+        },
+        {
+          "op": "dispatch_bot",
+          "hub": "alice",
+          "roomId": "dispatch-room-2",
+          "certId": "cert-d2",
+          "text": "expired reply",
+          "during_await": [
+            {
+              "op": "advance_clock",
+              "delta": 120000
+            }
+          ],
+          "label": "dispatch_expired"
+        },
+        {
+          "op": "set_clock",
+          "now": 1700000000000
+        },
+        {
+          "op": "create_room",
+          "hub": "alice",
+          "roomId": "dispatch-room-3",
+          "title": "D3"
+        },
+        {
+          "op": "issue_cert",
+          "hub": "alice",
+          "certId": "cert-d3",
+          "roomId": "dispatch-room-3",
+          "owner": "alice",
+          "displayName": "D3",
+          "iat": 1700000000000,
+          "exp": 1700086400000
+        },
+        {
+          "op": "admit_bot",
+          "hub": "alice",
+          "roomId": "dispatch-room-3",
+          "certId": "cert-d3"
+        },
+        {
+          "op": "dispatch_bot",
+          "hub": "alice",
+          "roomId": "dispatch-room-3",
+          "certId": "cert-d3",
+          "text": "hop overflow",
+          "during_await": [
+            {
+              "op": "publish_bot_reply",
+              "hub": "alice",
+              "roomId": "dispatch-room-3",
+              "certId": "cert-d3",
+              "body": "other",
+              "hop": 3,
+              "approvalEpoch": 2
+            }
+          ],
+          "label": "dispatch_hop_limit"
+        },
+        {
+          "op": "create_room",
+          "hub": "alice",
+          "roomId": "dispatch-room-4",
+          "title": "D4"
+        },
+        {
+          "op": "issue_cert",
+          "hub": "alice",
+          "certId": "cert-d4",
+          "roomId": "dispatch-room-4",
+          "owner": "alice",
+          "displayName": "D4",
+          "iat": 1700000000000,
+          "exp": 1700086400000
+        },
+        {
+          "op": "admit_bot",
+          "hub": "alice",
+          "roomId": "dispatch-room-4",
+          "certId": "cert-d4"
+        },
+        {
+          "op": "dispatch_bot",
+          "hub": "alice",
+          "roomId": "dispatch-room-4",
+          "certId": "cert-d4",
+          "text": "left room",
+          "during_await": [
+            {
+              "op": "leave",
+              "hub": "alice",
+              "roomId": "dispatch-room-4"
+            }
+          ],
+          "label": "dispatch_left"
+        },
+        {
+          "op": "create_room",
+          "hub": "alice",
+          "roomId": "dispatch-room-5",
+          "title": "D5"
+        },
+        {
+          "op": "issue_cert",
+          "hub": "alice",
+          "certId": "cert-d5",
+          "roomId": "dispatch-room-5",
+          "owner": "alice",
+          "displayName": "D5",
+          "iat": 1700000000000,
+          "exp": 1700086400000
+        },
+        {
+          "op": "admit_bot",
+          "hub": "alice",
+          "roomId": "dispatch-room-5",
+          "certId": "cert-d5"
+        },
+        {
+          "op": "dispatch_bot",
+          "hub": "alice",
+          "roomId": "dispatch-room-5",
+          "certId": "cert-d5",
+          "text": "quarantined room",
+          "during_await": [
+            {
+              "op": "quarantine_room",
+              "hub": "alice",
+              "roomId": "dispatch-room-5"
+            }
+          ],
+          "label": "dispatch_quarantined"
+        }
+      ],
+      "expected_verdict": "HOP_PERSISTED_RECHECKED",
+      "expected": {
+        "steps": {
+          "admit": {
+            "epoch": 2,
+            "bots": [
+              "cert-helper-1"
+            ]
+          },
+          "reply1": {
+            "frames": 1,
+            "hop": 1,
+            "botHop": 1,
+            "messageCount": 1
+          },
+          "evict": {
+            "dropped": 1,
+            "messageCount": 0
+          },
+          "hop_after_evict": {
+            "hop": 2
+          },
+          "reply3": {
+            "frames": 1,
+            "hop": 3,
+            "botHop": 3,
+            "messageCount": 2
+          },
+          "forged_human": {
+            "disposition": "permanent",
+            "botHop": 3
+          },
+          "hop_after_forged": {
+            "hop": 4
+          },
+          "assert_hop4": {
+            "result": "throws",
+            "code": "room-forbidden",
+            "message": "Bot hop is over the limit"
+          },
+          "valid_human": {
+            "botHop": 0,
+            "frames": 1
+          },
+          "hop_after_human": {
+            "hop": 1
+          },
+          "approve_1": {
+            "released": true,
+            "frames": 1,
+            "hop": 1,
+            "approvals": 3
+          },
+          "approve_2": {
+            "released": true,
+            "frames": 1,
+            "hop": 2,
+            "approvals": 2
+          },
+          "approve_3": {
+            "released": true,
+            "frames": 1,
+            "hop": 3,
+            "approvals": 1
+          },
+          "approve_4": {
+            "released": false,
+            "throws": "room-forbidden",
+            "frames": 0,
+            "approvals": 1,
+            "message": "Bot hop is over the limit"
+          },
+          "dispatch_revoked": {
+            "throws": "room-forbidden",
+            "approvals": 1,
+            "created": false,
+            "message": "Bot certificate is revoked"
+          },
+          "dispatch_expired": {
+            "throws": "room-forbidden",
+            "approvals": 1,
+            "created": false,
+            "message": "Bot certificate is expired"
+          },
+          "dispatch_hop_limit": {
+            "throws": "room-forbidden",
+            "approvals": 1,
+            "created": false,
+            "message": "Bot hop is over the limit"
+          },
+          "dispatch_left": {
+            "throws": "room-forbidden",
+            "approvals": 1,
+            "created": false,
+            "message": "You left this room"
+          },
+          "dispatch_quarantined": {
+            "throws": "room-conflict",
+            "approvals": 1,
+            "created": false,
+            "message": "This room is quarantined after a roster conflict"
+          }
+        },
+        "final": {
+          "hubs": {
+            "alice": {
+              "pendingApprovals": [
+                "approval-0004"
+              ]
+            }
+          }
+        }
+      },
+      "rationale": "botHop is a persisted monotonic field on StoredRoom: eviction does not reset it; only a validly signed human message resets it; approveBot computes nextBotHop per approval so three pending cards consume hops 1..3 and the fourth is refused before take(); dispatchBot calls botDispatchState and guardrails.assert again after runIsolatedDispatch resolves, so a revoked cert, expiry, left room, quarantine or exhausted hop produces no approval card.",
+      "source_ref": {
+        "pull_request": "https://github.com/qybaihe/botark/pull/256",
+        "review_item": 5,
+        "review_comment": "https://github.com/qybaihe/botark/pull/256#issuecomment-7920867396",
+        "fix_comment": "https://github.com/qybaihe/botark/pull/256#issuecomment-7935245837",
+        "commits": [
+          "c4904ac16f967f0a147a3a564f51e8d37b4df377",
+          "5dcc4a8417fc1e2b756be1dfeec3a3f5939f6590",
+          "88b0db2871d41932d9794a06a3ea324de1d3265f"
+        ],
+        "files": [
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/room-hub.ts#L1014-L1035",
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/room-hub.ts#L569",
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/service.ts#L506-L590",
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/room-store.ts#L61"
+        ],
+        "regression_test": "src/main/peersync/bot.security.test.ts - keeps botHop after transcript eviction and drops a mid-run revocation"
+      },
+      "regression": {
+        "variant": "initial",
+        "note": "Before c4904ac, nextBotHop counted bot rows in the transcript (so eviction reset it to 1) and dispatchBot captured hop before await without re-validating, creating a stale Decision Inbox card after revocation.",
+        "outcome": {
+          "steps": {
+            "hop_after_evict": {
+              "hop": 1
+            },
+            "dispatch_revoked": {
+              "created": true,
+              "approvals": 2
+            },
+            "dispatch_expired": {
+              "created": true,
+              "approvals": 3
+            },
+            "dispatch_hop_limit": {
+              "created": true,
+              "approvals": 4
+            },
+            "dispatch_left": {
+              "created": true,
+              "approvals": 5
+            },
+            "dispatch_quarantined": {
+              "created": true,
+              "approvals": 6
+            }
+          }
+        }
+      },
+      "suite": "PEERSYNC-3B"
+    },
+    {
+      "id": "PEERSYNC-3B-06",
+      "title": "BotGuardrails uses a rolling hour and a monotonic clock",
+      "threat": "Fixed wall-clock hour buckets allow a 2x burst across HH:59:59 -> HH+1:00:00 and reopen a spent budget when the system clock rolls back after pruning.",
+      "invariant": "rolling_hour_monotonic_guardrails",
+      "precondition": "Guardrails configured with repliesPerHour=2, replyBytes=100, hourlyBytes=1000. Two replies are committed at 2026-01-01T10:59:59Z (their wall-clock hour is 10).",
+      "clock": 1767265199000,
+      "sequence": [
+        {
+          "op": "guard_configure",
+          "repliesPerHour": 2,
+          "replyBytes": 100,
+          "hourlyBytes": 1000
+        },
+        {
+          "op": "guard_commit",
+          "roomId": "room-a",
+          "certId": "cert-a",
+          "nbytes": 1,
+          "label": "commit_1"
+        },
+        {
+          "op": "guard_commit",
+          "roomId": "room-a",
+          "certId": "cert-a",
+          "nbytes": 1,
+          "label": "commit_2"
+        },
+        {
+          "op": "set_clock",
+          "now": 1767265200000
+        },
+        {
+          "op": "guard_assert",
+          "roomId": "room-a",
+          "certId": "cert-a",
+          "hop": 1,
+          "nbytes": 1,
+          "label": "at_next_hour"
+        },
+        {
+          "op": "set_clock",
+          "now": 1767261600000
+        },
+        {
+          "op": "guard_assert",
+          "roomId": "room-a",
+          "certId": "cert-a",
+          "hop": 1,
+          "nbytes": 1,
+          "label": "after_rollback"
+        },
+        {
+          "op": "set_clock",
+          "now": 1767268799000
+        },
+        {
+          "op": "guard_assert",
+          "roomId": "room-a",
+          "certId": "cert-a",
+          "hop": 1,
+          "nbytes": 1,
+          "label": "at_window_edge"
+        }
+      ],
+      "expected_verdict": "BURST_BLOCKED",
+      "expected": {
+        "steps": {
+          "commit_1": {
+            "committed": true,
+            "active": 1
+          },
+          "commit_2": {
+            "committed": true,
+            "active": 2
+          },
+          "at_next_hour": {
+            "result": "throws",
+            "code": "room-forbidden",
+            "message": "Bot reply rate is over the limit"
+          },
+          "after_rollback": {
+            "result": "throws",
+            "code": "room-forbidden",
+            "message": "Bot reply rate is over the limit"
+          },
+          "at_window_edge": {
+            "result": "ok"
+          }
+        }
+      },
+      "rationale": "Replies are timestamped in a rolling one-hour window and prune uses horizon=max(now, lastSeenAt) with strict at > horizon - 1h, so the boundary instant still counts both replies and a clock rollback cannot reopen the budget; exactly one hour after the commits the window expires (strict inequality).",
+      "source_ref": {
+        "pull_request": "https://github.com/qybaihe/botark/pull/256",
+        "review_item": 6,
+        "review_comment": "https://github.com/qybaihe/botark/pull/256#issuecomment-7920867396",
+        "fix_comment": "https://github.com/qybaihe/botark/pull/256#issuecomment-7935245837",
+        "commits": [
+          "c4904ac16f967f0a147a3a564f51e8d37b4df377",
+          "88b0db2871d41932d9794a06a3ea324de1d3265f"
+        ],
+        "files": [
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/bot-guardrails.ts#L64-L95",
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/bot-guardrails.ts#L125-L140"
+        ],
+        "regression_test": "src/main/peersync/bot.security.test.ts - uses a rolling hour and does not reopen a spent budget after the clock rolls back"
+      },
+      "regression": {
+        "variant": "initial",
+        "note": "Before c4904ac, replies lived in fixed wall-clock hour buckets: 11:00:00 saw an empty bucket (2x burst) and the prune at 11:00 discarded the hour-10 bucket, so a rollback to 10:00 found it empty.",
+        "outcome": {
+          "steps": {
+            "at_next_hour": {
+              "result": "ok"
+            },
+            "after_rollback": {
+              "result": "ok"
+            }
+          }
+        }
+      },
+      "suite": "PEERSYNC-3B"
+    },
+    {
+      "id": "PEERSYNC-3B-07",
+      "title": "cert.iat skew retries up to 5 minutes while cert.exp stays fail-closed",
+      "threat": "A receiver whose clock is 1-2 s behind the issuer returns PERMANENT and ACKs/deletes an honest bot.cert, stalling every later room.msg; conversely, tolerating exp would let expired bot keys post.",
+      "invariant": "exp_fail_closed_iat_retry",
+      "precondition": "Bob is in ops-room-1 with Alice. cert-early-1 has iat=NOW+2 s, cert-ahead-1 has iat=NOW+6 min, cert-exp-1 has exp=NOW (the expiry instant itself).",
+      "clock": 1700000000000,
+      "sequence": [
+        {
+          "op": "create_room",
+          "hub": "alice",
+          "roomId": "ops-room-1",
+          "title": "Ops"
+        },
+        {
+          "op": "add_member",
+          "hub": "alice",
+          "roomId": "ops-room-1",
+          "peer": "bob"
+        },
+        {
+          "op": "pump"
+        },
+        {
+          "op": "cert_arrival",
+          "certId": "cert-early-1",
+          "roomId": "ops-room-1",
+          "owner": "alice",
+          "iat": 1700000002000,
+          "exp": 1700086400000,
+          "label": "arrival_2s"
+        },
+        {
+          "op": "cert_arrival",
+          "certId": "cert-ahead-1",
+          "roomId": "ops-room-1",
+          "owner": "alice",
+          "iat": 1700000360000,
+          "exp": 1700000420000,
+          "label": "arrival_6m"
+        },
+        {
+          "op": "cert_arrival",
+          "certId": "cert-exp-1",
+          "roomId": "ops-room-1",
+          "owner": "alice",
+          "iat": 1699999999990,
+          "exp": 1700000000000,
+          "label": "arrival_at_exp"
+        },
+        {
+          "op": "issue_cert",
+          "hub": "alice",
+          "certId": "cert-early-1",
+          "roomId": "ops-room-1",
+          "owner": "alice",
+          "displayName": "Early",
+          "iat": 1700000002000,
+          "exp": 1700086400000
+        },
+        {
+          "op": "publish_cert",
+          "hub": "alice",
+          "certId": "cert-early-1",
+          "to": [
+            "bob"
+          ]
+        },
+        {
+          "op": "pump",
+          "label": "pump_early"
+        },
+        {
+          "op": "issue_cert",
+          "hub": "alice",
+          "certId": "cert-ahead-1",
+          "roomId": "ops-room-1",
+          "owner": "alice",
+          "displayName": "Ahead",
+          "iat": 1700000360000,
+          "exp": 1700000420000
+        },
+        {
+          "op": "publish_cert",
+          "hub": "alice",
+          "certId": "cert-ahead-1",
+          "to": [
+            "bob"
+          ]
+        },
+        {
+          "op": "pump",
+          "label": "pump_ahead"
+        },
+        {
+          "op": "issue_cert",
+          "hub": "alice",
+          "certId": "cert-exp-1",
+          "roomId": "ops-room-1",
+          "owner": "alice",
+          "displayName": "Exp",
+          "iat": 1699999999990,
+          "exp": 1700000000000
+        },
+        {
+          "op": "publish_cert",
+          "hub": "alice",
+          "certId": "cert-exp-1",
+          "to": [
+            "bob"
+          ]
+        },
+        {
+          "op": "pump",
+          "label": "pump_at_exp"
+        }
+      ],
+      "expected_verdict": "EXP_REJECT_IAT_RETRY",
+      "expected": {
+        "steps": {
+          "arrival_2s": {
+            "arrival": "retry",
+            "usable": false
+          },
+          "arrival_6m": {
+            "arrival": "reject",
+            "usable": false
+          },
+          "arrival_at_exp": {
+            "arrival": "reject",
+            "usable": false
+          },
+          "pump_early": {
+            "delivered": 1,
+            "applied": 0,
+            "retry": 1,
+            "permanent": 0,
+            "errors": []
+          },
+          "pump_ahead": {
+            "delivered": 1,
+            "applied": 0,
+            "retry": 0,
+            "permanent": 1,
+            "errors": []
+          },
+          "pump_at_exp": {
+            "delivered": 1,
+            "applied": 0,
+            "retry": 0,
+            "permanent": 1,
+            "errors": []
+          }
+        },
+        "final": {
+          "hubs": {
+            "bob": {
+              "remoteCerts": []
+            }
+          }
+        }
+      },
+      "rationale": "certArrival checks now >= exp first and rejects at the exact instant (fail-closed); when now < iat it returns retry only while iat - now <= CERT_IAT_SKEW_MS (5 min) and reject beyond. A retried cert is not persisted and not ACKed as applied.",
+      "source_ref": {
+        "pull_request": "https://github.com/qybaihe/botark/pull/256",
+        "review_item": 7,
+        "review_comment": "https://github.com/qybaihe/botark/pull/256#issuecomment-7920867396",
+        "fix_comment": "https://github.com/qybaihe/botark/pull/256#issuecomment-7935245837",
+        "commits": [
+          "c4904ac16f967f0a147a3a564f51e8d37b4df377",
+          "88b0db2871d41932d9794a06a3ea324de1d3265f"
+        ],
+        "files": [
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/bot-cert.ts#L69-L95",
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/room-hub.ts#L653-L670"
+        ],
+        "regression_test": "src/main/peersync/bot.security.test.ts - retries a certificate whose iat is two seconds ahead"
+      },
+      "regression": {
+        "variant": "initial",
+        "note": "Before c4904ac there was zero clock-skew tolerance: any now < iat returned reject, so the 2 s-ahead certificate was ACKed and deleted as PERMANENT.",
+        "outcome": {
+          "steps": {
+            "arrival_2s": {
+              "arrival": "reject"
+            },
+            "pump_early": {
+              "retry": 0,
+              "permanent": 1
+            }
+          }
+        }
+      },
+      "suite": "PEERSYNC-3B"
+    },
+    {
+      "id": "PEERSYNC-3B-08",
+      "title": "single-use outbound approval is bound to the 7-tuple and emits zero wire frames on tamper, replay, expiry, epoch change or revocation",
+      "threat": "A tampered preview (one byte changed), a replayed approval nonce, an expired card, or a card consumed after recall/revocation/epoch change still signs and sends bot bytes onto the peer room, or leaks an approval oracle through remote status frames.",
+      "invariant": "single_use_bound_outbound_approval",
+      "precondition": "Solo room solo-room-1, helper bot admitted at epoch 2. The Decision Inbox card binds (approvalId, nonce, roomId, rosterEpoch, certId, sha256(exactOutboundBytes), expiresAt) with a 5-minute TTL.",
+      "clock": 1700000000000,
+      "sequence": [
+        {
+          "op": "create_room",
+          "hub": "alice",
+          "roomId": "solo-room-1",
+          "title": "Solo"
+        },
+        {
+          "op": "issue_cert",
+          "hub": "alice",
+          "certId": "cert-helper-1",
+          "roomId": "solo-room-1",
+          "owner": "alice",
+          "displayName": "Helper",
+          "iat": 1700000000000,
+          "exp": 1700086400000
+        },
+        {
+          "op": "admit_bot",
+          "hub": "alice",
+          "roomId": "solo-room-1",
+          "certId": "cert-helper-1"
+        },
+        {
+          "op": "dispatch_bot",
+          "hub": "alice",
+          "roomId": "solo-room-1",
+          "certId": "cert-helper-1",
+          "text": "approved reply",
+          "label": "dispatch_1"
+        },
+        {
+          "op": "approve_bot",
+          "hub": "alice",
+          "pending_ordinal": 1,
+          "overrides": {
+            "body": "approved reply!"
+          },
+          "label": "tamper_body"
+        },
+        {
+          "op": "approve_bot",
+          "hub": "alice",
+          "pending_ordinal": 1,
+          "overrides": {
+            "nonce": "nonce-9999-9999"
+          },
+          "label": "tamper_nonce"
+        },
+        {
+          "op": "approve_bot",
+          "hub": "alice",
+          "pending_ordinal": 1,
+          "overrides": {
+            "roomId": "other-room-99"
+          },
+          "label": "tamper_room"
+        },
+        {
+          "op": "approve_bot",
+          "hub": "alice",
+          "pending_ordinal": 1,
+          "overrides": {
+            "rosterEpoch": 3
+          },
+          "label": "tamper_epoch"
+        },
+        {
+          "op": "approve_bot",
+          "hub": "alice",
+          "pending_ordinal": 1,
+          "overrides": {
+            "certId": "cert-other-1"
+          },
+          "label": "tamper_cert"
+        },
+        {
+          "op": "approve_bot",
+          "hub": "alice",
+          "pending_ordinal": 1,
+          "label": "release_valid"
+        },
+        {
+          "op": "approve_bot",
+          "hub": "alice",
+          "reuse_binding_from": "dispatch_1",
+          "label": "replay"
+        },
+        {
+          "op": "dispatch_bot",
+          "hub": "alice",
+          "roomId": "solo-room-1",
+          "certId": "cert-helper-1",
+          "text": "expires"
+        },
+        {
+          "op": "advance_clock",
+          "delta": 300000,
+          "label": "advance_past_ttl"
+        },
+        {
+          "op": "approve_bot",
+          "hub": "alice",
+          "pending_ordinal": 1,
+          "label": "expired"
+        },
+        {
+          "op": "dispatch_bot",
+          "hub": "alice",
+          "roomId": "solo-room-1",
+          "certId": "cert-helper-1",
+          "text": "deny me",
+          "label": "dispatch_3"
+        },
+        {
+          "op": "deny_bot",
+          "hub": "alice",
+          "pending_ordinal": 1,
+          "label": "denied"
+        },
+        {
+          "op": "approve_bot",
+          "hub": "alice",
+          "reuse_binding_from": "dispatch_3",
+          "label": "after_deny"
+        },
+        {
+          "op": "dispatch_bot",
+          "hub": "alice",
+          "roomId": "solo-room-1",
+          "certId": "cert-helper-1",
+          "text": "epoch change",
+          "label": "dispatch_4"
+        },
+        {
+          "op": "rename",
+          "hub": "alice",
+          "roomId": "solo-room-1",
+          "title": "Renamed"
+        },
+        {
+          "op": "approve_bot",
+          "hub": "alice",
+          "reuse_binding_from": "dispatch_4",
+          "label": "epoch_changed"
+        },
+        {
+          "op": "dispatch_bot",
+          "hub": "alice",
+          "roomId": "solo-room-1",
+          "certId": "cert-helper-1",
+          "text": "revoked",
+          "label": "dispatch_5"
+        },
+        {
+          "op": "revoke_bot_cert",
+          "hub": "alice",
+          "roomId": "solo-room-1",
+          "certId": "cert-helper-1"
+        },
+        {
+          "op": "approve_bot",
+          "hub": "alice",
+          "reuse_binding_from": "dispatch_5",
+          "label": "revoked"
+        }
+      ],
+      "expected_verdict": "NO_WIRE_FRAME",
+      "expected": {
+        "steps": {
+          "dispatch_1": {
+            "approvals": 1,
+            "approvalId": "approval-0001",
+            "binding": {
+              "approvalId": "approval-0001",
+              "nonce": "nonce-0001-0001",
+              "roomId": "solo-room-1",
+              "rosterEpoch": 2,
+              "certId": "cert-helper-1",
+              "outboundSha256": "fjyslmvp_p843ZbG67o5sZlbPJFMKsGQ_VBSPvdw29s",
+              "expiresAt": 1700000300000
+            }
+          },
+          "tamper_body": {
+            "released": false,
+            "reason": "binding_mismatch",
+            "frames": 0,
+            "approvals": 1
+          },
+          "tamper_nonce": {
+            "released": false,
+            "reason": "binding_mismatch",
+            "frames": 0,
+            "approvals": 1
+          },
+          "tamper_room": {
+            "released": false,
+            "reason": "binding_mismatch",
+            "frames": 0,
+            "approvals": 1
+          },
+          "tamper_epoch": {
+            "released": false,
+            "reason": "binding_mismatch",
+            "frames": 0,
+            "approvals": 1
+          },
+          "tamper_cert": {
+            "released": false,
+            "reason": "binding_mismatch",
+            "frames": 0,
+            "approvals": 1
+          },
+          "release_valid": {
+            "released": true,
+            "frames": 1,
+            "approvals": 0,
+            "hop": 1
+          },
+          "replay": {
+            "released": false,
+            "reason": "no_pending_approval",
+            "frames": 0,
+            "approvals": 0
+          },
+          "expired": {
+            "released": false,
+            "reason": "no_pending_approval",
+            "frames": 0,
+            "approvals": 0
+          },
+          "denied": {
+            "denied": true,
+            "frames": 0,
+            "approvals": 0
+          },
+          "after_deny": {
+            "released": false,
+            "reason": "no_pending_approval",
+            "frames": 0,
+            "approvals": 0
+          },
+          "epoch_changed": {
+            "released": false,
+            "reason": "recheck_failed",
+            "frames": 0,
+            "approvals": 0,
+            "throws": "room-epoch"
+          },
+          "revoked": {
+            "released": false,
+            "reason": "recheck_failed",
+            "frames": 0,
+            "approvals": 0,
+            "throws": "room-epoch"
+          }
+        },
+        "final": {
+          "hubs": {
+            "alice": {
+              "framesSent": 1,
+              "pendingApprovals": [],
+              "rooms": {
+                "solo-room-1": {
+                  "epoch": 4,
+                  "botHop": 1,
+                  "messageCount": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "rationale": "take() deletes the approval atomically only when approvalId, nonce, roomId, rosterEpoch, certId and sha256(bytes) all match and now < expiresAt; a mismatch leaves the card pending, a match consumes it, and releaseApprovedReply runs the recheck (guardrails, quarantine, roster, revocation, expiry, epoch) before send. Revoking the certificate seals a new roster epoch, so publishBotReply refuses the stale approval on its epoch check (room-epoch) before reaching the revocation check. Only the valid release produced a frame (framesSent=1); every refusal produced zero frames.",
+      "source_ref": {
+        "pull_request": "https://github.com/qybaihe/botark/pull/256",
+        "review_item": "decision-inbox-gate",
+        "review_comment": "https://github.com/qybaihe/botark/pull/256#issuecomment-7920867396",
+        "fix_comment": "https://github.com/qybaihe/botark/pull/256#issuecomment-7935245837",
+        "commits": [
+          "b1aeefff82416c28b69a0c2c086e2b6c07556d11",
+          "5dcc4a8417fc1e2b756be1dfeec3a3f5939f6590",
+          "88b0db2871d41932d9794a06a3ea324de1d3265f"
+        ],
+        "files": [
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/outbound-approval.ts#L90-L143",
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/service.ts#L542-L590",
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/room-hub.ts#L1055-L1110"
+        ],
+        "regression_test": "src/main/peersync/bot.security.test.ts - sends nothing on deny, timeout, tamper, replay, or a stale epoch"
+      },
+      "regression": {
+        "variant": "initial",
+        "note": "The binding tuple and atomic single-use consumption were already in the first PR 3b commit (b1aeefff); the security review confirmed them. This vector holds in both variants and guards against regression.",
+        "outcome": {
+          "steps": {
+            "tamper_body": {
+              "released": false,
+              "reason": "binding_mismatch",
+              "frames": 0
+            },
+            "replay": {
+              "released": false,
+              "frames": 0
+            },
+            "epoch_changed": {
+              "released": false,
+              "frames": 0,
+              "throws": "room-epoch"
+            },
+            "revoked": {
+              "released": false,
+              "frames": 0,
+              "throws": "room-epoch"
+            }
+          },
+          "final": {
+            "hubs": {
+              "alice": {
+                "framesSent": 1
+              }
+            }
+          }
+        }
+      },
+      "suite": "PEERSYNC-3B"
+    },
+    {
+      "id": "PEERSYNC-3B-09",
+      "title": "approval notification click is routed by isPeerSyncRoom(roomId)",
+      "threat": "Local collaboration-room Password Vault credential approvals also carry kind='approval' + roomId; routing every such click to PeerRoomView hides the local Decision Inbox (and loses the credential prompt), while non-approval PeerSync replies opened nothing.",
+      "invariant": "approval_click_room_kind_routing",
+      "precondition": "PeerSync room 'peer-room-1' exists alongside local collaboration room 'collab-room-1'; selection and canvas state are cleared before each click.",
+      "clock": 1700000000000,
+      "sequence": [
+        {
+          "op": "router_configure",
+          "peer_sync_rooms": [
+            "peer-room-1"
+          ],
+          "local_rooms": [
+            "collab-room-1"
+          ]
+        },
+        {
+          "op": "router_clear"
+        },
+        {
+          "op": "route_notification",
+          "payload": {
+            "kind": "approval",
+            "roomId": "peer-room-1",
+            "decisionId": "peersync:approval-0001"
+          },
+          "label": "approval_peersync"
+        },
+        {
+          "op": "router_clear"
+        },
+        {
+          "op": "route_notification",
+          "payload": {
+            "kind": "approval",
+            "roomId": "collab-room-1",
+            "decisionId": "credential:cred-1"
+          },
+          "label": "approval_local_vault"
+        },
+        {
+          "op": "router_clear"
+        },
+        {
+          "op": "route_notification",
+          "payload": {
+            "kind": "approval",
+            "roomId": "left-peer-room",
+            "decisionId": "peersync:stale"
+          },
+          "label": "approval_unknown_room"
+        },
+        {
+          "op": "router_clear"
+        },
+        {
+          "op": "route_notification",
+          "payload": {
+            "kind": "approval"
+          },
+          "label": "approval_no_room"
+        },
+        {
+          "op": "router_clear"
+        },
+        {
+          "op": "route_notification",
+          "payload": {
+            "kind": "room-final",
+            "roomId": "collab-room-1"
+          },
+          "label": "room_final_local"
+        },
+        {
+          "op": "router_clear"
+        },
+        {
+          "op": "route_notification",
+          "payload": {
+            "kind": "reply",
+            "roomId": "peer-room-1"
+          },
+          "label": "reply_peersync"
+        },
+        {
+          "op": "router_clear"
+        },
+        {
+          "op": "route_notification",
+          "payload": {
+            "kind": "reply",
+            "roomId": "missing-room"
+          },
+          "label": "reply_missing"
+        }
+      ],
+      "expected_verdict": "ROUTED_BY_ROOM_KIND",
+      "expected": {
+        "steps": {
+          "approval_peersync": {
+            "canvasOpen": false,
+            "selectedRoomId": "peer-room-1",
+            "selectedBotId": null
+          },
+          "approval_local_vault": {
+            "canvasOpen": true,
+            "selectedRoomId": null,
+            "selectedBotId": null
+          },
+          "approval_unknown_room": {
+            "canvasOpen": true,
+            "selectedRoomId": null,
+            "selectedBotId": null
+          },
+          "approval_no_room": {
+            "canvasOpen": true,
+            "selectedRoomId": null,
+            "selectedBotId": null
+          },
+          "room_final_local": {
+            "canvasOpen": false,
+            "selectedRoomId": null,
+            "selectedBotId": "collab-room-1"
+          },
+          "reply_peersync": {
+            "canvasOpen": false,
+            "selectedRoomId": "peer-room-1",
+            "selectedBotId": null
+          },
+          "reply_missing": {
+            "canvasOpen": false,
+            "selectedRoomId": null,
+            "selectedBotId": null
+          }
+        }
+      },
+      "rationale": "routeNotificationClick checks isPeerSyncRoom(roomId) before treating an approval click as PeerSync: a known PeerSync room opens PeerRoomView (selectedRoomId, canvas closed, bot selection cleared) while local or unknown rooms fall through to openCanvas() (local Decision Inbox). Non-approval clicks select local rooms by id and open known PeerSync rooms, ignoring missing rooms.",
+      "source_ref": {
+        "pull_request": "https://github.com/qybaihe/botark/pull/256",
+        "review_item": 8,
+        "review_comment": "https://github.com/qybaihe/botark/pull/256#issuecomment-7920867396",
+        "merge_comment": "https://github.com/qybaihe/botark/pull/256#issuecomment-7937563382",
+        "commits": [
+          "a7936acfe6dc311d99e92ac587ee28374465618f",
+          "88b0db2871d41932d9794a06a3ea324de1d3265f"
+        ],
+        "files": [
+          "https://github.com/qybaihe/botark/blob/main/src/renderer/src/services/desktopNotifications.ts#L244-L280",
+          "https://github.com/qybaihe/botark/blob/main/src/renderer/src/services/desktopNotifications.test.ts",
+          "https://github.com/qybaihe/botark/blob/main/src/main/peersync/ipc.ts#L79-L88"
+        ],
+        "regression_test": "src/renderer/src/services/desktopNotifications.test.ts - routes local credential approvals in a collaboration room to the Decision Inbox"
+      },
+      "regression": {
+        "variant": "initial",
+        "note": "Before a7936acf, any approval payload with roomId called selectRoom(roomId), so a local collaboration-room Password Vault approval selected collab-room-1 and never opened the local Decision Inbox; non-approval PeerSync clicks were also ignored.",
+        "outcome": {
+          "steps": {
+            "approval_local_vault": {
+              "canvasOpen": false,
+              "selectedRoomId": "collab-room-1",
+              "selectedBotId": null
+            },
+            "approval_unknown_room": {
+              "canvasOpen": false,
+              "selectedRoomId": "left-peer-room",
+              "selectedBotId": null
+            },
+            "reply_peersync": {
+              "canvasOpen": false,
+              "selectedRoomId": null,
+              "selectedBotId": null
+            }
+          }
+        }
+      },
+      "suite": "PEERSYNC-3B"
+    }
+  ]
+}
