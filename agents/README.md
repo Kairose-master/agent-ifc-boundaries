@@ -13,6 +13,7 @@ The paper is written in Korean with an English abstract. This folder contains En
 | [Batch](../examples/joint-profile.json) | Four possible worlds | Side information, secret, weights, tasks and candidate observables |
 | [Census](../examples/joint-results.json) | Eight-world experiment | Number of decisions, pairwise misses and combinatorial check |
 | [Unsigned wire example](../examples/unsigned.json) | One synthetic flow | artifact, effect, approvals, capability, event and arguments |
+| [PeerSync profile](peersync.md) | PeerSync bot.v1 adversarial profile | threat model, nine invariants and conformance vectors for `qybaihe/botark#256` |
 
 Area codes are A for approvals, B for transformations, C for provenance, D for tool calls, R for Rattle, J for joint observation, P for partition safety and ALL for shared assumptions. An excerpt is a short contiguous search anchor with whitespace collapsed. The complete third-party articles are linked at their primary locations. The evidence and limit fields are editorial summaries, not quotations. Some fast-moving preprints were used at abstract level only, identified in locator. Drafts, implementation notes, demonstrations and standards have different evidentiary weight.
 
