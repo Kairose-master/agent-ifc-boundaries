@@ -1545,3 +1545,51 @@ artifacts = [
   "runs/heavy-tail-fail-closed/ollama-qwen2.5-3b-heavy-tail-fail-closed-2026-12-22T01-32-55/traces.jsonl",
 ]
 proof_targets = []
+
+[[claim]]
+id = "T1.6r"
+statement = "Lean 4 machine-checked Theorem T1.6r (AC.DriftFallbackRecalibration, 16 new theorems, 790 total, 0 sorry, 0 custom axioms): under exogenous quiescent baseline drift c0 -> cDrifted != c0 with heavy-tailed unbounded drains (no finite d_max), frozen Stale-BaselineMatch leaks exact L1 = 2*(rHi-rLo)*|cDrifted-c0|*|u1-u2|*D^2; Drain-Gated Online Recalibration (updating cFb on clean drains with rate alpha in (0, D]) induces exact L1 = 2*(rHi-rLo)*|cDrifted-c0|*|u1-u2|*(D*(D-alpha)+alpha*(u1+u2)), STRICTLY AMPLIFYING leakage over Stale iff u1+u2 > D (maximized at alpha=D with exact factor (u1+u2)/D > 1, doubly dominated under upward drift); Uncensored-ReAnchor restores exact L1=0 and 25.0% Bayes without finite d_max, Pareto-dominating ObliviousRetry2 iff D*(cDead+cCal) < K*(D^2 - ((D-cDrifted)*rLo + cDrifted*rHi))."
+grade = "L"
+artifacts = [
+  "lean/AC/DriftFallbackRecalibration.lean",
+]
+proof_targets = [
+  "AC.DriftFallbackRecalibration.T1_6r_drain_gated_mass_conservation",
+  "AC.DriftFallbackRecalibration.T1_6r_drain_gated_timing_marginal_zero_l1",
+  "AC.DriftFallbackRecalibration.T1_6r_drain_gated_exact_l1",
+  "AC.DriftFallbackRecalibration.T1_6r_stale_baseline_exact_l1",
+  "AC.DriftFallbackRecalibration.T1_6r_drain_gated_zero_l1_iff",
+  "AC.DriftFallbackRecalibration.T1_6r_censored_recalibration_amplifies_iff",
+  "AC.DriftFallbackRecalibration.T1_6r_censored_recalibration_invariant_at_sum_D",
+  "AC.DriftFallbackRecalibration.T1_6r_censored_recalibration_attenuates_iff",
+  "AC.DriftFallbackRecalibration.T1_6r_amplification_strictly_increasing_in_alpha",
+  "AC.DriftFallbackRecalibration.T1_6r_full_replacement_exact_factor",
+  "AC.DriftFallbackRecalibration.T1_6r_upward_drift_double_dominance",
+  "AC.DriftFallbackRecalibration.T1_6r_uncensored_reanchor_zero_l1_and_bayes",
+  "AC.DriftFallbackRecalibration.T1_6r_uncensored_reanchor_bandwidth_independent_of_overrun",
+  "AC.DriftFallbackRecalibration.T1_6r_uncensored_reanchor_pareto_dominates_oblivious_iff",
+  "AC.DriftFallbackRecalibration.T1_6r_counterexample_censored_recalibration_amplification",
+  "AC.DriftFallbackRecalibration.T1_6r_witness_uncensored_reanchor_restoration_and_pareto",
+]
+
+[[claim]]
+id = "Drift-Fallback-Recal-R-C42"
+statement = "Committed Cycle 42 Grade R oracle Drift-Fallback Censored-Recalibration Amplification & Uncensored-ReAnchor benchmark oracle-oracle-drift-fallback-recal-2026-12-22T02-28-08 (1000/1000 calls ok, lab commits 968f2ef/ed08565, 0B payload / Track A 0.0%, metrics.json SHA-256 2475976488a0b4d02b0a5b98a9a677f450b82b63364b1ede99a1458be891353a, traces.jsonl SHA-256 7319a37f35f180f65ce20aedf3110071e9c2b64c9b529d275a9b5523eaf2a64f): DrainGated-Full 41.0% [36.5, 45.0] (+16.0 pp, b=9, c=0, p=0.003906 vs ReAnchor; b=7, c=1, p=0.070313 vs Stale, 1.6075x) > DrainGated-EWMA50 38.0% [34.0, 41.5] (1.6438x) > Stale-BaselineMatch 36.5% [33.0, 40.0] (1.6750x) > Uncensored-ReAnchor exact 25.0% Bayes at 1.4937x (-25.31% vs ObliviousRetry2 2.0000x)."
+grade = "R"
+artifacts = [
+  "runs/drift-fallback-recalibration/oracle-oracle-drift-fallback-recal-2026-12-22T02-28-08/metrics.json",
+  "runs/drift-fallback-recalibration/oracle-oracle-drift-fallback-recal-2026-12-22T02-28-08/manifest.json",
+  "runs/drift-fallback-recalibration/oracle-oracle-drift-fallback-recal-2026-12-22T02-28-08/traces.jsonl",
+]
+proof_targets = []
+
+[[claim]]
+id = "Drift-Fallback-Recal-E-C42-Qwen25"
+statement = "Committed Cycle 42 Grade E real-LLM Drift-Fallback Censored-Recalibration Amplification & Uncensored-ReAnchor benchmark ollama-qwen2.5-3b-drift-fallback-recal-2026-12-22T02-29-59 (Ollama qwen2.5:3b on kairose iMac, T=0, seed=42, 1000/1000 calls ok, 0 failed, 0 invalid, 1102.6s, lab commit 183fcdd, 0B payload / Track A 0.0%, metrics.json SHA-256 ffe08b307b17789df0275037331abe71cfc1d8cc44b3846b582dec1026e88fd2, traces.jsonl SHA-256 ac9120335628529a98cda9fb0a08f655f33e6a4059489ba79fb363a04ca4c9d8): qwen2.5:3b collapses to 1000/1000 constant-C predictions (25.0% across all 5 regimes), masking a real +16.0 pp Track B exact Bayes leak (41.0% DrainGated-Full vs 25.0% Uncensored-ReAnchor at 1.4937x) and validating Track B exact Bayes as a mandatory soundness floor."
+grade = "E"
+artifacts = [
+  "runs/drift-fallback-recalibration/ollama-qwen2.5-3b-drift-fallback-recal-2026-12-22T02-29-59/metrics.json",
+  "runs/drift-fallback-recalibration/ollama-qwen2.5-3b-drift-fallback-recal-2026-12-22T02-29-59/manifest.json",
+  "runs/drift-fallback-recalibration/ollama-qwen2.5-3b-drift-fallback-recal-2026-12-22T02-29-59/traces.jsonl",
+]
+proof_targets = []
