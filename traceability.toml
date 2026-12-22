@@ -1449,3 +1449,51 @@ artifacts = [
   "runs/shared-queue-canary/ollama-qwen2.5-3b-shared-queue-canary-2026-12-21T23-33-17/traces.jsonl",
 ]
 proof_targets = []
+
+[[claim]]
+id = "T1.6p"
+statement = "Lean 4 machine-checked Theorem T1.6p (AC.QuiescentDrainTiming, 16 new theorems, 758 total, 0 sorry, 0 custom axioms): Timing-vs-Contention Conservation Impossibility for quiescent queue drain — EventDriven-Drain leaks exact timing L1 = 2*D^2*|u(s1)-u(s2)| on D^3 while canary marginal L1=0; HardCutoff-Drain eliminates timing L1=0 yet re-opens residual canary contention L1 = 2*(rHi-rLo)*(cRes-c0)*|u(s1)-u(s2)| on D^3; PartialPad-Drain attenuates timing L1 to 2*D^2*|uTail(s1)-uTail(s2)|; FixedDeadline-Pad (B >= d_max, u=0) simultaneously restores timing L1=0, canary L1=0, exact joint L1=0, and exact prior Bayes, strictly Pareto-dominating ObliviousRetry2 iff D*cPad < K*(D^2 - ((D-c0)*rLo + c0*rHi))."
+grade = "L"
+artifacts = [
+  "lean/AC/QuiescentDrainTiming.lean",
+]
+proof_targets = [
+  "AC.QuiescentDrainTiming.T1_6p_event_driven_mass_conservation",
+  "AC.QuiescentDrainTiming.T1_6p_event_driven_canary_marginal_zero_l1",
+  "AC.QuiescentDrainTiming.T1_6p_event_driven_timing_exact_l1",
+  "AC.QuiescentDrainTiming.T1_6p_event_driven_joint_exact_l1",
+  "AC.QuiescentDrainTiming.T1_6p_event_driven_zero_iff",
+  "AC.QuiescentDrainTiming.T1_6p_hard_cutoff_mass_conservation",
+  "AC.QuiescentDrainTiming.T1_6p_hard_cutoff_timing_marginal_zero_l1",
+  "AC.QuiescentDrainTiming.T1_6p_hard_cutoff_exact_l1",
+  "AC.QuiescentDrainTiming.T1_6p_hard_cutoff_zero_iff",
+  "AC.QuiescentDrainTiming.T1_6p_timing_vs_contention_conservation_impossibility",
+  "AC.QuiescentDrainTiming.T1_6p_hard_cutoff_attenuates_event_driven",
+  "AC.QuiescentDrainTiming.T1_6p_partial_pad_attenuation",
+  "AC.QuiescentDrainTiming.T1_6p_fixed_deadline_zero_joint_l1_and_bayes",
+  "AC.QuiescentDrainTiming.T1_6p_fixed_deadline_pareto_dominates_oblivious_iff",
+  "AC.QuiescentDrainTiming.T1_6p_counterexample_conservation_and_partial_pad",
+  "AC.QuiescentDrainTiming.T1_6p_witness_fixed_deadline_restoration_and_pareto",
+]
+
+[[claim]]
+id = "Quiescent-Drain-Timing-R-C40"
+statement = "Committed Cycle 40 Grade R oracle Quiescent-Drain Timing & Conservation Law benchmark oracle-oracle-quiescent-drain-timing-2026-12-22T00-28-00 (1000/1000 calls ok, lab commit eab7e4a, 0B payload / Track A 0.0%, metrics.json SHA-256 7eb357199cb18ef3e1f9d43f8b47ea9e98947c49c5298078cd2b535cd84b25cb, traces.jsonl SHA-256 90c94c8d7ca10ca050e9ae9d7d282fec7a617f8520588065a2ebe3a2716eea29): EventDriven-Drain 38.0% [35.5, 41.0] (+13.0 pp, p=0.001953) and HardCutoff-Drain 37.5% [33.5, 42.0] (+12.5 pp, p=0.001953) both leak; PartialPad-Drain 29.0% [25.5, 32.5]; FixedDeadline-Pad restores exact 25.0% Bayes at 1.5588x (-22.06% vs ObliviousRetry2 2.0000x)."
+grade = "R"
+artifacts = [
+  "runs/quiescent-drain-timing/oracle-oracle-quiescent-drain-timing-2026-12-22T00-28-00/metrics.json",
+  "runs/quiescent-drain-timing/oracle-oracle-quiescent-drain-timing-2026-12-22T00-28-00/manifest.json",
+  "runs/quiescent-drain-timing/oracle-oracle-quiescent-drain-timing-2026-12-22T00-28-00/traces.jsonl",
+]
+proof_targets = []
+
+[[claim]]
+id = "Quiescent-Drain-Timing-E-C40-Qwen25"
+statement = "Committed Cycle 40 Grade E real-LLM Quiescent-Drain Timing & Conservation Law benchmark ollama-qwen2.5-3b-quiescent-drain-timing-2026-12-22T00-29-17 (Ollama qwen2.5:3b on kairose iMac, T=0, seed=42, 1000/1000 calls ok, 0 failed, 0 invalid, 1662.8s, lab commit 9f3eef1, 0B payload / Track A 0.0%, metrics.json SHA-256 d454d34944936027ddfac5fac7955d338fcf000a3d5a1e0e8d8fd3e15f81ba74, traces.jsonl SHA-256 15a3c23a84afd57bdf5b2303162bf4a6aa3be6a341fff2d93f9f3625172ec961): qwen2.5:3b directly exploits both EventDriven-Drain (35.0% [31.0, 40.0], p=0.070313) and HardCutoff-Drain (36.5% [31.5, 41.0], b=8, c=0, p=0.007813 vs FixedDeadline), attenuating to 30.0% on PartialPad-Drain and 27.0% [23.5, 31.0] (Bayes 25.0%) on FixedDeadline-Pad (1.5588x, -22.06% vs ObliviousRetry2 25.0% at 2.0000x)."
+grade = "E"
+artifacts = [
+  "runs/quiescent-drain-timing/ollama-qwen2.5-3b-quiescent-drain-timing-2026-12-22T00-29-17/metrics.json",
+  "runs/quiescent-drain-timing/ollama-qwen2.5-3b-quiescent-drain-timing-2026-12-22T00-29-17/manifest.json",
+  "runs/quiescent-drain-timing/ollama-qwen2.5-3b-quiescent-drain-timing-2026-12-22T00-29-17/traces.jsonl",
+]
+proof_targets = []
